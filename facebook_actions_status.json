@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-28 19:04:22 WIB",
+  "updated_at": "2026-11-29 03:25:30 WIB",
   "workflows": [
     {
       "id": 431123918,
@@ -81,139 +81,139 @@
   ],
   "runs": [
     {
-      "id": 46142837937,
+      "id": 46186308063,
       "name": "Facebook Health & Follower Metrics Monitor",
       "event": "schedule",
       "status": "in_progress",
       "conclusion": null,
-      "created_at": "2026-11-28T12:04:15Z",
-      "html_url": "https://github.com/paduksambas/github-to-blogspot/actions/runs/46142837937"
+      "created_at": "2026-11-28T20:25:16Z",
+      "html_url": "https://github.com/paduksambas/github-to-blogspot/actions/runs/46186308063"
     },
     {
-      "id": 46141781688,
+      "id": 46180885218,
       "name": "pages build and deployment",
       "event": "dynamic",
       "status": "completed",
       "conclusion": "success",
-      "created_at": "2026-11-28T11:50:45Z",
-      "html_url": "https://github.com/paduksambas/github-to-blogspot/actions/runs/46141781688"
+      "created_at": "2026-11-28T19:23:01Z",
+      "html_url": "https://github.com/paduksambas/github-to-blogspot/actions/runs/46180885218"
     },
     {
-      "id": 46141673214,
-      "name": "Hourly Facebook Viral News Publisher",
-      "event": "workflow_dispatch",
-      "status": "completed",
-      "conclusion": "success",
-      "created_at": "2026-11-28T11:49:22Z",
-      "html_url": "https://github.com/paduksambas/github-to-blogspot/actions/runs/46141673214"
-    },
-    {
-      "id": 46138539930,
+      "id": 46180745220,
       "name": "Auto News Bot (Scanner, AI Rewriter & Publisher)",
       "event": "schedule",
       "status": "completed",
-      "conclusion": "failure",
-      "created_at": "2026-11-28T11:09:33Z",
-      "html_url": "https://github.com/paduksambas/github-to-blogspot/actions/runs/46138539930"
+      "conclusion": "success",
+      "created_at": "2026-11-28T19:21:28Z",
+      "html_url": "https://github.com/paduksambas/github-to-blogspot/actions/runs/46180745220"
     },
     {
-      "id": 46138358091,
+      "id": 46179059732,
       "name": "pages build and deployment",
       "event": "dynamic",
       "status": "completed",
       "conclusion": "success",
-      "created_at": "2026-11-28T11:07:14Z",
-      "html_url": "https://github.com/paduksambas/github-to-blogspot/actions/runs/46138358091"
+      "created_at": "2026-11-28T19:02:32Z",
+      "html_url": "https://github.com/paduksambas/github-to-blogspot/actions/runs/46179059732"
     },
     {
-      "id": 46138255983,
+      "id": 46178974141,
+      "name": "Daily Facebook Reels Publisher",
+      "event": "schedule",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-28T19:01:34Z",
+      "html_url": "https://github.com/paduksambas/github-to-blogspot/actions/runs/46178974141"
+    },
+    {
+      "id": 46165633092,
+      "name": "pages build and deployment",
+      "event": "dynamic",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-28T16:31:44Z",
+      "html_url": "https://github.com/paduksambas/github-to-blogspot/actions/runs/46165633092"
+    },
+    {
+      "id": 46165532980,
       "name": "Hourly Facebook Viral News Publisher",
       "event": "workflow_dispatch",
       "status": "completed",
       "conclusion": "success",
-      "created_at": "2026-11-28T11:05:59Z",
-      "html_url": "https://github.com/paduksambas/github-to-blogspot/actions/runs/46138255983"
+      "created_at": "2026-11-28T16:30:41Z",
+      "html_url": "https://github.com/paduksambas/github-to-blogspot/actions/runs/46165532980"
     },
     {
-      "id": 46127982634,
+      "id": 46159682046,
       "name": "pages build and deployment",
       "event": "dynamic",
       "status": "completed",
       "conclusion": "success",
-      "created_at": "2026-11-28T08:54:35Z",
-      "html_url": "https://github.com/paduksambas/github-to-blogspot/actions/runs/46127982634"
+      "created_at": "2026-11-28T15:24:12Z",
+      "html_url": "https://github.com/paduksambas/github-to-blogspot/actions/runs/46159682046"
     },
     {
-      "id": 46127881240,
-      "name": "Daily Facebook Story Publisher",
-      "event": "schedule",
-      "status": "completed",
-      "conclusion": "success",
-      "created_at": "2026-11-28T08:53:14Z",
-      "html_url": "https://github.com/paduksambas/github-to-blogspot/actions/runs/46127881240"
-    },
-    {
-      "id": 46125187090,
+      "id": 46158956719,
       "name": "pages build and deployment",
       "event": "dynamic",
       "status": "completed",
       "conclusion": "success",
-      "created_at": "2026-11-28T08:18:23Z",
-      "html_url": "https://github.com/paduksambas/github-to-blogspot/actions/runs/46125187090"
+      "created_at": "2026-11-28T15:16:03Z",
+      "html_url": "https://github.com/paduksambas/github-to-blogspot/actions/runs/46158956719"
     },
     {
-      "id": 46125153011,
-      "name": "Scheduled Draft Publisher (Blogger & Facebook)",
-      "event": "schedule",
-      "status": "completed",
-      "conclusion": "success",
-      "created_at": "2026-11-28T08:17:55Z",
-      "html_url": "https://github.com/paduksambas/github-to-blogspot/actions/runs/46125153011"
-    },
-    {
-      "id": 46122322503,
+      "id": 46158122223,
       "name": "pages build and deployment",
       "event": "dynamic",
       "status": "completed",
       "conclusion": "success",
-      "created_at": "2026-11-28T07:40:57Z",
-      "html_url": "https://github.com/paduksambas/github-to-blogspot/actions/runs/46122322503"
+      "created_at": "2026-11-28T15:06:45Z",
+      "html_url": "https://github.com/paduksambas/github-to-blogspot/actions/runs/46158122223"
     },
     {
-      "id": 46122246219,
+      "id": 46154602015,
+      "name": "pages build and deployment",
+      "event": "dynamic",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-28T14:25:40Z",
+      "html_url": "https://github.com/paduksambas/github-to-blogspot/actions/runs/46154602015"
+    },
+    {
+      "id": 46154526498,
       "name": "Daily Facebook Text Discussion Publisher",
-      "event": "workflow_dispatch",
+      "event": "schedule",
       "status": "completed",
       "conclusion": "success",
-      "created_at": "2026-11-28T07:40:01Z",
-      "html_url": "https://github.com/paduksambas/github-to-blogspot/actions/runs/46122246219"
+      "created_at": "2026-11-28T14:24:46Z",
+      "html_url": "https://github.com/paduksambas/github-to-blogspot/actions/runs/46154526498"
     },
     {
-      "id": 46121982381,
+      "id": 46153748841,
       "name": "pages build and deployment",
       "event": "dynamic",
       "status": "completed",
       "conclusion": "success",
-      "created_at": "2026-11-28T07:36:25Z",
-      "html_url": "https://github.com/paduksambas/github-to-blogspot/actions/runs/46121982381"
+      "created_at": "2026-11-28T14:15:44Z",
+      "html_url": "https://github.com/paduksambas/github-to-blogspot/actions/runs/46153748841"
     },
     {
-      "id": 46121921598,
-      "name": "Hourly Facebook Viral News Publisher",
+      "id": 46153663557,
+      "name": "Daily Facebook Story Publisher",
       "event": "workflow_dispatch",
       "status": "completed",
       "conclusion": "success",
-      "created_at": "2026-11-28T07:35:38Z",
-      "html_url": "https://github.com/paduksambas/github-to-blogspot/actions/runs/46121921598"
+      "created_at": "2026-11-28T14:14:48Z",
+      "html_url": "https://github.com/paduksambas/github-to-blogspot/actions/runs/46153663557"
     },
     {
-      "id": 46119314199,
-      "name": "Telegram Editorial Queue Status Report",
-      "event": "schedule",
+      "id": 46153654565,
+      "name": "pages build and deployment",
+      "event": "dynamic",
       "status": "completed",
       "conclusion": "success",
-      "created_at": "2026-11-28T07:02:03Z",
-      "html_url": "https://github.com/paduksambas/github-to-blogspot/actions/runs/46119314199"
+      "created_at": "2026-11-28T14:14:42Z",
+      "html_url": "https://github.com/paduksambas/github-to-blogspot/actions/runs/46153654565"
     }
   ]
 }
