@@ -2,12 +2,8 @@ name: Agen 09 Cloud Operations Sentinel & Watchdog
 
 on:
   schedule:
-    # 1. Patroli Penyelamat Master News Card (Menit :26 & :36 WIB, tiap 2 jam)
-    # Jadwal Utama :17 WIB -> Jika terlambat/macet, Watchdog patroli di :26 & :36
-    - cron: '26,36 1,3,5,7,9,11,13,15,23 * * *'
-
-    # 2. Patroli Penyelamat Story (Menit :38 WIB)
-    - cron: '38 0,4,8,12,14 * * *'
+    # Patroli Berkala Tiap 20 Menit Sepanjang 24 Jam (Menjaga 5 Pilar Konten Tetap Hijau)
+    - cron: '*/20 * * * *'
 
   workflow_dispatch:
     inputs:

@@ -312,11 +312,11 @@ def execute_direct_cloud_rescue_for_pillar(pillar: Dict[str, Any], slot_label: s
     if pid == "photo":
         try:
             from facebook_viral_publisher import run_hourly_facebook_publisher
-            return run_hourly_facebook_publisher(dry_run=False, force=False)
+            return run_hourly_facebook_publisher(dry_run=False, force=True)
         except Exception:
             try:
                 from scripts.facebook_viral_publisher import run_hourly_facebook_publisher
-                return run_hourly_facebook_publisher(dry_run=False, force=False)
+                return run_hourly_facebook_publisher(dry_run=False, force=True)
             except Exception as e:
                 print(f"[!] Error photo rescue: {e}")
                 return False
@@ -336,11 +336,11 @@ def execute_direct_cloud_rescue_for_pillar(pillar: Dict[str, Any], slot_label: s
     elif pid == "text":
         try:
             from daily_text_discussion import run_daily_text_publisher
-            return run_daily_text_publisher(dry_run=False, force=False)
+            return run_daily_text_publisher(dry_run=False, force=True)
         except Exception:
             try:
                 from scripts.daily_text_discussion import run_daily_text_publisher
-                return run_daily_text_publisher(dry_run=False, force=False)
+                return run_daily_text_publisher(dry_run=False, force=True)
             except Exception as e:
                 print(f"[!] Error text rescue: {e}")
                 return False
