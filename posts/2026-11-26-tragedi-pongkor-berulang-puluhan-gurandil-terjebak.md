@@ -2,8 +2,9 @@
 title: "Tragedi Pongkor Berulang: Puluhan Gurandil Terjebak, Antam Tutup Seribuan Akses Ilegal"
 labels: ["Berita", "Hot"]
 description: "Puluhan penambang emas liar terjebak di lubang maut Pongkor Bogor. Polda Jabar siagakan tim medis, Antam bertindak tegas menutup ribuan akses ilegal."
-status: "draft"
-date: "2026-11-26"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/11/tragedi-pongkor-berulang-puluhan.html"
+date: "2026-11-29"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-11-26-tragedi-pongkor-berulang-puluhan-gurandil-terjebak.jpg"
 ---
 
