@@ -51,12 +51,20 @@ try:
         publish_to_facebook,
         detect_card_theme
     )
+    from scripts.facebook_quality_guard import (
+        evaluate_facebook_content_quality,
+        print_quality_audit_summary
+    )
 except ImportError:
     from generate_facebook_post import (
         generate_facebook_news_card,
         generate_facebook_caption,
         publish_to_facebook,
         detect_card_theme
+    )
+    from facebook_quality_guard import (
+        evaluate_facebook_content_quality,
+        print_quality_audit_summary
     )
 
 # URL Katalog Feed MD-V14 di GitHub (fallback jika folder lokal tidak ada)
@@ -816,8 +824,22 @@ def run_hourly_facebook_publisher(dry_run=False, force=False):
     print(caption_text)
     print("=" * 50 + "\n")
 
+    # 7.5 Audit Standar Kualitas Konten 100% (Quality Gate 8-Agen)
+    quality_audit = evaluate_facebook_content_quality(
+        card_data=card_data,
+        caption_text=caption_text,
+        article_info=chosen,
+        theme=detected_theme,
+        format_type="4:5"
+    )
+    print_quality_audit_summary(quality_audit)
+
+    if not quality_audit["passed"] and not force:
+        print(f"[!] Konten belum memenuhi ambang batas minimum skor 80.0% (Skor: {quality_audit['total_score']}%). Publikasi ditahan untuk kurasi.")
+        return False
+
     if dry_run:
-        print("[*] Mode DRY-RUN aktif: Kartu visual dan caption berhasil dibuat tanpa diunggah ke Facebook.")
+        print("[*] Mode DRY-RUN aktif: Kartu visual, caption, dan audit mutu 100% berhasil dievaluasi tanpa diunggah ke Facebook.")
         return True
 
     # 8. Unggah ke Halaman Facebook via Meta Graph API
@@ -838,6 +860,8 @@ def run_hourly_facebook_publisher(dry_run=False, force=False):
             "url": chosen["url"],
             "source": chosen["source_name"],
             "score": chosen["virality_score"],
+            "quality_score": quality_audit["total_score"],
+            "quality_verdict": quality_audit["verdict"],
             "theme": detected_theme,
             "published_at": get_wib_now().strftime("%Y-%m-%d %H:%M:%S WIB"),
             "image_card": card_output_path,

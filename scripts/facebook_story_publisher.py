@@ -38,6 +38,7 @@ try:
         is_duplicate_news
     )
     from scripts.generate_facebook_post import get_system_font, detect_card_theme
+    from scripts.facebook_quality_guard import evaluate_facebook_content_quality, print_quality_audit_summary
 except ImportError:
     from facebook_viral_publisher import (
         load_mdv14_feed_catalog,
@@ -50,6 +51,7 @@ except ImportError:
         is_duplicate_news
     )
     from generate_facebook_post import get_system_font, detect_card_theme
+    from facebook_quality_guard import evaluate_facebook_content_quality, print_quality_audit_summary
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SSL_CONTEXT = ssl.create_default_context()
@@ -411,8 +413,23 @@ def run_story_publisher(dry_run=False, force=False):
     out_file = os.path.join(draft_dir, f"fb_story_card_{int(datetime.now().timestamp())}.png")
     render_story_card_916(chosen, out_file)
 
+    # 3.5 Audit Standar Kualitas Konten 100% (Quality Gate 8-Agen)
+    detected_story_theme = detect_card_theme(chosen.get("title", ""), chosen.get("category", ""))
+    quality_audit = evaluate_facebook_content_quality(
+        card_data={"title": chosen["title"], "summary": chosen.get("summary", "")},
+        caption_text=chosen.get("title", ""),
+        article_info=chosen,
+        theme=detected_story_theme,
+        format_type="9:16"
+    )
+    print_quality_audit_summary(quality_audit)
+
+    if not quality_audit["passed"] and not force:
+        print(f"[!] Story belum memenuhi ambang batas minimum skor 80.0% (Skor: {quality_audit['total_score']}%). Ditahan untuk kurasi.")
+        return False
+
     if dry_run:
-        print("[*] Mode DRY-RUN aktif: Kartu Story 9:16 berhasil dibuat tanpa diunggah.")
+        print("[*] Mode DRY-RUN aktif: Kartu Story 9:16 dan audit mutu 100% berhasil dievaluasi tanpa diunggah.")
         return True
 
     story_id = publish_story_to_facebook(out_file)
@@ -422,7 +439,9 @@ def run_story_publisher(dry_run=False, force=False):
             "url": chosen["url"],
             "published_at": get_wib_now().strftime("%Y-%m-%d %H:%M:%S WIB"),
             "story_id": story_id,
-            "type": "story_916"
+            "type": "story_916",
+            "quality_score": quality_audit["total_score"],
+            "quality_verdict": quality_audit["verdict"]
         }
         save_story_history(record)
         return True
