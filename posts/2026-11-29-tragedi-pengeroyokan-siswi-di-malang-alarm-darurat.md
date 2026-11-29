@@ -2,8 +2,9 @@
 title: "Tragedi Pengeroyokan Siswi di Malang: Alarm Darurat Krisis Empati Remaja dan Tanda Bahaya Bullying"
 labels: ["Berita", "Hot"]
 description: "Kematian tragis siswi akibat pengeroyokan di Malang membuka mata publik tentang krisis empati remaja dan tanda bahaya anak pelaku bullying."
-status: "draft"
-date: "2026-11-29"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/11/tragedi-pengeroyokan-siswi-di-malang.html"
+date: "2026-11-30"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-11-29-tragedi-pengeroyokan-siswi-di-malang-alarm-darurat.jpg"
 source: "detikHealth"
 ---
