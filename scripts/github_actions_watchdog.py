@@ -3,16 +3,19 @@
 AGEN 09 — OPERATIONS SENTINEL & AUTO-CLICKER (Site Reliability Specialist)
 Paduka Sambas 5-Pillar Cloud-Native Autonomous Watchdog & Rescue Engine.
 
-Mendeteksi dan Memulihkan Kotak Merah di Dashboard Monitoring:
+Radar Digital Presisi 100% Identik dengan Dashboard Monitoring docs/index.html:
 1. Master News Card (4:5)     -> facebook_hourly.yml
 2. Facebook Story (9:16)       -> facebook_daily_story.yml
 3. Teks Diskusi Warga          -> facebook_daily_text.yml
 4. Reels Singa Subtitle        -> facebook_daily_reels.yml
 5. Blog Paduka Sambas          -> scheduled_publisher.yml
 
-Strategi Aksi Cerdas:
-- Menggunakan SEQUENTIAL SAFE PACING (jeda 90 detik antar-eksekusi).
-- Mencegah spam atau pemblokiran limit API Meta Facebook & Blogger.
+Aturan Evaluasi Warna:
+- HIJAU   (LIVE)     : Postingan berhasil terbit dalam toleransi jadwal (+/- 75 menit).
+- KUNING  (ANTREAN)  : Terlambat 0-9 menit dari jadwal (menunggu antrean cron).
+- BIRU    (SWEEPER)  : Terlambat 10-19 menit dari jadwal (sweeper cadangan aktif).
+- MERAH   (MISSED)   : Terlambat >= 20 menit dari jadwal -> TARGET PENYELAMATAN AGEN 09!
+- PENDING (SCHEDULED): Jam jadwal masih di masa depan.
 """
 from __future__ import annotations
 
@@ -43,15 +46,8 @@ PILLARS_ROSTER = [
         "history_file": "facebook_published_history.json",
         "is_blogger": False,
         "slots": [
-            ("06:17 WIB", "06:17"),
-            ("08:17 WIB", "08:17"),
-            ("10:17 WIB", "10:17"),
-            ("12:17 WIB", "12:17"),
-            ("14:17 WIB", "14:17"),
-            ("16:17 WIB", "16:17"),
-            ("18:17 WIB", "18:17"),
-            ("20:17 WIB", "20:17"),
-            ("22:17 WIB", "22:17"),
+            (6, 17), (8, 17), (10, 17), (12, 17), (14, 17),
+            (16, 17), (18, 17), (20, 17), (22, 17)
         ]
     },
     {
@@ -61,8 +57,7 @@ PILLARS_ROSTER = [
         "history_file": "facebook_story_history.json",
         "is_blogger": False,
         "slots": [
-            ("08:12 WIB", "08:12"),
-            ("21:12 WIB", "21:12"),
+            (8, 12), (21, 12)
         ]
     },
     {
@@ -72,7 +67,7 @@ PILLARS_ROSTER = [
         "history_file": "facebook_text_history.json",
         "is_blogger": False,
         "slots": [
-            ("12:30 WIB", "12:30"),
+            (12, 30)
         ]
     },
     {
@@ -82,7 +77,7 @@ PILLARS_ROSTER = [
         "history_file": "facebook_reels_history.json",
         "is_blogger": False,
         "slots": [
-            ("18:30 WIB", "18:30"),
+            (18, 30)
         ]
     },
     {
@@ -92,10 +87,7 @@ PILLARS_ROSTER = [
         "history_file": "published_history.json",
         "is_blogger": True,
         "slots": [
-            ("07:30 WIB", "07:30"),
-            ("12:30 WIB", "12:30"),
-            ("17:30 WIB", "17:30"),
-            ("20:30 WIB", "20:30"),
+            (7, 30), (12, 30), (17, 30), (20, 30)
         ]
     }
 ]
@@ -103,6 +95,27 @@ PILLARS_ROSTER = [
 
 def get_wib_now() -> datetime:
     return datetime.now(WIB)
+
+
+def parse_datetime_to_wib(dt_str: str) -> Optional[datetime]:
+    """Mengurai string waktu publikasi menjadi objek datetime WIB."""
+    if not dt_str or dt_str == "-":
+        return None
+    cleaned = dt_str.replace(" WIB", "").strip()
+    # Format ISO 2026-11-29T12:23:00
+    for fmt in [
+        "%Y-%m-%d %H:%M:%S",
+        "%Y-%m-%dT%H:%M:%S",
+        "%Y-%m-%dT%H:%M:%S.%f",
+        "%Y-%m-%d %H:%M",
+        "%Y-%m-%d"
+    ]:
+        try:
+            dt = datetime.strptime(cleaned, fmt)
+            return dt.replace(tzinfo=WIB)
+        except Exception:
+            pass
+    return None
 
 
 def send_telegram_rescue_alert(title: str, message: str) -> None:
@@ -184,30 +197,113 @@ def load_pillar_today_posts(history_file: str, is_blogger: bool = False) -> List
                     if isinstance(v, dict):
                         pub_time = v.get("published_at") or v.get("date") or ""
                         is_live = bool(v.get("blogger_url") or v.get("published_title"))
-                        if is_live and pub_time.startswith(today_str):
+                        dt = parse_datetime_to_wib(pub_time)
+                        if is_live and dt and dt.strftime("%Y-%m-%d") == today_str:
+                            v["_date_obj"] = dt
                             today_items.append(v)
-                    elif isinstance(v, list):
-                        for sub_v in v:
-                            if isinstance(sub_v, dict):
-                                pub_time = sub_v.get("published_at") or sub_v.get("date") or ""
-                                if pub_time.startswith(today_str):
-                                    today_items.append(sub_v)
             elif isinstance(data, list):
                 for item in data:
                     if isinstance(item, dict):
                         pub_time = item.get("published_at") or item.get("timestamp") or ""
-                        if pub_time.startswith(today_str):
+                        dt = parse_datetime_to_wib(pub_time)
+                        if dt and dt.strftime("%Y-%m-%d") == today_str:
+                            item["_date_obj"] = dt
                             today_items.append(item)
+            today_items.sort(key=lambda x: x["_date_obj"])
             return today_items
     except Exception as e:
         print(f"[!] Gagal membaca {history_file}: {e}")
         return []
 
 
+def evaluate_pillar_slots_dashboard_standard(pillar: Dict[str, Any]) -> Dict[str, Any]:
+    """
+    Menilai status setiap slot pada pilar menggunakan algoritma 3-tahap
+    yang 100% PERSIS DAN IDENTIK dengan Dashboard docs/index.html:
+    - live: Hijau
+    - sweeper_queue: Kuning
+    - sweeper_retry: Biru
+    - missed: Merah (Target Rescue)
+    - scheduled: Abu-abu (Belum Waktunya)
+    """
+    now = get_wib_now()
+    today_str = now.strftime("%Y-%m-%d")
+    today_posts = load_pillar_today_posts(pillar["history_file"], is_blogger=pillar["is_blogger"])
+
+    evaluated_slots = []
+    for h, m in pillar["slots"]:
+        slot_dt = datetime.strptime(f"{today_str} {h:02d}:{m:02d}", "%Y-%m-%d %H:%M").replace(tzinfo=WIB)
+        evaluated_slots.append({
+            "hour": h,
+            "minute": m,
+            "time_str": f"{h:02d}:{m:02d} WIB",
+            "slot_dt": slot_dt,
+            "status": "pending",
+            "post": None
+        })
+
+    matched_posts: Set[int] = set()
+    matched_slots: Set[int] = set()
+
+    # Tahap 1: Cocokkan postingan yang terbit dekat dengan waktu slot (+/- 75 menit)
+    for s_idx, s in enumerate(evaluated_slots):
+        for p_idx, p in enumerate(today_posts):
+            if p_idx in matched_posts or s_idx in matched_slots:
+                continue
+            diff_minutes = abs((p["_date_obj"] - s["slot_dt"]).total_seconds()) / 60.0
+            if diff_minutes <= 75:
+                s["status"] = "live"
+                s["post"] = p
+                matched_slots.add(s_idx)
+                matched_posts.add(p_idx)
+
+    # Tahap 2: Untuk postingan sisa (misal eksekusi bypass susulan), pasangkan ke slot masa lalu yang masih kosong
+    for s_idx, s in enumerate(evaluated_slots):
+        if s_idx in matched_slots:
+            continue
+        if s["slot_dt"] <= now:
+            for p_idx, p in enumerate(today_posts):
+                if p_idx in matched_posts or s_idx in matched_slots:
+                    continue
+                s["status"] = "live"
+                s["post"] = p
+                matched_slots.add(s_idx)
+                matched_posts.add(p_idx)
+
+    # Tahap 3: Tentukan status slot yang tersisa (scheduled, sweeper, atau missed)
+    for s_idx, s in enumerate(evaluated_slots):
+        if s_idx in matched_slots:
+            continue
+        if s["slot_dt"] > now:
+            s["status"] = "scheduled"
+        else:
+            minutes_passed = (now - s["slot_dt"]).total_seconds() / 60.0
+            if minutes_passed < 10:
+                s["status"] = "sweeper_queue"  # Kuning (Antrean :27)
+            elif minutes_passed < 20:
+                s["status"] = "sweeper_retry"  # Biru (Sweeper :27/:37)
+            else:
+                s["status"] = "missed"         # MERAH (Terlewat >= 20 menit)
+
+    live_slots = [s for s in evaluated_slots if s["status"] == "live"]
+    missed_slots = [s for s in evaluated_slots if s["status"] == "missed"]
+    pending_slots = [s for s in evaluated_slots if s["status"] == "scheduled"]
+    sweeper_slots = [s for s in evaluated_slots if s["status"] in ["sweeper_queue", "sweeper_retry"]]
+
+    return {
+        "pillar": pillar,
+        "all_slots": evaluated_slots,
+        "live_count": len(live_slots),
+        "missed_slots": missed_slots,
+        "pending_count": len(pending_slots),
+        "sweeper_count": len(sweeper_slots),
+        "total_slots": len(evaluated_slots),
+        "is_all_healthy": len(missed_slots) == 0
+    }
+
+
 def execute_direct_cloud_rescue_for_pillar(pillar: Dict[str, Any], slot_label: str) -> bool:
-    """
-    Mengeksekusi langsung penerbitan pilar di cloud runner dengan penanganan modul masing-masing.
-    """
+    """Mengeksekusi langsung penerbitan kartu darurat di cloud runner."""
     pid = pillar["id"]
     wf_file = pillar["workflow_file"]
     print(f"\n[⚡ CLOUD RESCUE] Menerbitkan kartu darurat untuk '{pillar['name']}' ({slot_label})...")
@@ -261,7 +357,6 @@ def execute_direct_cloud_rescue_for_pillar(pillar: Dict[str, Any], slot_label: s
                 return False
 
     elif pid == "reels":
-        # Fallback via workflow dispatch
         code, out, err = run_gh_command(["workflow", "run", wf_file])
         return code == 0
 
@@ -274,72 +369,59 @@ def scan_all_5_pillars_and_rescue_with_pacing(
     safe_delay_seconds: int = 90
 ) -> List[Dict[str, Any]]:
     """
-    Memindai seluruh 5 pilar (Master News Card, Story, Diskusi, Reels, Blogger).
-    Jika ditemukan kartu merah (terlewat):
-    - Melakukan pemulihan secara BERURUTAN (SEQUENTIAL).
-    - Menerapkan JEDA AMAN (SAFE PACING: 90 detik) antar-kartu untuk mencegah spam & ban API.
+    Mendeteksi kartu-kartu merah menggunakan Radar Digital Presisi Dashboard.
+    Menghilangkan tebak-tebakan: Agen 09 melihat warna kartu persis seperti yang Anda lihat di layar.
     """
     now = get_wib_now()
     cur_hm = now.strftime("%H:%M")
     actions_taken = []
 
-    print(f"\n" + "=" * 75)
-    print(f"🏛️ PADUKA SAMBAS — AUDIT MONITORING 5 PILAR KONTEN")
-    print(f"Jam Server: {cur_hm} WIB (Waktu Indonesia Barat) | Mode Rescue: {rescue_mode}")
-    print("=" * 75)
+    print(f"\n" + "=" * 78)
+    print(f"🏛️ PADUKA SAMBAS — RADAR PRESISI 5 PILAR KONTEN (MATA DIGITAL AGEN 09)")
+    print(f"Jam Server: {cur_hm} WIB | Standar Evaluasi: Dashboard Monitoring 100% Identik")
+    print("=" * 78)
 
     red_cards_detected = []
 
-    # Tahap 1: Deteksi Semua Kartu Merah di ke-5 Pilar
     for pillar in PILLARS_ROSTER:
+        res = evaluate_pillar_slots_dashboard_standard(pillar)
         p_name = pillar["name"]
-        p_file = pillar["workflow_file"]
-        slots = pillar["slots"]
+        live_c = res["live_count"]
+        tot_c = res["total_slots"]
+        missed = res["missed_slots"]
 
-        # Slot yang jamnya sudah lewat dari jam sekarang
-        passed_slots = [s for s in slots if s[1] <= cur_hm]
-        if not passed_slots:
-            print(f"[ ] {p_name:<26} : Belum ada slot yang lewat. Status: JADWAL BERIKUTNYA")
-            continue
-
-        today_posts = load_pillar_today_posts(pillar["history_file"], is_blogger=pillar["is_blogger"])
-        needed_count = len(passed_slots)
-        actual_count = len(today_posts)
-
-        if actual_count < needed_count:
-            missing_count = needed_count - actual_count
-            latest_missed_slot = passed_slots[-1][0]
-            print(f"[🔴 MERAH] {p_name:<20} : Seharusnya {needed_count} tayang, baru {actual_count}. (Terlewat: {latest_missed_slot})")
-            red_cards_detected.append({
-                "pillar": pillar,
-                "slot_label": latest_missed_slot,
-                "missing_count": missing_count
-            })
+        if missed:
+            missed_labels = ", ".join([m["time_str"] for m in missed])
+            print(f"[🔴 MERAH] {p_name:<24} : Ada {len(missed)} slot TERLEWAT ({missed_labels})! [Live: {live_c}/{tot_c}]")
+            for m in missed:
+                red_cards_detected.append({
+                    "pillar": pillar,
+                    "slot_label": m["time_str"]
+                })
         else:
-            print(f"[🟢 HIJAU] {p_name:<20} : Lengkap ({actual_count}/{needed_count} slot tayang sesuai jadwal).")
+            print(f"[🟢 HIJAU] {p_name:<24} : Semua slot aman & sesuai jadwal ({live_c}/{tot_c} live).")
 
-    print("-" * 75)
+    print("-" * 78)
 
     if not red_cards_detected:
-        print("[🎉 SEMPURNA] Semua kartu di Dashboard Monitoring berstatus HIJAU!")
+        print("[🎉 STATUS SEMPURNA] Tidak ada kartu merah! Seluruh pilar berstatus HIJAU normal.")
         return []
 
-    print(f"[🚨 PERHATIAN] Terdeteksi {len(red_cards_detected)} kartu berstatus MERAH di Dashboard!")
-    print(f"[🛡️ STRATEGI AKSI CERDAS] Menerapkan SEQUENTIAL PACING (Jeda {safe_delay_seconds} detik antar kartu) agar akun aman dari spam.")
-    print("-" * 75)
+    print(f"[🚨 TINDAKAN PENYELAMATAN] Ditemukan {len(red_cards_detected)} slot merah yang harus dipulihkan!")
+    print(f"[🛡️ SEQUENTIAL SAFE PACING] Menerapkan jeda aman {safe_delay_seconds} detik antar kartu.")
+    print("-" * 78)
 
-    # Tahap 2: Eksekusi Pemulihan Bergantian dengan Jeda Aman
     for idx, item in enumerate(red_cards_detected, 1):
         p = item["pillar"]
         slot = item["slot_label"]
-        print(f"\n[{idx}/{len(red_cards_detected)}] Memproses Pemulihan Kartu Merah: '{p['name']}' ({slot})...")
+        print(f"\n[{idx}/{len(red_cards_detected)}] Memproses Pemulihan Kotak Merah: '{p['name']}' ({slot})...")
 
         if rescue_mode:
             if not dry_run:
                 success = execute_direct_cloud_rescue_for_pillar(p, slot)
                 if success:
                     actions_taken.append({"pillar": p["name"], "slot": slot, "status": "RESCUED_SUCCESS"})
-                    print(f"[✅ PULIH JADI HIJAU] Kartu '{p['name']}' berhasil diterbitkan!")
+                    print(f"[✅ PULIH JADI HIJAU] '{p['name']}' ({slot}) berhasil diterbitkan!")
                     send_telegram_rescue_alert(
                         f"🎉 KARTU {p['name'].upper()} PULIH JADI HIJAU!",
                         f"Slot *{slot}* yang sebelumnya merah kini berhasil terbit di Facebook/Blogspot!\nAgen 09 telah memulihkan statusnya menjadi HIJAU."
@@ -350,7 +432,6 @@ def scan_all_5_pillars_and_rescue_with_pacing(
                 print(f"[DRY-RUN] Simulasi pemulihan '{p['name']}' ({slot}) sukses.")
                 actions_taken.append({"pillar": p["name"], "slot": slot, "status": "DRY_RUN_SIMULATED"})
         else:
-            # Mode trigger workflow dispatch
             if not dry_run:
                 code, out, err = run_gh_command(["workflow", "run", p["workflow_file"]])
                 if code == 0:
@@ -361,9 +442,8 @@ def scan_all_5_pillars_and_rescue_with_pacing(
             else:
                 actions_taken.append({"pillar": p["name"], "slot": slot, "status": "DRY_RUN_DISPATCHED"})
 
-        # Berikan jeda waktu aman jika masih ada kartu merah berikutnya yang harus diproses
         if idx < len(red_cards_detected) and not dry_run and rescue_mode:
-            print(f"\n[⏳ JEDA AMAN (PACING)] Menunggu {safe_delay_seconds} detik sebelum kartu berikutnya demi keamanan Facebook API...")
+            print(f"\n[⏳ JEDA AMAN] Menunggu {safe_delay_seconds} detik sebelum kartu berikutnya...")
             time.sleep(safe_delay_seconds)
 
     return actions_taken
@@ -397,7 +477,7 @@ def main():
     workflows = inspect_workflow_health()
     auto_enable_disabled_workflows(workflows)
 
-    # 2. Pindai ke-5 pilar kartu dan lakukan pemulihan dengan jeda aman
+    # 2. Pindai ke-5 pilar kartu dengan Radar Digital Presisi
     actions = scan_all_5_pillars_and_rescue_with_pacing(
         dry_run=args.dry_run,
         rescue_mode=args.rescue,
