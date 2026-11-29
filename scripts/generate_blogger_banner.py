@@ -129,21 +129,34 @@ def get_banner_font(font_type="bold", size=24):
         return None
 
 
-def draw_vector_blogger_icon(draw: ImageDraw.ImageDraw, cx: int, cy: int, r: int = 11):
+def draw_vector_blogger_icon(draw: ImageDraw.ImageDraw, cx: int, cy: int, r: int = 14):
     """Menggambar ikon Blogger resmi (lingkaran oranye + B putih)."""
     draw.ellipse([(cx - r, cy - r), (cx + r, cy + r)], fill=(255, 87, 34))
     font = get_banner_font("bold", int(r * 1.3))
     draw.text((cx, cy), "B", fill=(255, 255, 255), anchor="mm", font=font)
 
 
-def draw_vector_facebook_icon(draw: ImageDraw.ImageDraw, cx: int, cy: int, r: int = 11):
+def draw_vector_facebook_icon(draw: ImageDraw.ImageDraw, cx: int, cy: int, r: int = 14):
     """Menggambar ikon Facebook resmi (lingkaran biru + f putih)."""
     draw.ellipse([(cx - r, cy - r), (cx + r, cy + r)], fill=(24, 119, 242))
     font = get_banner_font("bold", int(r * 1.35))
     draw.text((cx, cy - 1), "f", fill=(255, 255, 255), anchor="mm", font=font)
 
 
-def draw_vector_telegram_icon(draw: ImageDraw.ImageDraw, cx: int, cy: int, r: int = 11):
+def draw_vector_instagram_icon(draw: ImageDraw.ImageDraw, cx: int, cy: int, r: int = 14):
+    """Menggambar ikon Instagram resmi (lingkaran magenta + outline kamera putih)."""
+    draw.ellipse([(cx - r, cy - r), (cx + r, cy + r)], fill=(225, 48, 108))
+    box_r = int(r * 0.52)
+    draw.rounded_rectangle([(cx - box_r, cy - box_r), (cx + box_r, cy + box_r)], radius=3, outline=(255, 255, 255), width=2)
+    lens_r = int(r * 0.22)
+    draw.ellipse([(cx - lens_r, cy - lens_r), (cx + lens_r, cy + lens_r)], outline=(255, 255, 255), width=2)
+    dot_r = 1
+    dot_x = cx + box_r - 3
+    dot_y = cy - box_r + 3
+    draw.ellipse([(dot_x - dot_r, dot_y - dot_r), (dot_x + dot_r, dot_y + dot_r)], fill=(255, 255, 255))
+
+
+def draw_vector_telegram_icon(draw: ImageDraw.ImageDraw, cx: int, cy: int, r: int = 14):
     """Menggambar ikon Telegram (lingkaran biru muda + simbol pesawat)."""
     draw.ellipse([(cx - r, cy - r), (cx + r, cy + r)], fill=(34, 158, 217))
     p1 = (cx - 5, cy)
@@ -354,44 +367,26 @@ def generate_blogger_banner_16_9(
         draw.text((text_x, cur_y), line, font=headline_font, fill=cfg["headline_color"])
         cur_y += line_height + line_spacing
 
-    # 8. FOOTER METADATA: Tanggal, Media Sosial & Penulis (Kiri & Kanan Bawah)
-    footer_font = get_banner_font("regular", 14)
+    # 8. FOOTER METADATA: Ikon Media Sosial Resmi (Blogger, Facebook, Instagram)
     footer_font_bold = get_banner_font("bold", 14)
     footer_y = canvas_h - 48
 
     # Garis pemisah tipis horizontal di atas footer
     draw.line([(50, canvas_h - 68), (canvas_w - 50, canvas_h - 68)], fill=(255, 255, 255, 45), width=1)
 
-    # Kiri: Media Sosial & Domain
-    cur_x = 50
+    # Kiri: Logo Media Sosial Saja (Blogger, Facebook, Instagram)
+    icon_radius = 14
+    start_cx = 64
+    gap_x = 42
 
-    # 1. Blogger Icon & URL
-    draw_vector_blogger_icon(draw, cur_x + 10, footer_y, r=10)
-    cur_x += 26
-    blog_domain = "padukasambas.blogspot.com"
-    draw.text((cur_x, footer_y), blog_domain, font=footer_font_bold, fill=cfg["accent_color"], anchor="lm")
-    bbox = draw.textbbox((0, 0), blog_domain, font=footer_font_bold)
-    cur_x += (bbox[2] - bbox[0]) + 16
+    # 1. Logo Blogger
+    draw_vector_blogger_icon(draw, start_cx, footer_y, r=icon_radius)
 
-    # Separator
-    draw.text((cur_x, footer_y), "•", font=footer_font, fill=(150, 160, 175), anchor="lm")
-    cur_x += 16
+    # 2. Logo Facebook
+    draw_vector_facebook_icon(draw, start_cx + gap_x, footer_y, r=icon_radius)
 
-    # 2. Facebook Icon & Page
-    draw_vector_facebook_icon(draw, cur_x + 10, footer_y, r=10)
-    cur_x += 26
-    fb_label = "Paduka Sambas"
-    draw.text((cur_x, footer_y), fb_label, font=footer_font_bold, fill=(230, 240, 255), anchor="lm")
-    bbox_fb = draw.textbbox((0, 0), fb_label, font=footer_font_bold)
-    cur_x += (bbox_fb[2] - bbox_fb[0]) + 16
-
-    # Separator
-    draw.text((cur_x, footer_y), "•", font=footer_font, fill=(150, 160, 175), anchor="lm")
-    cur_x += 16
-
-    # 3. Tanggal & Author
-    meta_text = f"{date_str} • Oleh: {author}"
-    draw.text((cur_x, footer_y), meta_text, font=footer_font, fill=cfg["sub_color"], anchor="lm")
+    # 3. Logo Instagram
+    draw_vector_instagram_icon(draw, start_cx + (gap_x * 2), footer_y, r=icon_radius)
 
     # Kanan: Badge Centang Hijau Vektor + Verifikasi Otoritas (Bebas Missing Glyph)
     ver_label = "DOKUMENTASI TERVERIFIKASI"
@@ -399,7 +394,8 @@ def generate_blogger_banner_16_9(
     ver_w = ver_bbox[2] - ver_bbox[0]
     ver_text_x = canvas_w - 50
     badge_cx = ver_text_x - ver_w - 18
-    draw_vector_verified_badge(draw, badge_cx, footer_y, r=11)
+    draw_vector_verified_badge(draw, badge_cx, footer_y, r=12)
+    draw.text((ver_text_x, footer_y), ver_label, font=footer_font_bold, fill=(240, 245, 250), anchor="rm")
     draw.text((ver_text_x, footer_y), ver_label, font=footer_font_bold, fill=(240, 245, 250), anchor="rm")
 
     # 9. Simpan Hasil Banner
