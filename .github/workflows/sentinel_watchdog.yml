@@ -2,8 +2,19 @@ name: Agen 09 Cloud Operations Sentinel & Watchdog
 
 on:
   schedule:
-    # Patroli Berkala Tiap 20 Menit Sepanjang 24 Jam (Menjaga 5 Pilar Konten Tetap Hijau)
-    - cron: '*/20 * * * *'
+    # Patroli Berkala Tiap 20 Menit di Menit Bebas Macet (07, 27, 47) Sepanjang 24 Jam
+    - cron: '7,27,47 * * * *'
+
+  # Trigger Otomatis Setiap Kali Ada Workflow Penerbitan yang Selesai
+  workflow_run:
+    workflows:
+      - "Hourly Facebook Viral News Publisher"
+      - "Scheduled Draft Publisher (Blogger & Facebook)"
+      - "Daily Facebook Story Publisher"
+      - "Daily Facebook Text Discussion Publisher"
+      - "Daily Facebook Reels Publisher"
+    types:
+      - completed
 
   workflow_dispatch:
     inputs:
