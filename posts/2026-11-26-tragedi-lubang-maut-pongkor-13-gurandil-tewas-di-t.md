@@ -2,8 +2,9 @@
 title: "Tragedi Lubang Maut Pongkor: 13 Gurandil Tewas di Tambang Emas Ilegal Bogor"
 labels: ["Nasional", "Hukum", "Bencana", "Peristiwa"]
 description: ""
-status: "draft"
-date: "2026-11-26"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/11/tragedi-lubang-maut-pongkor-13-gurandil.html"
+date: "2026-11-29"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-11-26-tragedi-lubang-maut-pongkor-13-gurandil-tewas-di-t.jpg"
 ---
 
