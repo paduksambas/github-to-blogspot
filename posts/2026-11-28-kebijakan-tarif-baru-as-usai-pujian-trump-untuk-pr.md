@@ -2,8 +2,9 @@
 title: "Kebijakan Tarif Baru AS Usai Pujian Trump untuk Prabowo: Tantangan Berat Industri Garmen Nasional"
 labels: ["Berita", "Bisnis"]
 description: "Ancaman tarif impor baru AS sebesar 18 persen hantam ekonomi RI meski Donald Trump puji Presiden Prabowo. Industri garmen desak pemerintah lakukan negosiasi."
-status: "draft"
-date: "2026-11-28"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/11/kebijakan-tarif-baru-as-usai-pujian.html"
+date: "2026-11-30"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-11-28-kebijakan-tarif-baru-as-usai-pujian-trump-untuk-pr.jpg"
 source: "detikNews"
 ---
