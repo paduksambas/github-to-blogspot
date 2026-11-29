@@ -1088,15 +1088,19 @@
 
     /* Sleek Smartphone Mockup Frame */
     .phone-mockup {
-      width: 260px;
+      width: 270px;
+      height: 480px; /* 9:16 vertical smartphone */
+      aspect-ratio: 9 / 16;
       max-width: 100%;
-      margin: 10px auto;
+      margin: 14px auto;
       border: 10px solid #1e293b;
       border-radius: 40px;
       overflow: hidden;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), 0 0 24px rgba(56, 189, 248, 0.16);
+      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.85), 0 0 28px rgba(56, 189, 248, 0.2);
       background: #000;
       position: relative;
+      display: block;
+      flex-shrink: 0;
     }
     .phone-mockup::before {
       content: '';
@@ -1104,17 +1108,123 @@
       top: 8px;
       left: 50%;
       transform: translateX(-50%);
-      width: 60px;
-      height: 12px;
-      background: #0b0f19;
+      width: 65px;
+      height: 13px;
+      background: #000;
       border-radius: 10px;
-      z-index: 10;
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      z-index: 20;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      pointer-events: none;
     }
     .phone-mockup img, .phone-mockup video {
+      position: absolute;
+      top: 0;
+      left: 0;
       width: 100%;
-      height: auto;
+      height: 100%;
+      object-fit: cover;
       display: block;
+      background: #000;
+    }
+
+    /* REALISTIC FACEBOOK REELS UI SIMULATION OVERLAY */
+    .fb-reels-top-bar {
+      position: absolute;
+      top: 18px;
+      left: 16px;
+      right: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 12;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: #fff;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.9);
+      pointer-events: none;
+    }
+    .fb-reels-actions {
+      position: absolute;
+      right: 12px;
+      bottom: 85px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      align-items: center;
+      z-index: 12;
+      pointer-events: none;
+    }
+    .fb-action-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      color: #fff;
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.9);
+    }
+    .fb-action-icon {
+      font-size: 1.25rem;
+      filter: drop-shadow(0 2px 5px rgba(0,0,0,0.9));
+    }
+    .fb-reels-bottom-info {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      right: 60px;
+      z-index: 12;
+      pointer-events: none;
+      color: #fff;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.9);
+    }
+    .fb-author-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+    .fb-avatar {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #facc15;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      border: 1px solid #fff;
+    }
+    .fb-author-name {
+      font-weight: 800;
+      font-size: 0.75rem;
+      color: #fff;
+    }
+    .fb-follow-btn {
+      background: #2563eb;
+      color: #fff;
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+      border: 1px solid rgba(255,255,255,0.4);
+    }
+    .fb-reels-caption {
+      font-size: 0.68rem;
+      line-height: 1.35;
+      margin-bottom: 4px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      color: #e2e8f0;
+    }
+    .fb-audio-tag {
+      font-size: 0.62rem;
+      color: #cbd5e1;
+      display: flex;
+      align-items: center;
+      gap: 4px;
     }
 
     .anchor-grid {
@@ -1125,17 +1235,39 @@
     }
     .anchor-card {
       background: rgba(11, 15, 25, 0.85);
-      border: 1px solid rgba(255, 255, 255, 0.07);
+      border: 2px solid rgba(255, 255, 255, 0.08);
       border-radius: 12px;
       padding: 8px;
       text-align: center;
-      transition: all 0.25s ease;
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      cursor: pointer;
+      position: relative;
+      user-select: none;
     }
     .anchor-card:hover {
       background: rgba(30, 41, 59, 0.9);
-      border-color: #facc15;
+      border-color: #38bdf8;
       transform: translateY(-3px);
-      box-shadow: 0 6px 16px rgba(250, 204, 21, 0.18);
+      box-shadow: 0 6px 16px rgba(56, 189, 248, 0.25);
+    }
+    .anchor-card.active {
+      background: rgba(30, 41, 59, 1);
+      border-color: #facc15;
+      box-shadow: 0 0 18px rgba(250, 204, 21, 0.45);
+      transform: translateY(-2px);
+    }
+    .anchor-card.active::after {
+      content: '✓ AKTIF';
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      background: #facc15;
+      color: #000;
+      font-size: 0.55rem;
+      font-weight: 800;
+      padding: 2px 4px;
+      border-radius: 4px;
+      line-height: 1;
     }
     .anchor-card img {
       width: 100%;
@@ -1143,6 +1275,7 @@
       object-fit: cover;
       border-radius: 8px;
       margin-bottom: 6px;
+      display: block;
     }
     .anchor-card span {
       font-size: 0.68rem;
@@ -1152,6 +1285,9 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+    }
+    .anchor-card.active span {
+      color: #facc15;
     }
 
     /* PANDUAN UPDATE MINGGUAN */
@@ -1717,7 +1853,7 @@
           <span class="tpl-pill">📐 4:5 Feed (1080×1350 px)</span>
           <span class="tpl-pill">📱 9:16 Story (1080×1920 px)</span>
           <span class="tpl-pill">🎬 9:16 Reels Video (1080×1920 px)</span>
-          <span class="tpl-pill">🦁 5 Karakter Presenter Singa</span>
+          <span class="tpl-pill">🎭 6 Karakter Presenter AI (Singa + 🇮🇩 Countryball 3D)</span>
           <span class="tpl-pill">🎨 5 Palet Tema Warna</span>
         </div>
       </div>
@@ -1857,38 +1993,59 @@
             Desain video vertikal 1080 x 1920 px berstandar <strong>Broadcast News TV</strong> yang dioptimalkan untuk retensi penonton tinggi: <strong>Viral Hook 0-3 Detik</strong>, <strong>Ken Burns Slow Zoom</strong> pada foto liputan, <strong>Karaoke Dopamine Subtitles</strong> di tengah, <strong>Presenter Singa Lip-Sync</strong> di balik meja studio siaran, dan <strong>Debate Trigger Footer</strong> untuk memicu banjir komentar.
           </p>
 
-          <div class="phone-mockup">
-            <video controls playsinline preload="metadata" style="background:#000;">
-              <source src="https://raw.githubusercontent.com/paduksambas/github-to-blogspot/main/posts/facebook_drafts/sample_reels_singa.mp4" type="video/mp4">
-              Browser Anda tidak mendukung video HTML5.
-            </video>
+          <div class="phone-mockup" id="reels-phone-mockup" onclick="toggleReelsPlay()" title="Klik layar untuk putar/jeda video Reels presenter" style="cursor: pointer;">
+            <!-- Facebook Reels Top Controls (Clean & Minimalist) -->
+            <div class="fb-reels-top-bar" style="justify-content: flex-end; pointer-events: none;">
+              <span id="reels-volume-icon" style="background: rgba(0,0,0,0.65); backdrop-filter: blur(4px); width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; border: 1px solid rgba(255,255,255,0.25);">▶️</span>
+            </div>
+
+            <!-- Native Reels Video (Gerakan Mulut Singa Lip-Sync & Animasi Teks Bergerak) -->
+            <video id="reels-preview-video" poster="./preview_reels_breaking.jpg" src="./preview_reels_breaking.mp4" playsinline preload="auto" loop style="position: absolute; top:0; left:0; width:100%; height:100%; object-fit:cover; z-index:1; border-radius: 28px; background: #000;"></video>
+
+            <!-- Center Play Indicator (Otomatis hilang saat video diputar) -->
+            <div id="reels-play-indicator" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 56px; height: 56px; background: rgba(0,0,0,0.65); backdrop-filter: blur(8px); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; z-index: 10; border: 2px solid rgba(255,255,255,0.4); pointer-events: none; transition: opacity 0.25s ease;">▶️</div>
           </div>
 
           <div style="font-weight:700; font-size:0.8rem; color:#fff; margin-top:8px;">
-            🦁 Galeri 5 Karakter Presenter Singa AI (Sesuai Kategori Berita):
+            🎭 Galeri Karakter Presenter AI (Singa Studio + 🇮🇩 Countryball 3D):
           </div>
 
           <div class="anchor-grid">
-            <div class="anchor-card">
+            <div class="anchor-card active" id="card-breaking" onclick="selectPresenterTheme('breaking')">
               <img src="https://raw.githubusercontent.com/paduksambas/github-to-blogspot/main/assets/lion_anchor_speaking.jpg" alt="Anchor Breaking">
               <span>Anchor Breaking</span>
             </div>
-            <div class="anchor-card">
+            <div class="anchor-card" id="card-finance" onclick="selectPresenterTheme('finance')">
               <img src="https://raw.githubusercontent.com/paduksambas/github-to-blogspot/main/assets/lion_finance_speaking.jpg" alt="Anchor Finance">
               <span>Anchor Finance</span>
             </div>
-            <div class="anchor-card">
+            <div class="anchor-card" id="card-justice" onclick="selectPresenterTheme('justice')">
               <img src="https://raw.githubusercontent.com/paduksambas/github-to-blogspot/main/assets/lion_justice_speaking.jpg" alt="Anchor Justice">
               <span>Anchor Justice</span>
             </div>
-            <div class="anchor-card">
+            <div class="anchor-card" id="card-daerah" onclick="selectPresenterTheme('daerah')">
               <img src="https://raw.githubusercontent.com/paduksambas/github-to-blogspot/main/assets/lion_daerah_speaking.jpg" alt="Anchor Daerah">
               <span>Anchor Daerah</span>
             </div>
-            <div class="anchor-card">
+            <div class="anchor-card" id="card-tech" onclick="selectPresenterTheme('tech')">
               <img src="https://raw.githubusercontent.com/paduksambas/github-to-blogspot/main/assets/lion_tech_speaking.jpg" alt="Anchor Tech">
               <span>Anchor Tech</span>
             </div>
+            <div class="anchor-card" id="card-countryball" onclick="selectPresenterTheme('countryball')">
+              <img src="./countryball_indo_avatar.jpg" alt="Countryball Indonesia 3D">
+              <span>Countryball 3D</span>
+            </div>
+          </div>
+
+          <!-- Description Box of Active Presenter -->
+          <div id="presenter-info-box" style="margin-top:12px; background:rgba(15,23,42,0.7); border:1px solid rgba(250,204,21,0.25); border-radius:10px; padding:10px 14px; font-size:0.78rem;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+              <span id="info-presenter-name" style="font-weight:800; color:#facc15; font-size:0.85rem;">🎙️ Anchor Breaking (Utama Sambas)</span>
+              <span id="info-presenter-badge" style="background:#ef4444; color:#fff; font-size:0.65rem; font-weight:800; padding:2px 6px; border-radius:4px;">BREAKING NEWS</span>
+            </div>
+            <p id="info-presenter-desc" style="color:#cbd5e1; margin:0; line-height:1.4;">
+              Karakter Singa Berdasi Emas dengan studio siaran dinamis merah-biru neon. Didesain khusus untuk berita viral berkecepatan tinggi dengan retensi maksimal.
+            </p>
           </div>
         </div>
 
@@ -2133,9 +2290,12 @@
         }
         if (metRes.ok) metricsCache = await metRes.json();
 
+        // Ambil data eksekusi live GitHub Actions langsung via GitHub API (dengan token jika ada, atau anonim untuk repositori publik)
         try {
           const token = localStorage.getItem('ps_gh_token');
-          const ghHeaders = { "Accept": "application/vnd.github.v3+json" };
+          const ghHeaders = {
+            "Accept": "application/vnd.github.v3+json"
+          };
           if (token && token.trim()) {
             ghHeaders["Authorization"] = `token ${token.trim()}`;
           }
@@ -2971,6 +3131,187 @@
 
     if (window.location.hash === '#templates') {
       switchMainTab('templates');
+    }
+
+    /* PRESENTER SINGA AI THEME SWITCHER */
+    const presenterThemes = {
+      breaking: {
+        name: '🎙️ Anchor Breaking (Siaran Darurat & Viral)',
+        badge: 'BREAKING NEWS',
+        badgeBg: '#ef4444',
+        topBadge: '🔴 LIVE REPORT • SAMBAS',
+        img: './preview_reels_breaking.jpg',
+        video: './preview_reels_breaking.mp4',
+        voice: './preview_voice_breaking.mp3',
+        caption: '🚨 PERHATIAN WARGA! Breaking news mengejutkan baru saja terjadi hari ini! Simak ulasannya. Tulis komentar Anda! ⬇️ #PadukaSambas #BreakingNews #Viral',
+        likes: '8.9K',
+        comments: '1.2K',
+        shares: '850',
+        audio: '🎵 Suara Narator AI - Breaking News Anchor (Rate +7%, Pitch +2Hz)',
+        desc: 'Persona Siaran Darurat: Tempo cepat, mendesak (urgent), dan tegas dengan hentakan penekanan kuat pada kata kunci. Pitch: +2Hz, Rate: +7%.'
+      },
+      finance: {
+        name: '📈 Anchor Finance (Analis Pasar & Cuan)',
+        badge: 'BISNIS & PASAR',
+        badgeBg: '#10b981',
+        topBadge: '📈 EKONOMI & PASAR • KALBAR',
+        img: './preview_reels_finance.jpg',
+        video: './preview_reels_finance.mp4',
+        voice: './preview_voice_finance.mp3',
+        caption: '📊 CATAT ANGKANYA! Lonjakan signifikan komoditas pasar buka peluang cuan besar bagi pelaku usaha! Tulis pendapat Anda! ⬇️ #EkonomiSambas #Bisnis #PasarModal',
+        likes: '4.3K',
+        comments: '419',
+        shares: '320',
+        audio: '🎵 Suara Narator AI - Analis Pasar Berwibawa (Rate +1%, Pitch -2Hz)',
+        desc: 'Persona Analis Cerdas: Tempo analitis, tenang, artikulatif dengan intonasi mantap pada angka, persentase, dan peluang keuntungan. Pitch: -2Hz, Rate: +1%.'
+      },
+      justice: {
+        name: '⚖️ Anchor Justice (Fakta Hukum & Sidang)',
+        badge: 'HUKUM & KEADILAN',
+        badgeBg: '#f59e0b',
+        topBadge: '⚖️ HUKUM & KRIMINAL • SAMBAS',
+        img: './preview_reels_justice.jpg',
+        video: './preview_reels_justice.mp4',
+        voice: './preview_voice_justice.mp3',
+        caption: '⚖️ FAKTA PERSIDANGAN! Tak ada ruang kompromi bagi pelanggar hukum! Kawal tuntas kasus ini! ⬇️ #HukumTegas #Keadilan #Tipidkor',
+        likes: '6.7K',
+        comments: '890',
+        shares: '640',
+        audio: '🎵 Suara Narator AI - Reporter Investigasi Tegas (Rate -3%, Pitch -5Hz)',
+        desc: 'Persona Jaksa / Investigasi: Nada suara berat, berwibawa, lugas, tanpa kompromi, memberi penekanan pada asas keadilan dan bukti telak. Pitch: -5Hz, Rate: -3%.'
+      },
+      daerah: {
+        name: '🌴 Anchor Daerah (Budaya & Urang Sambas)',
+        badge: 'BUDAYA & DAERAH',
+        badgeBg: '#06b6d4',
+        topBadge: '🌴 BUDAYA & DAERAH • SAMBAS',
+        img: './preview_reels_daerah.jpg',
+        video: './preview_reels_daerah.mp4',
+        voice: './preview_voice_daerah.mp3',
+        caption: '🏛️ APE KABAR URANG SAMBAS! Warisan agung leluhur kembali torehkan kebanggaan luar biasa! Bangga jadi urang Sambas? ⬇️ #BudayaSambas #UrangKite #SambasHebat',
+        likes: '5.2K',
+        comments: '530',
+        shares: '410',
+        audio: '🎵 Suara Narator AI - Duta Khazanah Sambas (Rate -1%, Pitch +1Hz)',
+        desc: 'Persona Duta Khazanah: Nada suara ramah, bertutur indah dan hangat khas Melayu Sambas yang memupuk rasa bangga kedaerahan (local pride). Pitch: +1Hz, Rate: -1%.'
+      },
+      tech: {
+        name: '🤖 Anchor Tech (Inovasi AI & Masa Depan)',
+        badge: 'SAINS & INOVASI',
+        badgeBg: '#8b5cf6',
+        topBadge: '🤖 SAINS & TEKNOLOGI • MASA DEPAN',
+        img: './preview_reels_tech.jpg',
+        video: './preview_reels_tech.mp4',
+        voice: './preview_voice_tech.mp3',
+        caption: '🚀 LOMPATAN MASA DEPAN! Revolusi kecerdasan buatan resmi hadir modernkan hidup kita! Siap menyongsong era baru? ⬇️ #TechSambas #InovasiAI #DigitalEra',
+        likes: '3.8K',
+        comments: '310',
+        shares: '290',
+        audio: '🎵 Suara Narator AI - Presenter Sains Futuristik (Rate +5%, Pitch +3Hz)',
+        desc: 'Persona Futuris AI: Nada suara antusias, bersemangat (excited), energik dan bertempo modern menyongsong era teknologi masa depan. Pitch: +3Hz, Rate: +5%.'
+      },
+      countryball: {
+        name: '🇮🇩 Presenter Countryball Indonesia (3D TTS)',
+        badge: 'NUSANTARA & NASIONAL',
+        badgeBg: '#dc2626',
+        topBadge: '🇮🇩 KABAR NUSANTARA • INDONESIA',
+        img: './preview_reels_countryball.jpg',
+        video: './preview_reels_countryball.mp4',
+        voice: './preview_voice_countryball.mp3',
+        caption: '🇮🇩 MERDEKA! Sorotan hangat kabar Nusantara dan daerah terkini! Simak liputan spesial bersama Countryball Indonesia 3D! Tulis tanggapanmu di komentar! ⬇️ #KabarNusantara #Countryball #Indonesia',
+        likes: '7.8K',
+        comments: '640',
+        shares: '520',
+        audio: '🎵 Suara Narator AI - Countryball Lincah Berkarakter (Rate +4%, Pitch +5Hz)',
+        desc: 'Persona Countryball 3D Indonesia: Karakter kartun 3D nasional dengan peci hitam, ekspresi mata dinamis, kamera perspektif 3D, serta artikulasi mulut fonik cerdas yang mengenali bentuk vokal (A, I, U, E, O) dan suku kata (BA-BO s/d ZA-ZO) sesuai bacaan! Cocok untuk berita & edukasi membaca anak.'
+      }
+    };
+
+    let currentReelsTheme = 'breaking';
+
+    function selectPresenterTheme(themeKey) {
+      const data = presenterThemes[themeKey];
+      if (!data) return;
+      currentReelsTheme = themeKey;
+
+      // Update active card class
+      ['breaking', 'finance', 'justice', 'daerah', 'tech', 'countryball'].forEach(key => {
+        const card = document.getElementById('card-' + key);
+        if (card) {
+          card.classList.toggle('active', key === themeKey);
+        }
+      });
+
+      // Update video element source & poster to match selected character
+      const videoEl = document.getElementById('reels-preview-video');
+      const wasPlaying = videoEl && !videoEl.paused;
+      if (videoEl) {
+        videoEl.pause();
+        videoEl.poster = data.img;
+        videoEl.src = data.video;
+        videoEl.load();
+        if (wasPlaying) {
+          videoEl.play().catch(e => console.log('Video play error:', e));
+        }
+      }
+
+      // Update indicators
+      const playInd = document.getElementById('reels-play-indicator');
+      const volIcon = document.getElementById('reels-volume-icon');
+      if (playInd) playInd.style.opacity = wasPlaying ? '0' : '1';
+      if (volIcon) {
+        volIcon.innerText = wasPlaying ? '🔊' : '▶️';
+        volIcon.style.background = wasPlaying ? 'rgba(250, 204, 21, 0.4)' : 'rgba(0,0,0,0.6)';
+        volIcon.style.borderColor = wasPlaying ? '#facc15' : 'rgba(255,255,255,0.25)';
+      }
+
+      // Update info box below
+      const infoName = document.getElementById('info-presenter-name');
+      if (infoName) infoName.innerText = data.name;
+
+      const infoBadge = document.getElementById('info-presenter-badge');
+      if (infoBadge) {
+        infoBadge.innerText = data.badge;
+        infoBadge.style.background = data.badgeBg;
+      }
+
+      const infoDesc = document.getElementById('info-presenter-desc');
+      if (infoDesc) infoDesc.innerText = data.desc;
+    }
+
+    function toggleReelsPlay() {
+      const videoEl = document.getElementById('reels-preview-video');
+      const volIcon = document.getElementById('reels-volume-icon');
+      const playInd = document.getElementById('reels-play-indicator');
+      if (!videoEl) return;
+
+      if (videoEl.paused) {
+        videoEl.play().then(() => {
+          if (volIcon) {
+            volIcon.innerText = '🔊';
+            volIcon.style.background = 'rgba(250, 204, 21, 0.4)';
+            volIcon.style.borderColor = '#facc15';
+          }
+          if (playInd) playInd.style.opacity = '0';
+        }).catch(e => console.log('Video play error:', e));
+      } else {
+        videoEl.pause();
+        if (volIcon) {
+          volIcon.innerText = '▶️';
+          volIcon.style.background = 'rgba(0,0,0,0.6)';
+          volIcon.style.borderColor = 'rgba(255,255,255,0.25)';
+        }
+        if (playInd) playInd.style.opacity = '1';
+      }
+
+      videoEl.onended = () => {
+        if (volIcon) {
+          volIcon.innerText = '▶️';
+          volIcon.style.background = 'rgba(0,0,0,0.6)';
+          volIcon.style.borderColor = 'rgba(255,255,255,0.25)';
+        }
+        if (playInd) playInd.style.opacity = '1';
+      };
     }
 
     setInterval(updateClock, 1000);
