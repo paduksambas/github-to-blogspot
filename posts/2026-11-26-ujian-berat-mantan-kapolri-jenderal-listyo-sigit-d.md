@@ -2,8 +2,9 @@
 title: "Ujian Berat Mantan Kapolri Jenderal Listyo Sigit di Sidang Etik Polri Hari Ini"
 labels: ["Nasional", "Hukum", "Politik", "Kepolisian"]
 description: ""
-status: "draft"
-date: "2026-11-26"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/11/ujian-berat-mantan-kapolri-jenderal.html"
+date: "2026-11-29"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-11-26-ujian-berat-mantan-kapolri-jenderal-listyo-sigit-d.jpg"
 ---
 
