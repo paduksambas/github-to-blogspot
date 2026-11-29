@@ -67,8 +67,8 @@ jobs:
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "Paduka Sambas Sentinel Bot"
-          if [ -n "$(git status --porcelain facebook_published_history.json posts/facebook_drafts)" ]; then
-            git add facebook_published_history.json posts/facebook_drafts
+          if [ -n "$(git status --porcelain facebook_published_history.json facebook_text_history.json facebook_story_history.json facebook_reels_history.json published_history.json posts/facebook_drafts)" ]; then
+            git add facebook_published_history.json facebook_text_history.json facebook_story_history.json facebook_reels_history.json published_history.json posts/facebook_drafts
             git commit -m "chore(sentinel): rescue published post history [skip ci]"
             git push origin main
           else
