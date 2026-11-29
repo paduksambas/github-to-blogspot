@@ -195,8 +195,9 @@ def load_pillar_today_posts(history_file: str, is_blogger: bool = False) -> List
             if is_blogger and isinstance(data, dict):
                 for k, v in data.items():
                     if isinstance(v, dict):
-                        pub_time = v.get("published_at") or v.get("date") or ""
-                        is_live = bool(v.get("blogger_url") or v.get("published_title"))
+                        pub_time = v.get("published_at") or ""
+                        # Di Blogger, hanya postingan yang memiliki blogger_url yang sah berstatus live
+                        is_live = bool(v.get("blogger_url"))
                         dt = parse_datetime_to_wib(pub_time)
                         if is_live and dt and dt.strftime("%Y-%m-%d") == today_str:
                             v["_date_obj"] = dt
