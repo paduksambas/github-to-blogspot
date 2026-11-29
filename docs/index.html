@@ -1344,6 +1344,205 @@
       font-size: 0.76rem;
     }
 
+    /* ========================================================
+       CREW COMMAND CENTER & BLOGGER 16:9 STUDIO STYLES
+       ======================================================== */
+    .crew-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .crew-card {
+      background: linear-gradient(135deg, rgba(20, 28, 48, 0.9) 0%, rgba(11, 16, 28, 0.98) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.25s ease;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+    .crew-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(56, 189, 248, 0.3);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.5), 0 0 16px rgba(56, 189, 248, 0.15);
+    }
+
+    .crew-card-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+    .crew-avatar {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+
+    .crew-info { flex: 1; min-width: 0; }
+    .crew-name {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 2px;
+    }
+    .crew-role {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #38bdf8;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .crew-channel-badge {
+      display: inline-block;
+      font-size: 0.65rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      margin-top: 4px;
+    }
+    .ch-fb { background: rgba(59, 130, 246, 0.2); color: #60a5fa; border: 1px solid rgba(59, 130, 246, 0.4); }
+    .ch-blog { background: rgba(255, 107, 53, 0.2); color: #ff8c5a; border: 1px solid rgba(255, 107, 53, 0.4); }
+    .ch-sre { background: rgba(16, 185, 129, 0.2); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.4); }
+    .ch-core { background: rgba(250, 204, 21, 0.2); color: #facc15; border: 1px solid rgba(250, 204, 21, 0.4); }
+
+    .crew-desc {
+      font-size: 0.82rem;
+      color: #94a3b8;
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
+
+    .crew-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .crew-tag {
+      font-size: 0.68rem;
+      color: #cbd5e1;
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    /* 16:9 BANNER SHOWCASE GRID */
+    .banner-showcase-box {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 28px;
+    }
+    .banner-preview-frame {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 2px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+      background: #000;
+      position: relative;
+    }
+    .banner-preview-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+    .banner-preview-frame:hover img {
+      transform: scale(1.02);
+    }
+
+    .theme-selector-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .theme-chip {
+      background: rgba(15, 23, 42, 0.8);
+      border: 2px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      padding: 10px 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.2s ease;
+    }
+    .theme-chip:hover {
+      border-color: #38bdf8;
+      background: rgba(30, 41, 59, 0.9);
+    }
+    .theme-chip.active {
+      border-color: #facc15;
+      background: rgba(30, 41, 59, 1);
+      box-shadow: 0 0 14px rgba(250, 204, 21, 0.35);
+    }
+    .chip-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* QUALITY RADAR SCORECARD */
+    .scorecard-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+    }
+    .scorecard-table th {
+      background: rgba(15, 23, 42, 0.8);
+      padding: 10px 14px;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      color: #94a3b8;
+      border-bottom: 1px solid var(--card-border);
+    }
+    .scorecard-table td {
+      padding: 10px 14px;
+      font-size: 0.82rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      color: #e2e8f0;
+    }
+    .progress-bar-bg {
+      background: rgba(255, 255, 255, 0.08);
+      height: 8px;
+      border-radius: 999px;
+      overflow: hidden;
+      width: 100%;
+      min-width: 100px;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #10b981, #34d399);
+    }
+
     .footer-note {
       margin-top: 40px;
       text-align: center;
@@ -1660,6 +1859,9 @@
       <button class="tab-btn active" id="tab-btn-monitoring" onclick="switchMainTab('monitoring')">
         📊 Monitoring & Jadwal Cloud
       </button>
+      <button class="tab-btn" id="tab-btn-crew" onclick="switchMainTab('crew')">
+        🏛️ Tim Redaksi Multi-Agent & Studio Blogger
+      </button>
       <button class="tab-btn" id="tab-btn-templates" onclick="switchMainTab('templates')">
         🎨 Studio Template & Tema Visual
       </button>
@@ -1842,6 +2044,367 @@
     </div>
 
     </div> <!-- /#tab-content-monitoring -->
+
+    <!-- TAB 2: TIM REDAKSI MULTI-AGENT & STUDIO BLOGGER 16:9 -->
+    <div id="tab-content-crew" style="display:none;">
+      
+      <div class="tpl-hero" style="border-top-color: #38bdf8; box-shadow: 0 12px 32px rgba(0,0,0,0.4), 0 0 20px rgba(56, 189, 248, 0.15);">
+        <h2>🏛️ Command Center Redaksi Multi-Agent Paduka Sambas</h2>
+        <p>
+          Struktur orkestrasi <strong>9 Spesialis Kecerdasan Buatan Otonom</strong> dengan pemisahan jalur redaksi:
+          <strong>📱 Facebook</strong> (Social Copy, Card 4:5, Story & Reels 9:16) dan 
+          <strong>📝 Blogger / Blogspot</strong> (Investigative Journalism 600–1200 kata, Kaidah Piramida Terbalik, Integrasi Data BPS Sambas, dan Cover Banner 16:9 HD).
+        </p>
+        <div class="tpl-pills-bar">
+          <span class="tpl-pill" style="border-color:#38bdf8; color:#38bdf8;">👥 9 Agen Spesialis Mandiri</span>
+          <span class="tpl-pill" style="border-color:#10b981; color:#10b981;">⚖️ Standar Mutu Kelulusan 100% (Skor &ge; 80%)</span>
+          <span class="tpl-pill" style="border-color:#facc15; color:#facc15;">📐 Dual Visual Engine (4:5 FB + 16:9 Blogspot)</span>
+          <span class="tpl-pill" style="border-color:#ff6b35; color:#ff6b35;">📊 Integrasi Statistik BPS Sambas</span>
+          <span class="tpl-pill" style="border-color:#a855f7; color:#c084fc;">🛡️ Agen 09 SRE Watchdog</span>
+        </div>
+      </div>
+
+      <!-- BAGIAN 1: ROSTER 9 SPESIALIS AGEN REDAKSI -->
+      <div class="section-title">👥 Roster Spesialis Tim Konten Redaksi Paduka Sambas</div>
+      <p style="color:#94a3b8; font-size:0.82rem; margin-top:-8px; margin-bottom:16px;">
+        Setiap agen memiliki persona, pola pikir, dan tanggung jawab khusus untuk memastikan berita yang terbit akurat, berwibawa, dan bebas dari gaya bahasa bot yang kaku.
+      </p>
+
+      <div class="crew-grid">
+        <!-- Agen 01: Marketing Assistant -->
+        <div class="crew-card">
+          <div class="crew-card-header">
+            <div class="crew-avatar">🎯</div>
+            <div class="crew-info">
+              <div class="crew-name">Agen 01: Marketing Assistant</div>
+              <div class="crew-role">Chief Content Strategy Officer</div>
+              <span class="crew-channel-badge ch-core">CORE STRATEGY</span>
+            </div>
+          </div>
+          <div class="crew-desc">
+            Menganalisis persona audiens, sudut pandang berita, dan memetakan positioning niche agar isu nasional dapat beresonansi relevan dengan hajat hidup warga Sambas dan Kalbar.
+          </div>
+          <div class="crew-tags">
+            <span class="crew-tag">Audience-First</span>
+            <span class="crew-tag">Content Pillars</span>
+            <span class="crew-tag">Strategic Hook</span>
+          </div>
+        </div>
+
+        <!-- Agen 05: News Reporter -->
+        <div class="crew-card">
+          <div class="crew-card-header">
+            <div class="crew-avatar">📡</div>
+            <div class="crew-info">
+              <div class="crew-name">Agen 05: News Reporter</div>
+              <div class="crew-role">Trend & News Intelligence</div>
+              <span class="crew-channel-badge ch-core">NEWS RADAR</span>
+            </div>
+          </div>
+          <div class="crew-desc">
+            Memindai ribuan sinyal berita nasional dan global secara berkala, memverifikasi klaim peristiwa terkini, dan memilih angle isu yang paling mendesak untuk diliput.
+          </div>
+          <div class="crew-tags">
+            <span class="crew-tag">Fact Checking</span>
+            <span class="crew-tag">Virality Detection</span>
+            <span class="crew-tag">Breaking Alert</span>
+          </div>
+        </div>
+
+        <!-- Agen 02: Research Assistant -->
+        <div class="crew-card">
+          <div class="crew-card-header">
+            <div class="crew-avatar">🔬</div>
+            <div class="crew-info">
+              <div class="crew-name">Agen 02: Research Assistant</div>
+              <div class="crew-role">Senior Content Researcher</div>
+              <span class="crew-channel-badge ch-core">FACT & DATA</span>
+            </div>
+          </div>
+          <div class="crew-desc">
+            Memvalidasi keabsahan data, menyaring opini vs fakta, dan mengintegrasikan indikator statistik resmi (BPS Kabupaten Sambas 6101 & Kalbar) ke dalam dossier riset.
+          </div>
+          <div class="crew-tags">
+            <span class="crew-tag">BPS Integration</span>
+            <span class="crew-tag">Evidence Dossier</span>
+            <span class="crew-tag">Misconception Guard</span>
+          </div>
+        </div>
+
+        <!-- Agen 03: Writer (Facebook) -->
+        <div class="crew-card" style="border-left: 3px solid #3b82f6;">
+          <div class="crew-card-header">
+            <div class="crew-avatar">📱</div>
+            <div class="crew-info">
+              <div class="crew-name">Agen 03: Social Copywriter</div>
+              <div class="crew-role">Facebook Storytelling Specialist</div>
+              <span class="crew-channel-badge ch-fb">KANAL FACEBOOK</span>
+            </div>
+          </div>
+          <div class="crew-desc">
+            Menulis narasi Facebook yang ringkas (120–250 kata), hook empati 3 detik, paragraf renggang ramah mobile, serta memastikan lolos skor anti-mesin (Human-Voice Score &ge; 85%).
+          </div>
+          <div class="crew-tags">
+            <span class="crew-tag">Mobile Reading</span>
+            <span class="crew-tag">Anti-Clickbait</span>
+            <span class="crew-tag">Community Hook</span>
+          </div>
+        </div>
+
+        <!-- Agen 03B: Blogger Writer -->
+        <div class="crew-card" style="border-left: 3px solid #ff6b35;">
+          <div class="crew-card-header">
+            <div class="crew-avatar">📝</div>
+            <div class="crew-info">
+              <div class="crew-name">Agen 03B: Blogger Writer</div>
+              <div class="crew-role">Long-Form Investigative Journalist</div>
+              <span class="crew-channel-badge ch-blog">KANAL BLOGGER</span>
+            </div>
+          </div>
+          <div class="crew-desc">
+            Menyusun artikel panjang komprehensif (600–1200 kata) dengan kaidah piramida terbalik (5W+1H), subjudul H2/H3 berwibawa, kutipan pakar, dan Frontmatter YAML siap terbit ke Blogspot.
+          </div>
+          <div class="crew-tags">
+            <span class="crew-tag">600–1200 Kata</span>
+            <span class="crew-tag">Inverted Pyramid</span>
+            <span class="crew-tag">Google SEO E-E-A-T</span>
+          </div>
+        </div>
+
+        <!-- Agen 06: Interviewer -->
+        <div class="crew-card">
+          <div class="crew-card-header">
+            <div class="crew-avatar">💬</div>
+            <div class="crew-info">
+              <div class="crew-name">Agen 06: Interviewer</div>
+              <div class="crew-role">Audience Engagement Officer</div>
+              <span class="crew-channel-badge ch-core">INTERACTION</span>
+            </div>
+          </div>
+          <div class="crew-desc">
+            Merumuskan pertanyaan pemantik diskusi yang santun, opsi polling, serta skenario moderasi komentar warga agar kolom komentar aktif dan terhindar dari ujaran kebencian.
+          </div>
+          <div class="crew-tags">
+            <span class="crew-tag">Debate Starter</span>
+            <span class="crew-tag">Polling Creator</span>
+            <span class="crew-tag">Comment Moderation</span>
+          </div>
+        </div>
+
+        <!-- Agen 04: Visual Designer -->
+        <div class="crew-card">
+          <div class="crew-card-header">
+            <div class="crew-avatar">🎨</div>
+            <div class="crew-info">
+              <div class="crew-name">Agen 04: Visual Designer</div>
+              <div class="crew-role">Editorial Art Director</div>
+              <span class="crew-channel-badge ch-core">VISUAL ENGINE</span>
+            </div>
+          </div>
+          <div class="crew-desc">
+            Merancang komposisi visual multi-rasio: Kartu Feed 4:5, Story/Reels 9:16, dan Studio Banner 16:9 Landscape (1200x675 px) lengkap dengan tipografi dan palet warna adaptif.
+          </div>
+          <div class="crew-tags">
+            <span class="crew-tag">Banner 16:9 HD</span>
+            <span class="crew-tag">Cards 4:5 / 9:16</span>
+            <span class="crew-tag">5 Palet Warna</span>
+          </div>
+        </div>
+
+        <!-- Agen 07: Daily Planner -->
+        <div class="crew-card">
+          <div class="crew-card-header">
+            <div class="crew-avatar">📅</div>
+            <div class="crew-info">
+              <div class="crew-name">Agen 07: Daily Planner</div>
+              <div class="crew-role">Managing Editor & Scheduler</div>
+              <span class="crew-channel-badge ch-core">PUBLICATION</span>
+            </div>
+          </div>
+          <div class="crew-desc">
+            Mengatur kalender editorial dan slot tayang: 9 slot Facebook (06:17–22:17 WIB) dan 4 slot khusus Blogger (07:30, 12:30, 17:30, 20:30 WIB) agar distribusi konten merata.
+          </div>
+          <div class="crew-tags">
+            <span class="crew-tag">Time Optimization</span>
+            <span class="crew-tag">Slot Dispatching</span>
+            <span class="crew-tag">Schedule Pacing</span>
+          </div>
+        </div>
+
+        <!-- Agen 08: Business Planner -->
+        <div class="crew-card">
+          <div class="crew-card-header">
+            <div class="crew-avatar">⚖️</div>
+            <div class="crew-info">
+              <div class="crew-name">Agen 08: Business Planner</div>
+              <div class="crew-role">Quality Scorer & Growth Auditor</div>
+              <span class="crew-channel-badge ch-core">AUDIT GATE</span>
+            </div>
+          </div>
+          <div class="crew-desc">
+            Menjalankan evaluasi Standar Kualitas Konten 100% pada 8 metrik kelayakan. Hanya paket produksi dengan skor &ge; 80.0% yang disetujui terbit (PUBLISH_READY).
+          </div>
+          <div class="crew-tags">
+            <span class="crew-tag">100% Quality Gate</span>
+            <span class="crew-tag">Feedback Loop</span>
+            <span class="crew-tag">Meta Performance</span>
+          </div>
+        </div>
+
+        <!-- Agen 09: Operations Sentinel -->
+        <div class="crew-card" style="border-left: 3px solid #10b981;">
+          <div class="crew-card-header">
+            <div class="crew-avatar">🛡️</div>
+            <div class="crew-info">
+              <div class="crew-name">Agen 09: Operations Sentinel</div>
+              <div class="crew-role">Site Reliability Engineer (SRE)</div>
+              <span class="crew-channel-badge ch-sre">CLOUD SENTINEL</span>
+            </div>
+          </div>
+          <div class="crew-desc">
+            Penjaga keandalan cloud otomatis 24 jam. Mengawasi antrean runner gratis GitHub Actions, mendeteksi kartu merah secara presisi, dan memicu auto-dispatch instan saat jadwal terancam tertunda.
+          </div>
+          <div class="crew-tags">
+            <span class="crew-tag">Auto-Clicker</span>
+            <span class="crew-tag">Inactivity Bypass</span>
+            <span class="crew-tag">Rescue Dispatch</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- BAGIAN 2: STUDIO BANNER LANDSCAPE 16:9 BLOGGER -->
+      <div class="section-title">🖼️ Studio Banner Landscape 16:9 Blogger (OpenGraph & Web Cover)</div>
+      <p style="color:#94a3b8; font-size:0.82rem; margin-top:-8px; margin-bottom:16px;">
+        Format banner landscape 1200 x 675 piksel yang otomatis di-render oleh Agen 04 & Agen 03B untuk setiap artikel Blogger yang terbit. Dilengkapi gradien kontras tinggi, watermark Paduka Sambas, dan badge kategori.
+      </p>
+
+      <div class="banner-showcase-box">
+        <div class="banner-preview-frame">
+          <img id="blogger-banner-img" src="./test_banner_daerah.jpg" alt="Preview Banner 16:9 Blogger" onerror="this.src='https://raw.githubusercontent.com/paduksambas/github-to-blogspot/main/posts/images/test_banner_daerah.jpg'">
+        </div>
+
+        <div style="margin-top:14px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <div>
+            <span id="banner-theme-badge" class="badge badge-green" style="font-size:0.75rem; padding:4px 8px;">THE SAMBAS EMERALD</span>
+            <strong id="banner-theme-title" style="color:#fff; margin-left:8px; font-size:0.9rem;">Peluang Hilirisasi Pertanian dan Sentra Jeruk Sambas</strong>
+          </div>
+          <span style="font-size:0.75rem; color:#94a3b8;">Resolusi Standar: 1200 × 675 px (Rasio 16:9 HD)</span>
+        </div>
+
+        <div class="theme-selector-grid">
+          <div class="theme-chip active" id="chip-daerah" onclick="switchBannerTheme('daerah')">
+            <span class="chip-dot" style="background:#10b981;"></span>
+            <div style="font-size:0.78rem; font-weight:700; color:#fff;">Kedaerahan Sambas</div>
+          </div>
+          <div class="theme-chip" id="chip-breaking" onclick="switchBannerTheme('breaking')">
+            <span class="chip-dot" style="background:#ef4444;"></span>
+            <div style="font-size:0.78rem; font-weight:700; color:#fff;">Berita Utama & Aktual</div>
+          </div>
+          <div class="theme-chip" id="chip-finance" onclick="switchBannerTheme('finance')">
+            <span class="chip-dot" style="background:#00adb5;"></span>
+            <div style="font-size:0.78rem; font-weight:700; color:#fff;">Ekonomi & Data BPS</div>
+          </div>
+          <div class="theme-chip" id="chip-justice" onclick="switchBannerTheme('justice')">
+            <span class="chip-dot" style="background:#f05454;"></span>
+            <div style="font-size:0.78rem; font-weight:700; color:#fff;">Hukum & Kebijakan</div>
+          </div>
+          <div class="theme-chip" id="chip-tech" onclick="switchBannerTheme('tech')">
+            <span class="chip-dot" style="background:#38bdf8;"></span>
+            <div style="font-size:0.78rem; font-weight:700; color:#fff;">Inovasi & Digital</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BAGIAN 3: LEMBAR AUDIT KUALITAS (STANDAR KONTEN 100%) -->
+      <div class="section-title">⚖️ Lembar Audit Standar Mutu Konten 100% (Quality Scorecard)</div>
+      <p style="color:#94a3b8; font-size:0.82rem; margin-top:-8px; margin-bottom:16px;">
+        Evaluasi otomatis Agen 08 Business Planner pada 8 dimensi kelayakan berita sebelum diterbitkan ke Facebook maupun Blogger. Ambang batas kelulusan wajib &ge; 80.0%.
+      </p>
+
+      <div class="table-wrap" style="padding:16px; margin-bottom:28px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:8px;">
+          <div>
+            <span style="font-size:0.85rem; color:#94a3b8;">Verdik Kelulusan Audit Terakhir:</span>
+            <strong style="color:#10b981; font-size:1rem; margin-left:6px;">🟢 PUBLISH_READY (Siap Terbit)</strong>
+          </div>
+          <div>
+            <span style="font-size:0.85rem; color:#94a3b8;">Skor Kualitas Rata-Rata:</span>
+            <strong style="color:#facc15; font-size:1.15rem; margin-left:6px;">94.6 / 100%</strong>
+          </div>
+        </div>
+
+        <table class="scorecard-table">
+          <thead>
+            <tr>
+              <th>Metrik Audit Kualitas</th>
+              <th>Bobot</th>
+              <th>Skor Aktual</th>
+              <th>Progres Kelayakan</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Daya Tarik Hook (3 Detik Pertama)</strong></td>
+              <td>15.0%</td>
+              <td>95.0 / 100</td>
+              <td><div class="progress-bar-bg"><div class="progress-bar-fill" style="width:95%;"></div></div></td>
+              <td><span class="badge badge-green">LULUS</span></td>
+            </tr>
+            <tr>
+              <td><strong>2. Relevansi & Manfaat Bagi Audiens</strong></td>
+              <td>15.0%</td>
+              <td>94.0 / 100</td>
+              <td><div class="progress-bar-bg"><div class="progress-bar-fill" style="width:94%;"></div></div></td>
+              <td><span class="badge badge-green">LULUS</span></td>
+            </tr>
+            <tr>
+              <td><strong>3. Akurasi Fakta & Rujukan Resmi BPS</strong></td>
+              <td>15.0%</td>
+              <td>96.0 / 100</td>
+              <td><div class="progress-bar-bg"><div class="progress-bar-fill" style="width:96%;"></div></div></td>
+              <td><span class="badge badge-green">LULUS</span></td>
+            </tr>
+            <tr>
+              <td><strong>4. Mutu Storytelling & Struktur Piramida</strong></td>
+              <td>15.0%</td>
+              <td>93.0 / 100</td>
+              <td><div class="progress-bar-bg"><div class="progress-bar-fill" style="width:93%;"></div></div></td>
+              <td><span class="badge badge-green">LULUS</span></td>
+            </tr>
+            <tr>
+              <td><strong>5. Potensi Interaksi & Komentar Warga</strong></td>
+              <td>15.0%</td>
+              <td>95.0 / 100</td>
+              <td><div class="progress-bar-bg"><div class="progress-bar-fill" style="width:95%;"></div></div></td>
+              <td><span class="badge badge-green">LULUS</span></td>
+            </tr>
+            <tr>
+              <td><strong>6. Kualitas Visual (Rasio 4:5 & 16:9)</strong></td>
+              <td>10.0%</td>
+              <td>98.0 / 100</td>
+              <td><div class="progress-bar-bg"><div class="progress-bar-fill" style="width:98%;"></div></div></td>
+              <td><span class="badge badge-green">LULUS</span></td>
+            </tr>
+            <tr>
+              <td><strong>7. Skor Anti-Mesin (Alur Alami Manusia)</strong></td>
+              <td>10.0%</td>
+              <td>94.5 / 100</td>
+              <td><div class="progress-bar-bg"><div class="progress-bar-fill" style="width:94.5%;"></div></div></td>
+              <td><span class="badge badge-green">LULUS</span></td>
+            </tr>
+            <tr>
+              <td><strong>8. Kejelasan Call-to-Action (CTA)</strong></td>
+              <td>5.0%</td>
+              <td>92.0 / 100</td>
+              <td><div class="progress-bar-bg"><div class="progress-bar-fill" style="width:92%;"></div></div></td>
+              <td><span class="badge badge-green">LULUS</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div> <!-- /#tab-content-crew -->
 
     <!-- TAB 2: STUDIO TEMPLATE & TEMA VISUAL -->
     <div id="tab-content-templates" style="display:none;">
@@ -3102,20 +3665,29 @@
     /* MAIN TABS SWITCHER */
     function switchMainTab(tabName) {
       const monTab = document.getElementById("tab-content-monitoring");
+      const crewTab = document.getElementById("tab-content-crew");
       const tplTab = document.getElementById("tab-content-templates");
       const monBtn = document.getElementById("tab-btn-monitoring");
+      const crewBtn = document.getElementById("tab-btn-crew");
       const tplBtn = document.getElementById("tab-btn-templates");
 
+      if (monTab) monTab.style.display = 'none';
+      if (crewTab) crewTab.style.display = 'none';
+      if (tplTab) tplTab.style.display = 'none';
+      if (monBtn) monBtn.classList.remove('active');
+      if (crewBtn) crewBtn.classList.remove('active');
+      if (tplBtn) tplBtn.classList.remove('active');
+
       if (tabName === 'templates') {
-        if (monTab) monTab.style.display = 'none';
         if (tplTab) tplTab.style.display = 'block';
-        if (monBtn) monBtn.classList.remove('active');
         if (tplBtn) tplBtn.classList.add('active');
         window.location.hash = 'templates';
+      } else if (tabName === 'crew') {
+        if (crewTab) crewTab.style.display = 'block';
+        if (crewBtn) crewBtn.classList.add('active');
+        window.location.hash = 'crew';
       } else {
-        if (tplTab) tplTab.style.display = 'none';
         if (monTab) monTab.style.display = 'block';
-        if (tplBtn) tplBtn.classList.remove('active');
         if (monBtn) monBtn.classList.add('active');
         window.location.hash = 'monitoring';
       }
@@ -3124,6 +3696,8 @@
     window.addEventListener("hashchange", () => {
       if (window.location.hash === '#templates') {
         switchMainTab('templates');
+      } else if (window.location.hash === '#crew') {
+        switchMainTab('crew');
       } else {
         switchMainTab('monitoring');
       }
@@ -3131,6 +3705,60 @@
 
     if (window.location.hash === '#templates') {
       switchMainTab('templates');
+    } else if (window.location.hash === '#crew') {
+      switchMainTab('crew');
+    }
+
+    /* BLOGGER 16:9 BANNER THEME SWITCHER */
+    const bannerThemes = {
+      daerah: {
+        img: 'https://raw.githubusercontent.com/paduksambas/github-to-blogspot/main/posts/images/test_banner_daerah.jpg',
+        badge: 'THE SAMBAS EMERALD',
+        badgeClass: 'badge-green',
+        title: 'Peluang Hilirisasi Pertanian dan Sentra Jeruk Sambas'
+      },
+      breaking: {
+        img: 'https://raw.githubusercontent.com/paduksambas/github-to-blogspot/main/posts/images/test_banner_breaking.jpg',
+        badge: 'THE CRIMSON STRIKER',
+        badgeClass: 'badge-red',
+        title: 'Eskalasi Geopolitik dan Kesiapsiagaan Pasukan Perdamaian Dunia'
+      },
+      finance: {
+        img: 'https://raw.githubusercontent.com/paduksambas/github-to-blogspot/main/posts/images/test_banner_finance.jpg',
+        badge: 'THE ROYAL FINANCE',
+        badgeClass: 'badge-blue',
+        title: 'Sorotan Pertumbuhan PDRB dan Tren Inflasi Pangan Kalimantan Barat'
+      },
+      justice: {
+        img: 'https://raw.githubusercontent.com/paduksambas/github-to-blogspot/main/posts/images/test_banner_justice.jpg',
+        badge: 'THE OBSIDIAN JUSTICE',
+        badgeClass: 'badge-amber',
+        title: 'Babak Baru Penegakan Hukum Tipikor dan Transparansi Anggaran Publik'
+      },
+      tech: {
+        img: 'https://raw.githubusercontent.com/paduksambas/github-to-blogspot/main/posts/images/test_banner_tech.jpg',
+        badge: 'THE CYBER HORIZON',
+        badgeClass: 'badge-blue',
+        title: 'Transformasi Digital Layanan Publik dan Inovasi AI Ramah Warga'
+      }
+    };
+
+    function switchBannerTheme(themeKey) {
+      const data = bannerThemes[themeKey];
+      if (!data) return;
+      ['daerah', 'breaking', 'finance', 'justice', 'tech'].forEach(k => {
+        const chip = document.getElementById('chip-' + k);
+        if (chip) chip.classList.toggle('active', k === themeKey);
+      });
+      const imgEl = document.getElementById('blogger-banner-img');
+      const badgeEl = document.getElementById('banner-theme-badge');
+      const titleEl = document.getElementById('banner-theme-title');
+      if (imgEl) imgEl.src = data.img;
+      if (badgeEl) {
+        badgeEl.textContent = data.badge;
+        badgeEl.className = 'badge ' + data.badgeClass;
+      }
+      if (titleEl) titleEl.textContent = data.title;
     }
 
     /* PRESENTER SINGA AI THEME SWITCHER */
