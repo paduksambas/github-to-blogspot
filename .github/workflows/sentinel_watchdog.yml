@@ -82,6 +82,7 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
           python scripts/telegram_notifier.py \
-            --title "AGEN 09 SENTINEL GAGAL DI CLOUD" \
-            --details "Workflow Sentinel Watchdog mengalami kegagalan eksekusi di server GitHub." \
+            --workflow "Agen 09 Cloud Operations Sentinel" \
+            --status "FAILURE" \
+            --message "Workflow Sentinel Watchdog mengalami kegagalan eksekusi di server GitHub." \
             --run-url "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"

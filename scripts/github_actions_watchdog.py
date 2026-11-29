@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """
 AGEN 09 — OPERATIONS SENTINEL & AUTO-CLICKER (Site Reliability Specialist)
-Paduka Sambas Automated Operations & GitHub Actions Watchdog.
+Paduka Sambas Cloud-Native Autonomous Watchdog & Rescue Engine.
 
 Tugas Utama Agen 09:
-1. Memantau kesehatan workflow GitHub Actions (termasuk deteksi warning 'disabled due to inactivity').
-2. Melakukan Auto-Bypass / Auto-Enable jika GitHub menonaktifkan workflow otomatis.
+1. Berpatroli otomatis di cloud GitHub tanpa membutuhkan laptop/ponsel menyala.
+2. Memantau kesehatan workflow & auto-enable jika GitHub menonaktifkan workflow (inactivity warning).
 3. Mendeteksi keterlambatan jadwal posting di jam sibuk GitHub Actions gratis.
-4. Melakukan klik paksa (Instant Workflow Dispatch) jika cron GitHub Actions tertahan/macet.
-5. Melakukan auto-rerun jika ada kegagalan run sesaat akibat jaringan.
+4. Melakukan klik paksa (Instant Workflow Dispatch) atau Autonomous Rescue Execution langsung di cloud runner.
+5. Mengirim laporan notifikasi instan langsung ke Telegram Admin/Pimpinan Redaksi.
 """
 from __future__ import annotations
 
@@ -29,15 +29,15 @@ MONITORED_WORKFLOWS = [
         "file": "facebook_hourly.yml",
         "name": "Hourly Facebook Viral News Publisher",
         "slots": [
-            ("06:17 WIB", "06:17", "07:00"),
-            ("08:17 WIB", "08:17", "09:00"),
-            ("10:17 WIB", "10:17", "11:00"),
-            ("12:17 WIB", "12:17", "13:00"),
-            ("14:17 WIB", "14:17", "15:00"),
-            ("16:17 WIB", "16:17", "17:00"),
-            ("18:17 WIB", "18:17", "19:00"),
-            ("20:17 WIB", "20:17", "21:00"),
-            ("22:17 WIB", "22:17", "23:00"),
+            ("06:17 WIB", "06:17", "07:15"),
+            ("08:17 WIB", "08:17", "09:15"),
+            ("10:17 WIB", "10:17", "11:15"),
+            ("12:17 WIB", "12:17", "13:15"),
+            ("14:17 WIB", "14:17", "15:15"),
+            ("16:17 WIB", "16:17", "17:15"),
+            ("18:17 WIB", "18:17", "19:15"),
+            ("20:17 WIB", "20:17", "21:15"),
+            ("22:17 WIB", "22:17", "23:45"),
         ]
     },
     {
@@ -51,18 +51,25 @@ MONITORED_WORKFLOWS = [
             ("19:30 WIB", "19:30", "20:15"),
             ("21:30 WIB", "21:30", "22:15"),
         ]
-    },
-    {
-        "id": "432429930",
-        "file": "facebook_reels_publisher.yml",
-        "name": "Daily Facebook Reels Publisher",
-        "slots": []
     }
 ]
 
 
 def get_wib_now() -> datetime:
     return datetime.now(WIB)
+
+
+def send_telegram_rescue_alert(title: str, message: str) -> None:
+    """Mengirim notifikasi instan ke Telegram Admin jika Agen 09 mengambil tindakan."""
+    try:
+        from telegram_notifier import send_telegram_alert
+        send_telegram_alert(title, message)
+    except Exception:
+        try:
+            from scripts.telegram_notifier import send_telegram_alert
+            send_telegram_alert(title, message)
+        except Exception as e:
+            print(f"[!] Gagal impor telegram_notifier: {e}")
 
 
 def run_gh_command(args: List[str]) -> Tuple[int, str, str]:
@@ -103,13 +110,16 @@ def auto_enable_disabled_workflows(workflows: List[Dict[str, Any]]) -> List[str]
         state = wf.get("state", "").lower()
         wf_id = str(wf.get("id"))
         wf_name = wf.get("name")
-        # Jika statusnya disabled_inactivity atau disabled_manually
         if "disabled" in state:
             print(f"[🚨 WARNING TERDETEKSI] Workflow '{wf_name}' berstatus '{state}'. Membuka blokir inaktivitas...")
             code, out, err = run_gh_command(["workflow", "enable", wf_id])
             if code == 0:
                 print(f"[✅ AUTO-CLICK SUKSES] Workflow '{wf_name}' ({wf_id}) berhasil diaktifkan kembali!")
                 enabled_list.append(wf_name)
+                send_telegram_rescue_alert(
+                    "🛡️ AGEN 09 — WARNING INAKTIVITAS DIBYPASS",
+                    f"Workflow *{wf_name}* sempat dinonaktifkan oleh GitHub.\nAgen 09 telah mengaktifkannya kembali secara otomatis!"
+                )
             else:
                 print(f"[❌ AUTO-CLICK GAGAL] Tidak dapat mengaktifkan '{wf_name}': {err}")
     return enabled_list
@@ -141,25 +151,53 @@ def check_and_auto_rerun_failures(workflow_file: str) -> bool:
     run_id = str(latest.get("databaseId"))
     status = latest.get("status")
     conclusion = latest.get("conclusion")
-    created_at_str = latest.get("createdAt", "")
 
-    # Cek apakah run baru saja gagal dalam 1 jam terakhir
     if status == "completed" and conclusion in ["failure", "cancelled", "timed_out"]:
         print(f"[⚠️ RUN GAGAL TERDETEKSI] Run #{run_id} ({workflow_file}) berstatus '{conclusion}'.")
         print(f"[🖱️ AGEN KLIK BERAKSI] Mengklik 'Re-run failed jobs' pada Run #{run_id}...")
         code, out, err = run_gh_command(["run", "rerun", run_id, "--failed"])
         if code == 0:
             print(f"[✅ RE-RUN SUKSES] Run #{run_id} telah dipicu ulang otomatis!")
+            send_telegram_rescue_alert(
+                "🔄 AGEN 09 — AUTO RERUN KEGAGALAN",
+                f"Run #{run_id} pada *{workflow_file}* sempat gagal (`{conclusion}`).\nAgen 09 telah memicu Re-run otomatis!"
+            )
             return True
         else:
             print(f"[!] Re-run gagal: {err}")
     return False
 
 
-def check_schedule_and_bypass_jam_sibuk(dry_run: bool = False) -> List[str]:
+def execute_direct_cloud_rescue(workflow_file: str, slot_label: str) -> bool:
+    """
+    Jika berjalan di runner cloud GitHub Actions dan jadwal terlewat,
+    jalankan langsung skrip penerbitan tanpa terbentur loop recursion limit GitHub.
+    """
+    print(f"\n[⚡ CLOUD RESCUE] Mengeksekusi penyiaran darurat langsung untuk slot {slot_label} ({workflow_file})...")
+    if "hourly" in workflow_file:
+        try:
+            from facebook_viral_publisher import run_hourly_facebook_publisher
+            success = run_hourly_facebook_publisher(dry_run=False, force=False)
+        except Exception:
+            try:
+                from scripts.facebook_viral_publisher import run_hourly_facebook_publisher
+                success = run_hourly_facebook_publisher(dry_run=False, force=False)
+            except Exception as e:
+                print(f"[!] Eksekusi direct rescue gagal: {e}")
+                return False
+        if success:
+            send_telegram_rescue_alert(
+                "🚀 AGEN 09 — CLOUD RESCUE SUKSES!",
+                f"Postingan slot *{slot_label}* sempat terlambat karena jam sibuk GitHub.\nAgen 09 berhasil menyelamatkan dan menerbitkannya ke Facebook!"
+            )
+            return True
+    return False
+
+
+def check_schedule_and_bypass_jam_sibuk(dry_run: bool = False, rescue_mode: bool = False) -> List[str]:
     """
     Mengecek apakah jadwal tayang saat ini sudah terlambat lebih dari 5 menit
-    karena antrean jam sibuk GitHub, lalu memicu klik paksa (workflow_dispatch).
+    karena antrean jam sibuk GitHub, lalu memicu klik paksa atau direct cloud rescue.
     """
     now = get_wib_now()
     cur_hm = now.strftime("%H:%M")
@@ -176,12 +214,10 @@ def check_schedule_and_bypass_jam_sibuk(dry_run: bool = False) -> List[str]:
         if not slots:
             continue
 
-        # Cek apakah saat ini berada dalam rentang toleransi slot
         for slot_label, start_hm, end_hm in slots:
             if start_hm <= cur_hm <= end_hm:
                 print(f"[*] Slot Aktif Terdeteksi: {slot_label} pada '{wf_name}' (Jendela: {start_hm} - {end_hm})")
 
-                # Cek apakah run pada hari ini sudah pernah berhasil untuk slot ini
                 recent_runs = get_recent_runs_for_workflow(wf_file, limit=5)
                 has_run_today = False
 
@@ -193,7 +229,6 @@ def check_schedule_and_bypass_jam_sibuk(dry_run: bool = False) -> List[str]:
                             dt_wib = dt_utc.astimezone(WIB)
                             r_date = dt_wib.strftime("%Y-%m-%d")
                             r_hm = dt_wib.strftime("%H:%M")
-                            # Jika run terjadi hari ini di dalam jendela slot aktif
                             if r_date == today_str and (start_hm <= r_hm <= end_hm):
                                 status = r.get("status")
                                 conclusion = r.get("conclusion")
@@ -209,47 +244,54 @@ def check_schedule_and_bypass_jam_sibuk(dry_run: bool = False) -> List[str]:
                             pass
 
                 if not has_run_today:
-                    # Hitung keterlambatan dari start_hm
                     start_dt = datetime.strptime(f"{today_str} {start_hm}", "%Y-%m-%d %H:%M").replace(tzinfo=WIB)
                     delay_minutes = (now - start_dt).total_seconds() / 60.0
 
                     print(f"[🚨 ANTREAN MACET] Jadwal {slot_label} telah lewat {delay_minutes:.1f} menit, tapi belum ada postingan yang jalan!")
-                    print(f"[🖱️ AGEN KLIK BERAKSI] Memotong antrean cron jam sibuk dengan memicu INSTANT WORKFLOW DISPATCH...")
 
-                    if not dry_run:
-                        code, out, err = run_gh_command(["workflow", "run", wf_file])
-                        if code == 0:
-                            print(f"[✅ DISPATCH SUKSES] Workflow '{wf_name}' berhasil dipicu instan! Runner sedang berjalan.")
-                            triggered.append(f"{wf_name} ({slot_label})")
-                        else:
-                            print(f"[❌ DISPATCH GAGAL] Error: {err}")
+                    if rescue_mode:
+                        print(f"[⚡ AGEN KLIK CLOUD RESCUE] Menjalankan publisher mandiri di cloud runner...")
+                        if not dry_run:
+                            ok = execute_direct_cloud_rescue(wf_file, slot_label)
+                            if ok:
+                                triggered.append(f"{wf_name} [RESCUED: {slot_label}]")
                     else:
-                        print(f"[DRY-RUN] Sinyal dispatch '{wf_file}' disimulasikan sukses.")
-                        triggered.append(f"[DRY-RUN] {wf_name} ({slot_label})")
+                        print(f"[🖱️ AGEN KLIK BERAKSI] Memicu INSTANT WORKFLOW DISPATCH...")
+                        if not dry_run:
+                            code, out, err = run_gh_command(["workflow", "run", wf_file])
+                            if code == 0:
+                                print(f"[✅ DISPATCH SUKSES] Workflow '{wf_name}' berhasil dipicu instan!")
+                                triggered.append(f"{wf_name} ({slot_label})")
+                                send_telegram_rescue_alert(
+                                    "⚡ AGEN 09 — DISPATCH ANTREAN MACET",
+                                    f"Slot *{slot_label}* terlambat {delay_minutes:.0f} menit.\nAgen 09 telah memicu Instant Workflow Dispatch!"
+                                )
+                            else:
+                                print(f"[❌ DISPATCH GAGAL] Error: {err}")
+                        else:
+                            print(f"[DRY-RUN] Sinyal dispatch '{wf_file}' disimulasikan sukses.")
+                            triggered.append(f"[DRY-RUN] {wf_name} ({slot_label})")
                 break
 
     return triggered
 
 
-def run_full_sentinel_patrol(dry_run: bool = False) -> Dict[str, Any]:
+def run_full_sentinel_patrol(dry_run: bool = False, rescue_mode: bool = False) -> Dict[str, Any]:
     """Eksekusi satu siklus patroli penuh Agen 09."""
     print("=" * 70)
     print("🏛️ PADUKA SAMBAS — AGEN 09: OPERATIONS SENTINEL & AUTO-CLICKER")
-    print(f"Patroli Waktu: {get_wib_now().strftime('%Y-%m-%d %H:%M:%S')} WIB")
+    print(f"Patroli Waktu: {get_wib_now().strftime('%Y-%m-%d %H:%M:%S')} WIB (Mode Rescue: {rescue_mode})")
     print("=" * 70)
 
-    # 1. Cek kesehatan semua workflow & bypass warning inaktivitas
     workflows = inspect_workflow_health()
     auto_enabled = auto_enable_disabled_workflows(workflows)
 
-    # 2. Cek apakah ada run yang gagal dan butuh auto-rerun
     rerun_count = 0
     for wf in MONITORED_WORKFLOWS:
         if check_and_auto_rerun_failures(wf["file"]):
             rerun_count += 1
 
-    # 3. Cek jadwal jam sibuk dan lakukan bypass dispatch
-    triggered_dispatches = check_schedule_and_bypass_jam_sibuk(dry_run=dry_run)
+    triggered_dispatches = check_schedule_and_bypass_jam_sibuk(dry_run=dry_run, rescue_mode=rescue_mode)
 
     summary = {
         "timestamp_wib": get_wib_now().strftime('%Y-%m-%d %H:%M:%S'),
@@ -268,6 +310,7 @@ def run_full_sentinel_patrol(dry_run: bool = False) -> Dict[str, Any]:
 def main():
     parser = argparse.ArgumentParser(description="Agen 09 — Operations Sentinel & Auto-Clicker Dispatcher")
     parser.add_argument("--dry-run", action="store_true", help="Simulasi patroli tanpa mengeksekusi perubahan nyata")
+    parser.add_argument("--rescue", action="store_true", help="Mode Cloud Rescue: jalankan langsung penerbitan jika cron tertahan")
     parser.add_argument("--click-now", type=str, help="Klik paksa workflow tertentu (contoh: facebook_hourly.yml)")
     parser.add_argument("--enable-all", action="store_true", help="Paksa aktifkan semua workflow yang terblokir inaktivitas")
     args = parser.parse_args()
@@ -287,7 +330,7 @@ def main():
         print(f"Hasil aktivasi: {enabled}")
         sys.exit(0)
 
-    run_full_sentinel_patrol(dry_run=args.dry_run)
+    run_full_sentinel_patrol(dry_run=args.dry_run, rescue_mode=args.rescue)
 
 
 if __name__ == "__main__":
