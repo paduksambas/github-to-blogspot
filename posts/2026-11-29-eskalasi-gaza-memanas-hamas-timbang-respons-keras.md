@@ -2,8 +2,9 @@
 title: "Eskalasi Gaza Memanas: Hamas Timbang Respons Keras Usai Puluhan Warga Tewas dalam Rentetan Serangan Israel"
 labels: ["Berita", "Hot"]
 description: "Konflik Gaza kembali memanas setelah puluhan warga tewas akibat serangan Israel. Hamas pertimbangkan balasan keras di tengah meningkatnya tensi geopolitik."
-status: "draft"
-date: "2026-11-29"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/11/eskalasi-gaza-memanas-hamas-timbang.html"
+date: "2026-11-30"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-11-29-eskalasi-gaza-memanas-hamas-timbang-respons-keras.jpg"
 source: "detikNews"
 ---
