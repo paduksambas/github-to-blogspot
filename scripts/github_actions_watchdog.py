@@ -23,7 +23,14 @@ import subprocess
 import sys
 import time
 from datetime import datetime, timezone, timedelta
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional, Tuple, Set
+
+# Pastikan direktori scripts dan root repo masuk ke sys.path
+_current_dir = os.path.dirname(os.path.abspath(__file__))
+_parent_dir = os.path.dirname(_current_dir)
+for _p in [_current_dir, _parent_dir]:
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
 
 WIB = timezone(timedelta(hours=7))
 
@@ -231,12 +238,12 @@ def execute_direct_cloud_rescue_for_pillar(pillar: Dict[str, Any], slot_label: s
 
     elif pid == "text":
         try:
-            from facebook_text_publisher import run_text_discussion_publisher
-            return run_text_discussion_publisher(dry_run=False)
+            from daily_text_discussion import run_daily_text_publisher
+            return run_daily_text_publisher(dry_run=False, force=False)
         except Exception:
             try:
-                from scripts.facebook_text_publisher import run_text_discussion_publisher
-                return run_text_discussion_publisher(dry_run=False)
+                from scripts.daily_text_discussion import run_daily_text_publisher
+                return run_daily_text_publisher(dry_run=False, force=False)
             except Exception as e:
                 print(f"[!] Error text rescue: {e}")
                 return False
