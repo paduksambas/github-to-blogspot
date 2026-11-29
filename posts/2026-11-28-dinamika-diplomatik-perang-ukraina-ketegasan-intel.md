@@ -2,8 +2,9 @@
 title: "Dinamika Diplomatik Perang Ukraina: Ketegasan Intelijen AS Berbenturan dengan Narasi Politik Trump"
 labels: ["Berita", "Hot"]
 description: "Analisis mendalam perseteruan diplomatik Perang Ukraina, sikap tegas intelijen AS terhadap Putin, dan kritik tajam Ukraina atas narasi politik Donald Trump."
-status: "draft"
-date: "2026-11-28"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/11/dinamika-diplomatik-perang-ukraina.html"
+date: "2026-11-29"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-11-28-dinamika-diplomatik-perang-ukraina-ketegasan-intel.jpg"
 source: "detikNews"
 ---
