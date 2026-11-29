@@ -348,11 +348,11 @@ def execute_direct_cloud_rescue_for_pillar(pillar: Dict[str, Any], slot_label: s
     elif pid == "blogger":
         try:
             from schedule_publisher import run_scheduled_publishing
-            return run_scheduled_publishing(limit=1, skip_fb=False, dry_run=False)
+            return run_scheduled_publishing(limit=1, skip_fb=True, dry_run=False, force=True)
         except Exception:
             try:
                 from scripts.schedule_publisher import run_scheduled_publishing
-                return run_scheduled_publishing(limit=1, skip_fb=False, dry_run=False)
+                return run_scheduled_publishing(limit=1, skip_fb=True, dry_run=False, force=True)
             except Exception as e:
                 print(f"[!] Error blogger rescue: {e}")
                 return False
