@@ -129,6 +129,39 @@ def get_banner_font(font_type="bold", size=24):
         return None
 
 
+def draw_vector_blogger_icon(draw: ImageDraw.ImageDraw, cx: int, cy: int, r: int = 11):
+    """Menggambar ikon Blogger resmi (lingkaran oranye + B putih)."""
+    draw.ellipse([(cx - r, cy - r), (cx + r, cy + r)], fill=(255, 87, 34))
+    font = get_banner_font("bold", int(r * 1.3))
+    draw.text((cx, cy), "B", fill=(255, 255, 255), anchor="mm", font=font)
+
+
+def draw_vector_facebook_icon(draw: ImageDraw.ImageDraw, cx: int, cy: int, r: int = 11):
+    """Menggambar ikon Facebook resmi (lingkaran biru + f putih)."""
+    draw.ellipse([(cx - r, cy - r), (cx + r, cy + r)], fill=(24, 119, 242))
+    font = get_banner_font("bold", int(r * 1.35))
+    draw.text((cx, cy - 1), "f", fill=(255, 255, 255), anchor="mm", font=font)
+
+
+def draw_vector_telegram_icon(draw: ImageDraw.ImageDraw, cx: int, cy: int, r: int = 11):
+    """Menggambar ikon Telegram (lingkaran biru muda + simbol pesawat)."""
+    draw.ellipse([(cx - r, cy - r), (cx + r, cy + r)], fill=(34, 158, 217))
+    p1 = (cx - 5, cy)
+    p2 = (cx + 5, cy - 4)
+    p3 = (cx + 1, cy + 4)
+    draw.polygon([p1, p2, p3], fill=(255, 255, 255))
+    draw.line([(cx - 1, cy + 1), (cx + 1, cy + 4)], fill=(200, 230, 255), width=1)
+
+
+def draw_vector_verified_badge(draw: ImageDraw.ImageDraw, cx: int, cy: int, r: int = 11):
+    """Menggambar badge verifikasi resmi (lingkaran hijau emerald + centang putih anti-missing glyph)."""
+    draw.ellipse([(cx - r, cy - r), (cx + r, cy + r)], fill=(16, 185, 129))
+    p1 = (cx - 4, cy)
+    p2 = (cx - 1, cy + 3)
+    p3 = (cx + 5, cy - 3)
+    draw.line([p1, p2, p3], fill=(255, 255, 255), width=2, joint="curve")
+
+
 def detect_banner_theme(title: str, category: str = "", tags: list[str] | None = None) -> str:
     """Mendeteksi tema otomatis untuk banner Blogger 16:9."""
     tags_str = " ".join(tags) if tags else ""
@@ -321,20 +354,53 @@ def generate_blogger_banner_16_9(
         draw.text((text_x, cur_y), line, font=headline_font, fill=cfg["headline_color"])
         cur_y += line_height + line_spacing
 
-    # 8. FOOTER METADATA: Tanggal, Domain & Penulis (Kiri & Kanan Bawah)
-    footer_font = get_banner_font("regular", 15)
-    footer_font_bold = get_banner_font("bold", 15)
-    footer_y = canvas_h - 52
+    # 8. FOOTER METADATA: Tanggal, Media Sosial & Penulis (Kiri & Kanan Bawah)
+    footer_font = get_banner_font("regular", 14)
+    footer_font_bold = get_banner_font("bold", 14)
+    footer_y = canvas_h - 48
 
     # Garis pemisah tipis horizontal di atas footer
     draw.line([(50, canvas_h - 68), (canvas_w - 50, canvas_h - 68)], fill=(255, 255, 255, 45), width=1)
 
-    # Kiri: Domain Web
-    draw.text((50, footer_y), "padukasambas.blogspot.com", font=footer_font_bold, fill=cfg["accent_color"])
-    draw.text((290, footer_y), f"•  {date_str}  •  Oleh: {author}", font=footer_font, fill=cfg["sub_color"])
+    # Kiri: Media Sosial & Domain
+    cur_x = 50
 
-    # Kanan: Tanda Otoritas & Verifikasi
-    draw.text((canvas_w - 50, footer_y), "✓ DOKUMENTASI TERVERIFIKASI", font=footer_font_bold, fill=(240, 245, 250), anchor="ra")
+    # 1. Blogger Icon & URL
+    draw_vector_blogger_icon(draw, cur_x + 10, footer_y, r=10)
+    cur_x += 26
+    blog_domain = "padukasambas.blogspot.com"
+    draw.text((cur_x, footer_y), blog_domain, font=footer_font_bold, fill=cfg["accent_color"], anchor="lm")
+    bbox = draw.textbbox((0, 0), blog_domain, font=footer_font_bold)
+    cur_x += (bbox[2] - bbox[0]) + 16
+
+    # Separator
+    draw.text((cur_x, footer_y), "•", font=footer_font, fill=(150, 160, 175), anchor="lm")
+    cur_x += 16
+
+    # 2. Facebook Icon & Page
+    draw_vector_facebook_icon(draw, cur_x + 10, footer_y, r=10)
+    cur_x += 26
+    fb_label = "Paduka Sambas"
+    draw.text((cur_x, footer_y), fb_label, font=footer_font_bold, fill=(230, 240, 255), anchor="lm")
+    bbox_fb = draw.textbbox((0, 0), fb_label, font=footer_font_bold)
+    cur_x += (bbox_fb[2] - bbox_fb[0]) + 16
+
+    # Separator
+    draw.text((cur_x, footer_y), "•", font=footer_font, fill=(150, 160, 175), anchor="lm")
+    cur_x += 16
+
+    # 3. Tanggal & Author
+    meta_text = f"{date_str} • Oleh: {author}"
+    draw.text((cur_x, footer_y), meta_text, font=footer_font, fill=cfg["sub_color"], anchor="lm")
+
+    # Kanan: Badge Centang Hijau Vektor + Verifikasi Otoritas (Bebas Missing Glyph)
+    ver_label = "DOKUMENTASI TERVERIFIKASI"
+    ver_bbox = draw.textbbox((0, 0), ver_label, font=footer_font_bold)
+    ver_w = ver_bbox[2] - ver_bbox[0]
+    ver_text_x = canvas_w - 50
+    badge_cx = ver_text_x - ver_w - 18
+    draw_vector_verified_badge(draw, badge_cx, footer_y, r=11)
+    draw.text((ver_text_x, footer_y), ver_label, font=footer_font_bold, fill=(240, 245, 250), anchor="rm")
 
     # 9. Simpan Hasil Banner
     os.makedirs(os.path.dirname(os.path.abspath(output_path)), exist_ok=True)
