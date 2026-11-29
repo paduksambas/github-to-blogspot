@@ -4,11 +4,12 @@ AGEN 09 — OPERATIONS SENTINEL & AUTO-CLICKER (Site Reliability Specialist)
 Paduka Sambas Cloud-Native Autonomous Watchdog & Rescue Engine.
 
 Tugas Utama Agen 09:
-1. Berpatroli otomatis di cloud GitHub tanpa membutuhkan laptop/ponsel menyala.
-2. Memantau kesehatan workflow & auto-enable jika GitHub menonaktifkan workflow (inactivity warning).
-3. Mendeteksi keterlambatan jadwal posting di jam sibuk GitHub Actions gratis.
-4. Melakukan klik paksa (Instant Workflow Dispatch) atau Autonomous Rescue Execution langsung di cloud runner.
-5. Mengirim laporan notifikasi instan langsung ke Telegram Admin/Pimpinan Redaksi.
+1. Mendeteksi slot postingan yang TERLEWAT / BERWARNA MERAH di Dashboard Monitoring.
+2. Memulihkan status slot merah menjadi HIJAU (LIVE) secara otomatis melalui Cloud Rescue.
+3. Berpatroli otomatis di cloud GitHub tanpa membutuhkan laptop/ponsel menyala.
+4. Memantau kesehatan workflow & auto-enable jika GitHub menonaktifkan workflow (inactivity warning).
+5. Mendeteksi keterlambatan jadwal posting di jam sibuk GitHub Actions gratis.
+6. Mengirim laporan notifikasi instan langsung ke Telegram Admin/Pimpinan Redaksi.
 """
 from __future__ import annotations
 
@@ -18,7 +19,7 @@ import os
 import subprocess
 import sys
 from datetime import datetime, timezone, timedelta
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional, Tuple, Set
 
 WIB = timezone(timedelta(hours=7))
 
@@ -29,15 +30,15 @@ MONITORED_WORKFLOWS = [
         "file": "facebook_hourly.yml",
         "name": "Hourly Facebook Viral News Publisher",
         "slots": [
-            ("06:17 WIB", "06:17", "07:15"),
-            ("08:17 WIB", "08:17", "09:15"),
-            ("10:17 WIB", "10:17", "11:15"),
-            ("12:17 WIB", "12:17", "13:15"),
-            ("14:17 WIB", "14:17", "15:15"),
-            ("16:17 WIB", "16:17", "17:15"),
-            ("18:17 WIB", "18:17", "19:15"),
-            ("20:17 WIB", "20:17", "21:15"),
-            ("22:17 WIB", "22:17", "23:45"),
+            ("06:17 WIB", "06:17"),
+            ("08:17 WIB", "08:17"),
+            ("10:17 WIB", "10:17"),
+            ("12:17 WIB", "12:17"),
+            ("14:17 WIB", "14:17"),
+            ("16:17 WIB", "16:17"),
+            ("18:17 WIB", "18:17"),
+            ("20:17 WIB", "20:17"),
+            ("22:17 WIB", "22:17"),
         ]
     },
     {
@@ -45,11 +46,11 @@ MONITORED_WORKFLOWS = [
         "file": "facebook_story_publisher.yml",
         "name": "Daily Facebook Story Publisher",
         "slots": [
-            ("07:30 WIB", "07:30", "08:15"),
-            ("11:30 WIB", "11:30", "12:15"),
-            ("15:30 WIB", "15:30", "16:15"),
-            ("19:30 WIB", "19:30", "20:15"),
-            ("21:30 WIB", "21:30", "22:15"),
+            ("07:30 WIB", "07:30"),
+            ("11:30 WIB", "11:30"),
+            ("15:30 WIB", "15:30"),
+            ("19:30 WIB", "19:30"),
+            ("21:30 WIB", "21:30"),
         ]
     }
 ]
@@ -168,6 +169,29 @@ def check_and_auto_rerun_failures(workflow_file: str) -> bool:
     return False
 
 
+def load_today_published_history() -> List[Dict[str, Any]]:
+    """Membaca riwayat postingan yang berhasil terbit hari ini dari facebook_published_history.json."""
+    today_str = get_wib_now().strftime("%Y-%m-%d")
+    history_file = "facebook_published_history.json"
+    if not os.path.exists(history_file):
+        history_file = os.path.join("..", "facebook_published_history.json")
+    if not os.path.exists(history_file):
+        return []
+
+    try:
+        with open(history_file, "r", encoding="utf-8") as f:
+            data = json.load(f)
+            today_items = []
+            for item in data:
+                pub_time = item.get("published_at") or item.get("timestamp") or ""
+                if pub_time.startswith(today_str):
+                    today_items.append(item)
+            return today_items
+    except Exception as e:
+        print(f"[!] Gagal membaca histori postingan: {e}")
+        return []
+
+
 def execute_direct_cloud_rescue(workflow_file: str, slot_label: str) -> bool:
     """
     Jika berjalan di runner cloud GitHub Actions dan jadwal terlewat,
@@ -187,93 +211,71 @@ def execute_direct_cloud_rescue(workflow_file: str, slot_label: str) -> bool:
                 return False
         if success:
             send_telegram_rescue_alert(
-                "🚀 AGEN 09 — CLOUD RESCUE SUKSES!",
-                f"Postingan slot *{slot_label}* sempat terlambat karena jam sibuk GitHub.\nAgen 09 berhasil menyelamatkan dan menerbitkannya ke Facebook!"
+                "🚀 AGEN 09 — KOTAK MERAH BERHASIL DIPULIHKAN JADI HIJAU!",
+                f"Slot *{slot_label}* yang sebelumnya terlewat (merah) kini berhasil diterbitkan ke Facebook!\nStatus di dashboard monitoring otomatis berubah menjadi HIJAU (LIVE)."
             )
             return True
     return False
 
 
-def check_schedule_and_bypass_jam_sibuk(dry_run: bool = False, rescue_mode: bool = False) -> List[str]:
+def detect_missed_red_slots_and_rescue(dry_run: bool = False, rescue_mode: bool = False) -> List[str]:
     """
-    Mengecek apakah jadwal tayang saat ini sudah terlambat lebih dari 5 menit
-    karena antrean jam sibuk GitHub, lalu memicu klik paksa atau direct cloud rescue.
+    Mendeteksi slot-slot hari ini yang jamnya SUDAH LEWAT tetapi BELUM TERBIT
+    (Status MERAH di Dashboard Monitoring Paduka Sambas), lalu melakukan pemulihan otomatis.
     """
     now = get_wib_now()
     cur_hm = now.strftime("%H:%M")
     today_str = now.strftime("%Y-%m-%d")
-    triggered = []
+    today_posts = load_today_published_history()
+    rescued = []
 
-    print(f"\n[🕒 PATROLI JADWAL] Waktu Server Saat Ini: {cur_hm} WIB (Tanggal: {today_str})")
+    print(f"\n[🔍 AUDIT KOTAK MERAH MONITORING] Jam Sekarang: {cur_hm} WIB | Postingan Live Hari Ini: {len(today_posts)}")
 
     for wf in MONITORED_WORKFLOWS:
         wf_name = wf["name"]
         wf_file = wf["file"]
         slots = wf.get("slots", [])
 
-        if not slots:
+        # Identifikasi slot hari ini yang sudah lewat jamnya
+        passed_slots = [s for s in slots if s[1] <= cur_hm]
+        if not passed_slots:
             continue
 
-        for slot_label, start_hm, end_hm in slots:
-            if start_hm <= cur_hm <= end_hm:
-                print(f"[*] Slot Aktif Terdeteksi: {slot_label} pada '{wf_name}' (Jendela: {start_hm} - {end_hm})")
+        # Cocokkan jumlah slot yang sudah lewat dengan jumlah postingan hari ini
+        # Slot Master News Card (4:5)
+        if "hourly" in wf_file:
+            needed_count = len(passed_slots)
+            actual_count = len(today_posts)
 
-                recent_runs = get_recent_runs_for_workflow(wf_file, limit=5)
-                has_run_today = False
+            print(f"[*] Evaluasi '{wf_name}': {needed_count} Slot Seharusnya Sudah Tayang, Ditemukan {actual_count} Tayang Nyata.")
 
-                for r in recent_runs:
-                    created_at_utc = r.get("createdAt")
-                    if created_at_utc:
-                        try:
-                            dt_utc = datetime.fromisoformat(created_at_utc.replace("Z", "+00:00"))
-                            dt_wib = dt_utc.astimezone(WIB)
-                            r_date = dt_wib.strftime("%Y-%m-%d")
-                            r_hm = dt_wib.strftime("%H:%M")
-                            if r_date == today_str and (start_hm <= r_hm <= end_hm):
-                                status = r.get("status")
-                                conclusion = r.get("conclusion")
-                                if status in ["in_progress", "queued"]:
-                                    print(f"    [INFO] Run #{r.get('databaseId')} sedang berjalan ({status}). Menunggu...")
-                                    has_run_today = True
-                                    break
-                                elif status == "completed" and conclusion == "success":
-                                    print(f"    [INFO] Slot {slot_label} telah berhasil diposting oleh Run #{r.get('databaseId')} pada {r_hm} WIB.")
-                                    has_run_today = True
-                                    break
-                        except Exception:
-                            pass
+            # Jika ada slot yang jamnya sudah lewat tapi belum ada postingannya (Status MERAH)
+            if actual_count < needed_count:
+                missing_count = needed_count - actual_count
+                latest_missed_slot = passed_slots[-1][0]  # Slot terlewat paling akhir
+                print(f"[🚨 KOTAK MERAH TERDETEKSI DI MONITORING!] Ada {missing_count} slot terlewat. Slot terakhir: {latest_missed_slot}")
 
-                if not has_run_today:
-                    start_dt = datetime.strptime(f"{today_str} {start_hm}", "%Y-%m-%d %H:%M").replace(tzinfo=WIB)
-                    delay_minutes = (now - start_dt).total_seconds() / 60.0
-
-                    print(f"[🚨 ANTREAN MACET] Jadwal {slot_label} telah lewat {delay_minutes:.1f} menit, tapi belum ada postingan yang jalan!")
-
-                    if rescue_mode:
-                        print(f"[⚡ AGEN KLIK CLOUD RESCUE] Menjalankan publisher mandiri di cloud runner...")
-                        if not dry_run:
-                            ok = execute_direct_cloud_rescue(wf_file, slot_label)
-                            if ok:
-                                triggered.append(f"{wf_name} [RESCUED: {slot_label}]")
+                if rescue_mode:
+                    print(f"[⚡ AGEN 09 BERAKSI] Memulihkan slot merah '{latest_missed_slot}' menjadi HIJAU...")
+                    if not dry_run:
+                        ok = execute_direct_cloud_rescue(wf_file, latest_missed_slot)
+                        if ok:
+                            rescued.append(f"{wf_name} [RESCUED: {latest_missed_slot}]")
                     else:
-                        print(f"[🖱️ AGEN KLIK BERAKSI] Memicu INSTANT WORKFLOW DISPATCH...")
-                        if not dry_run:
-                            code, out, err = run_gh_command(["workflow", "run", wf_file])
-                            if code == 0:
-                                print(f"[✅ DISPATCH SUKSES] Workflow '{wf_name}' berhasil dipicu instan!")
-                                triggered.append(f"{wf_name} ({slot_label})")
-                                send_telegram_rescue_alert(
-                                    "⚡ AGEN 09 — DISPATCH ANTREAN MACET",
-                                    f"Slot *{slot_label}* terlambat {delay_minutes:.0f} menit.\nAgen 09 telah memicu Instant Workflow Dispatch!"
-                                )
-                            else:
-                                print(f"[❌ DISPATCH GAGAL] Error: {err}")
-                        else:
-                            print(f"[DRY-RUN] Sinyal dispatch '{wf_file}' disimulasikan sukses.")
-                            triggered.append(f"[DRY-RUN] {wf_name} ({slot_label})")
-                break
+                        print(f"[DRY-RUN] Simulasi pemulihan kotak merah '{latest_missed_slot}' sukses.")
+                        rescued.append(f"[DRY-RUN] {wf_name} [RESCUED: {latest_missed_slot}]")
+                else:
+                    print(f"[🖱️ AGEN KLIK DISPATCH] Memicu workflow dispatch untuk memulihkan kotak merah...")
+                    if not dry_run:
+                        code, out, err = run_gh_command(["workflow", "run", wf_file])
+                        if code == 0:
+                            rescued.append(f"{wf_name} ({latest_missed_slot})")
+                    else:
+                        rescued.append(f"[DRY-RUN] {wf_name} ({latest_missed_slot})")
+            else:
+                print(f"    [✅ SEMUA SLOT HIJAU] Seluruh {actual_count} slot yang lewat sudah terisi postingan resmi.")
 
-    return triggered
+    return rescued
 
 
 def run_full_sentinel_patrol(dry_run: bool = False, rescue_mode: bool = False) -> Dict[str, Any]:
@@ -283,22 +285,25 @@ def run_full_sentinel_patrol(dry_run: bool = False, rescue_mode: bool = False) -
     print(f"Patroli Waktu: {get_wib_now().strftime('%Y-%m-%d %H:%M:%S')} WIB (Mode Rescue: {rescue_mode})")
     print("=" * 70)
 
+    # 1. Cek kesehatan semua workflow & bypass warning inaktivitas
     workflows = inspect_workflow_health()
     auto_enabled = auto_enable_disabled_workflows(workflows)
 
+    # 2. Cek apakah ada run yang gagal dan butuh auto-rerun
     rerun_count = 0
     for wf in MONITORED_WORKFLOWS:
         if check_and_auto_rerun_failures(wf["file"]):
             rerun_count += 1
 
-    triggered_dispatches = check_schedule_and_bypass_jam_sibuk(dry_run=dry_run, rescue_mode=rescue_mode)
+    # 3. Deteksi kotak merah (slot terlewat) di dashboard monitoring dan pulihkan jadi hijau
+    rescued_slots = detect_missed_red_slots_and_rescue(dry_run=dry_run, rescue_mode=rescue_mode)
 
     summary = {
         "timestamp_wib": get_wib_now().strftime('%Y-%m-%d %H:%M:%S'),
         "auto_enabled_workflows": auto_enabled,
         "rerun_triggered": rerun_count,
-        "dispatches_triggered": triggered_dispatches,
-        "status": "HEALTHY" if not (auto_enabled or triggered_dispatches) else "ACTIONS_TAKEN"
+        "rescued_red_slots": rescued_slots,
+        "status": "HEALTHY" if not (auto_enabled or rescued_slots) else "ACTIONS_TAKEN"
     }
 
     print("-" * 70)
@@ -310,7 +315,7 @@ def run_full_sentinel_patrol(dry_run: bool = False, rescue_mode: bool = False) -
 def main():
     parser = argparse.ArgumentParser(description="Agen 09 — Operations Sentinel & Auto-Clicker Dispatcher")
     parser.add_argument("--dry-run", action="store_true", help="Simulasi patroli tanpa mengeksekusi perubahan nyata")
-    parser.add_argument("--rescue", action="store_true", help="Mode Cloud Rescue: jalankan langsung penerbitan jika cron tertahan")
+    parser.add_argument("--rescue", action="store_true", help="Mode Cloud Rescue: jalankan langsung penerbitan jika slot merah terlewat")
     parser.add_argument("--click-now", type=str, help="Klik paksa workflow tertentu (contoh: facebook_hourly.yml)")
     parser.add_argument("--enable-all", action="store_true", help="Paksa aktifkan semua workflow yang terblokir inaktivitas")
     args = parser.parse_args()
