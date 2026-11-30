@@ -80,9 +80,15 @@ jobs:
             echo "[*] Tidak ada pembaruan riwayat postingan Facebook yang perlu di-commit."
           else
             git commit -m "chore(facebook): sync hourly viral post history [skip ci]"
-            git pull --rebase origin main || true
-            git push origin main
-            echo "[+] Berhasil memperbarui riwayat postingan Facebook ke repository."
+            for i in 1 2 3; do
+              git fetch origin main
+              git rebase -X ours origin/main || (git rebase --abort; git merge origin/main -X ours -m "merge remote")
+              if git push origin main; then
+                echo "[+] Berhasil memperbarui riwayat postingan Facebook ke repository."
+                break
+              fi
+              sleep 2
+            done
           fi
 
       - name: Notify Telegram on Failure
