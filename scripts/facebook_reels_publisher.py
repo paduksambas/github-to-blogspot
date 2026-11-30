@@ -367,6 +367,20 @@ def render_and_compile_reels_video(article, script_text, audio_path, cues, outpu
         draw.rounded_rectangle([35, 930, 35 + 260, 975], radius=10, fill=(15, 23, 42), outline=accent, width=2)
         draw.text((50, 938), tag_label, font=get_system_font("bold", 20), fill=accent)
 
+        # Fair Use Source Attribution Badge (Pasal 44 UU Hak Cipta No. 28/2014)
+        src_name = article.get("source") or article.get("publisher") or "Portal Berita Terverifikasi"
+        if "youtube" in str(article.get("link", "")).lower() or "youtube" in str(src_name).lower():
+            src_label = f"📹 SUMBER: {src_name.upper()} • YOUTUBE (FAIR USE)"
+        else:
+            src_label = f"📰 DOKUMENTASI: {src_name.upper()}"
+        
+        f_src = get_system_font("bold", 18)
+        bbox_src = f_src.getbbox(src_label)
+        sw = bbox_src[2] - bbox_src[0]
+        sx = max(310, w - 45 - sw - 24)
+        draw.rounded_rectangle([sx, 930, sx + sw + 24, 975], radius=10, fill=(15, 23, 42), outline=(100, 116, 139), width=1)
+        draw.text((sx + 12, 940), src_label, font=f_src, fill=(241, 245, 249))
+
         # ========================================================
         # 3. PRESENTER SINGA AI & NEWS DESK (1200 - 1820 px)
         # ========================================================
@@ -606,7 +620,13 @@ def run_reels_publisher(dry_run=False, force=False):
 
     theme_detected = detect_card_theme(chosen.get("title", ""), chosen.get("category", ""))
     dynamic_tags = " ".join(f"#{t}" for t in get_dynamic_hashtags(theme_detected))
-    raw_caption = f"📌 {chosen['title']}\n\n{reels_script}\n\n(Sumber: {chosen['source_name']})\n\n{dynamic_tags}"
+    src_title = chosen.get("source_name") or chosen.get("publisher") or "Media Terverifikasi"
+    is_yt = "youtube" in str(chosen.get("url", "")).lower() or "youtube" in str(src_title).lower()
+    if is_yt:
+        src_clause = f"Dokumentasi: {src_title} (YouTube) • Diulas untuk telaah jurnalisme publik (Fair Use / Pasal 44 UU Hak Cipta No. 28/2014)"
+    else:
+        src_clause = f"Sumber: {src_title}"
+    raw_caption = f"📌 {chosen['title']}\n\n{reels_script}\n\n⚖️ {src_clause}\n\n{dynamic_tags}"
     caption = sanitize_caption_anti_clickbait(raw_caption)
 
     if dry_run:
