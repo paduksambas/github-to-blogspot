@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Paduka Sambas — Live Automation Monitor (FB + Blogger)</title>
+  <link rel="canonical" href="https://paduksambas.github.io/github-to-blogspot/" />
+  <link rel="related" href="https://padukasambas.blogspot.com/" title="Paduka Sambas - Media Berita & Analisis" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>👑</text></svg>" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" defer></script>
   <style>
@@ -2232,6 +2234,34 @@
       </div>
     </div>
 
+    <!-- TIER 2 SEO AUTHORITY CITATION & ARTICLE INDEX -->
+    <div class="card" id="seo-backlink-hub" style="margin-top: 24px; border-top: 3px solid #38bdf8; background: linear-gradient(145deg, rgba(15, 23, 42, 0.95), rgba(24, 33, 54, 0.9));">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px; margin-bottom:16px;">
+        <div>
+          <div style="font-size:0.72rem; color:#38bdf8; font-weight:700; text-transform:uppercase; letter-spacing:0.8px;">
+            🌐 Tier 2 SEO Authority Hub (DA 90+ Backlink)
+          </div>
+          <h3 style="margin:4px 0 0 0; color:#f8fafc; font-size:1.15rem; display:flex; align-items:center; gap:8px;">
+            <span>📰 Indeks Publikasi & Analisis Resmi Paduka Sambas</span>
+            <span class="badge badge-blue">Official Authority Archive</span>
+          </h3>
+          <p style="margin:6px 0 0 0; color:#94a3b8; font-size:0.8rem; max-width:800px; line-height:1.5;">
+            Halaman ini merupakan portal pengawas resmi yang merujuk langsung ke publikasi jurnalistik digital <a href="https://padukasambas.blogspot.com" target="_blank" rel="noopener" style="color:#38bdf8; font-weight:700; text-decoration:underline;">Paduka Sambas (padukasambas.blogspot.com)</a> — menghadirkan liputan terpercaya, telaah kebijakan publik, dan warta teraktual.
+          </p>
+        </div>
+        <div>
+          <a href="https://padukasambas.blogspot.com" target="_blank" rel="noopener" class="btn" style="background:#0284c7; color:#fff; text-decoration:none; font-size:0.8rem; padding:8px 14px; border-radius:6px; font-weight:600; display:inline-flex; align-items:center; gap:6px;">
+            <span>🌐 Kunjungi Portal Blogspot ↗</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Live Articles Grid -->
+      <div id="live-blogger-articles-grid" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(280px, 1fr)); gap:12px; margin-top:14px;">
+        <div style="color:#64748b; font-size:0.8rem; padding:15px;">Memuat indeks publikasi resmi...</div>
+      </div>
+    </div>
+
     </div> <!-- /#tab-content-monitoring -->
 
     <!-- TAB 2: TIM REDAKSI MULTI-AGENT & STUDIO BLOGGER 16:9 -->
@@ -3214,6 +3244,7 @@
         renderBloggerHistory();
         renderWorkflows();
         renderRuns();
+        renderSeoBacklinkHub();
         updateGhTokenBadge();
       } catch (err) {
         console.error("Error fetching monitor data:", err);
@@ -3796,6 +3827,45 @@
             <td data-label="Waktu Jalan" style="white-space:nowrap; color:var(--muted); font-size:0.8rem;">${formatISOToWIB(r.created_at)}</td>
             <td data-label="Tautan Log"><a href="${r.html_url}" target="_blank">Lihat Log ↗</a></td>
           </tr>
+        `;
+      }).join("");
+    }
+
+    /* TIER 2 SEO AUTHORITY CITATION & ARTICLE INDEX RENDERER */
+    function renderSeoBacklinkHub() {
+      const container = document.getElementById("live-blogger-articles-grid");
+      if (!container) return;
+
+      const liveArticles = (historiesCache.blogger || []).filter(a => a.is_live && a.url && a.url.startsWith("http"));
+      if (!liveArticles.length) {
+        container.innerHTML = `<div style="color:var(--muted); font-size:0.85rem; padding:15px; grid-column:1/-1;">Belum ada artikel live yang terarsip di riwayat.</div>`;
+        return;
+      }
+
+      // Tampilkan hingga 12 artikel live terbaru untuk backlink dofollow berbobot dari domain github.io
+      const displayArticles = liveArticles.slice().reverse().slice(0, 12);
+
+      container.innerHTML = displayArticles.map(a => {
+        return `
+          <article class="seo-article-card" style="background: rgba(15, 23, 42, 0.75); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 14px 16px; display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.2s, border-color 0.2s;">
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                <span style="font-size:0.7rem; color:#38bdf8; font-weight:700;">PADUKA SAMBAS</span>
+                <span style="font-size:0.68rem; color:#94a3b8;">${a.published_at || ''}</span>
+              </div>
+              <h4 style="margin:0 0 10px 0; font-size:0.88rem; line-height:1.45;">
+                <a href="${a.url}" target="_blank" rel="noopener bookmark" title="${a.title}" style="color:#f8fafc; text-decoration:none; font-weight:600; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;">
+                  ${a.title}
+                </a>
+              </h4>
+            </div>
+            <div style="margin-top:10px; border-top:1px solid rgba(255,255,255,0.05); padding-top:10px; display:flex; justify-content:space-between; align-items:center;">
+              <span style="font-size:0.7rem; color:#10b981; font-weight:600;">🟢 Live di Blogspot</span>
+              <a href="${a.url}" target="_blank" rel="noopener bookmark" style="font-size:0.75rem; color:#38bdf8; text-decoration:none; font-weight:700; display:inline-flex; align-items:center; gap:4px;">
+                Baca Analisis ↗
+              </a>
+            </div>
+          </article>
         `;
       }).join("");
     }
