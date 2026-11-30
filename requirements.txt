@@ -5,3 +5,4 @@ Pillow>=10.0.0
 edge-tts>=6.1.0
 imageio-ffmpeg>=0.5.0
 yt-dlp>=2026.11.0
+yt-dlp-ejs>=0.1.0

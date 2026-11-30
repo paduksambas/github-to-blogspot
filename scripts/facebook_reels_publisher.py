@@ -248,7 +248,7 @@ def extract_youtube_video_frames(youtube_url, target_dir, fps=10, target_duratio
         'quiet': True,
         'no_warnings': True,
         'ffmpeg_location': ffmpeg_dir or FFMPEG_EXE,
-        'js_runtimes': {'node': {}},
+        'js_runtimes': {'deno': {}, 'node': {}},
         'remote_components': {'ejs': 'github'},
         'extractor_args': {'youtube': {'player_client': ['web', 'tv_samsung']}}
     }
@@ -264,7 +264,7 @@ def extract_youtube_video_frames(youtube_url, target_dir, fps=10, target_duratio
             cmd_dl = [
                 sys.executable, "-m", "yt_dlp",
                 "--ffmpeg-location", ffmpeg_dir or FFMPEG_EXE,
-                "--js-runtimes", "node",
+                "--js-runtimes", "deno",
                 "--remote-components", "ejs:github",
                 "--extractor-args", "youtube:player_client=web,tv_samsung",
                 "--download-sections", f"*{start_time_str}-{end_time_str}",
