@@ -47,9 +47,24 @@ RSS_FEEDS = [
     "https://news.detik.com/rss",
     "https://www.antaranews.com/rss/terkini.xml",
     "https://www.cna.id/api/v1/rss-outbound-feed?_format=xml",
-    # --- OLAHRAGA INTERNASIONAL & SEPAK BOLA DUNIA ---
-    "https://sepakbola.detik.com/rss",
-    "https://www.antaranews.com/rss/sepak-bola.xml",
+    # --- 1. GADGET, REVIEW & TEKNOLOGI / KECERDASAN BUATAN ---
+    "https://inet.detik.com/rss", # Detik INET (Gadget & Tech)
+    "https://www.jagatreview.com/feed/", # Jagat Review Hardware & Gadget
+    "https://www.gsmarena.com/rss-news-reviews.php3", # GSMArena Reviews
+    "https://www.theverge.com/rss/index.xml", # The Verge Tech
+    "https://news.google.com/rss/search?q=gadget+review+smartphone+indonesia+when:2d&hl=id&gl=ID&ceid=ID:id",
+    "https://news.google.com/rss/search?q=kecerdasan+buatan+OR+artificial+intelligence+indonesia+when:2d&hl=id&gl=ID&ceid=ID:id",
+    # --- 2. OLAHRAGA, SEPAK BOLA & TIMNAS INDONESIA ---
+    "https://sport.detik.com/rss", # Detik Sport
+    "https://www.cnnindonesia.com/olahraga/rss", # CNN Olahraga
+    "https://www.antaranews.com/rss/olahraga.xml", # ANTARA Olahraga
+    "https://www.antaranews.com/rss/sepakbola.xml", # ANTARA Sepak Bola
+    "https://news.google.com/rss/search?q=timnas+indonesia+sepak+bola+when:2d&hl=id&gl=ID&ceid=ID:id",
+    "https://news.google.com/rss/search?q=bulutangkis+indonesia+badminton+when:2d&hl=id&gl=ID&ceid=ID:id",
+    # --- 3. DAN LAIN-LAIN (OTOMOTIF, KESEHATAN & RADAR DAERAH SAMBAS/KALBAR) ---
+    "https://oto.detik.com/rss", # Detik Otomotif
+    "https://health.detik.com/rss", # Detik Health & Wellness
+    "https://news.google.com/rss/search?q=sambas+OR+kalimantan+barat+when:2d&hl=id&gl=ID&ceid=ID:id",
     # --- GOOGLE NEWS TRENDING ---
     "https://news.google.com/rss?hl=id&gl=ID&ceid=ID:id"
 ]

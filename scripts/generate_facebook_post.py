@@ -82,8 +82,8 @@ def detect_card_theme(title, category=""):
     if any(k in text for k in ["rupiah", "ihsg", "saham", "bank", "ekonomi", "bbm", "pajak", "tarif", "inflasi", "bisnis", "keuangan", "gaji", "perdagangan", "harga"]):
         return "finance"
         
-    # 5. Teknologi, AI, Sains & Inovasi Digital (The Cyber Horizon)
-    if any(k in text for k in ["ai", "teknologi", "satelit", "internet", "sains", "gadget", "otomotif", "digital", "robot", "inovasi"]):
+    # 5. Teknologi, Gadget, Review, AI & Inovasi Digital (The Cyber Horizon)
+    if any(k in text for k in ["ai", "teknologi", "satelit", "internet", "sains", "gadget", "otomotif", "digital", "robot", "inovasi", "review", "smartphone", "laptop", "chip", "android", "iphone", "ios", "nvidia", "processor"]):
         return "tech"
         
     return "breaking"

@@ -72,6 +72,7 @@ MDV14_RAW_FEEDS_URL = "https://raw.githubusercontent.com/paduksambas/MD-V14-PADU
 
 # Cadangan Feed Breaking & Global jika koneksi ke GitHub repositori terkendala
 BACKUP_FEEDS = [
+    # --- ISU GLOBAL / DUNIA & NASIONAL STRATEGIS ---
     {"id": "cnn-internasional", "name": "CNN Internasional", "url": "https://www.cnnindonesia.com/internasional/rss", "category": "Dunia"},
     {"id": "antara-dunia", "name": "ANTARA News Dunia", "url": "https://www.antaranews.com/rss/dunia.xml", "category": "Dunia"},
     {"id": "detik-internasional", "name": "Detikcom Internasional", "url": "https://news.detik.com/internasional/rss", "category": "Dunia"},
@@ -80,6 +81,28 @@ BACKUP_FEEDS = [
     {"id": "cnbc-news", "name": "CNBC Indonesia News", "url": "https://www.cnbcindonesia.com/news/rss", "category": "Ekonomi & Pasar"},
     {"id": "antara-terkini", "name": "ANTARA Terkini", "url": "https://www.antaranews.com/rss/terkini.xml", "category": "Nasional"},
     {"id": "bbc-world", "name": "BBC World News", "url": "https://feeds.bbci.co.uk/news/world/rss.xml", "category": "Dunia"},
+
+    # --- 1. GADGET, REVIEW & INOVASI TEKNOLOGI / AI ---
+    {"id": "detik-inet", "name": "Detikcom INET & Gadget", "url": "https://inet.detik.com/rss", "category": "Gadget"},
+    {"id": "jagat-review", "name": "Jagat Review Gadget ID", "url": "https://www.jagatreview.com/feed/", "category": "Gadget"},
+    {"id": "gsmarena", "name": "GSMArena News & Reviews", "url": "https://www.gsmarena.com/rss-news-reviews.php3", "category": "Gadget"},
+    {"id": "the-verge", "name": "The Verge Tech & Gadget", "url": "https://www.theverge.com/rss/index.xml", "category": "Gadget"},
+    {"id": "gnews-gadget-id", "name": "Google News Gadget & Review ID", "url": "https://news.google.com/rss/search?q=gadget+review+smartphone+indonesia+when:2d&hl=id&gl=ID&ceid=ID:id", "category": "Gadget"},
+    {"id": "gnews-ai-id", "name": "Google News AI & Teknologi", "url": "https://news.google.com/rss/search?q=kecerdasan+buatan+OR+artificial+intelligence+indonesia+when:2d&hl=id&gl=ID&ceid=ID:id", "category": "Teknologi"},
+
+    # --- 2. BLOG OLAHRAGA, SEPAK BOLA & TIMNAS ---
+    {"id": "detik-sport", "name": "Detikcom Sport", "url": "https://sport.detik.com/rss", "category": "Olahraga"},
+    {"id": "cnn-olahraga", "name": "CNN Indonesia Olahraga", "url": "https://www.cnnindonesia.com/olahraga/rss", "category": "Olahraga"},
+    {"id": "antara-olahraga", "name": "ANTARA News Olahraga", "url": "https://www.antaranews.com/rss/olahraga.xml", "category": "Olahraga"},
+    {"id": "antara-bola", "name": "ANTARA Sepak Bola", "url": "https://www.antaranews.com/rss/sepakbola.xml", "category": "Olahraga"},
+    {"id": "gnews-timnas-id", "name": "Google News Timnas Indonesia", "url": "https://news.google.com/rss/search?q=timnas+indonesia+sepak+bola+when:2d&hl=id&gl=ID&ceid=ID:id", "category": "Olahraga"},
+    {"id": "gnews-badminton-id", "name": "Google News Bulutangkis RI", "url": "https://news.google.com/rss/search?q=bulutangkis+indonesia+badminton+when:2d&hl=id&gl=ID&ceid=ID:id", "category": "Olahraga"},
+
+    # --- 3. DAN LAIN-LAIN (OTOMOTIF, KESEHATAN, DAERAH KALBAR/SAMBAS) ---
+    {"id": "detik-oto", "name": "Detikcom Otomotif", "url": "https://oto.detik.com/rss", "category": "Otomotif"},
+    {"id": "detik-health", "name": "Detikcom Health & Gaya Hidup", "url": "https://health.detik.com/rss", "category": "Kesehatan"},
+    {"id": "gnews-sambas-kalbar", "name": "Google News Radar Sambas & Kalbar", "url": "https://news.google.com/rss/search?q=sambas+OR+kalimantan+barat+when:2d&hl=id&gl=ID&ceid=ID:id", "category": "Daerah"},
+
     # --- RADAR VIRAL MEDIA SOSIAL YOUTUBE RESMI TERVERIFIKASI & TRENDS ---
     {"id": "yt-kompas-tv", "name": "YouTube Kompas TV", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC5BMIWZe9isJXLZZWPWvBlg", "category": "Nasional & Breaking"},
     {"id": "yt-narasi", "name": "YouTube Narasi Newsroom", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCnOf30K0d0e8M7mc4FUzR0A", "category": "Investigasi & Publik"},
@@ -96,6 +119,12 @@ EDITORIAL_FALLBACK_IMAGES = {
     "Ekonomi": "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=1200&q=80",
     "Hukum": "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=1200&q=80",
     "Bencana": "https://images.unsplash.com/photo-1547683905-f686c993aae5?w=1200&q=80",
+    "Gadget": "https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=1200&q=80",
+    "Teknologi": "https://images.unsplash.com/photo-1518770660439-4636190af475?w=1200&q=80",
+    "Olahraga": "https://images.unsplash.com/photo-1508098682722-e99c43a406b2?w=1200&q=80",
+    "Otomotif": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1200&q=80",
+    "Kesehatan": "https://images.unsplash.com/photo-1505751172876-fa1923c5c528?w=1200&q=80",
+    "Daerah": "https://images.unsplash.com/photo-1596402184320-417e7178b2cd?w=1200&q=80",
     "Default": "https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=1200&q=80"
 }
 
@@ -493,11 +522,23 @@ def calculate_virality_score(article, all_titles):
     if any(k in text for k in ["bbm", "pajak", "tarif", "rupiah", "gaji", "bansos", "sembako", "harga beras", "ihsg", "inflasi"]):
         score += 25
 
-    # 5. Kata Kunci Sensasional & Viral (+20)
+    # 5. Olahraga, Sepak Bola, Timnas RI & Badminton (+30)
+    if any(k in text for k in ["timnas", "garuda", "shin tae-yong", "kualifikasi", "piala dunia", "badminton", "all england", "bulutangkis", "liga champions", "motogp", "juara", "medali", "skor", "pertandingan"]):
+        score += 30
+
+    # 6. Gadget, Review Teknologi, Smartphone & AI (+25)
+    if any(k in text for k in ["gadget", "smartphone", "iphone", "samsung", "xiaomi", "snapdragon", "review", "spesifikasi", "artificial intelligence", "gemini", "chatgpt", "chip", "nvidia", "laptop", "fitur baru"]):
+        score += 25
+
+    # 7. Berita Strategis Daerah Sambas & Kalimantan Barat (+35)
+    if any(k in text for k in ["sambas", "kalbar", "pontianak", "singkawang", "bupati sambas", "pemkab sambas", "aruk"]):
+        score += 35
+
+    # 8. Kata Kunci Sensasional & Viral (+20)
     if any(k in text for k in ["breaking news", "geger", "viral", "heboh", "mengejutkan", "terbongkar", "sorotan", "resmi"]):
         score += 20
 
-    # 6. Cross-Source Corroboration (+15 per sumber lain yang memberitakan isu mirip)
+    # 9. Cross-Source Corroboration (+15 per sumber lain yang memberitakan isu mirip)
     words = [w for w in re.findall(r"\w+", article["title"].lower()) if len(w) >= 5]
     if words:
         corroboration = 0
@@ -508,7 +549,7 @@ def calculate_virality_score(article, all_titles):
                     corroboration += 1
         score += min(corroboration * 15, 45)
 
-    # 7. Freshness Factor (Usia Berita)
+    # 10. Freshness Factor (Usia Berita)
     pub_str = article.get("pub_date_str", "")
     if pub_str:
         try:
