@@ -208,13 +208,15 @@ Balas HANYA dengan teks pertanyaan diskusi tersebut, tanpa pengantar, tanpa tand
     if not contextual_question:
         contextual_question = generate_fallback_contextual_question(title, summary, theme)
 
-    # 3. Susun naskah First Comment Lengkap
+    # 3. Susun naskah First / Pinned Comment Sesuai Standar Rekomendasi Resmi Meta
+    # Menghilangkan seluruh link eksternal (100% Native Facebook) untuk memaksimalkan retensi algoritma.
     first_comment_body = (
-        f"💬 Ruang Diskusi Publik — Paduka Sambas:\n\n"
+        f"📌 RUANG DISKUSI WARGA — PADUKA SAMBAS\n\n"
         f"{contextual_question}\n\n"
         f"---\n"
-        f"📌 Simak ulasan mendalam, investigasi data, dan arsip liputan isu ini di portal resmi kami:\n"
-        f"👉 {relevant_blog_url}"
+        f"⚖️ Catatan Etika Berdiskusi:\n"
+        f"Mari jaga kolom komentar tetap santun, berimbang, dan saling menghargai perbedaan sudut pandang. "
+        f"Hindari ujaran kebencian, fitnah, dan provokasi demi terciptanya ruang dialog publik yang sehat dan mencerdaskan. 🤝"
     )
 
     return first_comment_body

@@ -579,12 +579,12 @@ def publish_to_facebook(image_path, caption, page_id=None, page_token=None, firs
                             print(f"[!] Warning generate first comment: {ce}")
                     if not comment_body:
                         comment_body = (
-                            "💬 Ruang Diskusi Publik — Paduka Sambas:\n\n"
+                            "📌 RUANG DISKUSI WARGA — PADUKA SAMBAS\n\n"
                             "Bagaimana pandangan dan analisis objektif Anda mengenai perkembangan isu ini? "
                             "Sampaikan argumen santun dan solutif Anda di kolom komentar! 👇\n\n"
                             "---\n"
-                            "📌 Simak arsip ulasan mendalam, investigasi, dan rangkuman data berita ini di portal resmi kami:\n"
-                            "👉 https://padukasambas.blogspot.com/"
+                            "⚖️ Catatan Etika Berdiskusi:\n"
+                            "Mari jaga kolom komentar tetap santun, berimbang, dan saling menghargai demi ruang dialog publik yang sehat. 🤝"
                         )
                 try:
                     post_first_comment(post_id, comment_body, page_token)
