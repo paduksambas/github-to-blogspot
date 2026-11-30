@@ -228,7 +228,8 @@ def extract_youtube_video_frames(youtube_url, target_dir, fps=10, target_duratio
         'outtmpl': video_snippet_path,
         'quiet': True,
         'no_warnings': True,
-        'ffmpeg_location': FFMPEG_EXE
+        'ffmpeg_location': FFMPEG_EXE,
+        'extractor_args': {'youtube': {'player_client': ['android', 'web']}}
     }
 
     try:
@@ -240,6 +241,7 @@ def extract_youtube_video_frames(youtube_url, target_dir, fps=10, target_duratio
             cmd_dl = [
                 sys.executable, "-m", "yt_dlp",
                 "--ffmpeg-location", FFMPEG_EXE,
+                "--extractor-args", "youtube:player_client=android,web",
                 "--download-sections", f"*{start_time_str}-{end_time_str}",
                 "-f", "bestvideo[height<=720]+bestaudio/best[height<=720]/best",
                 youtube_url,
