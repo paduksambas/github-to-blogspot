@@ -85,6 +85,10 @@ def detect_card_theme(title, category=""):
     # 5. Teknologi, Gadget, Review, AI & Inovasi Digital (The Cyber Horizon)
     if any(k in text for k in ["ai", "teknologi", "satelit", "internet", "sains", "gadget", "otomotif", "digital", "robot", "inovasi", "review", "smartphone", "laptop", "chip", "android", "iphone", "ios", "nvidia", "processor"]):
         return "tech"
+
+    # 6. Olahraga, Sepak Bola, Timnas, Balap & Turnamen (The Stadium Arena)
+    if any(k in text for k in ["timnas", "garuda", "shin tae-yong", "bola", "sepak bola", "badminton", "bulutangkis", "motogp", "marquez", "f1", "juara", "medali", "skor", "laga", "tanding", "klasemen", "liga"]):
+        return "sports"
         
     return "breaking"
 
@@ -140,6 +144,16 @@ def generate_facebook_news_card(data, output_path="posts/facebook_drafts/news_ca
         accent_stripes = (11, 55, 35)
         sub_bar_bg = (8, 38, 24)
         footer_bg = (5, 25, 15)
+    elif theme == "sports":
+        top_bg = (10, 42, 32)
+        accent_color = (250, 204, 21)
+        badge_bg = (250, 204, 21)
+        badge_fg = (10, 30, 20)
+        bottom_bg = (248, 250, 252)
+        bottom_fg = (15, 23, 42)
+        accent_stripes = (250, 204, 21)
+        sub_bar_bg = (8, 32, 24)
+        footer_bg = (5, 20, 15)
     elif theme == "tech":
         top_bg = (15, 23, 42)
         accent_color = (6, 182, 212)
