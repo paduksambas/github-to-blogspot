@@ -66,21 +66,23 @@ jobs:
           BLOGGER_CLIENT_ID: ${{ secrets.BLOGGER_CLIENT_ID }}
           BLOGGER_CLIENT_SECRET: ${{ secrets.BLOGGER_CLIENT_SECRET }}
           BLOGGER_REFRESH_TOKEN: ${{ secrets.BLOGGER_REFRESH_TOKEN }}
+          YOUTUBE_COOKIES: ${{ secrets.YOUTUBE_COOKIES }}
         run: |
           CMD_ARGS="--rescue"
           if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
             CMD_ARGS="--dry-run --rescue"
           fi
           python scripts/github_actions_watchdog.py $CMD_ARGS
+          python scripts/sentinel_auto_diagnostic.py || true
 
       - name: Commit and push rescue history updates
         if: always()
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "Paduka Sambas Sentinel Bot"
-          if [ -n "$(git status --porcelain facebook_published_history.json facebook_text_history.json facebook_story_history.json facebook_reels_history.json published_history.json posts/facebook_drafts)" ]; then
-            git add facebook_published_history.json facebook_text_history.json facebook_story_history.json facebook_reels_history.json published_history.json posts/facebook_drafts
-            git commit -m "chore(sentinel): rescue published post history [skip ci]"
+          if [ -n "$(git status --porcelain facebook_published_history.json facebook_text_history.json facebook_story_history.json facebook_reels_history.json published_history.json system_health_report.json posts/facebook_drafts)" ]; then
+            git add facebook_published_history.json facebook_text_history.json facebook_story_history.json facebook_reels_history.json published_history.json system_health_report.json posts/facebook_drafts
+            git commit -m "chore(sentinel): rescue published post history & update system health [skip ci]"
             git pull --rebase origin main || true
             git push origin main
           else
