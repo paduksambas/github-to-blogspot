@@ -38,7 +38,13 @@ THEME_CONFIGS = {
         "accent_color": (244, 196, 48),
         "headline_color": (255, 255, 255),
         "sub_color": (220, 225, 230),
-        "default_bg_url": "https://images.unsplash.com/photo-1541872703-74c5e44368f9?w=1200&q=80"
+        "bg_pool": [
+            "https://images.unsplash.com/photo-1541872703-74c5e44368f9?w=1200&q=80",  # Sawah Lanskap
+            "https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1200&q=80",  # Alam Pertanian
+            "https://images.unsplash.com/photo-1615811361523-6bd03d7748e7?w=1200&q=80",  # Jeruk & Perkebunan
+            "https://images.unsplash.com/photo-1544717305-2782549b5136?w=1200&q=80",  # Suasana Pesisir Sungai
+            "https://images.unsplash.com/photo-1596178065887-1198b6148b2b?w=1200&q=80"   # Komoditas Pasar Tradisional
+        ]
     },
     "breaking": {
         "name": "The Crimson Striker",
@@ -49,7 +55,13 @@ THEME_CONFIGS = {
         "accent_color": (255, 75, 75),
         "headline_color": (255, 255, 255),
         "sub_color": (230, 235, 240),
-        "default_bg_url": "https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=1200&q=80"
+        "bg_pool": [
+            "https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=1200&q=80",  # Koran & Pers
+            "https://images.unsplash.com/photo-1585829365295-ab7cd400c167?w=1200&q=80",  # Berita Global
+            "https://images.unsplash.com/photo-1495020689067-958852a7765e?w=1200&q=80",  # Ruang Redaksi
+            "https://images.unsplash.com/photo-1572949645841-094f3a9c4c94?w=1200&q=80",  # Konferensi Pers
+            "https://images.unsplash.com/photo-1526470608268-f674ce90ebd4?w=1200&q=80"   # Liputan Breaking
+        ]
     },
     "finance": {
         "name": "The Royal Finance",
@@ -60,7 +72,13 @@ THEME_CONFIGS = {
         "accent_color": (0, 210, 180),
         "headline_color": (255, 255, 255),
         "sub_color": (200, 220, 230),
-        "default_bg_url": "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=1200&q=80"
+        "bg_pool": [
+            "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=1200&q=80",  # Bursa Saham
+            "https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?w=1200&q=80",  # Grafik Tren Data
+            "https://images.unsplash.com/photo-1559526324-4b87b5e36e44?w=1200&q=80",  # Bisnis Modern
+            "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200&q=80",  # Dashboard Analytics
+            "https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?w=1200&q=80"   # Pasar Keuangan
+        ]
     },
     "justice": {
         "name": "The Obsidian Justice",
@@ -71,7 +89,13 @@ THEME_CONFIGS = {
         "accent_color": (240, 84, 84),
         "headline_color": (255, 255, 255),
         "sub_color": (220, 220, 225),
-        "default_bg_url": "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=1200&q=80"
+        "bg_pool": [
+            "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=1200&q=80",  # Palu Sidang
+            "https://images.unsplash.com/photo-1505664194779-8beaceb93744?w=1200&q=80",  # Buku Hukum & Statuta
+            "https://images.unsplash.com/photo-1589994965851-a8f479c573a9?w=1200&q=80",  # Berkas Persidangan
+            "https://images.unsplash.com/photo-1453728013993-6d66e9c9123a?w=1200&q=80",  # Timbangan Keadilan
+            "https://images.unsplash.com/photo-1521791136064-7986c2920216?w=1200&q=80"   # Kebijakan Regulasi
+        ]
     },
     "tech": {
         "name": "The Cyber Horizon",
@@ -82,7 +106,13 @@ THEME_CONFIGS = {
         "accent_color": (56, 189, 248),
         "headline_color": (255, 255, 255),
         "sub_color": (210, 230, 245),
-        "default_bg_url": "https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?w=1200&q=80"
+        "bg_pool": [
+            "https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?w=1200&q=80",  # Cyber Network
+            "https://images.unsplash.com/photo-1518770660439-4636190af475?w=1200&q=80",  # Hardware Mikroprosesor
+            "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=1200&q=80",  # Keamanan Siber
+            "https://images.unsplash.com/photo-1531482615713-2afd69097998?w=1200&q=80",  # Inovasi Digital
+            "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1200&q=80"   # Satelit & Data Global
+        ]
     }
 }
 
@@ -275,7 +305,17 @@ def generate_blogger_banner_16_9(
     cfg = THEME_CONFIGS.get(selected_theme, THEME_CONFIGS["daerah"])
 
     # 2. Muat Background Image
-    bg_source = image_url or cfg["default_bg_url"]
+    if not image_url:
+        pool = cfg.get("bg_pool", [])
+        if pool:
+            # Pilih foto cadangan secara dinamis dari pool berdasarkan hash judul artikel
+            idx = abs(hash(title)) % len(pool)
+            bg_source = pool[idx]
+        else:
+            bg_source = "https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=1200&q=80"
+    else:
+        bg_source = image_url
+
     base_img = download_or_load_image(bg_source)
 
     # 3. Resize & Crop ke 16:9 (1200 x 675)

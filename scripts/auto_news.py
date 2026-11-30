@@ -33,6 +33,9 @@ RSS_FEEDS = [
     "https://www.antaranews.com/rss/ekonomi.xml",
     "https://www.cnnindonesia.com/ekonomi/rss",
     # --- ISU NASIONAL STRATEGIS & BREAKING NEWS ---
+    "https://news.google.com/rss/search?q=site:kumparan.com+when:2d&hl=id&gl=ID&ceid=ID:id",
+    "https://www.bing.com/news/search?q=berita+nasional+indonesia&format=rss",
+    "https://www.bing.com/news/search?q=ekonomi+indonesia&format=rss",
     "https://www.cnnindonesia.com/nasional/rss",
     "https://news.detik.com/rss",
     "https://www.antaranews.com/rss/terkini.xml",

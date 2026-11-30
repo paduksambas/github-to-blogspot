@@ -44,6 +44,9 @@ HISTORY_FILE = os.path.join(REPO_ROOT, "published_history.json")
 
 # Feed Berita Berkualitas Tinggi
 FEEDS_CATALOG = [
+    {"name": "Kumparan News", "url": "https://news.google.com/rss/search?q=site:kumparan.com+when:2d&hl=id&gl=ID&ceid=ID:id", "category": "Nasional & Aktual"},
+    {"name": "MSN / Microsoft News Indonesia", "url": "https://www.bing.com/news/search?q=berita+nasional+indonesia&format=rss", "category": "Nasional"},
+    {"name": "MSN / Microsoft News Ekonomi", "url": "https://www.bing.com/news/search?q=ekonomi+indonesia&format=rss", "category": "Ekonomi & Pasar"},
     {"name": "CNN Nasional", "url": "https://www.cnnindonesia.com/nasional/rss", "category": "Nasional"},
     {"name": "CNBC Ekonomi & Pasar", "url": "https://www.cnbcindonesia.com/news/rss", "category": "Ekonomi & Pasar"},
     {"name": "Detik News", "url": "https://news.detik.com/rss", "category": "Nasional"},
@@ -99,9 +102,21 @@ def fetch_news_candidates() -> list[dict]:
                     desc = desc_elem.text.strip() if desc_elem is not None and desc_elem.text else ""
                     pub_str = pub_elem.text.strip() if pub_elem is not None and pub_elem.text else ""
 
-                    # Ambil foto jika tersedia di enclosure
+                    # Ambil foto jika tersedia di enclosure, media:content, atau tag <img> di description
                     enclosure = item.find("enclosure")
                     img_url = enclosure.get("url") if enclosure is not None else None
+
+                    if not img_url:
+                        for child in item:
+                            if "content" in child.tag.lower() or "thumbnail" in child.tag.lower():
+                                img_url = child.attrib.get("url")
+                                if img_url:
+                                    break
+
+                    if not img_url and desc:
+                        img_match = re.search(r'<img[^>]+src=["\']([^"\']+)["\']', desc)
+                        if img_match:
+                            img_url = img_match.group(1)
 
                     if title and link:
                         candidates.append({
@@ -275,6 +290,29 @@ def _build_structured_fallback_article(title: str, summary: str, category: str) 
     return f"{lead}\n\n{sec1}\n\n{sec2}\n\n{quote}\n\n{sec3}\n\n{closing}"
 
 
+def extract_og_image_from_url(url: str) -> str | None:
+    """Mengambil foto asli liputan berita dari tag meta og:image halaman web sumber."""
+    if not url or not url.startswith("http"):
+        return None
+    try:
+        req = urllib.request.Request(
+            url,
+            headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) PadukaSambas/2.0"}
+        )
+        with urllib.request.urlopen(req, timeout=8) as resp:
+            html = resp.read().decode("utf-8", "ignore")
+            m = re.search(r'property=[\x22\x27]og:image[\x22\x27]\s+content=[\x22\x27]([^\x22\x27]+)[\x22\x27]', html)
+            if not m:
+                m = re.search(r'content=[\x22\x27]([^\x22\x27]+)[\x22\x27]\s+property=[\x22\x27]og:image[\x22\x27]', html)
+            if m:
+                img_candidate = m.group(1).strip()
+                if img_candidate.startswith("http") and not any(ext in img_candidate.lower() for ext in [".svg", "default", "blank", "placeholder"]):
+                    return img_candidate
+    except Exception as e:
+        print(f"[!] Gagal mengekstrak og:image dari {url[:50]}: {e}")
+    return None
+
+
 def produce_and_package_blogger_post(
     topic: str | None = None,
     category: str = "Nasional & Kebijakan",
@@ -318,6 +356,14 @@ def produce_and_package_blogger_post(
                 "category": "Daerah",
                 "image_url": None
             }
+
+    # Ekstraksi foto asli liputan dari halaman web sumber jika belum tersedia di RSS
+    if selected_topic and not selected_topic.get("image_url") and selected_topic.get("link"):
+        print(f"[*] Mengekstrak foto asli liputan dari web sumber: {selected_topic['link'][:65]}...")
+        og_img = extract_og_image_from_url(selected_topic["link"])
+        if og_img:
+            selected_topic["image_url"] = og_img
+            print(f"[+] Foto asli liputan berhasil ditemukan: {og_img[:70]}...")
 
     # 2. Susun Naskah Jurnalistik Panjang
     print("[*] Menyusun naskah artikel jurnalisme investigatif (Standar Piramida Terbalik)...")
