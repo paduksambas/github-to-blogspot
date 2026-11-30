@@ -2,8 +2,9 @@
 title: "Sorotan Global Menggema: Pengakuan Prabowo Soal Ancaman Jenderal Listyo Sigit di Tengah Dinamika Politik"
 labels: ["Berita", "Hot"]
 description: "Media asing soroti pengakuan Presiden Prabowo Subianto yang nyaris dibunuh eks Kapolri Listyo Sigit. Simak analisis mendalam dinamika transisi kekuasaan ini."
-status: "draft"
-date: "2026-11-30"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/11/sorotan-global-menggema-pengakuan.html"
+date: "2026-12-01"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-11-30-sorotan-global-menggema-pengakuan-prabowo-soal-anc.jpg"
 source: "Media Nasional"
 ---
