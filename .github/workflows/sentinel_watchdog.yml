@@ -2,8 +2,8 @@ name: Agen 09 Cloud Operations Sentinel & Watchdog
 
 on:
   schedule:
-    # Patroli Berkala Tiap 20 Menit di Menit Bebas Macet (07, 27, 47) Sepanjang 24 Jam
-    - cron: '7,27,47 * * * *'
+    # Patroli Mandiri Berkala Tiap 15 Menit di Menit Bebas Macet (07, 22, 37, 52) Sepanjang 24 Jam
+    - cron: '7,22,37,52 * * * *'
 
   # Trigger Otomatis Setiap Kali Ada Workflow Penerbitan yang Selesai
   workflow_run:
