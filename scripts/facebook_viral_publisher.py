@@ -320,8 +320,8 @@ def get_dynamic_hashtags(theme="breaking", region_tag="BERITA NASIONAL"):
         "finance": ["EkonomiIndonesia", "InfoBisnis", "KabarEkonomi", "Keuangan", "PasarGlobal"],
         "justice": ["InfoHukum", "KabarNasional", "PenegakanHukum", "SorotanPublik", "BeritaHukum"],
         "daerah": ["InfoSambas", "KabarKalbar", "KalimantanBarat", "SambasTerkini", "InfoDaerah"],
-        "tech": ["InfoTeknologi", "SainsDigital", "Inovasi", "TeknologiTerkini", "DuniaDigital"],
-        "breaking": ["KabarTerkini", "BeritaHariIni", "SorotanUtama", "UpdateBerita", "InfoTerbaru"]
+        "tech": ["InfoTeknologi", "GadgetReview", "TeknologiTerkini", "DuniaDigital", "InovasiAI", "ReviewSmartphone"],
+        "breaking": ["KabarTerkini", "BeritaHariIni", "SorotanUtama", "UpdateBerita", "InfoTerbaru", "KabarOlahraga", "SepakBolaID"]
     }
     pool = theme_pools.get(theme, theme_pools["breaking"])
     chosen = random.sample(pool, k=min(2, len(pool)))

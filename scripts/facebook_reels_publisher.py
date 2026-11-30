@@ -126,10 +126,14 @@ Ringkasan: {summary}
 
 STRUKTUR WAJIB NASKAH (FORMULA VIRAL HOOK & LOOPING):
 1. HOOK EXPLOSIVE (Detik 0-3): TANPA SALAM! Langsung mulai dengan kalimat pembuka yang menyengat rasa penasaran atau fakta mengejutkan!
-   Contoh: "Fakta mengejutkan baru saja terungkap soal isu ini!" / "Banyak yang belum tahu apa yang sebenarnya terjadi di sini!" / "Keputusan mendadak ini langsung bikin geger publik!"
+   - Topik Olahraga: "Kabar mengejutkan baru saja pecah dari panggung olahraga!" / "Banyak suporter tidak menyangka keputusan ini diambil!"
+   - Topik Gadget/Tekno: "Gebrakan baru akhirnya resmi diumumkan!" / "Bikin kaget pasar teknologi, fitur ini resmi meluncur!"
+   - Topik Umum/Nasional: "Fakta mengejutkan baru saja terungkap soal isu ini!" / "Keputusan mendadak ini langsung bikin geger publik!"
 2. INTI FAKTA CEPAT (Detik 4-16): Paparkan 2 poin peristiwa paling krusial secara padat, lugas, bertempo cepat, dan mudah dimengerti.
 3. DEBATE TRIGGER & CTA (Detik 17-22): Tutup dengan pertanyaan dua kubu yang memancing netizen beradu argumen di kolom komentar!
-   Contoh: "Apakah Anda setuju dengan langkah ini, atau punya pandangan lain? Tulis alasan Anda di bawah!"
+   - Topik Olahraga: "Apakah langkah ini sudah tepat atau justru merugikan tim? Tulis analisis Anda di bawah!"
+   - Topik Gadget: "Menurut Anda, apakah ini worth it dibeli atau mending bertahan di HP lama? Tulis pendapat Anda di bawah!"
+   - Topik Umum: "Apakah Anda setuju dengan langkah ini, atau punya pandangan lain? Tulis alasan Anda di bawah!"
 
 ATURAN KETAT:
 - Panjang total naskah: tepat 45 sampai 58 kata (kecepatan bicara ideal 20 detik).

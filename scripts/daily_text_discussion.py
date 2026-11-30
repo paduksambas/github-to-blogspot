@@ -83,11 +83,23 @@ def generate_discussion_prompt_with_gemini(article, gemini_api_key=None):
     source = article.get("source_name", "Media Nasional")
 
     # Fallback template cerdas jika API tidak tersedia
-    fallback_templates = [
-        f"📢 POLLING WARGA PADUKA SAMBAS\n\nMengenai isu: \"{title}\".\n\nBagaimana pandangan dan pengalaman pribadi Anda mengenai hal ini di lingkungan sekitar Anda? Apakah kebijakan atau kondisi ini sudah terasa dampaknya?\n\nTulis tanggapan santun dan pendapat Anda di kolom komentar! 👇\n\n#PadukaSambas #SuaraWarga #DiskusiPublik #KalbarHariIni",
-        f"💬 RUANG DISKUSI WARGA\n\nSedang ramai diperbincangkan: {title}.\n\nJika melihat kondisi riil di lapangan saat ini, menurut Anda langkah apa yang paling tepat dan mendesak untuk dilakukan?\n\nMari berbagi sudut pandang santun di kolom komentar ya! 👇\n\n#PadukaSambas #KabarTerkini #OpiniWarga",
-        f"☕ OBROLAN SIANG PADUKA SAMBAS\n\nSimak isu terkini: \"{title}\".\n\nBagaimana penilaian Anda mengenai peristiwa ini? Tulis pendapat Anda secara bijak di bawah ya!\n\n(Referensi: {source})\n\n#PadukaSambas #DiskusiHangat #KalbarUpdate"
-    ]
+    t_lower = title.lower()
+    if any(k in t_lower for k in ["gadget", "smartphone", "iphone", "samsung", "xiaomi", "ai", "laptop", "review", "chip"]):
+        fallback_templates = [
+            f"📱 DISKUSI GADGET & TEKNO WARGA\n\nSedang ramai diperbincangkan: \"{title}\".\n\nMenimbang spesifikasi dan kisaran harga yang ditawarkan, menurut Anda apakah inovasi ini benar-benar 'worth it' untuk upgrade, atau perangkat generasi sebelumnya masih sangat memadai untuk kebutuhan harian?\n\nTulis pendapat dan pengalaman teknologi Anda di kolom komentar! 👇\n\n#PadukaSambas #GadgetReview #TeknologiID #DiskusiWarga",
+            f"⚡ RUANG TEKNOLOGI & AI\n\nKabar terkini: \"{title}\".\n\nBagaimana Anda melihat pengaruh teknologi baru ini terhadap produktivitas kerja sehari-hari kita? Apakah inovasi ini mempermudah atau justru membuat kita semakin konsumtif?\n\nYuk berbagi pandangan cerdas di kolom komentar! 👇\n\n(Referensi: {source})\n\n#PadukaSambas #InovasiDigital #GadgetUpdate"
+        ]
+    elif any(k in t_lower for k in ["timnas", "bola", "sepak", "badminton", "motogp", "marquez", "pembalap", "rider", "balap", "f1", "juara", "garuda", "gol", "atlet", "turnamen", "skor", "tanding", "laga", "klasemen", "liga"]):
+        fallback_templates = [
+            f"⚽ TRIBUN DISKUSI OLAHRAGA\n\nKabar panas arena olahraga: \"{title}\".\n\nBagaimana analisis dan prediksi Anda mengenai dinamika ini? Apakah strategi yang diterapkan sudah tepat atau perlu ada evaluasi taktik mendasar demi hasil maksimal ke depan?\n\nSampaikan pendapat sportif Anda di kolom komentar! 👇\n\n#PadukaSambas #SepakBolaID #TimnasGaruda #KabarOlahraga",
+            f"🏆 ARENA DISKUSI SUPORTER\n\nMenyimak peristiwa teranyar: \"{title}\".\n\nDari sudut pandang Anda sebagai pecinta olahraga, apa kunci terpenting yang harus dibenahi dari performa ini?\n\nMari berdiskusi santun dan sportif di bawah ya! 👇\n\n(Referensi: {source})\n\n#PadukaSambas #OlahragaUpdate #SuaraSuporter"
+        ]
+    else:
+        fallback_templates = [
+            f"📢 POLLING WARGA PADUKA SAMBAS\n\nMengenai isu: \"{title}\".\n\nBagaimana pandangan dan pengalaman pribadi Anda mengenai hal ini di lingkungan sekitar Anda? Apakah kebijakan atau kondisi ini sudah terasa dampaknya?\n\nTulis tanggapan santun dan pendapat Anda di kolom komentar! 👇\n\n#PadukaSambas #SuaraWarga #DiskusiPublik #KalbarHariIni",
+            f"💬 RUANG DISKUSI WARGA\n\nSedang ramai diperbincangkan: {title}.\n\nJika melihat kondisi riil di lapangan saat ini, menurut Anda langkah apa yang paling tepat dan mendesak untuk dilakukan?\n\nMari berbagi sudut pandang santun di kolom komentar ya! 👇\n\n#PadukaSambas #KabarTerkini #OpiniWarga",
+            f"☕ OBROLAN SIANG PADUKA SAMBAS\n\nSimak isu terkini: \"{title}\".\n\nBagaimana penilaian Anda mengenai peristiwa ini? Tulis pendapat Anda secara bijak di bawah ya!\n\n(Referensi: {source})\n\n#PadukaSambas #DiskusiHangat #KalbarUpdate"
+        ]
 
     if not gemini_api_key:
         return random.choice(fallback_templates)
@@ -103,12 +115,16 @@ Sumber: {source}
 
 ATURAN KETAT META & KOMUNITAS:
 1. DILARANG menggunakan engagement-bait murahan seperti: "Ketik 1", "Share jika setuju", "Komentar Amin", "Tag temanmu".
-2. Buat pembuka dengan emoji menarik dan judul singkat (contoh: ☕ OBROLAN SIANG WARGA atau 💬 SUARA PUBLIK SAMBAS).
-3. Rangkum inti isu dalam 1 kalimat padat yang mudah dipahami orang awam.
-4. Buat 1-2 pertanyaan dilema dua sudut pandang (Threaded Debate Driver) yang membuat warga terpancing untuk menceritakan fakta lapangan atau mempertahankan pendapatnya secara cerdas.
-5. Gunakan bahasa Indonesia yang santun, ramah, kental nuansa kebersamaan warga, dan mengajak diskusi santai berkualitas.
+2. Buat pembuka dengan emoji menarik dan judul singkat sesuai topik (contoh: 📱 DISKUSI GADGET & TEKNO, ⚽ TRIBUN OLAHRAGA, ☕ OBROLAN SIANG WARGA, atau 💬 SUARA PUBLIK SAMBAS).
+3. Rangkum inti isu dalam 1-2 kalimat padat yang mudah dipahami orang awam.
+4. Buat 1-2 pertanyaan dilema dua sudut pandang (Threaded Debate Driver) yang membuat warga bersemangat merespons:
+   - Jika OLAHRAGA: Pancing debat taktik pelatih, peluang juara, mental bertanding, atau evaluasi pemain.
+   - Jika GADGET / AI / TEKNO: Pancing komparasi kebutuhan riil vs gengsi, harga vs fitur, atau efektivitas alat di pekerjaan harian.
+   - Jika OTOMOTIF: Pancing komparasi efisiensi biaya, kenyamanan, atau keandalan kendaraan di rute harian.
+   - Jika ISU DAERAH / NASIONAL: Tanyakan pengalaman nyata warga di lingkungan mereka.
+5. Gunakan bahasa Indonesia yang santun, ramah, bersahabat, dan kental nuansa kebersamaan warga.
 6. Sertakan atribusi sumber singkat dan 3-4 tagar di akhir.
-7. Panjang teks: 3-5 paragraf pendek (sekitar 60-120 kata).
+7. Panjang teks: 3-5 paragraf pendek (sekitar 70-130 kata).
 
 Kirim HANYA teks status siap posting tanpa tanda petik pembuka/penutup."""
 

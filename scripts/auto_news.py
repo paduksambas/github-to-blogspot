@@ -3,12 +3,17 @@ import sys
 import json
 import time
 import re
+import ssl
 import urllib.request
 import urllib.parse
 import xml.etree.ElementTree as ET
 from datetime import datetime
 import io
 from PIL import Image, ImageDraw, ImageFont, ImageOps
+
+SSL_CONTEXT = ssl.create_default_context()
+SSL_CONTEXT.check_hostname = False
+SSL_CONTEXT.verify_mode = ssl.CERT_NONE
 
 # Import helper publikasi dari publish.py
 try:
@@ -79,7 +84,7 @@ def get_existing_blog_articles():
     articles = []
     try:
         req = urllib.request.Request(feed_url, headers={"User-Agent": "Mozilla/5.0"})
-        with urllib.request.urlopen(req, timeout=10) as resp:
+        with urllib.request.urlopen(req, timeout=10, context=SSL_CONTEXT) as resp:
             data = json.loads(resp.read().decode("utf-8"))
             for entry in data.get("feed", {}).get("entry", []):
                 title = entry.get("title", {}).get("$t", "").strip()
@@ -120,16 +125,41 @@ def fetch_news_from_rss(feed_url):
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
         }
         req = urllib.request.Request(feed_url, headers=headers)
-        with urllib.request.urlopen(req, timeout=15) as resp:
+        with urllib.request.urlopen(req, timeout=15, context=SSL_CONTEXT) as resp:
             content = resp.read()
             root = ET.fromstring(content)
             
             items = root.findall(".//item")
+            if not items:
+                items = root.findall(".//{http://www.w3.org/2005/Atom}entry")
+
             for item in items[:15]:
-                title = item.findtext("title", "").strip()
-                link = item.findtext("link", "").strip()
-                description = item.findtext("description", "").strip()
-                pub_date = item.findtext("pubDate", "").strip()
+                t_node = item.find("title")
+                if t_node is None:
+                    t_node = item.find("{http://www.w3.org/2005/Atom}title")
+                title = t_node.text.strip() if t_node is not None and t_node.text else ""
+
+                l_node = item.find("link")
+                if l_node is None:
+                    l_node = item.find("{http://www.w3.org/2005/Atom}link")
+                link = ""
+                if l_node is not None:
+                    link = l_node.text or l_node.attrib.get("href", "")
+                link = link.strip()
+
+                d_node = item.find("description")
+                if d_node is None:
+                    d_node = item.find("{http://www.w3.org/2005/Atom}summary")
+                if d_node is None:
+                    d_node = item.find("{http://www.w3.org/2005/Atom}content")
+                description = d_node.text.strip() if d_node is not None and d_node.text else ""
+
+                p_node = item.find("pubDate")
+                if p_node is None:
+                    p_node = item.find("{http://www.w3.org/2005/Atom}published")
+                if p_node is None:
+                    p_node = item.find("{http://www.w3.org/2005/Atom}updated")
+                pub_date = p_node.text.strip() if p_node is not None and p_node.text else ""
                 
                 # Deteksi gambar jika tersedia di RSS (mendukung enclosure, media:content, media:thumbnail, img tag)
                 image_url = ""
@@ -246,9 +276,25 @@ def calculate_virality_score(article, all_candidates):
         if kw in title_lower:
             score += 15.0
 
-    # Prioritas ekstra untuk isu Global / Internasional
+    # Prioritas ekstra untuk isu Global / Internasional (+25)
     if any(k in title_lower for k in ["china", "amerika", "as", "dunia", "global", "rusia", "internasional", "timur tengah"]):
         score += 25.0
+
+    # Prioritas Olahraga & Sepak Bola / Timnas (+25)
+    if any(k in title_lower for k in ["timnas", "garuda", "shin tae-yong", "kualifikasi", "piala dunia", "badminton", "all england", "bulutangkis", "liga champions", "motogp", "juara", "medali", "pertandingan", "skor", "pemain"]):
+        score += 25.0
+
+    # Prioritas Gadget, Smartphone, Review & AI (+20)
+    if any(k in title_lower for k in ["gadget", "smartphone", "iphone", "samsung", "xiaomi", "snapdragon", "review", "spesifikasi", "artificial intelligence", "gemini", "chatgpt", "chip", "nvidia", "laptop", "fitur baru", "processor"]):
+        score += 20.0
+
+    # Prioritas Otomotif & Kesehatan (+15)
+    if any(k in title_lower for k in ["otomotif", "motor", "mobil", "ev", "kendaraan listrik", "kesehatan", "penyakit", "obat", "lifestyle"]):
+        score += 15.0
+
+    # Prioritas Isu Daerah Sambas & Kalimantan Barat (+30)
+    if any(k in title_lower for k in ["sambas", "kalbar", "pontianak", "singkawang", "bupati sambas", "pemkab sambas"]):
+        score += 30.0
 
     # Cross-Source Trending Bonus (Topik yang diliput oleh beberapa media sekaligus)
     clean_words = set(re.findall(r"\w{4,}", title_lower)) - {"dari", "pada", "yang", "untuk", "dengan", "dalam", "resmi", "soal", "usai"}
@@ -377,11 +423,16 @@ PEDOMAN PENULISAN SESUAI PANDUAN RESMI BLOGGER & SEO SEARCH CENTRAL:
    - Gunakan kosakata jurnalisme bertutur yang hidup, cerdas, dan lugas.
 4. INTERNAL LINKING RELEVAN:
    - Sisipkan 1 tautan kontekstual dari daftar artikel blog Paduka Sambas yang paling berhubungan ke dalam narasi kalimat.
-5. LABEL RESMI (Pilih 1-3 dari: "Berita", "Bisnis", "Bola", "Hot", "Travel").
-6. DESKRIPSI PENELUSURAN (SEARCH DESCRIPTION):
+5. PENANGANAN SPESIFIK PILAR LIPUTAN:
+   - Jika Topik GADGET / REVIEW TEKNOLOGI: Ulas spesifikasi kunci (chip, RAM, baterai, kamera), kelebihan vs kekurangan, komparasi harga di kelasnya, dan rekomendasi "Siapa yang paling cocok membeli ini?".
+   - Jika Topik OLAHRAGA / SEPAK BOLA / TIMNAS: Ulas jalannya laga/isu, taktik kunci, analisis peluang lolos/klasemen, performa pemain kunci, dan kutipan emosional pelatih/atlet.
+   - Jika Topik OTOMOTIF / KESEHATAN: Ulas efisiensi daya/konsumsi energi atau panduan medis berbasis data praktis untuk keseharian warga.
+   - Jika Topik DAERAH SAMBAS / KALBAR: Kaitkan dengan denyut ekonomi warga lokal, potensi komoditas, atau layanan publik di Kabupaten Sambas/Kalbar.
+6. LABEL RESMI (Pilih 1-3 yang paling relevan dari: "Berita", "Bisnis", "Bola", "Tekno", "Gadget", "Otomotif", "Kesehatan", "Daerah", "Hot", "Travel").
+7. DESKRIPSI PENELUSURAN (SEARCH DESCRIPTION):
    - Ringkasan SEO 130–150 karakter padat yang memuat kata kunci utama untuk cuplikan Google Search.
-7. THUMBNAIL VISUAL REALISTIS (15-20 kata bahasa Inggris menggambarkan foto pers jurnalisme).
-8. PENUTUP & KREDIT MEDIA RESMI:
+8. THUMBNAIL VISUAL REALISTIS (15-20 kata bahasa Inggris menggambarkan foto pers jurnalisme).
+9. PENUTUP & KREDIT MEDIA RESMI:
    - Akhiri dengan pertanyaan reflektif untuk diskusi di kolom komentar.
    - Tulis kredit sumber resmi di baris paling akhir:
      *Referensi: Dirangkum dari liputan berita resmi {source_label}.*
@@ -424,7 +475,7 @@ FORMAT OUTPUT WAJIB HANYA JSON MURNI TANPA BACKTICKS (```json ... ```):
                     method="POST"
                 )
 
-                with urllib.request.urlopen(req, timeout=45) as resp:
+                with urllib.request.urlopen(req, timeout=45, context=SSL_CONTEXT) as resp:
                     res_data = json.loads(resp.read().decode("utf-8"))
                     candidate = res_data["candidates"][0]["content"]["parts"][0]["text"]
                     
@@ -479,6 +530,26 @@ CURATED_EDITORIAL_POOL = {
         "https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=1200&q=80",
         "https://images.unsplash.com/photo-1518091043644-c1d4457512c6?w=1200&q=80"
     ],
+    "Tekno": [
+        "https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=1200&q=80",
+        "https://images.unsplash.com/photo-1518770660439-4636190af475?w=1200&q=80",
+        "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=1200&q=80",
+        "https://images.unsplash.com/photo-1488590528505-98d2b5aba04b?w=1200&q=80"
+    ],
+    "Otomotif": [
+        "https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1200&q=80",
+        "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=1200&q=80",
+        "https://images.unsplash.com/photo-1511919884226-fd3cad34687c?w=1200&q=80"
+    ],
+    "Kesehatan": [
+        "https://images.unsplash.com/photo-1505751172876-fa1923c5c528?w=1200&q=80",
+        "https://images.unsplash.com/photo-1532938911079-1b06ac7ceec7?w=1200&q=80",
+        "https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?w=1200&q=80"
+    ],
+    "Daerah": [
+        "https://images.unsplash.com/photo-1596402184320-417e7178b2cd?w=1200&q=80",
+        "https://images.unsplash.com/photo-1569154941061-e231b4725ef1?w=1200&q=80"
+    ],
     "Umum": [
         "https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=1200&q=80",
         "https://images.unsplash.com/photo-1495020689067-958852a7765e?w=1200&q=80",
@@ -509,12 +580,18 @@ def get_unique_background_image(title, category, used_images=None):
         search_keywords = ["Tambang Indonesia", "Tambang Emas"]
     elif "timnas" in title_lower or "sepak bola" in title_lower or "liga" in title_lower:
         search_keywords = ["Timnas Indonesia sepak bola", "Stadion Gelora Bung Karno"]
+    elif any(k in title_lower for k in ["gadget", "smartphone", "iphone", "samsung", "xiaomi", "laptop", "chip", "ai"]):
+        search_keywords = ["Smartphone technology", "Artificial Intelligence computer", "Hardware technology"]
+    elif any(k in title_lower for k in ["otomotif", "mobil listrik", "motor", "ev"]):
+        search_keywords = ["Electric vehicle car", "Automotive industry"]
+    elif any(k in title_lower for k in ["sambas", "kalbar", "pontianak"]):
+        search_keywords = ["Kalimantan Barat", "Sambas Indonesia"]
 
     for kw in search_keywords:
         try:
             url = f"https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch={urllib.parse.quote(kw)}&gsrnamespace=6&gsrlimit=5&prop=imageinfo&iiprop=url&format=json"
             req = urllib.request.Request(url, headers={"User-Agent": "PadukaBot/1.0 (padukasambas@gmail.com)"})
-            with urllib.request.urlopen(req, timeout=8) as r:
+            with urllib.request.urlopen(req, timeout=8, context=SSL_CONTEXT) as r:
                 data = json.loads(r.read().decode("utf-8"))
                 pages = data.get("query", {}).get("pages", {})
                 for pid, p in pages.items():
@@ -536,8 +613,16 @@ def get_unique_background_image(title, category, used_images=None):
         cat_key = "Politik"
     elif any(k in title_lower for k in ["saham", "ihsg", "rupiah", "bank", "ekonomi", "bisnis", "inflasi"]):
         cat_key = "Bisnis"
-    elif any(k in title_lower for k in ["bola", "timnas", "liga", "stadion", "gol"]):
+    elif any(k in title_lower for k in ["bola", "timnas", "liga", "stadion", "gol", "badminton", "motogp", "juara"]):
         cat_key = "Bola"
+    elif any(k in title_lower for k in ["gadget", "smartphone", "iphone", "samsung", "xiaomi", "ai", "laptop", "review", "teknologi", "chip"]):
+        cat_key = "Tekno"
+    elif any(k in title_lower for k in ["otomotif", "mobil", "motor", "ev", "kendaraan"]):
+        cat_key = "Otomotif"
+    elif any(k in title_lower for k in ["kesehatan", "penyakit", "obat", "lifestyle", "dokter", "medis"]):
+        cat_key = "Kesehatan"
+    elif any(k in title_lower for k in ["sambas", "kalbar", "pontianak", "singkawang"]):
+        cat_key = "Daerah"
     elif category in CURATED_EDITORIAL_POOL:
         cat_key = category
 
@@ -587,7 +672,7 @@ def create_branded_thumbnail(title, category, rss_image="", used_images=None, ou
         try:
             headers = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"}
             req = urllib.request.Request(u, headers=headers)
-            with urllib.request.urlopen(req, timeout=12) as r:
+            with urllib.request.urlopen(req, timeout=12, context=SSL_CONTEXT) as r:
                 raw_data = r.read()
                 bg_img = Image.open(io.BytesIO(raw_data)).convert("RGBA")
                 chosen_bg_url = u
