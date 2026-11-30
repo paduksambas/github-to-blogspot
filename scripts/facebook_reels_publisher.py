@@ -740,16 +740,21 @@ def run_reels_publisher(dry_run=False, force=False):
         return True
 
     # Prioritaskan kandidat video YouTube terverifikasi (Kompas TV, Narasi, tvOne, Metro TV, BPS RI)
+    # Kecualikan siaran langsung / live streaming yang belum selesai diproses YouTube
+    def is_live_video(title):
+        t_up = title.upper()
+        live_keywords = ["🔴", "LIVE", "SIARAN LANGSUNG", "STREAMING", "BERLANGSUNG", "SIDANG TUNTUTAN"]
+        return any(kw in t_up or kw in title for kw in live_keywords)
+
     yt_candidates = [
         c for c in candidates
         if ("youtube.com" in c.get("url", "").lower() or "youtu.be" in c.get("url", "").lower())
-        and "LIVE" not in c.get("title", "").upper()
-        and "SIARAN LANGSUNG" not in c.get("title", "").upper()
+        and not is_live_video(c.get("title", ""))
     ]
     if yt_candidates:
         yt_candidates.sort(key=lambda x: x["score"], reverse=True)
         chosen = yt_candidates[0]
-        print(f"[★] Memprioritaskan Video Berita YouTube Terverifikasi: {chosen['title']} ({chosen.get('source_name')})")
+        print(f"[★] Memprioritaskan Video Berita YouTube Terverifikasi (Non-Live): {chosen['title']} ({chosen.get('source_name')})")
     else:
         candidates.sort(key=lambda x: x["score"], reverse=True)
         chosen = candidates[0]
