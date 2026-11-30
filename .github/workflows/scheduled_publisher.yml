@@ -106,11 +106,11 @@ jobs:
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          git add posts/ published_history.json
+          git add posts/ published_history.json seo_push_history.json || true
           if git diff --staged --quiet; then
             echo "Tidak ada perubahan status artikel untuk di-commit."
           else
-            git commit -m "Scheduled Publisher: Terbitkan draf ke Blogger & Facebook [skip ci]"
+            git commit -m "Scheduled Publisher: Terbitkan draf ke Blogger & Push SEO Indexing [skip ci]"
             git pull --rebase origin main || true
             git push origin main
           fi

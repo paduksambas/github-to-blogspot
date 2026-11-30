@@ -40,6 +40,18 @@ except ImportError:
         generate_facebook_caption = None
         publish_to_facebook = None
 
+# Import helper modul SEO & Link Builder
+try:
+    from scripts.seo_discovery_pusher import push_article_to_search_engines
+    from scripts.seo_internal_link_builder import enrich_article_with_seo_links
+except ImportError:
+    try:
+        from seo_discovery_pusher import push_article_to_search_engines
+        from seo_internal_link_builder import enrich_article_with_seo_links
+    except ImportError:
+        push_article_to_search_engines = None
+        enrich_article_with_seo_links = None
+
 try:
     import markdown
 except ImportError:
@@ -231,10 +243,25 @@ def publish_post_to_blogger(post_data):
         if existing_post_id:
             break
 
+    # 0. Pengayaan SEO Internal Link Builder & Topic Cluster
+    content_to_publish = post_data["html_content"]
+    if enrich_article_with_seo_links:
+        try:
+            content_to_publish = enrich_article_with_seo_links(
+                title=post_data["title"],
+                html_or_md_content=content_to_publish,
+                description=post_data.get("description", ""),
+                live_url=existing_url or "",
+                thumbnail=post_data.get("thumbnail", ""),
+                published_iso=datetime.now(timezone(timedelta(hours=7))).isoformat()
+            )
+        except Exception as e:
+            print(f"[!] Peringatan SEO Link Builder: {e}")
+
     payload = {
         "kind": "blogger#post",
         "title": post_data["title"],
-        "content": post_data["html_content"],
+        "content": content_to_publish,
         "labels": post_data["labels"]
     }
     if post_data.get("description"):
@@ -629,6 +656,13 @@ def run_scheduled_publishing(target_file=None, limit=1, skip_fb=False, skip_tele
 
         # 2. Perbarui frontmatter file markdown
         update_markdown_status_to_publish(post["file_path"], live_url)
+
+        # 2.1. Push ke Google & Search Engine Ecosystem (WebSub, IndexNow, Aggregator)
+        if live_url and push_article_to_search_engines:
+            try:
+                push_article_to_search_engines(post["title"], live_url)
+            except Exception as e:
+                print(f"[!] Peringatan SEO Discovery Pusher: {e}")
 
         # 3. Publikasikan ke Facebook Page (Zero-Link 4:5 Master News Card)
         fb_published = False

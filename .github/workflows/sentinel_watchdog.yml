@@ -82,8 +82,8 @@ jobs:
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "Paduka Sambas Sentinel Bot"
-          if [ -n "$(git status --porcelain facebook_published_history.json facebook_text_history.json facebook_story_history.json facebook_reels_history.json facebook_replied_comments.json published_history.json system_health_report.json posts/facebook_drafts)" ]; then
-            git add facebook_published_history.json facebook_text_history.json facebook_story_history.json facebook_reels_history.json facebook_replied_comments.json published_history.json system_health_report.json posts/facebook_drafts
+          if [ -n "$(git status --porcelain facebook_published_history.json facebook_text_history.json facebook_story_history.json facebook_reels_history.json facebook_replied_comments.json published_history.json system_health_report.json seo_push_history.json posts/facebook_drafts)" ]; then
+            git add facebook_published_history.json facebook_text_history.json facebook_story_history.json facebook_reels_history.json facebook_replied_comments.json published_history.json system_health_report.json seo_push_history.json posts/facebook_drafts
             git commit -m "chore(sentinel): rescue history, comments & update system health [skip ci]"
             for i in 1 2 3; do
               git fetch origin main

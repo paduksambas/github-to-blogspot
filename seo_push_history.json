@@ -1,0 +1,37 @@
+{
+  "padukasambas.blogspot.com/2026/11/babak-baru-gaza-kabinet-israel-bahas.html": {
+    "title": "Babak Baru Gaza: Kabinet Israel Bahas Pasukan Stabilisasi Internasional",
+    "url": "https://padukasambas.blogspot.com/2026/11/babak-baru-gaza-kabinet-israel-bahas.html",
+    "pushed_at": "2026-11-30 23:46:01 WIB",
+    "google_websub": {
+      "https://pubsubhubbub.appspot.com/": {
+        "status": "success",
+        "code": 204,
+        "msg": "Publish signal accepted by hub"
+      },
+      "https://pubsubhubbub.superfeedr.com/": {
+        "status": "success",
+        "code": 204,
+        "msg": "Publish signal accepted by hub"
+      }
+    },
+    "indexnow": {
+      "https://api.indexnow.org/indexnow": {
+        "status": "success",
+        "code": 202,
+        "urls_count": 1
+      },
+      "https://www.bing.com/indexnow": {
+        "status": "success",
+        "code": 202,
+        "urls_count": 1
+      }
+    },
+    "aggregators": {
+      "pingomatic": {
+        "status": "success",
+        "code": 200
+      }
+    }
+  }
+}
