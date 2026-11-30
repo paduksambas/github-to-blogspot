@@ -7,5 +7,7 @@ venv/
 .pytest_cache/
 *.mp4
 *.mp3
+!docs/*.mp4
+!docs/*.mp3
 posts/facebook_drafts/*.mp4
 posts/facebook_drafts/*.mp3

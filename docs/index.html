@@ -2791,7 +2791,7 @@
         <div class="tpl-split-box">
           <div class="section-title" style="margin-top:0;">🎬 Format 3: Reels Presenter Singa AI (High-Engagement 9:16)</div>
           <p style="color:#94a3b8; font-size:0.82rem; margin:0; line-height:1.5;">
-            Desain video vertikal 1080 x 1920 px berstandar <strong>Broadcast News TV</strong> yang dioptimalkan untuk retensi penonton tinggi: <strong>Viral Hook 0-3 Detik</strong>, <strong>Ken Burns Slow Zoom</strong> pada foto liputan, <strong>Karaoke Dopamine Subtitles</strong> di tengah, <strong>Presenter Singa Lip-Sync</strong> di balik meja studio siaran, dan <strong>Debate Trigger Footer</strong> untuk memicu banjir komentar.
+            Desain video vertikal 1080 x 1920 px berstandar <strong>Broadcast News TV (Model 3: Hybrid Cinematic Anchor)</strong> yang dioptimalkan untuk retensi penonton dan looping video maksimal: <strong>Full-Bleed Footage Video Layar Penuh</strong>, <strong>Floating Presenter Singa Berjas (PiP)</strong> di sudut bawah, <strong>Karaoke Dopamine Subtitles</strong> presisi tinggi, dan <strong>Debate Trigger Footer</strong> untuk memicu banjir interaksi komentar.
           </p>
 
           <div class="phone-mockup" id="reels-phone-mockup" onclick="toggleReelsPlay()" title="Klik layar untuk putar/jeda video Reels presenter" style="cursor: pointer;">
@@ -2801,7 +2801,7 @@
             </div>
 
             <!-- Native Reels Video (Gerakan Mulut Singa Lip-Sync & Animasi Teks Bergerak) -->
-            <video id="reels-preview-video" poster="./preview_reels_breaking.jpg" src="./preview_reels_breaking.mp4" playsinline preload="none" loop style="position: absolute; top:0; left:0; width:100%; height:100%; object-fit:cover; z-index:1; border-radius: 28px; background: #000;"></video>
+            <video id="reels-preview-video" poster="./preview_hybrid_cinematic_reels.jpg" src="./preview_hybrid_cinematic_reels.mp4" playsinline preload="none" loop style="position: absolute; top:0; left:0; width:100%; height:100%; object-fit:cover; z-index:1; border-radius: 28px; background: #000;"></video>
 
             <!-- Center Play Indicator (Otomatis hilang saat video diputar) -->
             <div id="reels-play-indicator" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 56px; height: 56px; background: rgba(0,0,0,0.65); backdrop-filter: blur(8px); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; z-index: 10; border: 2px solid rgba(255,255,255,0.4); pointer-events: none; transition: opacity 0.25s ease;">▶️</div>
@@ -2812,7 +2812,11 @@
           </div>
 
           <div class="anchor-grid">
-            <div class="anchor-card active" id="card-breaking" onclick="selectPresenterTheme('breaking')">
+            <div class="anchor-card active" id="card-hybrid" onclick="selectPresenterTheme('hybrid')">
+              <img src="./preview_hybrid_cinematic_reels.jpg" alt="Anchor Hybrid Cinematic" loading="lazy" decoding="async">
+              <span>👑 Hybrid Cinematic</span>
+            </div>
+            <div class="anchor-card" id="card-breaking" onclick="selectPresenterTheme('breaking')">
               <img src="https://raw.githubusercontent.com/paduksambas/github-to-blogspot/main/assets/lion_anchor_speaking.jpg" alt="Anchor Breaking" loading="lazy" decoding="async">
               <span>Anchor Breaking</span>
             </div>
@@ -2841,11 +2845,11 @@
           <!-- Description Box of Active Presenter -->
           <div id="presenter-info-box" style="margin-top:12px; background:rgba(15,23,42,0.7); border:1px solid rgba(250,204,21,0.25); border-radius:10px; padding:10px 14px; font-size:0.78rem;">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
-              <span id="info-presenter-name" style="font-weight:800; color:#facc15; font-size:0.85rem;">🎙️ Anchor Breaking (Utama Sambas)</span>
-              <span id="info-presenter-badge" style="background:#ef4444; color:#fff; font-size:0.65rem; font-weight:800; padding:2px 6px; border-radius:4px;">BREAKING NEWS</span>
+              <span id="info-presenter-name" style="font-weight:800; color:#facc15; font-size:0.85rem;">👑 Anchor Hybrid Cinematic (Full Screen + Floating Anchor PiP)</span>
+              <span id="info-presenter-badge" style="background:#eab308; color:#0f172a; font-size:0.65rem; font-weight:800; padding:2px 6px; border-radius:4px;">MODEL TERBAIK (HIGH RETENTION)</span>
             </div>
             <p id="info-presenter-desc" style="color:#cbd5e1; margin:0; line-height:1.4;">
-              Karakter Singa Berdasi Emas dengan studio siaran dinamis merah-biru neon. Didesain khusus untuk berita viral berkecepatan tinggi dengan retensi maksimal.
+              Desain Final Retensi Tertinggi: Video footage YouTube 100% memenuhi layar (1080x1920) dengan Ken Burns slow zoom, presenter Singa Berjas di pojok kiri bawah sebagai floating anchor PiP (Picture-in-Picture), subtitle karaoke di tengah pandangan, dan border rounded neon.
             </p>
           </div>
         </div>
@@ -4235,6 +4239,21 @@
 
     /* PRESENTER SINGA AI THEME SWITCHER */
     const presenterThemes = {
+      hybrid: {
+        name: '👑 Anchor Hybrid Cinematic (Full Screen + Floating Anchor PiP)',
+        badge: 'MODEL TERBAIK (HIGH RETENTION)',
+        badgeBg: '#eab308',
+        topBadge: '🎬 FULL SCREEN FOOTAGE • PADUKA SAMBAS',
+        img: './preview_hybrid_cinematic_reels.jpg',
+        video: './preview_hybrid_cinematic_reels.mp4',
+        voice: './preview_voice_breaking.mp3',
+        caption: '🚨 EKSKLUSIF! Format Hybrid Cinematic 100% Layar Penuh dengan Anchor PiP & Dopamine Subtitles untuk retensi tontonan maksimal (>100% loop)! Bagikan pendapat Anda! ⬇️ #PadukaSambas #ReelsViral #FairUse',
+        likes: '12.4K',
+        comments: '2.1K',
+        shares: '1.5K',
+        audio: '🎵 Suara Narator AI - Anchor Siaran Presisi Tinggi',
+        desc: 'Desain Final Retensi Tertinggi: Video footage YouTube 100% memenuhi layar (1080x1920) dengan Ken Burns slow zoom, presenter Singa Berjas di pojok kiri bawah sebagai floating anchor PiP (Picture-in-Picture), subtitle karaoke di tengah pandangan, dan border rounded neon.'
+      },
       breaking: {
         name: '🎙️ Anchor Breaking (Siaran Darurat & Viral)',
         badge: 'BREAKING NEWS',
@@ -4327,7 +4346,7 @@
       }
     };
 
-    let currentReelsTheme = 'breaking';
+    let currentReelsTheme = 'hybrid';
 
     function selectPresenterTheme(themeKey) {
       const data = presenterThemes[themeKey];
@@ -4335,7 +4354,7 @@
       currentReelsTheme = themeKey;
 
       // Update active card class
-      ['breaking', 'finance', 'justice', 'daerah', 'tech', 'countryball'].forEach(key => {
+      ['hybrid', 'breaking', 'finance', 'justice', 'daerah', 'tech', 'countryball'].forEach(key => {
         const card = document.getElementById('card-' + key);
         if (card) {
           card.classList.toggle('active', key === themeKey);
