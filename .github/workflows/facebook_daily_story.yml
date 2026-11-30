@@ -2,14 +2,14 @@ name: Daily Facebook Story Publisher
 
 on:
   schedule:
-    # 1. Trigger Jadwal Utama: Menit :12 (08:12 & 21:12 WIB = 01:12 & 14:12 UTC)
-    - cron: '12 1,14 * * *'
+    # 1. Trigger Jadwal Utama: Menit :12 (08:12, 13:12 & 21:12 WIB = 01:12, 06:12 & 14:12 UTC) -> 3 Story/Hari = 21 Story/Minggu (Target: 14 Cerita)
+    - cron: '12 1,6,14 * * *'
 
     # 2. OPSI 2 (Sweeper Cadangan): Menit :22 jika menit :12 terlewat antrean server GitHub
-    - cron: '22 1,14 * * *'
+    - cron: '22 1,6,14 * * *'
 
     # 3. OPSI 3 (Sweeper Darurat): Menit :32 jika menit :12 dan :22 keduanya sempat tertunda
-    - cron: '32 1,14 * * *'
+    - cron: '32 1,6,14 * * *'
 
   workflow_dispatch:
     inputs:

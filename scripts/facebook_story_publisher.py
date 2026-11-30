@@ -62,6 +62,7 @@ STORY_HISTORY_FILE = os.path.join(REPO_ROOT, "facebook_story_history.json")
 
 STORY_SLOTS = [
     ("08:12 WIB", "07:15", "10:00"),
+    ("13:12 WIB", "12:15", "15:00"),
     ("21:12 WIB", "20:15", "23:00"),
 ]
 

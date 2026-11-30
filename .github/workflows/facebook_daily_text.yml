@@ -2,8 +2,10 @@ name: Daily Facebook Text Discussion Publisher
 
 on:
   schedule:
-    # Berjalan setiap hari jam 12:30 WIB (05:30 UTC) - Jam Istirahat Siang
+    # 2 Slot Harian: Siang (12:30 WIB = 05:30 UTC) & Malam Santai (20:00 WIB = 13:00 UTC)
+    # Menghasilkan 2 Diskusi/Hari = 14 Diskusi Teks/Minggu
     - cron: '30 5 * * *'
+    - cron: '0 13 * * *'
 
   workflow_dispatch:
     inputs:

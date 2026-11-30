@@ -2,8 +2,9 @@ name: Daily Facebook Reels Publisher
 
 on:
   schedule:
-    # Berjalan setiap hari pada jam prime time 18:30 WIB (11:30 UTC)
-    - cron: '30 11 * * *'
+    # 3 Slot Harian: Siang (11:45 WIB), Sore (16:45 WIB), Malam (20:45 WIB)
+    # Menghasilkan 3 Reels/Hari = 21 Reels/Minggu (Target Meta: 15 Reels Publik)
+    - cron: '45 4,9,13 * * *'
 
   workflow_dispatch:
     inputs:
