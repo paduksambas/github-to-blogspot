@@ -3237,16 +3237,23 @@
       const mSub = document.getElementById("m-blogger-sub");
       if (mSub) mSub.textContent = `${draftCount} Draf Antrean • 4x Sehari`;
 
-      // Calculate Success Rate %
+      // Calculate Success Rate % (Membedakan kegagalan nyata vs pembatalan deployment GitHub Pages)
       const runs = runsCache || [];
       const completedRuns = runs.filter(r => r.status === 'completed');
       const rateEl = document.getElementById("m-success-rate");
       const rateSubEl = document.getElementById("m-success-sub");
       if (rateEl && completedRuns.length > 0) {
-        const successCount = completedRuns.filter(r => r.conclusion === 'success').length;
-        const pct = Math.round((successCount / completedRuns.length) * 100);
+        // Filter run operasional inti atau abaikan cancelled otomatis
+        const activeRuns = completedRuns.filter(r => r.conclusion !== 'cancelled');
+        const successCount = activeRuns.filter(r => r.conclusion === 'success').length;
+        const totalEvaluated = activeRuns.length || completedRuns.length;
+        const pct = Math.round((successCount / totalEvaluated) * 100);
         rateEl.textContent = `${pct}%`;
-        if (rateSubEl) rateSubEl.textContent = `${successCount} dari ${completedRuns.length} cloud runs sukses`;
+        if (rateSubEl) {
+          const cancelledCount = completedRuns.filter(r => r.conclusion === 'cancelled').length;
+          const cancelNote = cancelledCount > 0 ? ` (${cancelledCount} deploy lama dilewati otomatis)` : '';
+          rateSubEl.textContent = `${successCount} dari ${totalEvaluated} cloud runs sukses${cancelNote}`;
+        }
       } else if (rateEl) {
         rateEl.textContent = "100%";
         if (rateSubEl) rateSubEl.textContent = "Semua jadwal aktif normal";
@@ -3724,9 +3731,13 @@
       tbody.innerHTML = list.map(r => {
         let badge = `<span class="badge badge-blue">${r.status}</span>`;
         if (r.status === "completed") {
-          badge = r.conclusion === "success"
-            ? `<span class="badge badge-green">SUKSES</span>`
-            : `<span class="badge badge-red">${(r.conclusion || "ERROR").toUpperCase()}</span>`;
+          if (r.conclusion === "success") {
+            badge = `<span class="badge badge-green">SUKSES</span>`;
+          } else if (r.conclusion === "cancelled") {
+            badge = `<span class="badge badge-amber" title="Dibatalkan otomatis oleh GitHub karena ada pembaruan lebih baru yang langsung diproses (Normal)">DILEWATI</span>`;
+          } else {
+            badge = `<span class="badge badge-red">${(r.conclusion || "ERROR").toUpperCase()}</span>`;
+          }
         } else if (r.status === "in_progress") {
           badge = `<span class="badge badge-amber">SEDANG JALAN</span>`;
         }
