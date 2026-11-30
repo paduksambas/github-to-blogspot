@@ -2959,11 +2959,11 @@
         title: "Facebook Story (9:16)",
         workflowName: "Daily Facebook Story Publisher",
         workflowFile: "facebook_daily_story.yml",
-        scheduleText: "2x Sehari (08:12 & 21:12 WIB)",
+        scheduleText: "3x Sehari (08:12, 13:12 & 21:12 WIB)",
         historyFile: "facebook_story_history.json",
-        minIntervalMinutes: 300,
-        slots: [{h: 8, m: 12}, {h: 21, m: 12}],
-        nextTimesWIB: () => getNextDailyTime([{h: 8, m: 12}, {h: 21, m: 12}])
+        minIntervalMinutes: 240,
+        slots: [{h: 8, m: 12}, {h: 13, m: 12}, {h: 21, m: 12}],
+        nextTimesWIB: () => getNextDailyTime([{h: 8, m: 12}, {h: 13, m: 12}, {h: 21, m: 12}])
       },
       {
         id: "text",
@@ -2971,11 +2971,11 @@
         title: "Teks Diskusi Warga",
         workflowName: "Daily Facebook Text Discussion Publisher",
         workflowFile: "facebook_daily_text.yml",
-        scheduleText: "1x Sehari (12:30 WIB)",
+        scheduleText: "2x Sehari (12:30 & 20:00 WIB)",
         historyFile: "facebook_text_history.json",
-        minIntervalMinutes: 600,
-        slots: [{h: 12, m: 30}],
-        nextTimesWIB: () => getNextDailyTime([{h: 12, m: 30}])
+        minIntervalMinutes: 360,
+        slots: [{h: 12, m: 30}, {h: 20, m: 0}],
+        nextTimesWIB: () => getNextDailyTime([{h: 12, m: 30}, {h: 20, m: 0}])
       },
       {
         id: "reels",
@@ -2983,11 +2983,11 @@
         title: "Reels Singa + Subtitle",
         workflowName: "Daily Facebook Reels Publisher",
         workflowFile: "facebook_daily_reels.yml",
-        scheduleText: "1x Sehari (18:30 WIB)",
+        scheduleText: "3x Sehari (11:45, 16:45 & 20:45 WIB)",
         historyFile: "facebook_reels_history.json",
-        minIntervalMinutes: 600,
-        slots: [{h: 18, m: 30}],
-        nextTimesWIB: () => getNextDailyTime([{h: 18, m: 30}])
+        minIntervalMinutes: 240,
+        slots: [{h: 11, m: 45}, {h: 16, m: 45}, {h: 20, m: 45}],
+        nextTimesWIB: () => getNextDailyTime([{h: 11, m: 45}, {h: 16, m: 45}, {h: 20, m: 45}])
       },
       {
         id: "blogger",
@@ -4057,7 +4057,7 @@
         lead: "Spesialis Infografis Berita Visual Padat untuk Feed Facebook & Instagram",
         aspectRatio: "4:5 (1080 x 1350 px)",
         targetAudience: "Pengguna mobile yang menyukai ringkasan berita visual cepat dan berbobot",
-        slots: "08:17 & 16:17 WIB (Jam Sibuk Pagi & Sore)",
+        slots: "06:17–22:17 WIB (9 Slot Tiap 2 Jam)",
         status: "🟢 Otonom & Aktif",
         accentColor: "#38bdf8",
         agents: [
@@ -4067,7 +4067,7 @@
           { no: "03", name: "Social Copywriter", role: "Copywriting ringkas kartu feed (headline tegas + 1 paragraf inti)" },
           { no: "06", name: "Interviewer", role: "Perumusan 1 pertanyaan pemantik komentar santun di akhir caption" },
           { no: "04", name: "Visual Designer", role: "Rendering kanvas 4:5 (1080x1350 px), kontras tinggi, margin safe-zone" },
-          { no: "07", name: "Daily Planner", role: "Penjadwalan slot rilis 08:17 & 16:17 WIB (anti-spam spacing)" },
+          { no: "07", name: "Daily Planner", role: "Penjadwalan 9 slot rilis 06:17–22:17 WIB (anti-spam spacing)" },
           { no: "08", name: "Business Planner", role: "Audit keterbacaan teks mobile & rasio CTR feed (target skor ≥ 80%)" },
           { no: "09", name: "Operations Sentinel", role: "Watchdog otomatisasi eksekusi runner & verifikasi unggah feed FB" }
         ]
@@ -4079,7 +4079,7 @@
         lead: "Spesialis Konten Layar Penuh Ephemeral (24 Jam) & Polling Interaktif Kilat",
         aspectRatio: "9:16 (1080 x 1920 px)",
         targetAudience: "Audiens aktif Story yang menyukai highlight berita sekejap & stiker interaksi",
-        slots: "12:17 & 18:17 WIB (Waktu Istirahat Siang & Senja)",
+        slots: "08:12, 13:12, & 21:12 WIB (3 Slot Harian)",
         status: "🟢 Otonom & Aktif",
         accentColor: "#a855f7",
         agents: [
@@ -4089,7 +4089,7 @@
           { no: "03", name: "Social Copywriter", role: "Micro-copy super padat (maksimal 15–25 kata per frame)" },
           { no: "06", name: "Interviewer", role: "Stiker jajak pendapat instan (Ya/Tidak atau Opsi A/B)" },
           { no: "04", name: "Visual Designer", role: "Desain vertikal 9:16, area aman bebas gangguan navigasi Story" },
-          { no: "07", name: "Daily Planner", role: "Penempatan slot jeda siang 12:17 WIB dan santai sore 18:17 WIB" },
+          { no: "07", name: "Daily Planner", role: "Penempatan 3 slot harian 08:12, 13:12, dan 21:12 WIB" },
           { no: "08", name: "Business Planner", role: "Analisis metrik story completion rate & tap forward/back" },
           { no: "09", name: "Operations Sentinel", role: "Watchdog siklus hidup 24 jam & auto-dispatch ke Facebook Story" }
         ]
@@ -4101,7 +4101,7 @@
         lead: "Spesialis Postingan Teks Naratif Berbobot untuk Memantik Percakapan Sehat Warga",
         aspectRatio: "Teks Bebas / Quote Card Bersih",
         targetAudience: "Masyarakat sipil, akademisi, dan warga Sambas yang gemar bertukar pikiran",
-        slots: "20:17 & 21:17 WIB (Waktu Luang & Santai Malam)",
+        slots: "12:30 & 20:00 WIB (Waktu Luang & Santai Malam)",
         status: "🟢 Otonom & Aktif",
         accentColor: "#facc15",
         agents: [
@@ -4111,7 +4111,7 @@
           { no: "03", name: "Social Copywriter", role: "Gaya bertutur hangat, egaliter, santun layaknya obrolan warung kopi" },
           { no: "06", name: "Interviewer", role: "LEAD BIRO: Merumuskan debat sehat & panduan etika komentar anti-hoaks" },
           { no: "04", name: "Visual Designer", role: "Tipografi teks minimalis / kartu kutipan resmi bila dibutuhkan" },
-          { no: "07", name: "Daily Planner", role: "Penjadwalan slot malam hari saat warga santai (20:17 & 21:17 WIB)" },
+          { no: "07", name: "Daily Planner", role: "Penjadwalan 2 slot diskusi warga 12:30 & 20:00 WIB" },
           { no: "08", name: "Business Planner", role: "Metrik rasio komentar berkualitas vs reaksi (Comment Volume & Depth)" },
           { no: "09", name: "Operations Sentinel", role: "Monitoring thread percakapan & perlindungan anti-spam komentar" }
         ]
@@ -4123,7 +4123,7 @@
         lead: "Studio Produksi Video Pendek Vertikal Dinamis dengan Presenter Singa 3D & Takarir Aktif",
         aspectRatio: "9:16 Video MP4 (1080 x 1920 px, 30–60 Detik)",
         targetAudience: "Pengguna Facebook Reels, Instagram Reels, & TikTok yang menyukai video edukatif",
-        slots: "14:17 & 19:17 WIB (Jam Prime Time Video)",
+        slots: "11:45, 16:45, & 20:45 WIB (3 Slot Prime Time Video)",
         status: "🟢 Otonom & Aktif",
         accentColor: "#ef4444",
         agents: [
@@ -4133,7 +4133,7 @@
           { no: "03", name: "Social Copywriter", role: "Voiceover script 90–120 kata (durasi 35–50 detik bertempo pas)" },
           { no: "06", name: "Interviewer", role: "Call to Action verbal di detik akhir video ('Tulis tanggapanmu di bawah!')" },
           { no: "04", name: "Visual Designer", role: "LEAD BIRO: Animasi ekspresi Singa Sambas + render subtitle SRT dinamis FFmpeg" },
-          { no: "07", name: "Daily Planner", role: "Slot tayang prime time video (14:17 & 19:17 WIB)" },
+          { no: "07", name: "Daily Planner", role: "Slot tayang 3 prime time harian (11:45, 16:45, & 20:45 WIB)" },
           { no: "08", name: "Business Planner", role: "Evaluasi Average Watch Time, rasio selesai tonton, & share rate" },
           { no: "09", name: "Operations Sentinel", role: "Watchdog rendering FFmpeg cloud & verifikasi penerbitan video MP4" }
         ]
