@@ -139,6 +139,7 @@ def generate_organic_reply_with_gemini(
     Menyusun balasan komentar redaksi yang 100% alami, ramah, dan kontekstual menggunakan Gemini AI.
     """
     first_name = user_name.split()[0] if user_name else "Rekan"
+    greeting_name = f"Kak {first_name}" if first_name not in ["Warga", "Rekan", "Akun", "Admin", "Komunitas", "Media"] else "Rekan"
     api_key_clean = str(gemini_api_key or os.environ.get("GEMINI_API_KEY", "")).strip().strip('"\'')
 
     if api_key_clean:
@@ -146,12 +147,12 @@ def generate_organic_reply_with_gemini(
 Tugasmu: Tulis 1 balasan komentar (Threaded Reply) kepada warganet yang berkomentar di postingan Halaman.
 
 Konteks Berita / Postingan: {post_context}
-Nama Warganet: {user_name}
+Nama Akun Facebook yang Berkomentar: {user_name}
 Komentar Warganet: "{user_comment}"
 
 PANDUAN KETAT BALASAN REDAKSI (HUMAN-TOUCH & RELEVAN):
 1. 100% RELEVAN & NYAMBUNG: Balasanmu wajib menanggapi langsung apa yang dikatakan oleh warganet tersebut.
-2. HANGAT & MENGAYOMI: Sapa nama warganet secara wajar (misal: "Terima kasih pandangannya, Kak {first_name}..." atau "Betul sekali, Kak {first_name}...").
+2. SAPAAN NAMA ASLI DINAMIS: Sapa nama akun warganet yang berkomentar secara wajar dan sopan. Jika nama perorangan, sapa dengan 'Kak {first_name}' (misal: Kak Agus, Kak Siti, Kak Hendra, Kak Linda, dll.). Jika nama akun berupa nama organisasi, komunitas, atau samaran unik, sapa dengan 'Rekan {user_name}' atau 'Sahabat'.
 3. TIDAK DEFENSIVE / ANTI-DEBAT KUSIR: Jika warganet mengkritik, tanggapi secara bijak dan tanyakan pandangan solutifnya. Jika mereka mendoakan/mendukung, balas dengan doa dan apresiasi hangat.
 4. TANPA TEMPLATE: Tulis mengalir dan santai seperti percakapan manusia nyata, tepat 1-2 kalimat padat.
 5. DILARANG keras mencantumkan tautan/link apapun.
@@ -186,17 +187,17 @@ Balas HANYA dengan teks balasan tersebut, tanpa pengantar, tanpa tanda kutip."""
     c_lower = user_comment.lower()
     if any(k in c_lower for k in ["aamiin", "amin", "semoga", "alhamdulillah", "sukses", "mantap", "bagus"]):
         return (
-            f"Aamiin ya rabbal alamin, terima kasih banyak atas doa dan dukungannya, Kak {first_name}. "
+            f"Aamiin ya rabbal alamin, terima kasih banyak atas doa dan dukungannya, {greeting_name}. "
             f"Semoga kita semua senantiasa diberikan kelancaran dan kesehatan. Salam hangat dari Paduka Sambas!"
         )
     elif any(k in c_lower for k in ["hukum", "adil", "korupsi", "kecewa", "parah", "susah", "mahal"]):
         return (
-            f"Terima kasih atas pandangan dan kepeduliannya, Kak {first_name}. "
+            f"Terima kasih atas pandangan dan kepeduliannya, {greeting_name}. "
             f"Kritik serta keresahan seperti ini memang penting untuk terus kita suarakan bersama demi perbaikan yang nyata. Mari kita kawal terus perkembangannya."
         )
     else:
         return (
-            f"Terima kasih sudah berbagi sudut pandang yang menarik di kolom komentar, Kak {first_name}. "
+            f"Terima kasih sudah berbagi sudut pandang yang menarik di kolom komentar, {greeting_name}. "
             f"Masukan dan pandangan rekan-rekan pembaca selalu menjadi bahan pertimbangan berharga bagi ruang diskusi kita. Sehat selalu!"
         )
 
