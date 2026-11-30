@@ -1543,6 +1543,95 @@
       background: linear-gradient(90deg, #10b981, #34d399);
     }
 
+    /* ========================================================
+       5 KANTOR BIRO REDAKSI OTONOM STYLES
+       ======================================================== */
+    .bureau-nav-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .bureau-nav-btn {
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      text-align: left;
+    }
+    .bureau-nav-btn:hover {
+      background: rgba(30, 41, 59, 0.9);
+      border-color: rgba(56, 189, 248, 0.4);
+      transform: translateY(-2px);
+    }
+    .bureau-nav-btn.active {
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.18) 0%, rgba(30, 41, 59, 0.95) 100%);
+      border-color: #38bdf8;
+      box-shadow: 0 4px 18px rgba(56, 189, 248, 0.25);
+    }
+    .bureau-btn-icon {
+      font-size: 1.6rem;
+      flex-shrink: 0;
+    }
+    .bureau-btn-info {
+      display: flex;
+      flex-direction: column;
+    }
+    .bureau-btn-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #fff;
+    }
+    .bureau-btn-sub {
+      font-size: 0.7rem;
+      color: #94a3b8;
+    }
+    .bureau-detail-card {
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.95) 0%, rgba(10, 15, 28, 0.98) 100%);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 28px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+    }
+    .bureau-header-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .bureau-agents-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 14px;
+      font-size: 0.82rem;
+    }
+    .bureau-agents-table th {
+      background: rgba(30, 41, 59, 0.6);
+      color: #cbd5e1;
+      padding: 10px 12px;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .bureau-agents-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      color: #e2e8f0;
+    }
+    .bureau-agents-table tr:hover td {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
     .footer-note {
       margin-top: 40px;
       text-align: center;
@@ -2062,6 +2151,55 @@
           <span class="tpl-pill" style="border-color:#ff6b35; color:#ff6b35;">📊 Integrasi Statistik BPS Sambas</span>
           <span class="tpl-pill" style="border-color:#a855f7; color:#c084fc;">🛡️ Agen 09 SRE Watchdog</span>
         </div>
+      </div>
+
+      <!-- BAGIAN 0: 5 SEKTOR KANTOR BIRO REDAKSI OTONOM -->
+      <div class="section-title">🏢 5 Sektor Kantor Biro Redaksi Otonom</div>
+      <p style="color:#94a3b8; font-size:0.84rem; margin-top:-8px; margin-bottom:16px;">
+        Setiap sektor konten beroperasi mandiri layaknya kantor redaksi tersendiri dengan 9 agen spesialis yang memegang tugas khusus:
+      </p>
+
+      <div class="bureau-nav-grid">
+        <div class="bureau-nav-btn active" id="btn-bureau-news_card" onclick="switchBureau('news_card')">
+          <div class="bureau-btn-icon">🎴</div>
+          <div class="bureau-btn-info">
+            <span class="bureau-btn-title">1. Master News Card</span>
+            <span class="bureau-btn-sub">Feed Facebook (4:5)</span>
+          </div>
+        </div>
+        <div class="bureau-nav-btn" id="btn-bureau-fb_story" onclick="switchBureau('fb_story')">
+          <div class="bureau-btn-icon">📱</div>
+          <div class="bureau-btn-info">
+            <span class="bureau-btn-title">2. Facebook Story</span>
+            <span class="bureau-btn-sub">Layar Penuh (9:16)</span>
+          </div>
+        </div>
+        <div class="bureau-nav-btn" id="btn-bureau-discussion" onclick="switchBureau('discussion')">
+          <div class="bureau-btn-icon">💬</div>
+          <div class="bureau-btn-info">
+            <span class="bureau-btn-title">3. Teks Diskusi Warga</span>
+            <span class="bureau-btn-sub">Opini Publik & Polling</span>
+          </div>
+        </div>
+        <div class="bureau-nav-btn" id="btn-bureau-reels" onclick="switchBureau('reels')">
+          <div class="bureau-btn-icon">🦁</div>
+          <div class="bureau-btn-info">
+            <span class="bureau-btn-title">4. Reels Singa + Subtitle</span>
+            <span class="bureau-btn-sub">Video Dinamis (9:16)</span>
+          </div>
+        </div>
+        <div class="bureau-nav-btn" id="btn-bureau-blogger" onclick="switchBureau('blogger')">
+          <div class="bureau-btn-icon">📝</div>
+          <div class="bureau-btn-info">
+            <span class="bureau-btn-title">5. Blog Paduka Sambas</span>
+            <span class="bureau-btn-sub">Jurnalisme Panjang (16:9)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- KARTU DETAIL BIRO TERPILIH -->
+      <div id="bureau-detail-card" class="bureau-detail-card">
+        <!-- Render dinamis via switchBureau() -->
       </div>
 
       <!-- BAGIAN 1: ROSTER 9 SPESIALIS AGEN REDAKSI -->
@@ -3709,6 +3847,181 @@
       switchMainTab('crew');
     }
 
+    /* ========================================================
+       5 KANTOR BIRO REDAKSI OTONOM SWITCHER
+       ======================================================== */
+    const bureausData = {
+      news_card: {
+        id: "news_card",
+        icon: "🎴",
+        name: "Biro 1: Master News Card (Rasio 4:5)",
+        lead: "Spesialis Infografis Berita Visual Padat untuk Feed Facebook & Instagram",
+        aspectRatio: "4:5 (1080 x 1350 px)",
+        targetAudience: "Pengguna mobile yang menyukai ringkasan berita visual cepat dan berbobot",
+        slots: "08:17 & 16:17 WIB (Jam Sibuk Pagi & Sore)",
+        status: "🟢 Otonom & Aktif",
+        accentColor: "#38bdf8",
+        agents: [
+          { no: "01", name: "Marketing Assistant", role: "Strategi hook visual & scroll-stopping retention 3 detik" },
+          { no: "05", name: "News Reporter", role: "Radar hard-news aktual (Kumparan, Detik, Antara) & entitas peristiwa" },
+          { no: "02", name: "Research Assistant", role: "Ekstraksi 3 poin data/angka kunci & verifikasi fakta lapangan" },
+          { no: "03", name: "Social Copywriter", role: "Copywriting ringkas kartu feed (headline tegas + 1 paragraf inti)" },
+          { no: "06", name: "Interviewer", role: "Perumusan 1 pertanyaan pemantik komentar santun di akhir caption" },
+          { no: "04", name: "Visual Designer", role: "Rendering kanvas 4:5 (1080x1350 px), kontras tinggi, margin safe-zone" },
+          { no: "07", name: "Daily Planner", role: "Penjadwalan slot rilis 08:17 & 16:17 WIB (anti-spam spacing)" },
+          { no: "08", name: "Business Planner", role: "Audit keterbacaan teks mobile & rasio CTR feed (target skor ≥ 80%)" },
+          { no: "09", name: "Operations Sentinel", role: "Watchdog otomatisasi eksekusi runner & verifikasi unggah feed FB" }
+        ]
+      },
+      fb_story: {
+        id: "fb_story",
+        icon: "📱",
+        name: "Biro 2: Facebook Story (Rasio 9:16)",
+        lead: "Spesialis Konten Layar Penuh Ephemeral (24 Jam) & Polling Interaktif Kilat",
+        aspectRatio: "9:16 (1080 x 1920 px)",
+        targetAudience: "Audiens aktif Story yang menyukai highlight berita sekejap & stiker interaksi",
+        slots: "12:17 & 18:17 WIB (Waktu Istirahat Siang & Senja)",
+        status: "🟢 Otonom & Aktif",
+        accentColor: "#a855f7",
+        agents: [
+          { no: "01", name: "Marketing Assistant", role: "Rekayasa tap-through rate & swipe-up engagement" },
+          { no: "05", name: "News Reporter", role: "Flash bulletin 1 kalimat dari berita viral paling hangat" },
+          { no: "02", name: "Research Assistant", role: "Penyusunan 1 fakta mengejutkan ('Tahukah Anda?')" },
+          { no: "03", name: "Social Copywriter", role: "Micro-copy super padat (maksimal 15–25 kata per frame)" },
+          { no: "06", name: "Interviewer", role: "Stiker jajak pendapat instan (Ya/Tidak atau Opsi A/B)" },
+          { no: "04", name: "Visual Designer", role: "Desain vertikal 9:16, area aman bebas gangguan navigasi Story" },
+          { no: "07", name: "Daily Planner", role: "Penempatan slot jeda siang 12:17 WIB dan santai sore 18:17 WIB" },
+          { no: "08", name: "Business Planner", role: "Analisis metrik story completion rate & tap forward/back" },
+          { no: "09", name: "Operations Sentinel", role: "Watchdog siklus hidup 24 jam & auto-dispatch ke Facebook Story" }
+        ]
+      },
+      discussion: {
+        id: "discussion",
+        icon: "💬",
+        name: "Biro 3: Forum Diskusi Warga & Opini Publik",
+        lead: "Spesialis Postingan Teks Naratif Berbobot untuk Memantik Percakapan Sehat Warga",
+        aspectRatio: "Teks Bebas / Quote Card Bersih",
+        targetAudience: "Masyarakat sipil, akademisi, dan warga Sambas yang gemar bertukar pikiran",
+        slots: "20:17 & 21:17 WIB (Waktu Luang & Santai Malam)",
+        status: "🟢 Otonom & Aktif",
+        accentColor: "#facc15",
+        agents: [
+          { no: "01", name: "Marketing Assistant", role: "Pemetaan topik pro-kontra yang menyentuh hajat hidup warga Sambas" },
+          { no: "05", name: "News Reporter", role: "Penyelidikan isu kebijakan publik Pemda, tarif, dan pelayanan umum" },
+          { no: "02", name: "Research Assistant", role: "Penyediaan komparasi aturan lama vs baru berdasar data primer" },
+          { no: "03", name: "Social Copywriter", role: "Gaya bertutur hangat, egaliter, santun layaknya obrolan warung kopi" },
+          { no: "06", name: "Interviewer", role: "LEAD BIRO: Merumuskan debat sehat & panduan etika komentar anti-hoaks" },
+          { no: "04", name: "Visual Designer", role: "Tipografi teks minimalis / kartu kutipan resmi bila dibutuhkan" },
+          { no: "07", name: "Daily Planner", role: "Penjadwalan slot malam hari saat warga santai (20:17 & 21:17 WIB)" },
+          { no: "08", name: "Business Planner", role: "Metrik rasio komentar berkualitas vs reaksi (Comment Volume & Depth)" },
+          { no: "09", name: "Operations Sentinel", role: "Monitoring thread percakapan & perlindungan anti-spam komentar" }
+        ]
+      },
+      reels: {
+        id: "reels",
+        icon: "🦁",
+        name: "Biro 4: Studio Reels Singa Sambas + Subtitle Dinamis",
+        lead: "Studio Produksi Video Pendek Vertikal Dinamis dengan Presenter Singa 3D & Takarir Aktif",
+        aspectRatio: "9:16 Video MP4 (1080 x 1920 px, 30–60 Detik)",
+        targetAudience: "Pengguna Facebook Reels, Instagram Reels, & TikTok yang menyukai video edukatif",
+        slots: "14:17 & 19:17 WIB (Jam Prime Time Video)",
+        status: "🟢 Otonom & Aktif",
+        accentColor: "#ef4444",
+        agents: [
+          { no: "01", name: "Marketing Assistant", role: "Rekayasa hook retensi video 5 detik pertama agar tidak di-skip" },
+          { no: "05", name: "News Reporter", role: "Kurasi berita bertensi dramatis, inspiratif, dan menyentuh emosi" },
+          { no: "02", name: "Research Assistant", role: "Penyusunan alur fakta per 10 detik video (Pacing storyboard)" },
+          { no: "03", name: "Social Copywriter", role: "Voiceover script 90–120 kata (durasi 35–50 detik bertempo pas)" },
+          { no: "06", name: "Interviewer", role: "Call to Action verbal di detik akhir video ('Tulis tanggapanmu di bawah!')" },
+          { no: "04", name: "Visual Designer", role: "LEAD BIRO: Animasi ekspresi Singa Sambas + render subtitle SRT dinamis FFmpeg" },
+          { no: "07", name: "Daily Planner", role: "Slot tayang prime time video (14:17 & 19:17 WIB)" },
+          { no: "08", name: "Business Planner", role: "Evaluasi Average Watch Time, rasio selesai tonton, & share rate" },
+          { no: "09", name: "Operations Sentinel", role: "Watchdog rendering FFmpeg cloud & verifikasi penerbitan video MP4" }
+        ]
+      },
+      blogger: {
+        id: "blogger",
+        icon: "📝",
+        name: "Biro 5: Meja Jurnalisme Investigatif Blog Paduka Sambas",
+        lead: "Pusat Jurnalisme Data Mendalam 600–1200 Kata dengan Kaidah Piramida Terbalik & Banner 16:9 HD",
+        aspectRatio: "16:9 Landscape (1200 x 675 px) + Full Long-Form Article",
+        targetAudience: "Pembaca web, peneliti, pengambil kebijakan, dan pembaca Google Discover",
+        slots: "07:30, 12:30, 17:30, 20:30 WIB (4 Edisi Terjadwal Harian)",
+        status: "🟢 Otonom & Aktif",
+        accentColor: "#ff6b35",
+        agents: [
+          { no: "01", name: "Marketing Assistant", role: "Strategi SEO Google Discover, E-E-A-T, & reputasi otoritas media" },
+          { no: "05", name: "News Reporter", role: "Radar isu mendalam lintas portal (Kumparan, MSN, Detik, Antara)" },
+          { no: "02", name: "Research Assistant", role: "LEAD BIRO: Integrasi data statistik BPS Kabupaten Sambas 6101" },
+          { no: "03", name: "Writer Blogger (03-B)", role: "Penulisan 600–1200 kata struktur 5W+1H, subjudul H2/H3, & kutipan resmi" },
+          { no: "06", name: "Interviewer", role: "Skenario polling blog & formulir aspirasi warga di penutup artikel" },
+          { no: "04", name: "Visual Designer", role: "Merender Banner 16:9 (1200x675 px) minimalis: 3 logo medsos + badge verifikasi" },
+          { no: "07", name: "Daily Planner", role: "Manajemen 4 edisi rilis terjadwal (Pagi, Siang, Sore, Malam)" },
+          { no: "08", name: "Business Planner", role: "Audit kelulusan mutu 100% (QualityScorer ≥ 80%) & indeks bacaan" },
+          { no: "09", name: "Operations Sentinel", role: "Watchdog alur GitHub Actions Blogger Autonomous Producer" }
+        ]
+      }
+    };
+
+    function switchBureau(bureauKey) {
+      const data = bureausData[bureauKey];
+      if (!data) return;
+
+      ['news_card', 'fb_story', 'discussion', 'reels', 'blogger'].forEach(k => {
+        const btn = document.getElementById('btn-bureau-' + k);
+        if (btn) btn.classList.toggle('active', k === bureauKey);
+      });
+
+      const container = document.getElementById('bureau-detail-card');
+      if (!container) return;
+
+      let agentsRows = data.agents.map(ag => `
+        <tr>
+          <td style="font-weight:700; color:${data.accentColor}; width:15%;">Agen ${ag.no}</td>
+          <td style="font-weight:600; color:#fff; width:28%;">${ag.name}</td>
+          <td style="color:#cbd5e1;">${ag.role}</td>
+        </tr>
+      `).join('');
+
+      container.innerHTML = `
+        <div class="bureau-header-banner">
+          <div>
+            <div style="display:flex; align-items:center; gap:10px; margin-bottom:6px;">
+              <span style="font-size:1.8rem;">${data.icon}</span>
+              <h3 style="margin:0; font-size:1.2rem; color:#fff;">${data.name}</h3>
+              <span class="crew-channel-badge" style="background:rgba(56,189,248,0.15); border:1px solid ${data.accentColor}; color:${data.accentColor};">${data.status}</span>
+            </div>
+            <p style="margin:0; font-size:0.86rem; color:#94a3b8; max-width:850px;">${data.lead}</p>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-size:0.75rem; color:#94a3b8;">JADWAL RILIS OTOMATIS</div>
+            <div style="font-size:0.9rem; font-weight:700; color:#facc15;">${data.slots}</div>
+            <div style="font-size:0.72rem; color:#60a5fa; margin-top:3px;">Format: ${data.aspectRatio}</div>
+          </div>
+        </div>
+
+        <div style="font-size:0.85rem; font-weight:700; color:#fff; margin-top:16px; margin-bottom:6px; display:flex; align-items:center; gap:8px;">
+          <span>👥 Penugasan Khusus 9 Agen di Sektor Ini</span>
+          <span style="font-size:0.75rem; font-weight:400; color:#94a3b8;">(Bekerja Mandiri Sesuai Karakteristik Format)</span>
+        </div>
+
+        <div style="overflow-x:auto;">
+          <table class="bureau-agents-table">
+            <thead>
+              <tr>
+                <th>ID Agen</th>
+                <th>Nama Spesialis</th>
+                <th>Peran Khusus di Sektor Ini</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${agentsRows}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
     /* BLOGGER 16:9 BANNER THEME SWITCHER */
     const bannerThemes = {
       daerah: {
@@ -3946,6 +4259,7 @@
     setInterval(loadAllData, 60000);
     updateClock();
     loadAllData();
+    switchBureau('news_card');
   </script>
 </body>
 </html>
