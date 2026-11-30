@@ -26,22 +26,26 @@ def get_wib_now():
     return datetime.now(timezone(timedelta(hours=7)))
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 
-try:
-    import imageio_ffmpeg
-    FFMPEG_EXE = imageio_ffmpeg.get_ffmpeg_exe()
-    ffmpeg_dir = os.path.dirname(FFMPEG_EXE)
-    standard_ffmpeg_exe = os.path.join(ffmpeg_dir, "ffmpeg.exe" if os.name == "nt" else "ffmpeg")
-    if not os.path.exists(standard_ffmpeg_exe):
-        try:
-            import shutil
-            shutil.copyfile(FFMPEG_EXE, standard_ffmpeg_exe)
-        except Exception:
-            pass
-    if ffmpeg_dir not in os.environ.get("PATH", ""):
-        os.environ["PATH"] = ffmpeg_dir + os.pathsep + os.environ.get("PATH", "")
-except Exception:
-    import shutil
-    FFMPEG_EXE = shutil.which("ffmpeg") or "ffmpeg"
+import shutil
+
+system_ffmpeg = shutil.which("ffmpeg")
+if system_ffmpeg:
+    FFMPEG_EXE = system_ffmpeg
+else:
+    try:
+        import imageio_ffmpeg
+        FFMPEG_EXE = imageio_ffmpeg.get_ffmpeg_exe()
+        ffmpeg_dir = os.path.dirname(FFMPEG_EXE)
+        standard_ffmpeg_exe = os.path.join(ffmpeg_dir, "ffmpeg.exe" if os.name == "nt" else "ffmpeg")
+        if not os.path.exists(standard_ffmpeg_exe):
+            try:
+                shutil.copyfile(FFMPEG_EXE, standard_ffmpeg_exe)
+            except Exception:
+                pass
+        if ffmpeg_dir not in os.environ.get("PATH", ""):
+            os.environ["PATH"] = ffmpeg_dir + os.pathsep + os.environ.get("PATH", "")
+    except Exception:
+        FFMPEG_EXE = "ffmpeg"
 
 try:
     from scripts.facebook_viral_publisher import (
@@ -223,8 +227,6 @@ def extract_youtube_video_frames(youtube_url, target_dir, fps=10, target_duratio
 
     print(f"[*] Mengunduh cuplikan video YouTube Fair Use ({start_time_str} - {end_time_str})...")
 
-    ffmpeg_dir = os.path.dirname(FFMPEG_EXE) if FFMPEG_EXE else None
-
     # Deteksi Cookies YouTube (dari file lokal atau GitHub Secret YOUTUBE_COOKIES)
     cookie_file = None
     if os.path.exists("youtube_cookies.txt") and os.path.getsize("youtube_cookies.txt") > 20:
@@ -247,7 +249,7 @@ def extract_youtube_video_frames(youtube_url, target_dir, fps=10, target_duratio
         'outtmpl': outtmpl_pattern,
         'quiet': True,
         'no_warnings': True,
-        'ffmpeg_location': ffmpeg_dir or FFMPEG_EXE,
+        'ffmpeg_location': FFMPEG_EXE,
         'js_runtimes': {'deno': {}, 'node': {}},
         'remote_components': {'ejs': 'github'},
         'extractor_args': {'youtube': {'player_client': ['web', 'tv_samsung']}}
@@ -263,7 +265,7 @@ def extract_youtube_video_frames(youtube_url, target_dir, fps=10, target_duratio
         try:
             cmd_dl = [
                 sys.executable, "-m", "yt_dlp",
-                "--ffmpeg-location", ffmpeg_dir or FFMPEG_EXE,
+                "--ffmpeg-location", FFMPEG_EXE,
                 "--js-runtimes", "deno",
                 "--remote-components", "ejs:github",
                 "--extractor-args", "youtube:player_client=web,tv_samsung",
