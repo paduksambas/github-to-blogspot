@@ -606,7 +606,7 @@ Ringkasan: {summary}
 ATURAN KEPATUHAN STANDAR KOMUNITAS META (WAJIB DIPATUHI AGAR BEBAS TEGURAN):
 - DILARANG ENGAGEMENT BAIT: Jangan pernah gunakan kalimat spam seperti "Ketik 1", "Share jika setuju", "Komentar Amin", "Wajib bagikan", "Tag temanmu".
 - DILARANG GORE & VULGAR: Jangan mendeskripsikan darah, luka fisik mengerikan, atau bunuh diri secara grafis.
-- DISKUSI SANTUN & TERBUKA: discussion_prompt wajib berupa pertanyaan jurnalistik yang sopan dan berimbang (contoh: "Bagaimana pandangan Anda mengenai kebijakan ini? Sampaikan pendapat santun di kolom komentar.")
+- DISKUSI DEBAT DUA ARAH (BOBOT 7x REKOMENDASI META): discussion_prompt wajib berupa pertanyaan dilema atau pemantik diskusi 2 sudut pandang yang menggugah nalar publik secara santun, berimbang, dan etis (contoh: "Menurut Anda, apakah langkah ini sudah tepat melindungi rakyat, atau justru memberatkan pelaku di lapangan? Bagaimana jalan keluarnya? Tulis opini Anda di bawah!").
 - FAKTUAL & KREDIBEL: Ringkasan harus akurat sesuai fakta berita tanpa klaim palsu/hoaks.
 
 ATURAN JSON KETAT:
@@ -618,7 +618,7 @@ ATURAN JSON KETAT:
 - lead: Paragraf pembuka caption yang kuat, padat, dan langsung ke inti berita
 - body: Paragraf kedua yang menguraikan fakta kunci atau kutipan penting
 - impact: Paragraf ketiga yang menjelaskan dampak bagi masyarakat atau perkembangan selanjutnya
-- discussion_prompt: 1 kalimat santun pemantik diskusi warga untuk memicu komentar di Facebook
+- discussion_prompt: 1-2 kalimat pemantik debat konstruktif untuk memicu obrolan berbalas di kolom komentar
 - hashtags: Array 5 tagar relevan tanpa tanda pagar (contoh: ["PadukaSambas", "BeritaViral", "TrendingHariIni", ...])
 
 Balas HANYA dengan blok JSON valid tanpa teks pengantar."""

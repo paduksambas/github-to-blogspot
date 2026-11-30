@@ -119,20 +119,21 @@ def generate_reels_script_with_gemini(article, gemini_api_key=None):
 
     api_key_clean = str(gemini_api_key).strip().strip('"\'')
     prompt = f"""Kamu adalah Scriptwriter Video Pendek (Facebook Reels / TikTok) Berita Viral Profesional untuk Paduka Sambas.
-Tugasmu: Tulis naskah suara berita yang sangat memikat, berdurasi 15-20 detik (sekitar 35-48 kata) dengan retensi penonton dan interaksi komentar TINGGI.
+Tugasmu: Tulis naskah suara berita yang sangat memikat dan energik, berdurasi emas 18-24 detik (sekitar 45-58 kata) untuk mencapai retensi penonton di atas 70% dan memicu debat komentar publik.
 
 Judul Berita: {title}
 Ringkasan: {summary}
 
-STRUKTUR WAJIB NASKAH (FORMULA VIRAL HOOK):
-1. HOOK (Detik 0-3): JANGAN gunakan salam pembuka seperti 'Halo sobat'. LANGSUNG buka dengan kalimat pembuka yang mengejutkan, mengusik rasa penasaran, atau fakta mencengangkan!
-   Contoh: "Peristiwa ini mendadak bikin heboh warganet!" / "Warga wajib tahu fakta mengejutkan soal ini!" / "Pemerintah baru saja putuskan aturan kontroversial ini!"
-2. INTI FAKTA (Detik 4-15): Jelaskan 1-2 inti peristiwa secara lugas, cepat, dan jelas tanpa bertele-tele.
-3. CALL TO ACTION / DEBATE TRIGGER (Detik 16-20): Tutup dengan pertanyaan yang memancing emosi / opini penonton untuk berdebat di komentar.
-   Contoh: "Menurut Anda, keputusan ini sudah tepat atau belum? Tulis pendapat jujur Anda di bawah!"
+STRUKTUR WAJIB NASKAH (FORMULA VIRAL HOOK & LOOPING):
+1. HOOK EXPLOSIVE (Detik 0-3): TANPA SALAM! Langsung mulai dengan kalimat pembuka yang menyengat rasa penasaran atau fakta mengejutkan!
+   Contoh: "Fakta mengejutkan baru saja terungkap soal isu ini!" / "Banyak yang belum tahu apa yang sebenarnya terjadi di sini!" / "Keputusan mendadak ini langsung bikin geger publik!"
+2. INTI FAKTA CEPAT (Detik 4-16): Paparkan 2 poin peristiwa paling krusial secara padat, lugas, bertempo cepat, dan mudah dimengerti.
+3. DEBATE TRIGGER & CTA (Detik 17-22): Tutup dengan pertanyaan dua kubu yang memancing netizen beradu argumen di kolom komentar!
+   Contoh: "Apakah Anda setuju dengan langkah ini, atau punya pandangan lain? Tulis alasan Anda di bawah!"
 
 ATURAN KETAT:
-- Bahasa Indonesia lugas, bertempo cepat, dan enak didengar.
+- Panjang total naskah: tepat 45 sampai 58 kata (kecepatan bicara ideal 20 detik).
+- Bahasa Indonesia lugas, bertempo dinamis, dan enak didengar.
 - HANYA kirimkan teks naskah suara murni yang akan dibacakan, tanpa tanda petik, tanpa label (seperti [Hook]), dan tanpa penjelasan tambahan."""
 
     candidate_models = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-3.8-flash", "gemini-2.5-flash"]

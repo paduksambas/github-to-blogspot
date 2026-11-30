@@ -567,9 +567,11 @@ def publish_to_facebook(image_path, caption, page_id=None, page_token=None):
             if post_id:
                 try:
                     first_comment = (
-                        "💬 Bagaimana pandangan dan tanggapan Anda mengenai peristiwa ini?\n"
-                        "Sampaikan opini Anda secara santun dan bijak di kolom komentar! 👇\n\n"
-                        "Ikuti terus pembaruan isu-isu strategis bersama Paduka Sambas."
+                        "💬 Ruang Diskusi Paduka Sambas:\n"
+                        "Menurut Anda, langkah apa yang paling adil dan solutif dalam menyikapi situasi ini?\n"
+                        "Sampaikan opini, analisis, atau pandangan Anda di kolom komentar! 👇\n\n"
+                        "📌 Simak arsip ulasan mendalam, investigasi, dan rangkuman data berita ini di portal resmi kami:\n"
+                        "👉 https://padukasambas.blogspot.com/"
                     )
                     post_first_comment(post_id, first_comment, page_token)
                 except Exception:

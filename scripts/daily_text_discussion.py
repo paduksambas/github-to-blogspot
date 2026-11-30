@@ -105,8 +105,8 @@ ATURAN KETAT META & KOMUNITAS:
 1. DILARANG menggunakan engagement-bait murahan seperti: "Ketik 1", "Share jika setuju", "Komentar Amin", "Tag temanmu".
 2. Buat pembuka dengan emoji menarik dan judul singkat (contoh: ☕ OBROLAN SIANG WARGA atau 💬 SUARA PUBLIK SAMBAS).
 3. Rangkum inti isu dalam 1 kalimat padat yang mudah dipahami orang awam.
-4. Buat 1-2 pertanyaan reflektif/terbuka yang membuat netizen ingin menceritakan pengalaman pribadi atau opininya.
-5. Gunakan bahasa Indonesia yang santun, ramah, bersahabat, dan mengajak diskusi secara beradab.
+4. Buat 1-2 pertanyaan dilema dua sudut pandang (Threaded Debate Driver) yang membuat warga terpancing untuk menceritakan fakta lapangan atau mempertahankan pendapatnya secara cerdas.
+5. Gunakan bahasa Indonesia yang santun, ramah, kental nuansa kebersamaan warga, dan mengajak diskusi santai berkualitas.
 6. Sertakan atribusi sumber singkat dan 3-4 tagar di akhir.
 7. Panjang teks: 3-5 paragraf pendek (sekitar 60-120 kata).
 
@@ -171,8 +171,10 @@ def publish_text_post_to_facebook(message, page_id=None, page_token=None):
                     except ImportError:
                         from scripts.generate_facebook_post import post_first_comment
                     first_comm = (
-                        "☕ Mari berbagi sudut pandang dan wawasan Anda mengenai topik ini.\n"
-                        "Tulis tanggapan atau pengalaman Anda di kolom komentar! 👇"
+                        "☕ Mari berbagi sudut pandang dan pengalaman Anda mengenai topik ini.\n"
+                        "Bagaimana menurut Anda? Tulis tanggapan atau fakta lapangan Anda di bawah ya! 👇\n\n"
+                        "📌 Simak arsip analisis isu publik dan kabar pembangunan daerah lainnya di portal kami:\n"
+                        "👉 https://padukasambas.blogspot.com/"
                     )
                     post_first_comment(post_id, first_comm, page_token)
                 except Exception:
