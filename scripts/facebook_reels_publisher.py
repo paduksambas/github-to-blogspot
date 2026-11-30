@@ -303,7 +303,7 @@ def extract_youtube_video_frames(youtube_url, target_dir, fps=10, target_duratio
     cmd_extract = [
         FFMPEG_EXE, "-y",
         "-i", video_snippet_path,
-        "-vf", f"fps={fps},scale=1080:810:force_original_aspect_ratio=increase,crop=1080:810",
+        "-vf", f"fps={fps},scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920",
         os.path.join(yt_frames_folder, "frame_%04d.jpg").replace("\\", "/")
     ]
     res = subprocess.run(cmd_extract, capture_output=True, text=True)
@@ -377,7 +377,8 @@ def render_and_compile_reels_video(article, script_text, audio_path, cues, outpu
 
     print(f"[+] Maskot Presenter: {presenter_label} (Tema: {theme})")
 
-    lion_size = (620, 620)
+    # Layout Model 3: Hybrid Cinematic Anchor (Presenter PiP di Sudut Bawah + Full-Screen 9:16 Video)
+    lion_size = (360, 360)
     if os.path.exists(closed_path) and os.path.exists(open_path):
         lion_closed = Image.open(closed_path).convert("RGB").resize(lion_size, Image.Resampling.LANCZOS)
         lion_open = Image.open(open_path).convert("RGB").resize(lion_size, Image.Resampling.LANCZOS)
@@ -389,7 +390,7 @@ def render_and_compile_reels_video(article, script_text, audio_path, cues, outpu
     mask_draw = ImageDraw.Draw(lion_mask)
     mask_draw.rounded_rectangle([0, 0, lion_size[0], lion_size[1]], radius=45, fill=255)
 
-    # Muat Foto Berita Utama untuk efek Ken Burns (Zoom Pelan)
+    # Muat Foto Berita Utama untuk efek Ken Burns Full 9:16 (Jika video YouTube tidak tersedia)
     photo_url = article.get("image_url", "")
     p_img_raw = None
     if photo_url and photo_url.startswith("http"):
@@ -400,9 +401,9 @@ def render_and_compile_reels_video(article, script_text, audio_path, cues, outpu
         except Exception:
             pass
     if not p_img_raw:
-        p_img_raw = Image.new("RGB", (w, 810), (30, 38, 50))
+        p_img_raw = Image.new("RGB", (w, h), (20, 26, 38))
     else:
-        p_img_raw = ImageOps.fit(p_img_raw, (w, 810), method=Image.Resampling.LANCZOS)
+        p_img_raw = ImageOps.fit(p_img_raw, (w, h), method=Image.Resampling.LANCZOS)
 
     # Pre-render Static Base Components
     f_impact_l = get_system_font("impact", 36)
@@ -421,22 +422,54 @@ def render_and_compile_reels_video(article, script_text, audio_path, cues, outpu
     yt_frames = extract_youtube_video_frames(yt_url, tmp_frames_dir, fps=fps, target_duration=duration)
     total_yt_frames = len(yt_frames)
 
-    lion_pos_x = (w - lion_size[0]) // 2
-    lion_pos_y = 1200
+    # Posisi Floating News Anchor PiP di Pojok Kiri Bawah
+    lion_pos_x = 45
+    lion_pos_y = 1420
 
     # 3. Render Setiap Frame Berdasarkan Waktu t
     for frame_idx in range(total_frames):
         t = frame_idx / float(fps)
 
-        # Frame Base
+        # Frame Base (Layar Penuh 1080 x 1920)
         frame = Image.new("RGB", (w, h), (10, 14, 24))
         draw = ImageDraw.Draw(frame)
 
         # ========================================================
-        # 1. HEADER BROADCAST & HOOK (0 - 240 px)
+        # 1. VIDEO FOOTAGE YOUTUBE PENUH (100% FULL-SCREEN 9:16)
         # ========================================================
-        draw.rectangle([0, 0, w, 240], fill=theme_bg)
-        
+        if total_yt_frames > 0:
+            yt_frame_file = yt_frames[min(frame_idx, total_yt_frames - 1)]
+            try:
+                yt_img = Image.open(yt_frame_file).convert("RGB")
+                if yt_img.size != (w, h):
+                    yt_img = ImageOps.fit(yt_img, (w, h), method=Image.Resampling.BILINEAR)
+                frame.paste(yt_img, (0, 0))
+            except Exception:
+                frame.paste(p_img_raw, (0, 0))
+        else:
+            # Ken Burns Cinematic Slow Zoom pada Foto HD (Zoom 1.0 ke 1.06)
+            zoom = 1.0 + (t / max(duration, 1.0)) * 0.06
+            crop_w = int(w / zoom)
+            crop_h = int(h / zoom)
+            crop_x = (w - crop_w) // 2
+            crop_y = (h - crop_h) // 2
+            
+            p_cropped = p_img_raw.crop((crop_x, crop_y, crop_x + crop_w, crop_y + crop_h))
+            p_resized = p_cropped.resize((w, h), Image.Resampling.BILINEAR)
+            frame.paste(p_resized, (0, 0))
+
+        # ========================================================
+        # 2. VIGNETTE OVERLAY ATAS & BAWAH UNTUK KONTRAS TAJAM
+        # ========================================================
+        # Overlay Atas untuk Header Berita (0 - 240 px)
+        top_overlay = Image.new("RGBA", (w, 240), (8, 12, 22, 215))
+        frame.paste(top_overlay, (0, 0), top_overlay)
+        draw.line([(0, 240), (w, 240)], fill=accent, width=3)
+
+        # Overlay Bawah untuk Presenter & Footer (1340 - 1920 px)
+        bottom_overlay = Image.new("RGBA", (w, 580), (6, 10, 18, 195))
+        frame.paste(bottom_overlay, (0, 1340), bottom_overlay)
+
         # Live Red Beaming Pill
         draw.rounded_rectangle([35, 25, 340, 68], radius=22, fill=(220, 38, 38), outline=(255, 255, 255), width=2)
         draw.text((60, 32), "LIVE REPORT | SAMBAS", font=get_system_font("bold", 22), fill=(255, 255, 255))
@@ -456,59 +489,25 @@ def render_and_compile_reels_video(article, script_text, audio_path, cues, outpu
             # Heavy drop shadow
             draw.text((tx + 2, title_y + 2), tl, font=f_impact_l, fill=(0, 0, 0))
             draw.text((tx, title_y), tl, font=f_impact_l, fill=(255, 255, 255))
-            title_y += 50
+            title_y += 48
 
-        draw.line([(0, 240), (w, 240)], fill=accent, width=4)
-
-        # ========================================================
-        # 2. CUPLIKAN VIDEO YOUTUBE BERGERAK (FAIR USE) ATAU FOTO HD
-        # ========================================================
-        if total_yt_frames > 0:
-            yt_frame_file = yt_frames[min(frame_idx, total_yt_frames - 1)]
-            try:
-                yt_img = Image.open(yt_frame_file).convert("RGB")
-                frame.paste(yt_img, (0, 240))
-            except Exception:
-                frame.paste(p_img_raw, (0, 240))
-        else:
-            # Zoom factor perlahan dari 1.0 ke 1.07 agar foto bergerak hidup
-            zoom = 1.0 + (t / max(duration, 1.0)) * 0.07
-            crop_w = int(w / zoom)
-            crop_h = int(810 / zoom)
-            crop_x = (w - crop_w) // 2
-            crop_y = (810 - crop_h) // 2
-            
-            p_cropped = p_img_raw.crop((crop_x, crop_y, crop_x + crop_w, crop_y + crop_h))
-            p_resized = p_cropped.resize((w, 810), Image.Resampling.BILINEAR)
-            frame.paste(p_resized, (0, 240))
-
-        # Gradient vignette di bawah foto agar menyatu halus
-        overlay_shade = Image.new("RGBA", (w, 140), (0, 0, 0, 220))
-        frame.paste(overlay_shade, (0, 910), overlay_shade)
-        draw.line([(0, 1050), (w, 1050)], fill=accent, width=4)
-
-        # Topik Badge di sudut foto
-        draw.rounded_rectangle([35, 930, 35 + 260, 975], radius=10, fill=(15, 23, 42), outline=accent, width=2)
-        draw.text((50, 938), tag_label, font=get_system_font("bold", 20), fill=accent)
-
-        # Fair Use Source Attribution Badge (Pasal 44 UU Hak Cipta No. 28/2014)
+        # Fair Use Source Attribution Badge
         src_name = article.get("source") or article.get("publisher") or "Portal Berita Terverifikasi"
         if "youtube" in str(article.get("link", "")).lower() or "youtube" in str(src_name).lower():
             src_label = f"SUMBER: {src_name.upper()} • YOUTUBE (FAIR USE)"
         else:
             src_label = f"DOKUMENTASI: {src_name.upper()}"
         
-        f_src = get_system_font("bold", 18)
+        f_src = get_system_font("bold", 17)
         bbox_src = f_src.getbbox(src_label)
         sw = bbox_src[2] - bbox_src[0]
-        sx = max(310, w - 45 - sw - 24)
-        draw.rounded_rectangle([sx, 930, sx + sw + 24, 975], radius=10, fill=(15, 23, 42), outline=(100, 116, 139), width=1)
-        draw.text((sx + 12, 940), src_label, font=f_src, fill=(241, 245, 249))
+        sx = (w - sw - 24) // 2
+        draw.rounded_rectangle([sx, 188, sx + sw + 24, 226], radius=10, fill=(10, 15, 28), outline=accent, width=1)
+        draw.text((sx + 12, 196), src_label, font=f_src, fill=(241, 245, 249))
 
         # ========================================================
-        # 3. PRESENTER SINGA AI & NEWS DESK (1200 - 1820 px)
+        # 3. LIVE HIGH-DOPAMINE SUBTITLE BOX (1040 - 1240 px)
         # ========================================================
-        # Cek status bicara (lip-sync)
         is_speaking = False
         active_subtitle = ""
         for cue in cues:
@@ -517,37 +516,12 @@ def render_and_compile_reels_video(article, script_text, audio_path, cues, outpu
                 active_subtitle = cue["text"]
                 break
 
-        mouth_open = is_speaking and (int(t * 7) % 2 == 1)
-        current_lion = lion_open if mouth_open else lion_closed
-
-        # Studio Desk Frame
-        draw.rounded_rectangle(
-            [lion_pos_x - 10, lion_pos_y - 10, lion_pos_x + lion_size[0] + 10, lion_pos_y + lion_size[1] + 10],
-            radius=52, fill=accent
-        )
-        frame.paste(current_lion, (lion_pos_x, lion_pos_y), lion_mask)
-
-        # Anchor Microphone Badge
-        f_badge = get_system_font("bold", 22)
-        draw.rounded_rectangle(
-            [lion_pos_x + 60, lion_pos_y + lion_size[1] - 36, lion_pos_x + lion_size[0] - 60, lion_pos_y + lion_size[1] + 12],
-            radius=14, fill=(10, 15, 28), outline=accent, width=3
-        )
-        badge_txt = presenter_label
-        bbox_p = f_badge.getbbox(badge_txt)
-        pw = bbox_p[2] - bbox_p[0]
-        px = lion_pos_x + (lion_size[0] - pw) // 2
-        draw.text((px, lion_pos_y + lion_size[1] - 30), badge_txt, font=f_badge, fill=accent)
-
-        # ========================================================
-        # 4. LIVE HIGH-DOPAMINE SUBTITLE BOX (1060 - 1220 px)
-        # ========================================================
         if active_subtitle:
             sub_lines = textwrap.wrap(active_subtitle, width=28)
-            box_h = 50 * len(sub_lines) + 26
-            box_y = 1130 - (box_h // 2)
+            box_h = 52 * len(sub_lines) + 26
+            box_y = 1140 - (box_h // 2)
 
-            sub_overlay = Image.new("RGBA", (w - 80, box_h), (8, 12, 22, 235))
+            sub_overlay = Image.new("RGBA", (w - 80, box_h), (6, 10, 18, 235))
             sub_d = ImageDraw.Draw(sub_overlay)
             sub_d.rounded_rectangle([0, 0, w - 80, box_h], radius=18, outline=accent, width=3)
             frame.paste(sub_overlay, (40, box_y), sub_overlay)
@@ -558,11 +532,36 @@ def render_and_compile_reels_video(article, script_text, audio_path, cues, outpu
                 bbox_s = f_sub.getbbox(s_line)
                 lw = bbox_s[2] - bbox_s[0]
                 lx = (w - lw) // 2
-                # Triple shadow untuk keterbacaan 100%
                 for dx, dy in [(-2,0), (2,0), (0,-2), (0,2), (2,2)]:
                     draw.text((lx + dx, text_y + dy), s_line, font=f_sub, fill=(0, 0, 0))
                 draw.text((lx, text_y), s_line, font=f_sub, fill=(255, 234, 0))
-                text_y += 50
+                text_y += 52
+
+        # ========================================================
+        # 4. PRESENTER SINGA BERJAS (FLOATING NEWS ANCHOR PiP)
+        # ========================================================
+        mouth_open = is_speaking and (int(t * 7) % 2 == 1)
+        current_lion = lion_open if mouth_open else lion_closed
+
+        # Glow Border Frame untuk Anchor
+        draw.rounded_rectangle(
+            [lion_pos_x - 6, lion_pos_y - 6, lion_pos_x + lion_size[0] + 6, lion_pos_y + lion_size[1] + 6],
+            radius=48, fill=accent
+        )
+        frame.paste(current_lion, (lion_pos_x, lion_pos_y), lion_mask)
+
+        # Anchor Microphone Badge di Dada Singa
+        f_badge = get_system_font("bold", 18)
+        badge_txt = presenter_label
+        bbox_p = f_badge.getbbox(badge_txt)
+        pw = bbox_p[2] - bbox_p[0]
+        badge_w = pw + 28
+        badge_x = lion_pos_x + (lion_size[0] - badge_w) // 2
+        draw.rounded_rectangle(
+            [badge_x, lion_pos_y + lion_size[1] - 32, badge_x + badge_w, lion_pos_y + lion_size[1] + 8],
+            radius=12, fill=(10, 15, 28), outline=accent, width=2
+        )
+        draw.text((badge_x + 14, lion_pos_y + lion_size[1] - 27), badge_txt, font=f_badge, fill=accent)
 
         # ========================================================
         # 5. FOOTER CALL-TO-ACTION FOR HIGH ENGAGEMENT (1820 - 1920 px)
