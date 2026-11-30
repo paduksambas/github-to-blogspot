@@ -212,7 +212,8 @@ def extract_youtube_video_frames(youtube_url, target_dir, fps=10, target_duratio
         print("[!] yt-dlp belum terpasang, beralih ke mode foto HD.")
         return []
 
-    video_snippet_path = os.path.join(target_dir, "yt_snippet_raw.mp4")
+    video_snippet_base = os.path.join(target_dir, "yt_snippet_raw")
+    outtmpl_pattern = video_snippet_base + ".%(ext)s"
     
     # Detik Emas (Golden Offset): Mulai di detik 00:25 untuk melewati bumper/intro TV
     start_time_str = "00:25"
@@ -222,14 +223,18 @@ def extract_youtube_video_frames(youtube_url, target_dir, fps=10, target_duratio
 
     print(f"[*] Mengunduh cuplikan video YouTube Fair Use ({start_time_str} - {end_time_str})...")
 
+    ffmpeg_dir = os.path.dirname(FFMPEG_EXE) if FFMPEG_EXE else None
+
     ydl_opts = {
-        'format': 'bestvideo[height<=720][ext=mp4]+bestaudio[ext=m4a]/best[height<=720]/best',
+        'format': 'bestvideo[height<=720]+bestaudio/best[height<=720]/best',
         'download_ranges': yt_dlp.utils.download_range_func(None, [(25.0, float(end_sec))]),
-        'outtmpl': video_snippet_path,
+        'outtmpl': outtmpl_pattern,
         'quiet': True,
         'no_warnings': True,
-        'ffmpeg_location': FFMPEG_EXE,
-        'extractor_args': {'youtube': {'player_client': ['android', 'web']}}
+        'ffmpeg_location': ffmpeg_dir or FFMPEG_EXE,
+        'js_runtimes': {'node': {}},
+        'remote_components': {'ejs': 'github'},
+        'extractor_args': {'youtube': {'player_client': ['web', 'tv_samsung', 'android']}}
     }
 
     try:
@@ -240,12 +245,14 @@ def extract_youtube_video_frames(youtube_url, target_dir, fps=10, target_duratio
         try:
             cmd_dl = [
                 sys.executable, "-m", "yt_dlp",
-                "--ffmpeg-location", FFMPEG_EXE,
-                "--extractor-args", "youtube:player_client=android,web",
+                "--ffmpeg-location", ffmpeg_dir or FFMPEG_EXE,
+                "--js-runtimes", "node",
+                "--remote-components", "ejs:github",
+                "--extractor-args", "youtube:player_client=web,tv_samsung,android",
                 "--download-sections", f"*{start_time_str}-{end_time_str}",
                 "-f", "bestvideo[height<=720]+bestaudio/best[height<=720]/best",
                 youtube_url,
-                "-o", video_snippet_path,
+                "-o", outtmpl_pattern,
                 "--quiet"
             ]
             subprocess.run(cmd_dl, timeout=35, check=True)
@@ -253,11 +260,18 @@ def extract_youtube_video_frames(youtube_url, target_dir, fps=10, target_duratio
             print(f"[!] CLI yt-dlp juga terkendala: {e2}")
             return []
 
-    if not os.path.exists(video_snippet_path) or os.path.getsize(video_snippet_path) < 10000:
+    # Cari file cuplikan yang berhasil diunduh (bisa .mp4, .webm, atau .mkv)
+    matching_snippets = [
+        os.path.join(target_dir, f) for f in os.listdir(target_dir)
+        if f.startswith("yt_snippet_raw") and not f.endswith(".part") and os.path.getsize(os.path.join(target_dir, f)) > 10000
+    ]
+
+    if not matching_snippets:
         print("[!] File cuplikan video tidak ditemukan atau terlalu kecil.")
         return []
 
-    print(f"[+] Cuplikan video YouTube berhasil diunduh ({os.path.getsize(video_snippet_path)} bytes).")
+    video_snippet_path = matching_snippets[0]
+    print(f"[+] Cuplikan video YouTube berhasil diunduh: {os.path.basename(video_snippet_path)} ({os.path.getsize(video_snippet_path)} bytes).")
 
     # Ekstrak frame-frame video berskala 1080x810
     yt_frames_folder = os.path.join(target_dir, "yt_video_frames")
@@ -657,6 +671,7 @@ def run_reels_publisher(dry_run=False, force=False):
     print("=" * 70)
 
     all_published_items = load_all_facebook_published_history()
+    reels_history = load_reels_history()
 
     # 1. Muat artikel dari katalog MD-V14
     feed_catalog = load_mdv14_feed_catalog()
@@ -678,6 +693,15 @@ def run_reels_publisher(dry_run=False, force=False):
         url = item.get("url", "")
         title = item.get("title", "")
 
+        # 1. ATURAN MUTLAK ANTI-DUPLIKASI FACEBOOK REELS:
+        # Berita yang SUDAH PERNAH tayang di Facebook Reels TIDAK BOLEH tayang ulang,
+        # bahkan jika parameter force=True diaktifkan.
+        is_reels_dup, reels_reason = is_duplicate_news(title, url, reels_history)
+        if is_reels_dup:
+            continue
+
+        # 2. Pengecekan Lintas Pilar (Blogger, Facebook Card Foto, Facebook Story):
+        # Hanya diabaikan jika force=True untuk memungkinkan admin mengangkat topik lintas pilar ke Reels.
         if not force:
             is_dup, _ = is_duplicate_news(title, url, all_published_items)
             if is_dup:

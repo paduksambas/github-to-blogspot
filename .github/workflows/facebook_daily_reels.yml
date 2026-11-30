@@ -40,11 +40,17 @@ jobs:
           python-version: '3.11'
           cache: 'pip'
 
+      - name: Setup Node.js (JS Runtime for yt-dlp BotGuard solver)
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
       - name: Install dependencies
         run: |
           sudo apt-get update && sudo apt-get install -y ffmpeg
           python -m pip install --upgrade pip
           pip install -r requirements.txt
+          pip install --upgrade yt-dlp
 
       - name: Run Daily Facebook Reels Publisher
         env:
