@@ -2796,15 +2796,15 @@
 
           <div class="phone-mockup" id="reels-phone-mockup" onclick="toggleReelsPlay()" title="Klik layar untuk putar/jeda video Reels presenter" style="cursor: pointer;">
             <!-- Facebook Reels Top Controls (Clean & Minimalist) -->
-            <div class="fb-reels-top-bar" style="justify-content: flex-end; pointer-events: none;">
-              <span id="reels-volume-icon" style="background: rgba(0,0,0,0.65); backdrop-filter: blur(4px); width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; border: 1px solid rgba(255,255,255,0.25);">▶️</span>
+            <div class="fb-reels-top-bar" style="justify-content: flex-end; pointer-events: none; z-index: 5;">
+              <span id="reels-volume-icon" style="background: rgba(0,0,0,0.7); backdrop-filter: blur(4px); padding: 4px 10px; border-radius: 20px; display: inline-flex; align-items: center; justify-content: center; font-size: 0.72rem; font-weight: 700; color: #fff; border: 1px solid rgba(255,255,255,0.25);">🔇 Ketuk Layar untuk Putar</span>
             </div>
 
             <!-- Native Reels Video (Gerakan Mulut Singa Lip-Sync & Animasi Teks Bergerak) -->
             <video id="reels-preview-video" poster="./preview_hybrid_cinematic_reels.jpg" src="./preview_hybrid_cinematic_reels.mp4" playsinline preload="none" loop style="position: absolute; top:0; left:0; width:100%; height:100%; object-fit:cover; z-index:1; border-radius: 28px; background: #000;"></video>
 
             <!-- Center Play Indicator (Otomatis hilang saat video diputar) -->
-            <div id="reels-play-indicator" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 56px; height: 56px; background: rgba(0,0,0,0.65); backdrop-filter: blur(8px); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; z-index: 10; border: 2px solid rgba(255,255,255,0.4); pointer-events: none; transition: opacity 0.25s ease;">▶️</div>
+            <div id="reels-play-indicator" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 64px; height: 64px; background: rgba(0,0,0,0.7); backdrop-filter: blur(8px); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; z-index: 10; border: 2px solid rgba(250,204,21,0.6); box-shadow: 0 0 20px rgba(250,204,21,0.4); pointer-events: none; transition: opacity 0.25s ease;">▶</div>
           </div>
 
           <div style="font-weight:700; font-size:0.8rem; color:#fff; margin-top:8px;">
@@ -4407,18 +4407,20 @@
       if (videoEl.paused) {
         videoEl.play().then(() => {
           if (volIcon) {
-            volIcon.innerText = '🔊';
-            volIcon.style.background = 'rgba(250, 204, 21, 0.4)';
+            volIcon.innerHTML = '🔊 Memutar Audio';
+            volIcon.style.background = 'rgba(250, 204, 21, 0.25)';
             volIcon.style.borderColor = '#facc15';
+            volIcon.style.color = '#facc15';
           }
           if (playInd) playInd.style.opacity = '0';
         }).catch(e => console.log('Video play error:', e));
       } else {
         videoEl.pause();
         if (volIcon) {
-          volIcon.innerText = '▶️';
-          volIcon.style.background = 'rgba(0,0,0,0.6)';
+          volIcon.innerHTML = '🔇 Ketuk Layar untuk Putar';
+          volIcon.style.background = 'rgba(0,0,0,0.7)';
           volIcon.style.borderColor = 'rgba(255,255,255,0.25)';
+          volIcon.style.color = '#fff';
         }
         if (playInd) playInd.style.opacity = '1';
       }
