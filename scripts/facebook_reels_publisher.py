@@ -242,7 +242,7 @@ def extract_youtube_video_frames(youtube_url, target_dir, fps=10, target_duratio
         print("[+] Menggunakan Cookies Terotentikasi untuk mengunduh YouTube.")
 
     ydl_opts = {
-        'format': 'bestvideo[height<=720]+bestaudio/best[height<=720]/best',
+        'format': 'bestvideo[height<=720]/best[height<=720]/bestvideo/best',
         'download_ranges': yt_dlp.utils.download_range_func(None, [(25.0, float(end_sec))]),
         'outtmpl': outtmpl_pattern,
         'quiet': True,
@@ -250,7 +250,7 @@ def extract_youtube_video_frames(youtube_url, target_dir, fps=10, target_duratio
         'ffmpeg_location': ffmpeg_dir or FFMPEG_EXE,
         'js_runtimes': {'node': {}},
         'remote_components': {'ejs': 'github'},
-        'extractor_args': {'youtube': {'player_client': ['web', 'tv_samsung', 'android']}}
+        'extractor_args': {'youtube': {'player_client': ['web', 'tv_samsung']}}
     }
     if cookie_file:
         ydl_opts['cookiefile'] = cookie_file
@@ -266,9 +266,9 @@ def extract_youtube_video_frames(youtube_url, target_dir, fps=10, target_duratio
                 "--ffmpeg-location", ffmpeg_dir or FFMPEG_EXE,
                 "--js-runtimes", "node",
                 "--remote-components", "ejs:github",
-                "--extractor-args", "youtube:player_client=web,tv_samsung,android",
+                "--extractor-args", "youtube:player_client=web,tv_samsung",
                 "--download-sections", f"*{start_time_str}-{end_time_str}",
-                "-f", "bestvideo[height<=720]+bestaudio/best[height<=720]/best",
+                "-f", "bestvideo[height<=720]/best[height<=720]/bestvideo/best",
                 youtube_url,
                 "-o", outtmpl_pattern,
                 "--quiet"
