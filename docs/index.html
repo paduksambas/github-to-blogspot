@@ -3844,8 +3844,17 @@
 
       // Tampilkan hingga 12 artikel live terbaru untuk backlink dofollow berbobot dari domain github.io
       const displayArticles = liveArticles.slice().reverse().slice(0, 12);
+      const ctaVariants = [
+        "Buka Liputan Lengkap ↗",
+        "Simak Analisis Mendalam ↗",
+        "Baca Ulasan Resmi ↗",
+        "Pelajari Selengkapnya ↗",
+        "Buka Warta Sambas ↗",
+        "Baca Catatan Redaksi ↗"
+      ];
 
-      container.innerHTML = displayArticles.map(a => {
+      container.innerHTML = displayArticles.map((a, i) => {
+        const ctaText = ctaVariants[i % ctaVariants.length];
         return `
           <article class="seo-article-card" style="background: rgba(15, 23, 42, 0.75); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 14px 16px; display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.2s, border-color 0.2s;">
             <div>
@@ -3854,15 +3863,15 @@
                 <span style="font-size:0.68rem; color:#94a3b8;">${a.published_at || ''}</span>
               </div>
               <h4 style="margin:0 0 10px 0; font-size:0.88rem; line-height:1.45;">
-                <a href="${a.url}" target="_blank" rel="noopener bookmark" title="${a.title}" style="color:#f8fafc; text-decoration:none; font-weight:600; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;">
+                <a href="${a.url}" target="_blank" rel="noopener bookmark" title="${a.title}" aria-label="${a.title}" style="color:#f8fafc; text-decoration:none; font-weight:600; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;">
                   ${a.title}
                 </a>
               </h4>
             </div>
             <div style="margin-top:10px; border-top:1px solid rgba(255,255,255,0.05); padding-top:10px; display:flex; justify-content:space-between; align-items:center;">
               <span style="font-size:0.7rem; color:#10b981; font-weight:600;">🟢 Live di Blogspot</span>
-              <a href="${a.url}" target="_blank" rel="noopener bookmark" style="font-size:0.75rem; color:#38bdf8; text-decoration:none; font-weight:700; display:inline-flex; align-items:center; gap:4px;">
-                Baca Analisis ↗
+              <a href="${a.url}" target="_blank" rel="noopener bookmark" aria-label="Buka artikel ${a.title}" style="font-size:0.75rem; color:#38bdf8; text-decoration:none; font-weight:700; display:inline-flex; align-items:center; gap:4px;">
+                ${ctaText}
               </a>
             </div>
           </article>
