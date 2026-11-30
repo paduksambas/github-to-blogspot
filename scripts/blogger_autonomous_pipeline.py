@@ -42,8 +42,16 @@ except ImportError:
 WIB = timezone(timedelta(hours=7))
 HISTORY_FILE = os.path.join(REPO_ROOT, "published_history.json")
 
-# Feed Berita Berkualitas Tinggi
+# Feed Berita Berkualitas Tinggi (Website Portal Resmi + Media Sosial YouTube Verified + Google Trends)
 FEEDS_CATALOG = [
+    # --- RADAR VIRAL MEDIA SOSIAL YOUTUBE RESMI TERVERIFIKASI ---
+    {"name": "YouTube Kompas TV", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC5BMIWZe9isJXLZZWPWvBlg", "category": "Nasional & Breaking"},
+    {"name": "YouTube Narasi Newsroom", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCnOf30K0d0e8M7mc4FUzR0A", "category": "Investigasi & Publik"},
+    {"name": "YouTube Metro TV", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCzl0OrB3-ehunyotIQvK77A", "category": "Nasional & Politik"},
+    {"name": "YouTube tvOne News", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCER4rvDnRBPr_ncYW4UCZjg", "category": "Hukum & Peristiwa"},
+    {"name": "YouTube BPS RI Official", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCn4IaaxHaaP-mAjZzrAtixA", "category": "Ekonomi & Data BPS"},
+    {"name": "Google Trends Indonesia", "url": "https://trends.google.co.id/trending/rss?geo=ID", "category": "Viral & Trending"},
+    # --- PORTAL BERITA TERVERIFIKASI ---
     {"name": "Kumparan News", "url": "https://news.google.com/rss/search?q=site:kumparan.com+when:2d&hl=id&gl=ID&ceid=ID:id", "category": "Nasional & Aktual"},
     {"name": "MSN / Microsoft News Indonesia", "url": "https://www.bing.com/news/search?q=berita+nasional+indonesia&format=rss", "category": "Nasional"},
     {"name": "MSN / Microsoft News Ekonomi", "url": "https://www.bing.com/news/search?q=ekonomi+indonesia&format=rss", "category": "Ekonomi & Pasar"},
@@ -91,32 +99,59 @@ def fetch_news_candidates() -> list[dict]:
             with urllib.request.urlopen(req, timeout=12) as resp:
                 content = resp.read()
                 root = ET.fromstring(content)
-                for item in root.findall(".//item")[:10]:
-                    title_elem = item.find("title")
-                    link_elem = item.find("link")
-                    desc_elem = item.find("description")
-                    pub_elem = item.find("pubDate")
+                items = root.findall(".//item")
+                is_atom = False
+                if not items:
+                    # Cek Atom XML feed (format resmi kanal video YouTube)
+                    items = [el for el in root.iter() if el.tag.endswith("entry")][:10]
+                    is_atom = True
 
-                    title = title_elem.text.strip() if title_elem is not None and title_elem.text else ""
-                    link = link_elem.text.strip() if link_elem is not None and link_elem.text else ""
-                    desc = desc_elem.text.strip() if desc_elem is not None and desc_elem.text else ""
-                    pub_str = pub_elem.text.strip() if pub_elem is not None and pub_elem.text else ""
+                for item in items:
+                    if is_atom:
+                        # Parsing format YouTube Atom Feed
+                        title_elem = next((c for c in item if c.tag.endswith("title")), None)
+                        link_elem = next((c for c in item if c.tag.endswith("link")), None)
+                        pub_elem = next((c for c in item if c.tag.endswith("published")), None)
 
-                    # Ambil foto jika tersedia di enclosure, media:content, atau tag <img> di description
-                    enclosure = item.find("enclosure")
-                    img_url = enclosure.get("url") if enclosure is not None else None
+                        title = title_elem.text.strip() if title_elem is not None and title_elem.text else ""
+                        link = link_elem.attrib.get("href", "") if link_elem is not None else ""
+                        pub_str = pub_elem.text.strip() if pub_elem is not None and pub_elem.text else ""
+                        desc = f"Liputan video resmi dari {feed['name']}: {title}"
 
-                    if not img_url:
-                        for child in item:
-                            if "content" in child.tag.lower() or "thumbnail" in child.tag.lower():
+                        # Ambil HQ thumbnail langsung dari media:thumbnail YouTube
+                        img_url = None
+                        for child in item.iter():
+                            if child.tag.endswith("thumbnail"):
                                 img_url = child.attrib.get("url")
                                 if img_url:
                                     break
+                    else:
+                        # Parsing format RSS 2.0 standar
+                        title_elem = item.find("title")
+                        link_elem = item.find("link")
+                        desc_elem = item.find("description")
+                        pub_elem = item.find("pubDate")
 
-                    if not img_url and desc:
-                        img_match = re.search(r'<img[^>]+src=["\']([^"\']+)["\']', desc)
-                        if img_match:
-                            img_url = img_match.group(1)
+                        title = title_elem.text.strip() if title_elem is not None and title_elem.text else ""
+                        link = link_elem.text.strip() if link_elem is not None and link_elem.text else ""
+                        desc = desc_elem.text.strip() if desc_elem is not None and desc_elem.text else ""
+                        pub_str = pub_elem.text.strip() if pub_elem is not None and pub_elem.text else ""
+
+                        # Ambil foto jika tersedia di enclosure, media:content, atau tag <img> di description
+                        enclosure = item.find("enclosure")
+                        img_url = enclosure.get("url") if enclosure is not None else None
+
+                        if not img_url:
+                            for child in item:
+                                if "content" in child.tag.lower() or "thumbnail" in child.tag.lower():
+                                    img_url = child.attrib.get("url")
+                                    if img_url:
+                                        break
+
+                        if not img_url and desc:
+                            img_match = re.search(r'<img[^>]+src=["\']([^"\']+)["\']', desc)
+                            if img_match:
+                                img_url = img_match.group(1)
 
                     if title and link:
                         candidates.append({

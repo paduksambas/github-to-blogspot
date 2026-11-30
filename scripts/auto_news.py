@@ -22,6 +22,13 @@ HISTORY_FILE = "published_history.json"
 
 # Sumber RSS berita Nasional & Global terpercaya (Fokus pada isu berdampak luas, trending & potensi view tinggi)
 RSS_FEEDS = [
+    # --- RADAR VIRAL MEDIA SOSIAL YOUTUBE RESMI TERVERIFIKASI & GOOGLE TRENDS ---
+    "https://trends.google.co.id/trending/rss?geo=ID",
+    "https://www.youtube.com/feeds/videos.xml?channel_id=UC5BMIWZe9isJXLZZWPWvBlg", # Kompas TV
+    "https://www.youtube.com/feeds/videos.xml?channel_id=UCnOf30K0d0e8M7mc4FUzR0A", # Narasi Newsroom
+    "https://www.youtube.com/feeds/videos.xml?channel_id=UCzl0OrB3-ehunyotIQvK77A", # Metro TV
+    "https://www.youtube.com/feeds/videos.xml?channel_id=UCER4rvDnRBPr_ncYW4UCZjg", # tvOne News
+    "https://www.youtube.com/feeds/videos.xml?channel_id=UCn4IaaxHaaP-mAjZzrAtixA", # BPS RI Official
     # --- ISU GLOBAL / INTERNASIONAL & GEOPOLITIK ---
     "https://www.cnnindonesia.com/internasional/rss",
     "https://www.antaranews.com/rss/dunia.xml",
