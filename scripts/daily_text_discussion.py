@@ -163,22 +163,18 @@ def publish_text_post_to_facebook(message, page_id=None, page_token=None):
             post_id = data.get("id")
             print(f"[+] BERHASIL! Status teks diskusi terbit di Facebook dengan Post ID: {post_id}")
 
-            # First Comment Engagement Booster
+            # First Comment Engagement Booster (100% Relevan dengan Isu Diskusi)
             if post_id:
                 try:
                     try:
-                        from generate_facebook_post import post_first_comment
+                        from first_comment_booster import generate_contextual_first_comment, post_first_comment_to_facebook
                     except ImportError:
-                        from scripts.generate_facebook_post import post_first_comment
-                    first_comm = (
-                        "☕ Mari berbagi sudut pandang dan pengalaman Anda mengenai topik ini.\n"
-                        "Bagaimana menurut Anda? Tulis tanggapan atau fakta lapangan Anda di bawah ya! 👇\n\n"
-                        "📌 Simak arsip analisis isu publik dan kabar pembangunan daerah lainnya di portal kami:\n"
-                        "👉 https://padukasambas.blogspot.com/"
-                    )
-                    post_first_comment(post_id, first_comm, page_token)
-                except Exception:
-                    pass
+                        from scripts.first_comment_booster import generate_contextual_first_comment, post_first_comment_to_facebook
+                    article_stub = {"title": title, "summary": text_content, "source_name": "Paduka Sambas"}
+                    first_comm = generate_contextual_first_comment(article_stub)
+                    post_first_comment_to_facebook(post_id, first_comm, page_token)
+                except Exception as ce:
+                    print(f"[!] Gagal first comment diskusi: {ce}")
 
             return post_id
     except urllib.error.HTTPError as e:

@@ -836,10 +836,22 @@ def run_hourly_facebook_publisher(dry_run=False, force=False):
     with open(caption_output_path, "w", encoding="utf-8") as f:
         f.write(caption_text)
 
+    # 7.4 Hasilkan First Comment Engagement Booster (100% Relevan dengan Konten Berita)
+    try:
+        from first_comment_booster import generate_contextual_first_comment
+    except ImportError:
+        from scripts.first_comment_booster import generate_contextual_first_comment
+    first_comment_text = generate_contextual_first_comment(chosen, card_data=card_data, gemini_api_key=gemini_key)
+
     print("\n" + "=" * 50)
     print("PREVIEW CAPTION FACEBOOK NATIVE:")
     print("=" * 50)
     print(caption_text)
+    print("=" * 50)
+    print("\n" + "=" * 50)
+    print("PREVIEW FIRST COMMENT BOOSTER (100% RELEVAN):")
+    print("=" * 50)
+    print(first_comment_text)
     print("=" * 50 + "\n")
 
     # 7.5 Audit Standar Kualitas Konten 100% (Quality Gate 8-Agen)
@@ -857,7 +869,7 @@ def run_hourly_facebook_publisher(dry_run=False, force=False):
         return False
 
     if dry_run:
-        print("[*] Mode DRY-RUN aktif: Kartu visual, caption, dan audit mutu 100% berhasil dievaluasi tanpa diunggah ke Facebook.")
+        print("[*] Mode DRY-RUN aktif: Kartu visual, caption, dan first comment 100% berhasil dievaluasi tanpa diunggah ke Facebook.")
         return True
 
     # 8. Unggah ke Halaman Facebook via Meta Graph API
@@ -869,7 +881,15 @@ def run_hourly_facebook_publisher(dry_run=False, force=False):
         print("[!] Berkas kartu dan caption tetap tersimpan di folder posts/facebook_drafts/")
         return False
 
-    success = publish_to_facebook(card_output_path, caption_text, fb_page_id, fb_page_token)
+    success = publish_to_facebook(
+        card_output_path, 
+        caption_text, 
+        fb_page_id, 
+        fb_page_token,
+        first_comment=first_comment_text,
+        article=chosen,
+        card_data=card_data
+    )
 
     if success:
         # Catat ke riwayat

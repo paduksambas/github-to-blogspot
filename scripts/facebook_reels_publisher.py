@@ -808,6 +808,19 @@ def run_reels_publisher(dry_run=False, force=False):
 
     video_id = publish_reels_to_facebook(video_output_path, caption)
     if video_id:
+        # First Comment Engagement Booster (100% Relevan dengan Topik Video Reels)
+        fb_page_token = os.environ.get("FB_PAGE_ACCESS_TOKEN", "")
+        if fb_page_token:
+            try:
+                try:
+                    from first_comment_booster import generate_contextual_first_comment, post_first_comment_to_facebook
+                except ImportError:
+                    from scripts.first_comment_booster import generate_contextual_first_comment, post_first_comment_to_facebook
+                reels_comment = generate_contextual_first_comment(chosen, gemini_api_key=gemini_key)
+                post_first_comment_to_facebook(video_id, reels_comment, fb_page_token)
+            except Exception as ce:
+                print(f"[!] Warning first comment reels: {ce}")
+
         record = {
             "title": chosen["title"],
             "url": chosen["url"],

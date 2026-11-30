@@ -497,9 +497,10 @@ def post_first_comment(post_id, comment_text, page_token):
         return False
 
 
-def publish_to_facebook(image_path, caption, page_id=None, page_token=None):
+def publish_to_facebook(image_path, caption, page_id=None, page_token=None, first_comment=None, article=None, card_data=None):
     """
-    Mengunggah foto dan caption berita secara otomatis ke Halaman Facebook via Meta Graph API.
+    Mengunggah foto dan caption berita secara otomatis ke Halaman Facebook via Meta Graph API,
+    dan menyematkan First Comment Engagement Booster yang 100% RELEVAN dengan konten.
     """
     raw_page_id = page_id or os.environ.get("FB_PAGE_ID", "")
     raw_page_token = page_token or os.environ.get("FB_PAGE_ACCESS_TOKEN", "")
@@ -563,19 +564,32 @@ def publish_to_facebook(image_path, caption, page_id=None, page_token=None):
             post_id = res_data.get("id") or res_data.get("post_id")
             print(f"[+] BERHASIL! Postingan otomatis telah terbit di Facebook dengan Post ID: {post_id}")
             
-            # First Comment Engagement Booster (Memicu Interaksi Cepat & Algoritma Meta)
-            if post_id:
+            # First Comment Engagement Booster (100% Relevan dengan Konten Berita)
+            if post_id and first_comment is not False:
+                comment_body = first_comment
+                if not comment_body:
+                    if article:
+                        try:
+                            try:
+                                from first_comment_booster import generate_contextual_first_comment
+                            except ImportError:
+                                from scripts.first_comment_booster import generate_contextual_first_comment
+                            comment_body = generate_contextual_first_comment(article, card_data=card_data)
+                        except Exception as ce:
+                            print(f"[!] Warning generate first comment: {ce}")
+                    if not comment_body:
+                        comment_body = (
+                            "💬 Ruang Diskusi Publik — Paduka Sambas:\n\n"
+                            "Bagaimana pandangan dan analisis objektif Anda mengenai perkembangan isu ini? "
+                            "Sampaikan argumen santun dan solutif Anda di kolom komentar! 👇\n\n"
+                            "---\n"
+                            "📌 Simak arsip ulasan mendalam, investigasi, dan rangkuman data berita ini di portal resmi kami:\n"
+                            "👉 https://padukasambas.blogspot.com/"
+                        )
                 try:
-                    first_comment = (
-                        "💬 Ruang Diskusi Paduka Sambas:\n"
-                        "Menurut Anda, langkah apa yang paling adil dan solutif dalam menyikapi situasi ini?\n"
-                        "Sampaikan opini, analisis, atau pandangan Anda di kolom komentar! 👇\n\n"
-                        "📌 Simak arsip ulasan mendalam, investigasi, dan rangkuman data berita ini di portal resmi kami:\n"
-                        "👉 https://padukasambas.blogspot.com/"
-                    )
-                    post_first_comment(post_id, first_comment, page_token)
-                except Exception:
-                    pass
+                    post_first_comment(post_id, comment_body, page_token)
+                except Exception as e_comm:
+                    print(f"[!] Gagal kirim first comment: {e_comm}")
 
             return True
     except urllib.error.HTTPError as e:
