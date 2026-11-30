@@ -162,6 +162,22 @@ def publish_text_post_to_facebook(message, page_id=None, page_token=None):
             data = json.loads(resp.read().decode("utf-8"))
             post_id = data.get("id")
             print(f"[+] BERHASIL! Status teks diskusi terbit di Facebook dengan Post ID: {post_id}")
+
+            # First Comment Engagement Booster
+            if post_id:
+                try:
+                    try:
+                        from generate_facebook_post import post_first_comment
+                    except ImportError:
+                        from scripts.generate_facebook_post import post_first_comment
+                    first_comm = (
+                        "☕ Mari berbagi sudut pandang dan wawasan Anda mengenai topik ini.\n"
+                        "Tulis tanggapan atau pengalaman Anda di kolom komentar! 👇"
+                    )
+                    post_first_comment(post_id, first_comm, page_token)
+                except Exception:
+                    pass
+
             return post_id
     except urllib.error.HTTPError as e:
         err_msg = e.read().decode("utf-8")

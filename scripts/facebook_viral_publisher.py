@@ -886,6 +886,14 @@ def run_hourly_facebook_publisher(dry_run=False, force=False):
             "region": card_data.get("badge_red", "BERITA UTAMA")
         }
         save_facebook_history(history_file, record)
+        
+        # Bersihkan draft kartu lama agar repositori tetap ramping
+        try:
+            from storage_housekeeper import run_storage_cleanup
+            run_storage_cleanup(keep_latest_drafts=5, verbose=False)
+        except Exception:
+            pass
+
         print("[+] SUKSES BESAR! Berita viral berhasil tayang di Halaman Facebook Paduka Sambas.")
         return True
     else:

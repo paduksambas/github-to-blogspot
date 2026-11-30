@@ -473,6 +473,30 @@ SAMPLE_EVENT_NEWS = {
 }
 
 
+def post_first_comment(post_id, comment_text, page_token):
+    """
+    Menyematkan komentar pertama otomatis (First Comment) dari Halaman Facebook
+    untuk memicu engagement algoritma Meta dan mengalirkan trafik ke ruang diskusi.
+    """
+    if not post_id or not comment_text or not page_token:
+        return False
+    try:
+        url = f"https://graph.facebook.com/v19.0/{post_id}/comments"
+        data = urllib.parse.urlencode({
+            "message": comment_text,
+            "access_token": page_token
+        }).encode("utf-8")
+        req = urllib.request.Request(url, data=data, method="POST")
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            res = json.loads(resp.read().decode("utf-8"))
+            cid = res.get("id")
+            print(f"[💬 FIRST COMMENT] Berhasil menyematkan komentar pemicu diskusi (ID: {cid})")
+            return True
+    except Exception as e:
+        print(f"[!] Gagal menyematkan first comment (non-fatal): {e}")
+        return False
+
+
 def publish_to_facebook(image_path, caption, page_id=None, page_token=None):
     """
     Mengunggah foto dan caption berita secara otomatis ke Halaman Facebook via Meta Graph API.
@@ -538,6 +562,19 @@ def publish_to_facebook(image_path, caption, page_id=None, page_token=None):
             res_data = json.loads(resp.read().decode("utf-8"))
             post_id = res_data.get("id") or res_data.get("post_id")
             print(f"[+] BERHASIL! Postingan otomatis telah terbit di Facebook dengan Post ID: {post_id}")
+            
+            # First Comment Engagement Booster (Memicu Interaksi Cepat & Algoritma Meta)
+            if post_id:
+                try:
+                    first_comment = (
+                        "💬 Bagaimana pandangan dan tanggapan Anda mengenai peristiwa ini?\n"
+                        "Sampaikan opini Anda secara santun dan bijak di kolom komentar! 👇\n\n"
+                        "Ikuti terus pembaruan isu-isu strategis bersama Paduka Sambas."
+                    )
+                    post_first_comment(post_id, first_comment, page_token)
+                except Exception:
+                    pass
+
             return True
     except urllib.error.HTTPError as e:
         err_msg = e.read().decode("utf-8")

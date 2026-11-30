@@ -816,6 +816,13 @@ def run_reels_publisher(dry_run=False, force=False):
             "video_file": video_output_path
         }
         save_reels_history(record)
+        
+        # Bersihkan audio narasi dan berkas sementara agar repositori tetap ramping
+        try:
+            from storage_housekeeper import run_storage_cleanup
+            run_storage_cleanup(keep_latest_drafts=5, verbose=True)
+        except Exception:
+            pass
         return True
     return False
 

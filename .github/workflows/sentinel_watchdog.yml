@@ -74,6 +74,7 @@ jobs:
           fi
           python scripts/github_actions_watchdog.py $CMD_ARGS
           python scripts/sentinel_auto_diagnostic.py || true
+          python scripts/storage_housekeeper.py || true
 
       - name: Commit and push rescue history updates
         if: always()
