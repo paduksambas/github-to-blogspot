@@ -2,8 +2,9 @@
 title: "Gejolak Transisi Kekuasaan: Pengakuan Prabowo Soal Ancaman Makar Sebelum Dilantik"
 labels: ["Berita", "Hot"]
 description: "Prabowo Subianto ungkap rencana makar dan upaya pelengseran dirinya oleh Listyo Sigit dkk sebelum pelantikan presiden resmi digelar."
-status: "draft"
-date: "2026-11-29"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/11/gejolak-transisi-kekuasaan-pengakuan.html"
+date: "2026-11-30"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-11-29-gejolak-transisi-kekuasaan-pengakuan-prabowo-soal.jpg"
 source: "detikNews"
 ---
