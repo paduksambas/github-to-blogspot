@@ -29,6 +29,16 @@ from PIL import Image, ImageDraw, ImageFont, ImageOps
 try:
     import imageio_ffmpeg
     FFMPEG_EXE = imageio_ffmpeg.get_ffmpeg_exe()
+    ffmpeg_dir = os.path.dirname(FFMPEG_EXE)
+    standard_ffmpeg_exe = os.path.join(ffmpeg_dir, "ffmpeg.exe" if os.name == "nt" else "ffmpeg")
+    if not os.path.exists(standard_ffmpeg_exe):
+        try:
+            import shutil
+            shutil.copyfile(FFMPEG_EXE, standard_ffmpeg_exe)
+        except Exception:
+            pass
+    if ffmpeg_dir not in os.environ.get("PATH", ""):
+        os.environ["PATH"] = ffmpeg_dir + os.pathsep + os.environ.get("PATH", "")
 except Exception:
     import shutil
     FFMPEG_EXE = shutil.which("ffmpeg") or "ffmpeg"
@@ -188,6 +198,85 @@ def get_audio_duration(audio_path):
     return 15.0
 
 
+def extract_youtube_video_frames(youtube_url, target_dir, fps=10, target_duration=15):
+    """
+    Mengunduh cuplikan video YouTube 10-15 detik menggunakan aturan Golden Offset (Fair Use)
+    dan mengekstrak frame-framenya ke target_dir dengan resolusi 1080x810 px.
+    """
+    if not youtube_url or ("youtube.com" not in youtube_url and "youtu.be" not in youtube_url):
+        return []
+
+    try:
+        import yt_dlp
+    except ImportError:
+        print("[!] yt-dlp belum terpasang, beralih ke mode foto HD.")
+        return []
+
+    video_snippet_path = os.path.join(target_dir, "yt_snippet_raw.mp4")
+    
+    # Detik Emas (Golden Offset): Mulai di detik 00:25 untuk melewati bumper/intro TV
+    start_time_str = "00:25"
+    end_sec = 25 + int(target_duration)
+    m, s = divmod(end_sec, 60)
+    end_time_str = f"{m:02d}:{s:02d}"
+
+    print(f"[*] Mengunduh cuplikan video YouTube Fair Use ({start_time_str} - {end_time_str})...")
+
+    ydl_opts = {
+        'format': 'bestvideo[height<=720][ext=mp4]+bestaudio[ext=m4a]/best[height<=720]/best',
+        'download_ranges': yt_dlp.utils.download_range_func(None, [(25.0, float(end_sec))]),
+        'outtmpl': video_snippet_path,
+        'quiet': True,
+        'no_warnings': True,
+        'ffmpeg_location': FFMPEG_EXE
+    }
+
+    try:
+        with yt_dlp.YoutubeDL(ydl_opts) as ydl:
+            ydl.download([youtube_url])
+    except Exception as e:
+        print(f"[!] Unduh via yt-dlp API: {e}, mencoba via CLI...")
+        try:
+            cmd_dl = [
+                sys.executable, "-m", "yt_dlp",
+                "--ffmpeg-location", FFMPEG_EXE,
+                "--download-sections", f"*{start_time_str}-{end_time_str}",
+                "-f", "bestvideo[height<=720]+bestaudio/best[height<=720]/best",
+                youtube_url,
+                "-o", video_snippet_path,
+                "--quiet"
+            ]
+            subprocess.run(cmd_dl, timeout=35, check=True)
+        except Exception as e2:
+            print(f"[!] CLI yt-dlp juga terkendala: {e2}")
+            return []
+
+    if not os.path.exists(video_snippet_path) or os.path.getsize(video_snippet_path) < 10000:
+        print("[!] File cuplikan video tidak ditemukan atau terlalu kecil.")
+        return []
+
+    print(f"[+] Cuplikan video YouTube berhasil diunduh ({os.path.getsize(video_snippet_path)} bytes).")
+
+    # Ekstrak frame-frame video berskala 1080x810
+    yt_frames_folder = os.path.join(target_dir, "yt_video_frames")
+    os.makedirs(yt_frames_folder, exist_ok=True)
+    
+    cmd_extract = [
+        FFMPEG_EXE, "-y",
+        "-i", video_snippet_path,
+        "-vf", f"fps={fps},scale=1080:810:force_original_aspect_ratio=increase,crop=1080:810",
+        os.path.join(yt_frames_folder, "frame_%04d.jpg").replace("\\", "/")
+    ]
+    res = subprocess.run(cmd_extract, capture_output=True, text=True)
+    if res.returncode == 0:
+        extracted = sorted([os.path.join(yt_frames_folder, f) for f in os.listdir(yt_frames_folder) if f.endswith(".jpg")])
+        print(f"[+] Berhasil mengekstrak {len(extracted)} frame video bergerak dari YouTube.")
+        return extracted
+    else:
+        print(f"[!] Ekstraksi frame video gagal: {res.stderr[-200:]}")
+        return []
+
+
 def render_and_compile_reels_video(article, script_text, audio_path, cues, output_video_path):
     """
     Merender video Reels 1080x1920 (9:16) berorientasi HIGH-ENGAGEMENT:
@@ -288,6 +377,11 @@ def render_and_compile_reels_video(article, script_text, audio_path, cues, outpu
     import shutil
     tmp_frames_dir = tempfile.mkdtemp(prefix="reels_frames_")
 
+    # Ekstrak cuplikan video bergerak jika berita bersumber dari YouTube
+    yt_url = article.get("url") or article.get("link", "")
+    yt_frames = extract_youtube_video_frames(yt_url, tmp_frames_dir, fps=fps, target_duration=duration)
+    total_yt_frames = len(yt_frames)
+
     lion_pos_x = (w - lion_size[0]) // 2
     lion_pos_y = 1200
 
@@ -328,18 +422,26 @@ def render_and_compile_reels_video(article, script_text, audio_path, cues, outpu
         draw.line([(0, 240), (w, 240)], fill=accent, width=4)
 
         # ========================================================
-        # 2. FOTO BERITA DENGAN KEN BURNS MOTION (240 - 1050 px)
+        # 2. CUPLIKAN VIDEO YOUTUBE BERGERAK (FAIR USE) ATAU FOTO HD
         # ========================================================
-        # Zoom factor perlahan dari 1.0 ke 1.07 agar foto bergerak hidup
-        zoom = 1.0 + (t / max(duration, 1.0)) * 0.07
-        crop_w = int(w / zoom)
-        crop_h = int(810 / zoom)
-        crop_x = (w - crop_w) // 2
-        crop_y = (810 - crop_h) // 2
-        
-        p_cropped = p_img_raw.crop((crop_x, crop_y, crop_x + crop_w, crop_y + crop_h))
-        p_resized = p_cropped.resize((w, 810), Image.Resampling.BILINEAR)
-        frame.paste(p_resized, (0, 240))
+        if total_yt_frames > 0:
+            yt_frame_file = yt_frames[min(frame_idx, total_yt_frames - 1)]
+            try:
+                yt_img = Image.open(yt_frame_file).convert("RGB")
+                frame.paste(yt_img, (0, 240))
+            except Exception:
+                frame.paste(p_img_raw, (0, 240))
+        else:
+            # Zoom factor perlahan dari 1.0 ke 1.07 agar foto bergerak hidup
+            zoom = 1.0 + (t / max(duration, 1.0)) * 0.07
+            crop_w = int(w / zoom)
+            crop_h = int(810 / zoom)
+            crop_x = (w - crop_w) // 2
+            crop_y = (810 - crop_h) // 2
+            
+            p_cropped = p_img_raw.crop((crop_x, crop_y, crop_x + crop_w, crop_y + crop_h))
+            p_resized = p_cropped.resize((w, 810), Image.Resampling.BILINEAR)
+            frame.paste(p_resized, (0, 240))
 
         # Gradient vignette di bawah foto agar menyatu halus
         overlay_shade = Image.new("RGBA", (w, 140), (0, 0, 0, 220))
@@ -591,8 +693,20 @@ def run_reels_publisher(dry_run=False, force=False):
         print("[*] Semua berita terbaru sudah pernah diangkat di pilar Facebook/Blogger. Berhenti demi mencegah duplikasi.")
         return True
 
-    candidates.sort(key=lambda x: x["score"], reverse=True)
-    chosen = candidates[0]
+    # Prioritaskan kandidat video YouTube terverifikasi (Kompas TV, Narasi, tvOne, Metro TV, BPS RI)
+    yt_candidates = [
+        c for c in candidates
+        if ("youtube.com" in c.get("url", "").lower() or "youtu.be" in c.get("url", "").lower())
+        and "LIVE" not in c.get("title", "").upper()
+        and "SIARAN LANGSUNG" not in c.get("title", "").upper()
+    ]
+    if yt_candidates:
+        yt_candidates.sort(key=lambda x: x["score"], reverse=True)
+        chosen = yt_candidates[0]
+        print(f"[★] Memprioritaskan Video Berita YouTube Terverifikasi: {chosen['title']} ({chosen.get('source_name')})")
+    else:
+        candidates.sort(key=lambda x: x["score"], reverse=True)
+        chosen = candidates[0]
 
     # Pastikan foto tersedia
     final_img = chosen.get("image_url")
