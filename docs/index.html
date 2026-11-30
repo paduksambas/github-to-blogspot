@@ -3844,17 +3844,46 @@
 
       // Tampilkan hingga 12 artikel live terbaru untuk backlink dofollow berbobot dari domain github.io
       const displayArticles = liveArticles.slice().reverse().slice(0, 12);
-      const ctaVariants = [
-        "Buka Liputan Lengkap ↗",
-        "Simak Analisis Mendalam ↗",
-        "Baca Ulasan Resmi ↗",
-        "Pelajari Selengkapnya ↗",
-        "Buka Warta Sambas ↗",
-        "Baca Catatan Redaksi ↗"
-      ];
+
+      function extractStrongestKeywordAnchor(title, index) {
+        if (!title) return "Buka Artikel ↗";
+        const prefixes = ["Ulasan", "Laporan", "Analisis", "Simak", "Sorotan", "Telaah", "Fakta"];
+        const p = prefixes[index % prefixes.length];
+
+        let mainPhrase = "";
+        if (title.includes(":")) {
+          const parts = title.split(":");
+          const firstPart = parts[0].trim();
+          if (firstPart.length >= 8 && firstPart.length <= 38) {
+            mainPhrase = firstPart;
+          }
+        }
+
+        if (!mainPhrase) {
+          const stopwords = new Set([
+            "yang", "di", "dan", "dari", "ke", "ini", "itu", "untuk", "pada", "adalah",
+            "dengan", "dalam", "bisa", "akan", "juga", "oleh", "karena", "tersebut",
+            "seperti", "telah", "atau", "saat", "tidak", "ada", "lebih", "dapat", "hari",
+            "kita", "mereka", "ia", "dia", "sudah", "namun", "jika", "bahwa", "hanya",
+            "secara", "menjadi", "hingga", "setelah", "atas", "antara", "para", "serta",
+            "bagi", "terkait", "soal", "usai", "baru", "satu", "dua", "tiga", "tentang",
+            "lagi", "tak"
+          ]);
+          const words = title.split(/\s+/).filter(w => {
+            const clean = w.toLowerCase().replace(/[^a-z0-9]/g, "");
+            return clean.length > 2 && !stopwords.has(clean);
+          });
+          mainPhrase = words.slice(0, 3).join(" ");
+        }
+
+        mainPhrase = mainPhrase.replace(/^[^a-zA-Z0-9]+|[^a-zA-Z0-9]+$/g, "");
+        if (!mainPhrase) mainPhrase = title.slice(0, 25);
+
+        return `${p} ${mainPhrase} ↗`;
+      }
 
       container.innerHTML = displayArticles.map((a, i) => {
-        const ctaText = ctaVariants[i % ctaVariants.length];
+        const ctaText = extractStrongestKeywordAnchor(a.title, i);
         return `
           <article class="seo-article-card" style="background: rgba(15, 23, 42, 0.75); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 14px 16px; display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.2s, border-color 0.2s;">
             <div>
