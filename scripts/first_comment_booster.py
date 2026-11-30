@@ -82,51 +82,48 @@ def find_most_relevant_blogspot_link(article_title: str) -> str:
     return "https://padukasambas.blogspot.com/"
 
 
-def generate_fallback_contextual_question(title: str, summary: str, theme: str = "breaking") -> str:
+def generate_fallback_contextual_comment(title: str, summary: str, theme: str = "breaking") -> str:
     """
-    Menghasilkan pertanyaan diskusi kontekstual berbasis heuristik cerdas
-    jika Gemini API tidak tersedia, menjamin pertanyaan TETAP RELEVAN
-    dan menyebutkan konteks berita secara eksplisit (tidak melenceng).
+    Menyusun komentar redaksi kontekstual yang 100% alami tanpa struktur template
+    dan tanpa pembuka/penutup kaku jika Gemini API sedang tidak aktif.
     """
-    # Bersihkan judul dari tanda baca berlebih untuk disematkan dalam kalimat
-    clean_title = title.strip().rstrip(".!?:")
     title_lower = title.lower()
 
-    if theme == "daerah" or any(k in title_lower for k in ["sambas", "kalbar", "pontianak", "singkawang"]):
+    if any(k in title_lower for k in ["dituntut", "vonis", "hukuman", "bui", "penjara", "denda"]):
         return (
-            f"Melihat dinamika seputar \"{clean_title}\" di wilayah kita, bagaimana dampak langsung yang dirasakan masyarakat di lapangan? "
-            f"Menurut Anda, langkah perbaikan atau kebijakan apa yang paling mendesak untuk segera diambil pemerintah daerah? "
-            f"Bagikan fakta lapangan dan aspirasi Anda di kolom komentar! 👇"
+            "Tuntutan hukum dalam perkara ini menjadi salah satu babak krusial yang paling disorot masyarakat, "
+            "terutama mengenai seberapa efektif sanksi pidana dan pemulihan kerugian negara dalam memberikan efek jera. "
+            "Menurut Anda, apakah bobot tuntutan jaksa ini sudah proporsional mencerminkan rasa keadilan publik, "
+            "atau ada aspek pertanggungjawaban lain yang semestinya diusut lebih jauh?"
         )
-    elif any(k in title_lower for k in ["dituntut", "vonis", "hukuman", "bui", "penjara", "denda"]):
+    elif theme == "daerah" or any(k in title_lower for k in ["sambas", "kalbar", "pontianak", "singkawang"]):
         return (
-            f"Terkait tuntutan hukum dalam perkara \"{clean_title}\", bagaimana pandangan Anda mengenai beratnya tuntutan tersebut? "
-            f"Apakah menurut Anda tuntutan jaksa sudah proporsional mencerminkan rasa keadilan masyarakat dan efek jera, atau ada aspek lain yang perlu dipertimbangkan? "
-            f"Sampaikan opini dan analisis objektif Anda di kolom komentar! 👇"
+            "Langkah hilirisasi dan dinamika kebijakan daerah seperti ini bersentuhan langsung dengan denyut ekonomi warga "
+            "serta kepastian usaha para pelaku di tingkat tapak. Dari pengamatan rekan-rekan yang berada di lapangan, "
+            "kendala apa yang paling mendesak untuk dibenahi agar manfaatnya benar-benar dirasakan masyarakat secara luas?"
         )
-    elif theme == "justice" or any(k in title_lower for k in ["hukum", "polri", "kpk", "korupsi", "sidang", "tersangka", "tahanan", "kasus", "penyidikan"]):
+    elif theme == "justice" or any(k in title_lower for k in ["hukum", "polri", "kpk", "korupsi", "sidang", "tersangka", "tahanan", "kasus"]):
         return (
-            f"Mencermati perkembangan proses hukum dalam perkara \"{clean_title}\", bagaimana pandangan Anda mengenai transparansi dan kepastian hukum saat ini? "
-            f"Apakah langkah yang diambil aparat penegak hukum sudah mencerminkan keadilan bagi semua pihak, atau masih ada fakta yang perlu dibuka terang benderang? "
-            f"Sampaikan analisis objektif Anda di kolom komentar! 👇"
+            "Proses hukum dalam penanganan perkara ini menarik perhatian publik luas karena menyangkut konsistensi penegakan aturan "
+            "serta komitmen transparansi aparat. Menurut pengamatan Anda, apakah langkah penanganan yang berjalan saat ini "
+            "sudah berada di jalur yang tepat dan adil bagi semua pihak?"
         )
-    elif theme == "finance" or any(k in title_lower for k in ["ekonomi", "apbn", "rupiah", "pasar", "harga", "subsidi", "pajak", "investasi", "inflasi", "bunga", "keuangan"]):
+    elif theme == "finance" or any(k in title_lower for k in ["ekonomi", "apbn", "rupiah", "pasar", "harga", "subsidi", "pajak", "investasi", "inflasi"]):
         return (
-            f"Menanggapi isu ekonomi terkait \"{clean_title}\", menurut Anda bagaimana dampaknya terhadap daya beli masyarakat dan kestabilan usaha kecil ke depan? "
-            f"Langkah atau kebijakan mitigasi apa yang paling dibutuhkan warga saat ini? "
-            f"Tulis pendapat dan kalkulasi Anda di kolom komentar! 👇"
+            "Dinamika ekonomi dan penyesuaian pasar ini menjadi faktor penting yang memengaruhi daya beli masyarakat "
+            "serta ketahanan sektor riil. Bagaimana Anda melihat dampak kebijakan ini terhadap perputaran roda usaha kecil "
+            "dan pengeluaran rumah tangga sehari-hari?"
         )
-    elif theme == "tech" or any(k in title_lower for k in ["ai", "teknologi", "sains", "digital", "data", "siber", "inovasi"]):
+    elif theme == "tech" or any(k in title_lower for k in ["ai", "teknologi", "sains", "digital", "data", "siber"]):
         return (
-            f"Mencermati terobosan dalam \"{clean_title}\", sejauh mana kesiapan kita dalam beradaptasi dengan transformasi teknologi ini? "
-            f"Peluang atau risiko apa yang paling penting untuk diantisipasi masyarakat luas? "
-            f"Bagikan pandangan dan keahlian Anda di kolom komentar! 👇"
+            "Percepatan inovasi teknologi digital ini membuka peluang efisiensi besar sekaligus menuntut kesiapan regulasi "
+            "dan perlindungan data publik. Menurut pandangan Anda, sektor apa yang paling mendesak untuk segera beradaptasi "
+            "dengan perkembangan ini?"
         )
     else:
         return (
-            f"Menanggapi sorotan publik terkait isu \"{clean_title}\", bagaimana perspektif Anda melihat dampak peristiwa ini bagi masyarakat luas ke depan? "
-            f"Apakah langkah penanganan yang ada saat ini sudah berada di jalur yang tepat? "
-            f"Sampaikan argumen santun dan solutif Anda di kolom komentar! 👇"
+            "Perkembangan kabar ini menjadi perbincangan hangat publik karena membawa pengaruh signifikan bagi kepentingan masyarakat luas. "
+            "Menimbang beragam sudut pandang yang ada, bagaimana Anda melihat arah penyelesaian terbaik untuk persoalan ini ke depan?"
         )
 
 
@@ -136,57 +133,52 @@ def generate_contextual_first_comment(
     gemini_api_key: Optional[str] = None
 ) -> str:
     """
-    Menyusun naskah First Comment yang 100% spesifik dan relevan terhadap berita:
-    1. Menggunakan AI Gemini untuk merumuskan pertanyaan debat kontekstual yang berbobot.
-    2. Menyematkan tautan artikel Blogspot atau portal arsip Paduka Sambas yang relevan.
+    Menyusun naskah First Comment yang 100% spesifik, relevan, alami, dan bebas template.
+    1. Mengutamakan first_comment organik dari hasil kurasi Gemini AI jika tersedia.
+    2. Jika belum ada, memanggil Gemini AI dengan prompt jurnalistik alami (anti-template).
+    3. Jika offline, menggunakan fallback kontekstual alami tanpa boilerplate kaku.
     """
     title = article.get("title", "").strip()
     summary = article.get("summary", "").strip()
     source = article.get("source_name", "Media Terverifikasi")
     theme = (card_data.get("theme") if card_data else None) or "breaking"
 
-    # 1. Cari tautan Blogspot yang paling relevan
-    relevant_blog_url = find_most_relevant_blogspot_link(title)
+    # 1. Cek apakah card_data dari Gemini sudah menghasilkan first_comment organik yang alami
+    if card_data and card_data.get("first_comment"):
+        c = str(card_data["first_comment"]).strip()
+        # Pastikan tidak mengandung template boilerplate
+        if len(c) > 40 and not any(k in c.lower() for k in ["ruang diskusi", "catatan etika", "peristiwa ini"]):
+            return c
 
-    # 2. Rumuskan pertanyaan diskusi kontekstual spesifik
-    contextual_question = None
-
-    # Cek apakah kartu data dari Gemini sudah punya discussion_prompt yang kaya, spesifik, dan menyebut isu nyata
-    if card_data and card_data.get("discussion_prompt"):
-        candidate_dp = str(card_data["discussion_prompt"]).strip()
-        # Filter ketat: Jangan izinkan pertanyaan generik tanpa konteks spesifik
-        is_generic = any(g in candidate_dp.lower() for g in [
-            "peristiwa ini", "topik ini", "isu ini", "situasi ini", "kejadian ini",
-            "bagaimana tanggapan", "apa pendapat anda", "sampaikan pendapat anda"
-        ])
-        # Hanya gunakan jika panjang memadai dan TIDAK generik
-        if len(candidate_dp) > 50 and not is_generic:
-            contextual_question = candidate_dp
-
-    # Jika belum ada pertanyaan spesifik dan API key tersedia, tanyakan ke Gemini AI
+    # 2. Jika belum ada, coba panggil Gemini AI dengan prompt jurnalistik organik
     api_key_clean = str(gemini_api_key or os.environ.get("GEMINI_API_KEY", "")).strip().strip('"\'')
-    if not contextual_question and api_key_clean:
-        prompt = f"""Kamu adalah Manajer Komunitas & Redaktur Diskusi Publik Paduka Sambas.
-Tugasmu: Buat 1 komentar pertama (First Comment) di postingan Facebook yang 100% RELEVAN dengan isi berita berikut, untuk memicu diskusi berbalas antar-netizen secara cerdas, santun, dan aktif.
+    if api_key_clean:
+        prompt = f"""Kamu adalah jurnalis dan pengelola komunitas Halaman Facebook Paduka Sambas.
+Tugasmu: Tulis 1 komentar pertama yang 100% ALAMI, ORGANIK, dan SEPENUHNYA MEMBAHAS ISI BERITA INI.
 
 Judul Berita: {title}
 Sumber: {source}
-Ringkasan: {summary[:400]}
+Isi/Ringkasan: {summary[:500]}
 
-PANDUAN KETAT (WAJIB DIPATUHI - ANTI MELENCENG):
-1. WAJIB RELEVAN & SPESIFIK: Harus merujuk langsung pada subjek, tokoh, kebijakan, atau peristiwa dalam berita ini. DILARANG menggunakan pertanyaan klise generik (seperti "Bagaimana menurut Anda tentang ini?", "Apa pendapat Anda?").
-2. PEMANTIK DEBAT BERIMBANG (DUA KUTUB): Sajikan pertanyaan dilema etis, keadilan sosial, efektivitas kebijakan, atau dampak nyata di lapangan yang memicu dua kubu argumen berbobot.
-3. BEBAS ENGAGEMENT BAIT: Dilarang memakai kata "Ketik 1", "Ketik Amin", "Share jika setuju", "Wajib bagikan".
-4. PANJANG: Tepat 2-3 kalimat tajam dan menggugah. Diakhiri ajakan santun seperti "Tulis analisis atau sudut pandang Anda di kolom komentar! 👇".
+ATURAN SANGAT KETAT (ANTI-TEMPLATE):
+1. DILARANG MENGGUNAKAN TEMPLATE APAPUN.
+2. DILARANG memakai pembuka seperti 'Ruang Diskusi', 'Catatan Redaksi', 'Halo Sahabat', atau emoji framing kaku.
+3. DILARANG memakai penutup boilerplate kaku seperti 'Mari jaga kolom komentar...', 'Catatan Etika...', atau 'Hindari ujaran kebencian...'.
+4. DILARANG mengutip ulang judul berita di dalam tanda kutip ("...").
+5. DILARANG mencantumkan tautan/link apapun.
+6. STRUKTUR ALAMI:
+   - Kalimat 1-2: Ulas cerdas fakta menarik atau tokoh/persoalan spesifik dari berita (sebut langsung nama tokoh, instansi, atau pokok sengketanya secara mengalir).
+   - Kalimat 3-4: Ajukan pertanyaan terbuka yang tajam dan memancing warganet berdiskusi dari 2 sudut pandang berbeda.
+7. GAYA BAHASA: Santai, cerdas, berwibawa, seperti seorang jurnalis senior yang membuka obrolan santun di warung kopi digital.
 
-Balas HANYA dengan teks pertanyaan diskusi tersebut, tanpa pengantar, tanpa tanda kutip."""
+Balas HANYA dengan teks komentar tersebut, tanpa pengantar, tanpa tanda kutip."""
 
         candidate_models = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-3.8-flash", "gemini-2.5-flash", "gemini-2.0-flash"]
         for model in candidate_models:
             endpoint = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key_clean}"
             payload = {
                 "contents": [{"parts": [{"text": prompt}]}],
-                "generationConfig": {"temperature": 0.35}
+                "generationConfig": {"temperature": 0.4}
             }
             req = urllib.request.Request(
                 endpoint,
@@ -198,28 +190,14 @@ Balas HANYA dengan teks pertanyaan diskusi tersebut, tanpa pengantar, tanpa tand
                 with urllib.request.urlopen(req, timeout=12, context=SSL_CONTEXT) as resp:
                     resp_json = json.loads(resp.read().decode("utf-8"))
                     cand_text = resp_json["candidates"][0]["content"]["parts"][0]["text"].strip()
-                    if len(cand_text) > 30:
-                        contextual_question = cand_text
-                        break
+                    cand_clean = cand_text.strip('"\'')
+                    if len(cand_clean) > 30 and not any(k in cand_clean.lower() for k in ["ruang diskusi", "catatan etika"]):
+                        return cand_clean
             except Exception:
                 continue
 
-    # Fallback cerdas jika Gemini tidak menghasilkan teks
-    if not contextual_question:
-        contextual_question = generate_fallback_contextual_question(title, summary, theme)
-
-    # 3. Susun naskah First / Pinned Comment Sesuai Standar Rekomendasi Resmi Meta
-    # Menghilangkan seluruh link eksternal (100% Native Facebook) untuk memaksimalkan retensi algoritma.
-    first_comment_body = (
-        f"📌 RUANG DISKUSI WARGA — PADUKA SAMBAS\n\n"
-        f"{contextual_question}\n\n"
-        f"---\n"
-        f"⚖️ Catatan Etika Berdiskusi:\n"
-        f"Mari jaga kolom komentar tetap santun, berimbang, dan saling menghargai perbedaan sudut pandang. "
-        f"Hindari ujaran kebencian, fitnah, dan provokasi demi terciptanya ruang dialog publik yang sehat dan mencerdaskan. 🤝"
-    )
-
-    return first_comment_body
+    # 3. Fallback cerdas tanpa template kaku
+    return generate_fallback_contextual_comment(title, summary, theme)
 
 
 def post_first_comment_to_facebook(post_id: str, comment_text: str, page_token: str) -> bool:

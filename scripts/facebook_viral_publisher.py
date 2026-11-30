@@ -619,6 +619,7 @@ ATURAN JSON KETAT:
 - body: Paragraf kedua yang menguraikan fakta kunci atau kutipan penting
 - impact: Paragraf ketiga yang menjelaskan dampak bagi masyarakat atau perkembangan selanjutnya
 - discussion_prompt: 1-2 kalimat pemantik debat konstruktif untuk memicu obrolan berbalas di kolom komentar
+- first_comment: Tulis 1 komentar pertama redaksi yang 100% ALAMI, ORGANIK, dan MEMBAHAS LANGSUNG SUBSTANSI BERITA INI. DILARANG MENGGUNAKAN TEMPLATE APAPUN. DILARANG memakai pembuka seperti 'Ruang Diskusi', 'Catatan Redaksi', 'Halo Sahabat'. DILARANG memakai penutup boilerplate kaku seperti 'Mari jaga kolom komentar...', 'Catatan Etika...'. DILARANG mengutip ulang judul berita di dalam tanda kutip. DILARANG mencantumkan tautan/link apapun. Struktur: Kalimat 1-2 mengulas cerdas fakta menarik atau tokoh/persoalan spesifik dari berita; Kalimat 3-4 mengajukan pertanyaan terbuka yang tajam dan memantik warganet berdiskusi dari 2 sudut pandang berbeda.
 - hashtags: Array 5 tagar relevan tanpa tanda pagar (contoh: ["PadukaSambas", "BeritaViral", "TrendingHariIni", ...])
 
 Balas HANYA dengan blok JSON valid tanpa teks pengantar."""
