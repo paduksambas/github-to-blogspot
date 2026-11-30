@@ -2801,22 +2801,18 @@
             </div>
 
             <!-- Native Reels Video (Gerakan Mulut Singa Lip-Sync & Animasi Teks Bergerak) -->
-            <video id="reels-preview-video" poster="./preview_hybrid_cinematic_reels.jpg" src="./preview_hybrid_cinematic_reels.mp4" playsinline preload="none" loop style="position: absolute; top:0; left:0; width:100%; height:100%; object-fit:cover; z-index:1; border-radius: 28px; background: #000;"></video>
+            <video id="reels-preview-video" poster="./preview_reels_breaking.jpg" src="./preview_reels_breaking.mp4" playsinline preload="none" loop style="position: absolute; top:0; left:0; width:100%; height:100%; object-fit:cover; z-index:1; border-radius: 28px; background: #000;"></video>
 
             <!-- Center Play Indicator (Otomatis hilang saat video diputar) -->
             <div id="reels-play-indicator" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 64px; height: 64px; background: rgba(0,0,0,0.7); backdrop-filter: blur(8px); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; z-index: 10; border: 2px solid rgba(250,204,21,0.6); box-shadow: 0 0 20px rgba(250,204,21,0.4); pointer-events: none; transition: opacity 0.25s ease;">▶</div>
           </div>
 
           <div style="font-weight:700; font-size:0.8rem; color:#fff; margin-top:8px;">
-            🎭 Galeri Karakter Presenter AI (Singa Studio + 🇮🇩 Countryball 3D):
+            🎭 6 Karakter Presenter Reels (Semua Berstandar 100% Layar Penuh Hybrid Cinematic):
           </div>
 
           <div class="anchor-grid">
-            <div class="anchor-card active" id="card-hybrid" onclick="selectPresenterTheme('hybrid')">
-              <img src="./preview_hybrid_cinematic_reels.jpg" alt="Anchor Hybrid Cinematic" loading="lazy" decoding="async">
-              <span>👑 Hybrid Cinematic</span>
-            </div>
-            <div class="anchor-card" id="card-breaking" onclick="selectPresenterTheme('breaking')">
+            <div class="anchor-card active" id="card-breaking" onclick="selectPresenterTheme('breaking')">
               <img src="https://raw.githubusercontent.com/paduksambas/github-to-blogspot/main/assets/lion_anchor_speaking.jpg" alt="Anchor Breaking" loading="lazy" decoding="async">
               <span>Anchor Breaking</span>
             </div>
@@ -2845,11 +2841,11 @@
           <!-- Description Box of Active Presenter -->
           <div id="presenter-info-box" style="margin-top:12px; background:rgba(15,23,42,0.7); border:1px solid rgba(250,204,21,0.25); border-radius:10px; padding:10px 14px; font-size:0.78rem;">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
-              <span id="info-presenter-name" style="font-weight:800; color:#facc15; font-size:0.85rem;">👑 Anchor Hybrid Cinematic (Full Screen + Floating Anchor PiP)</span>
-              <span id="info-presenter-badge" style="background:#eab308; color:#0f172a; font-size:0.65rem; font-weight:800; padding:2px 6px; border-radius:4px;">MODEL TERBAIK (HIGH RETENTION)</span>
+              <span id="info-presenter-name" style="font-weight:800; color:#facc15; font-size:0.85rem;">🎙️ Anchor Breaking (Siaran Darurat & Viral)</span>
+              <span id="info-presenter-badge" style="background:#ef4444; color:#fff; font-size:0.65rem; font-weight:800; padding:2px 6px; border-radius:4px;">HYBRID • BREAKING NEWS</span>
             </div>
             <p id="info-presenter-desc" style="color:#cbd5e1; margin:0; line-height:1.4;">
-              Desain Final Retensi Tertinggi: Video footage YouTube 100% memenuhi layar (1080x1920) dengan Ken Burns slow zoom, presenter Singa Berjas di pojok kiri bawah sebagai floating anchor PiP (Picture-in-Picture), subtitle karaoke di tengah pandangan, dan border rounded neon.
+              Persona Siaran Darurat: Video footage 100% layar penuh dengan Ken Burns slow zoom, Presenter Singa Berjas di pojok kiri bawah (PiP) dengan border merah-emas neon, takarir dopamin dinamis, dan footer penggerak debat komentar.
             </p>
           </div>
         </div>
@@ -4239,114 +4235,99 @@
 
     /* PRESENTER SINGA AI THEME SWITCHER */
     const presenterThemes = {
-      hybrid: {
-        name: '👑 Anchor Hybrid Cinematic (Full Screen + Floating Anchor PiP)',
-        badge: 'MODEL TERBAIK (HIGH RETENTION)',
-        badgeBg: '#eab308',
-        topBadge: '🎬 FULL SCREEN FOOTAGE • PADUKA SAMBAS',
-        img: './preview_hybrid_cinematic_reels.jpg',
-        video: './preview_hybrid_cinematic_reels.mp4',
-        voice: './preview_voice_breaking.mp3',
-        caption: '🚨 EKSKLUSIF! Format Hybrid Cinematic 100% Layar Penuh dengan Anchor PiP & Dopamine Subtitles untuk retensi tontonan maksimal (>100% loop)! Bagikan pendapat Anda! ⬇️ #PadukaSambas #ReelsViral #FairUse',
-        likes: '12.4K',
-        comments: '2.1K',
-        shares: '1.5K',
-        audio: '🎵 Suara Narator AI - Anchor Siaran Presisi Tinggi',
-        desc: 'Desain Final Retensi Tertinggi: Video footage YouTube 100% memenuhi layar (1080x1920) dengan Ken Burns slow zoom, presenter Singa Berjas di pojok kiri bawah sebagai floating anchor PiP (Picture-in-Picture), subtitle karaoke di tengah pandangan, dan border rounded neon.'
-      },
       breaking: {
         name: '🎙️ Anchor Breaking (Siaran Darurat & Viral)',
-        badge: 'BREAKING NEWS',
+        badge: 'HYBRID • BREAKING NEWS',
         badgeBg: '#ef4444',
         topBadge: '🔴 LIVE REPORT • SAMBAS',
         img: './preview_reels_breaking.jpg',
         video: './preview_reels_breaking.mp4',
         voice: './preview_voice_breaking.mp3',
         caption: '🚨 PERHATIAN WARGA! Breaking news mengejutkan baru saja terjadi hari ini! Simak ulasannya. Tulis komentar Anda! ⬇️ #PadukaSambas #BreakingNews #Viral',
-        likes: '8.9K',
-        comments: '1.2K',
-        shares: '850',
+        likes: '14.2K',
+        comments: '2.4K',
+        shares: '1.8K',
         audio: '🎵 Suara Narator AI - Breaking News Anchor (Rate +7%, Pitch +2Hz)',
-        desc: 'Persona Siaran Darurat: Tempo cepat, mendesak (urgent), dan tegas dengan hentakan penekanan kuat pada kata kunci. Pitch: +2Hz, Rate: +7%.'
+        desc: 'Format Hybrid Cinematic: Video footage 100% layar penuh (1080x1920) dengan Ken Burns slow zoom, Presenter Singa Berjas di pojok kiri bawah (PiP) dengan border merah-emas neon, takarir dopamin dinamis, dan footer debat komentar.'
       },
       finance: {
         name: '📈 Anchor Finance (Analis Pasar & Cuan)',
-        badge: 'BISNIS & PASAR',
+        badge: 'HYBRID • BISNIS & PASAR',
         badgeBg: '#10b981',
         topBadge: '📈 EKONOMI & PASAR • KALBAR',
         img: './preview_reels_finance.jpg',
         video: './preview_reels_finance.mp4',
         voice: './preview_voice_finance.mp3',
         caption: '📊 CATAT ANGKANYA! Lonjakan signifikan komoditas pasar buka peluang cuan besar bagi pelaku usaha! Tulis pendapat Anda! ⬇️ #EkonomiSambas #Bisnis #PasarModal',
-        likes: '4.3K',
-        comments: '419',
-        shares: '320',
+        likes: '9.8K',
+        comments: '890',
+        shares: '640',
         audio: '🎵 Suara Narator AI - Analis Pasar Berwibawa (Rate +1%, Pitch -2Hz)',
-        desc: 'Persona Analis Cerdas: Tempo analitis, tenang, artikulatif dengan intonasi mantap pada angka, persentase, dan peluang keuntungan. Pitch: -2Hz, Rate: +1%.'
+        desc: 'Format Hybrid Cinematic: Video latar finansial 100% layar penuh, Presenter Singa Analis di sudut bawah (PiP) dengan border biru safir-cyan neon, takarir dopamin angka cuan, dan pemantik opini ekonomi warga.'
       },
       justice: {
         name: '⚖️ Anchor Justice (Fakta Hukum & Sidang)',
-        badge: 'HUKUM & KEADILAN',
+        badge: 'HYBRID • HUKUM & KEADILAN',
         badgeBg: '#f59e0b',
         topBadge: '⚖️ HUKUM & KRIMINAL • SAMBAS',
         img: './preview_reels_justice.jpg',
         video: './preview_reels_justice.mp4',
         voice: './preview_voice_justice.mp3',
         caption: '⚖️ FAKTA PERSIDANGAN! Tak ada ruang kompromi bagi pelanggar hukum! Kawal tuntas kasus ini! ⬇️ #HukumTegas #Keadilan #Tipidkor',
-        likes: '6.7K',
-        comments: '890',
-        shares: '640',
+        likes: '11.5K',
+        comments: '1.6K',
+        shares: '980',
         audio: '🎵 Suara Narator AI - Reporter Investigasi Tegas (Rate -3%, Pitch -5Hz)',
-        desc: 'Persona Jaksa / Investigasi: Nada suara berat, berwibawa, lugas, tanpa kompromi, memberi penekanan pada asas keadilan dan bukti telak. Pitch: -5Hz, Rate: -3%.'
+        desc: 'Format Hybrid Cinematic: Video persidangan 100% layar penuh, Presenter Singa Jaksa di sudut bawah (PiP) dengan border amber-red neon, takarir dopamin fakta hukum telak, dan ajakan mengawal keadilan.'
       },
       daerah: {
         name: '🌴 Anchor Daerah (Budaya & Urang Sambas)',
-        badge: 'BUDAYA & DAERAH',
+        badge: 'HYBRID • BUDAYA & DAERAH',
         badgeBg: '#06b6d4',
         topBadge: '🌴 BUDAYA & DAERAH • SAMBAS',
         img: './preview_reels_daerah.jpg',
         video: './preview_reels_daerah.mp4',
         voice: './preview_voice_daerah.mp3',
         caption: '🏛️ APE KABAR URANG SAMBAS! Warisan agung leluhur kembali torehkan kebanggaan luar biasa! Bangga jadi urang Sambas? ⬇️ #BudayaSambas #UrangKite #SambasHebat',
-        likes: '5.2K',
-        comments: '530',
-        shares: '410',
+        likes: '10.3K',
+        comments: '1.2K',
+        shares: '870',
         audio: '🎵 Suara Narator AI - Duta Khazanah Sambas (Rate -1%, Pitch +1Hz)',
-        desc: 'Persona Duta Khazanah: Nada suara ramah, bertutur indah dan hangat khas Melayu Sambas yang memupuk rasa bangga kedaerahan (local pride). Pitch: +1Hz, Rate: -1%.'
+        desc: 'Format Hybrid Cinematic: Video panorama daerah 100% layar penuh, Presenter Singa Berbusana Teluk Belanga Sambas di sudut bawah (PiP) dengan border zamrud-emas neon, takarir dopamin kedaerahan, dan sapaan khas Melayu Sambas.'
       },
       tech: {
         name: '🤖 Anchor Tech (Inovasi AI & Masa Depan)',
-        badge: 'SAINS & INOVASI',
+        badge: 'HYBRID • SAINS & INOVASI',
         badgeBg: '#8b5cf6',
         topBadge: '🤖 SAINS & TEKNOLOGI • MASA DEPAN',
         img: './preview_reels_tech.jpg',
         video: './preview_reels_tech.mp4',
         voice: './preview_voice_tech.mp3',
         caption: '🚀 LOMPATAN MASA DEPAN! Revolusi kecerdasan buatan resmi hadir modernkan hidup kita! Siap menyongsong era baru? ⬇️ #TechSambas #InovasiAI #DigitalEra',
-        likes: '3.8K',
-        comments: '310',
-        shares: '290',
+        likes: '8.7K',
+        comments: '720',
+        shares: '510',
         audio: '🎵 Suara Narator AI - Presenter Sains Futuristik (Rate +5%, Pitch +3Hz)',
-        desc: 'Persona Futuris AI: Nada suara antusias, bersemangat (excited), energik dan bertempo modern menyongsong era teknologi masa depan. Pitch: +3Hz, Rate: +5%.'
+        desc: 'Format Hybrid Cinematic: Video footage masa depan 100% layar penuh, Presenter Singa Cyber di sudut bawah (PiP) dengan border ungu-cyan neon, takarir dopamin teknologi cerdas, dan pemicu diskusi era AI.'
       },
       countryball: {
         name: '🇮🇩 Presenter Countryball Indonesia (3D TTS)',
-        badge: 'NUSANTARA & NASIONAL',
+        badge: 'HYBRID • NUSANTARA 3D',
         badgeBg: '#dc2626',
         topBadge: '🇮🇩 KABAR NUSANTARA • INDONESIA',
         img: './preview_reels_countryball.jpg',
         video: './preview_reels_countryball.mp4',
         voice: './preview_voice_countryball.mp3',
         caption: '🇮🇩 MERDEKA! Sorotan hangat kabar Nusantara dan daerah terkini! Simak liputan spesial bersama Countryball Indonesia 3D! Tulis tanggapanmu di komentar! ⬇️ #KabarNusantara #Countryball #Indonesia',
-        likes: '7.8K',
-        comments: '640',
-        shares: '520',
+        likes: '13.1K',
+        comments: '1.9K',
+        shares: '1.3K',
         audio: '🎵 Suara Narator AI - Countryball Lincah Berkarakter (Rate +4%, Pitch +5Hz)',
-        desc: 'Persona Countryball 3D Indonesia: Karakter kartun 3D nasional dengan peci hitam, ekspresi mata dinamis, kamera perspektif 3D, serta artikulasi mulut fonik cerdas yang mengenali bentuk vokal (A, I, U, E, O) dan suku kata (BA-BO s/d ZA-ZO) sesuai bacaan! Cocok untuk berita & edukasi membaca anak.'
+        desc: 'Format Hybrid Cinematic: Video pembangunan nasional 100% layar penuh, Karakter Countryball 3D Indonesia di sudut bawah (PiP) dengan border merah-putih neon, ekspresi mata dinamis, artikulasi mulut fonik cerdas, dan takarir dopamin edukatif.'
       }
     };
 
-    let currentReelsTheme = 'hybrid';
+    let currentReelsTheme = 'breaking';
 
     function selectPresenterTheme(themeKey) {
       const data = presenterThemes[themeKey];
@@ -4354,7 +4335,7 @@
       currentReelsTheme = themeKey;
 
       // Update active card class
-      ['hybrid', 'breaking', 'finance', 'justice', 'daerah', 'tech', 'countryball'].forEach(key => {
+      ['breaking', 'finance', 'justice', 'daerah', 'tech', 'countryball'].forEach(key => {
         const card = document.getElementById('card-' + key);
         if (card) {
           card.classList.toggle('active', key === themeKey);
