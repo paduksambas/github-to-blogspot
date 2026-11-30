@@ -35,6 +35,15 @@ if REPO_ROOT not in sys.path:
 from generate_blogger_banner import generate_blogger_banner_16_9, detect_banner_theme
 
 try:
+    from facebook_viral_publisher import load_all_facebook_published_history, is_duplicate_news
+except ImportError:
+    try:
+        from scripts.facebook_viral_publisher import load_all_facebook_published_history, is_duplicate_news
+    except ImportError:
+        load_all_facebook_published_history = None
+        is_duplicate_news = None
+
+try:
     from publish import publish_post
 except ImportError:
     publish_post = None
@@ -379,7 +388,22 @@ def produce_and_package_blogger_post(
     else:
         print("[*] Memindai berita viral dan aktual dari feed...")
         candidates = fetch_news_candidates()
+        
+        # 1. Filter riwayat internal Blogger
         fresh = [c for c in candidates if c["link"] not in history and not any(slugify(c["title"]) in k for k in history.keys())]
+
+        # 2. Harmonisasi Lintas Pilar (Pencegahan Duplikasi dengan Facebook)
+        if fresh and load_all_facebook_published_history and is_duplicate_news:
+            all_fb_hist = load_all_facebook_published_history()
+            # Prioritaskan berita yang belum pernah tayang baik di Blogger maupun di seluruh format Facebook
+            cross_pillar_fresh = []
+            for c in fresh:
+                is_dup, _ = is_duplicate_news(c["title"], c["link"], all_fb_hist)
+                if not is_dup:
+                    cross_pillar_fresh.append(c)
+            if cross_pillar_fresh:
+                fresh = cross_pillar_fresh
+
         if fresh:
             selected_topic = fresh[0]
             print(f"[+] Berita terpilih: {selected_topic['title']} ({selected_topic['source']})")

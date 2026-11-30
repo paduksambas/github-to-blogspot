@@ -111,5 +111,6 @@ jobs:
             echo "Tidak ada perubahan status artikel untuk di-commit."
           else
             git commit -m "Scheduled Publisher: Terbitkan draf ke Blogger & Facebook [skip ci]"
-            git push
+            git pull --rebase origin main || true
+            git push origin main
           fi

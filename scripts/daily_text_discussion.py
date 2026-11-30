@@ -195,6 +195,7 @@ def run_daily_text_publisher(dry_run=False, force=False):
         return False
 
     all_titles = [a["title"].strip().lower() for a in all_articles]
+    text_history = load_text_history()
 
     # 2. Filter Multi-Layer Anti-Duplikasi & Kepatuhan Standar Komunitas
     candidates = []
@@ -202,6 +203,14 @@ def run_daily_text_publisher(dry_run=False, force=False):
         url = item.get("url", "")
         title = item.get("title", "")
 
+        # 1. ATURAN MUTLAK ANTI-DUPLIKASI POSTINGAN TEKS:
+        # Topik yang SUDAH PERNAH terbit sebagai Post Teks TIDAK BOLEH terbit ulang,
+        # bahkan jika parameter force=True diaktifkan.
+        is_text_dup, _ = is_duplicate_news(title, url, text_history)
+        if is_text_dup:
+            continue
+
+        # 2. Pengecekan Lintas Format (Blogger, Reels, Story, Card):
         if not force:
             is_dup, _ = is_duplicate_news(title, url, all_published_items)
             if is_dup:

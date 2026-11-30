@@ -755,10 +755,21 @@ def run_hourly_facebook_publisher(dry_run=False, force=False):
     all_titles = [a["title"].strip().lower() for a in all_candidates]
 
     # 4. Berikan skor virality & filter berita dengan Multi-Layer Anti-Duplikasi
+    card_history = load_facebook_history(history_file)
     scored_candidates = []
     for item in all_candidates:
         url = item.get("url", "")
         title = item.get("title", "")
+
+        # 1. ATURAN MUTLAK ANTI-DUPLIKASI POST CARD FACEBOOK:
+        # Berita yang SUDAH PERNAH terbit sebagai Master Post Card TIDAK BOLEH terbit ulang,
+        # bahkan jika parameter force=True diaktifkan.
+        is_card_dup, card_dup_reason = is_duplicate_news(title, url, card_history)
+        if is_card_dup:
+            continue
+
+        # 2. Pengecekan Lintas Format (Blogger, Reels, Story, Teks):
+        # Hanya diabaikan jika force=True untuk memungkinkan admin mengangkat topik lintas pilar.
         if not force:
             is_dup, dup_reason = is_duplicate_news(title, url, all_published_items)
             if is_dup:

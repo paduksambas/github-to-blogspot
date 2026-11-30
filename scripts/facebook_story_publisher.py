@@ -370,6 +370,7 @@ def run_story_publisher(dry_run=False, force=False):
         return False
 
     all_titles = [a["title"].strip().lower() for a in all_articles]
+    story_history = load_story_history()
 
     # 2. Filter & Skoring Multi-Layer Anti-Duplikasi
     candidates = []
@@ -377,6 +378,14 @@ def run_story_publisher(dry_run=False, force=False):
         url = item.get("url", "")
         title = item.get("title", "")
 
+        # 1. ATURAN MUTLAK ANTI-DUPLIKASI FACEBOOK STORIES:
+        # Berita yang SUDAH PERNAH terbit di Facebook Stories TIDAK BOLEH terbit ulang,
+        # bahkan jika parameter force=True diaktifkan.
+        is_story_dup, _ = is_duplicate_news(title, url, story_history)
+        if is_story_dup:
+            continue
+
+        # 2. Pengecekan Lintas Format (Blogger, Reels, Card, Teks):
         if not force:
             is_dup, _ = is_duplicate_news(title, url, all_published_items)
             if is_dup:
