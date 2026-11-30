@@ -79,7 +79,14 @@ BACKUP_FEEDS = [
     {"id": "detik-news", "name": "Detikcom News", "url": "https://news.detik.com/rss", "category": "Nasional"},
     {"id": "cnbc-news", "name": "CNBC Indonesia News", "url": "https://www.cnbcindonesia.com/news/rss", "category": "Ekonomi & Pasar"},
     {"id": "antara-terkini", "name": "ANTARA Terkini", "url": "https://www.antaranews.com/rss/terkini.xml", "category": "Nasional"},
-    {"id": "bbc-world", "name": "BBC World News", "url": "https://feeds.bbci.co.uk/news/world/rss.xml", "category": "Dunia"}
+    {"id": "bbc-world", "name": "BBC World News", "url": "https://feeds.bbci.co.uk/news/world/rss.xml", "category": "Dunia"},
+    # --- RADAR VIRAL MEDIA SOSIAL YOUTUBE RESMI TERVERIFIKASI & TRENDS ---
+    {"id": "yt-kompas-tv", "name": "YouTube Kompas TV", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC5BMIWZe9isJXLZZWPWvBlg", "category": "Nasional & Breaking"},
+    {"id": "yt-narasi", "name": "YouTube Narasi Newsroom", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCnOf30K0d0e8M7mc4FUzR0A", "category": "Investigasi & Publik"},
+    {"id": "yt-metro-tv", "name": "YouTube Metro TV", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCzl0OrB3-ehunyotIQvK77A", "category": "Nasional & Politik"},
+    {"id": "yt-tvone", "name": "YouTube tvOne News", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCER4rvDnRBPr_ncYW4UCZjg", "category": "Hukum & Peristiwa"},
+    {"id": "yt-bps-ri", "name": "YouTube BPS RI Official", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCn4IaaxHaaP-mAjZzrAtixA", "category": "Ekonomi & Data BPS"},
+    {"id": "google-trends-id", "name": "Google Trends Indonesia", "url": "https://trends.google.co.id/trending/rss?geo=ID", "category": "Tren Viral Warga"}
 ]
 
 # Gambar kurasi editorial HD jika media berita asli tidak menyertakan foto

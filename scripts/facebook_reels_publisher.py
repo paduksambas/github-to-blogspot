@@ -212,32 +212,32 @@ def render_and_compile_reels_video(article, script_text, audio_path, cues, outpu
     if theme == "finance":
         theme_bg = (10, 25, 50)
         accent = (0, 220, 255)
-        tag_label = "📊 KABAR EKONOMI"
+        tag_label = "KABAR EKONOMI"
     elif theme == "justice":
         theme_bg = (20, 22, 28)
         accent = (239, 68, 68)
-        tag_label = "⚖️ HUKUM & KEADILAN"
+        tag_label = "HUKUM & KEADILAN"
     elif theme == "daerah":
         theme_bg = (10, 48, 30)
         accent = (250, 204, 21)
-        tag_label = "🌴 KABAR SAMBAS"
+        tag_label = "KABAR SAMBAS"
     elif theme == "tech":
         theme_bg = (15, 23, 42)
         accent = (6, 182, 212)
-        tag_label = "🚀 SAINS & TEKNOLOGI"
+        tag_label = "SAINS & TEKNOLOGI"
     else:  # breaking
         theme_bg = (185, 20, 20)
         accent = (255, 220, 0)
-        tag_label = "🔥 BREAKING NEWS"
+        tag_label = "BREAKING NEWS"
 
     # Muat Aset Maskot Singa Dinamis
     assets_dir = os.path.join(REPO_ROOT, "assets")
     mascot_map = {
-        "finance": ("lion_finance_closed.jpg", "lion_finance_speaking.jpg", "📊 ANALIS EKONOMI SAMBAS"),
-        "justice": ("lion_justice_closed.jpg", "lion_justice_speaking.jpg", "⚖️ REPORTER INVESTIGASI"),
-        "daerah": ("lion_daerah_closed.jpg", "lion_daerah_speaking.jpg", "🌴 DUTA KABAR SAMBAS"),
-        "tech": ("lion_tech_closed.jpg", "lion_tech_speaking.jpg", "💻 PRESENTER SAINS & AI"),
-        "breaking": ("lion_anchor_closed.jpg", "lion_anchor_speaking.jpg", "🦁 PRESENTER UTAMA SAMBAS"),
+        "finance": ("lion_finance_closed.jpg", "lion_finance_speaking.jpg", "ANALIS EKONOMI SAMBAS"),
+        "justice": ("lion_justice_closed.jpg", "lion_justice_speaking.jpg", "REPORTER INVESTIGASI"),
+        "daerah": ("lion_daerah_closed.jpg", "lion_daerah_speaking.jpg", "DUTA KABAR SAMBAS"),
+        "tech": ("lion_tech_closed.jpg", "lion_tech_speaking.jpg", "PRESENTER SAINS & AI"),
+        "breaking": ("lion_anchor_closed.jpg", "lion_anchor_speaking.jpg", "PRESENTER UTAMA SAMBAS"),
     }
     closed_file, open_file, presenter_label = mascot_map.get(theme, mascot_map["breaking"])
     closed_path = os.path.join(assets_dir, closed_file)
@@ -283,26 +283,10 @@ def render_and_compile_reels_video(article, script_text, audio_path, cues, outpu
     f_sub = get_system_font("bold", 38)
     f_cta = get_system_font("impact", 30)
 
-    # 2. Buka Pipa Kompilasi FFmpeg
-    cmd = [
-        FFMPEG_EXE, "-y",
-        "-f", "rawvideo",
-        "-vcodec", "rawvideo",
-        "-s", f"{w}x{h}",
-        "-pix_fmt", "rgb24",
-        "-r", str(fps),
-        "-i", "-",  # Pipe input dari Python
-        "-i", audio_path,
-        "-c:v", "libx264",
-        "-preset", "veryfast",
-        "-pix_fmt", "yuv420p",
-        "-c:a", "aac",
-        "-b:a", "192k",
-        "-shortest",
-        output_video_path
-    ]
-
-    proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    # 2. Siapkan Direktori Frame Sementara
+    import tempfile
+    import shutil
+    tmp_frames_dir = tempfile.mkdtemp(prefix="reels_frames_")
 
     lion_pos_x = (w - lion_size[0]) // 2
     lion_pos_y = 1200
@@ -322,12 +306,11 @@ def render_and_compile_reels_video(article, script_text, audio_path, cues, outpu
         
         # Live Red Beaming Pill
         draw.rounded_rectangle([35, 25, 340, 68], radius=22, fill=(220, 38, 38), outline=(255, 255, 255), width=2)
-        draw.text((50, 32), "🔴 LIVE REPORT", font=get_system_font("bold", 22), fill=(255, 255, 255))
-        draw.text((220, 32), "• SAMBAS", font=get_system_font("bold", 22), fill=(254, 240, 138))
+        draw.text((60, 32), "LIVE REPORT | SAMBAS", font=get_system_font("bold", 22), fill=(255, 255, 255))
 
         # Channel Tag Pill
-        draw.rounded_rectangle([w - 320, 25, w - 35, 68], radius=22, fill=(15, 23, 42), outline=accent, width=2)
-        draw.text((w - 305, 33), "🦁 PADUKA SAMBAS", font=get_system_font("bold", 20), fill=accent)
+        draw.rounded_rectangle([w - 300, 25, w - 35, 68], radius=22, fill=(15, 23, 42), outline=accent, width=2)
+        draw.text((w - 280, 33), "PADUKA SAMBAS", font=get_system_font("bold", 20), fill=accent)
 
         # Mega Headline Banner (2 lines max)
         title_text = article.get("title", "")
@@ -370,9 +353,9 @@ def render_and_compile_reels_video(article, script_text, audio_path, cues, outpu
         # Fair Use Source Attribution Badge (Pasal 44 UU Hak Cipta No. 28/2014)
         src_name = article.get("source") or article.get("publisher") or "Portal Berita Terverifikasi"
         if "youtube" in str(article.get("link", "")).lower() or "youtube" in str(src_name).lower():
-            src_label = f"📹 SUMBER: {src_name.upper()} • YOUTUBE (FAIR USE)"
+            src_label = f"SUMBER: {src_name.upper()} • YOUTUBE (FAIR USE)"
         else:
-            src_label = f"📰 DOKUMENTASI: {src_name.upper()}"
+            src_label = f"DOKUMENTASI: {src_name.upper()}"
         
         f_src = get_system_font("bold", 18)
         bbox_src = f_src.getbbox(src_label)
@@ -409,7 +392,7 @@ def render_and_compile_reels_video(article, script_text, audio_path, cues, outpu
             [lion_pos_x + 60, lion_pos_y + lion_size[1] - 36, lion_pos_x + lion_size[0] - 60, lion_pos_y + lion_size[1] + 12],
             radius=14, fill=(10, 15, 28), outline=accent, width=3
         )
-        badge_txt = f"🎙️ {presenter_label}"
+        badge_txt = presenter_label
         bbox_p = f_badge.getbbox(badge_txt)
         pw = bbox_p[2] - bbox_p[0]
         px = lion_pos_x + (lion_size[0] - pw) // 2
@@ -444,16 +427,34 @@ def render_and_compile_reels_video(article, script_text, audio_path, cues, outpu
         # 5. FOOTER CALL-TO-ACTION FOR HIGH ENGAGEMENT (1820 - 1920 px)
         # ========================================================
         draw.rectangle([0, 1820, w, 1920], fill=(220, 38, 38))
-        cta_text = "💬 TULIS PENDAPAT ANDA DI KOMENTAR! ⬇️"
+        cta_text = "TULIS PENDAPAT ANDA DI KOLOM KOMENTAR!"
         bbox_cta = f_cta.getbbox(cta_text)
         cw = bbox_cta[2] - bbox_cta[0]
         draw.text(((w - cw) // 2, 1850), cta_text, font=f_cta, fill=(255, 255, 255))
 
-        # Tulis frame raw RGB bytes ke FFmpeg stdin
-        proc.stdin.write(frame.tobytes())
+        # Simpan frame JPEG ke direktori sementara
+        frame_file = os.path.join(tmp_frames_dir, f"frame_{frame_idx:04d}.jpg")
+        frame.save(frame_file, "JPEG", quality=85)
 
-    proc.stdin.close()
-    proc.wait()
+    # 4. Kompilasi Video MP4 dengan FFmpeg
+    cmd = [
+        FFMPEG_EXE, "-y",
+        "-framerate", str(fps),
+        "-i", f"{tmp_frames_dir}/frame_%04d.jpg".replace("\\", "/"),
+        "-i", audio_path,
+        "-c:v", "libx264",
+        "-preset", "ultrafast",
+        "-pix_fmt", "yuv420p",
+        "-c:a", "aac",
+        "-b:a", "192k",
+        "-shortest",
+        output_video_path
+    ]
+    res = subprocess.run(cmd, capture_output=True, text=True)
+    shutil.rmtree(tmp_frames_dir, ignore_errors=True)
+
+    if res.returncode != 0:
+        raise RuntimeError(f"FFmpeg render error: {res.stderr[-300:]}")
 
     print(f"[+] Video Reels High-Engagement Singa Berjas berhasil dirender: {output_video_path} ({os.path.getsize(output_video_path)} bytes)")
     return output_video_path
