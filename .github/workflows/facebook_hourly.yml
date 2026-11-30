@@ -66,6 +66,8 @@ jobs:
           fi
           echo "[*] Menjalankan: $CMD"
           eval $CMD
+          echo "[*] Memeriksa dan membalas komentar warganet (Agen 06 Community Replier)..."
+          python scripts/facebook_comment_auto_replier.py || true
 
       - name: Commit and push history updates
         if: always()
@@ -74,7 +76,7 @@ jobs:
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
           
           # Tambahkan riwayat postingan Facebook dan kartu yang dibuat
-          git add facebook_published_history.json posts/facebook_drafts/ || true
+          git add facebook_published_history.json facebook_replied_comments.json posts/facebook_drafts/ || true
           
           if git diff --staged --quiet; then
             echo "[*] Tidak ada pembaruan riwayat postingan Facebook yang perlu di-commit."

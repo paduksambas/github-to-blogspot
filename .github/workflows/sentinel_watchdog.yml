@@ -73,6 +73,7 @@ jobs:
             CMD_ARGS="--dry-run --rescue"
           fi
           python scripts/github_actions_watchdog.py $CMD_ARGS
+          python scripts/facebook_comment_auto_replier.py || true
           python scripts/sentinel_auto_diagnostic.py || true
           python scripts/storage_housekeeper.py || true
 
@@ -81,11 +82,15 @@ jobs:
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "Paduka Sambas Sentinel Bot"
-          if [ -n "$(git status --porcelain facebook_published_history.json facebook_text_history.json facebook_story_history.json facebook_reels_history.json published_history.json system_health_report.json posts/facebook_drafts)" ]; then
-            git add facebook_published_history.json facebook_text_history.json facebook_story_history.json facebook_reels_history.json published_history.json system_health_report.json posts/facebook_drafts
-            git commit -m "chore(sentinel): rescue published post history & update system health [skip ci]"
-            git pull --rebase origin main || true
-            git push origin main
+          if [ -n "$(git status --porcelain facebook_published_history.json facebook_text_history.json facebook_story_history.json facebook_reels_history.json facebook_replied_comments.json published_history.json system_health_report.json posts/facebook_drafts)" ]; then
+            git add facebook_published_history.json facebook_text_history.json facebook_story_history.json facebook_reels_history.json facebook_replied_comments.json published_history.json system_health_report.json posts/facebook_drafts
+            git commit -m "chore(sentinel): rescue history, comments & update system health [skip ci]"
+            for i in 1 2 3; do
+              git fetch origin main
+              git rebase -X ours origin/main || (git rebase --abort; git merge origin/main -X ours -m "merge remote")
+              if git push origin main; then break; fi
+              sleep 2
+            done
           else
             echo "Tidak ada pembaruan histori yang perlu di-push."
           fi

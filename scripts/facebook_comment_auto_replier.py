@@ -1,0 +1,339 @@
+#!/usr/bin/env python3
+"""
+PADUKA SAMBAS — AUTONOMOUS COMMUNITY DISCUSSION REPLIER (AGEN 06)
+Modul Cerdas Pembalas Komentar Warga Otomatis Menggunakan Gemini AI & Meta Graph API.
+
+Fungsi Utama:
+1. Memindai komentar warganet terbaru di postingan Facebook Paduka Sambas.
+2. Memfilter komentar agar tidak membalas diri sendiri atau komentar yang sudah pernah dibalas.
+3. Menyusun balasan yang 100% RELEVAN, ramah, manusiawi, dan cerdas berbasis Gemini AI (Zero-Template).
+4. Mengirim balasan berbalas (Threaded Reply) via Meta Graph API untuk memaksimalkan Meaningful Social Interaction (MSI).
+5. Merekam riwayat komentar yang sudah dibalas di facebook_replied_comments.json.
+"""
+import os
+import sys
+import json
+import time
+import ssl
+import re
+import urllib.request
+import urllib.parse
+from datetime import datetime, timezone, timedelta
+from typing import Dict, Any, List, Optional, Tuple
+
+REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+WIB = timezone(timedelta(hours=7))
+
+SSL_CTX = ssl.create_default_context()
+SSL_CTX.check_hostname = False
+SSL_CTX.verify_mode = ssl.CERT_NONE
+
+HISTORY_FILE = os.path.join(REPO_ROOT, "facebook_replied_comments.json")
+
+
+def get_wib_now() -> datetime:
+    return datetime.now(WIB)
+
+
+def load_replied_history() -> Dict[str, Any]:
+    """Memuat database ID komentar yang sudah pernah dibalas."""
+    if os.path.exists(HISTORY_FILE):
+        try:
+            with open(HISTORY_FILE, "r", encoding="utf-8") as f:
+                data = json.load(f)
+                if isinstance(data, dict):
+                    return data
+        except Exception as e:
+            print(f"[!] Warning memuat {HISTORY_FILE}: {e}")
+    return {}
+
+
+def save_replied_history(history: Dict[str, Any]) -> None:
+    """Menyimpan database ID komentar yang sudah dibalas."""
+    try:
+        with open(HISTORY_FILE, "w", encoding="utf-8") as f:
+            json.dump(history, f, indent=2, ensure_ascii=False)
+    except Exception as e:
+        print(f"[!] Gagal menyimpan riwayat balasan komentar: {e}")
+
+
+def get_recent_posts_to_monitor(page_id: str, page_token: str, limit: int = 8) -> List[Dict[str, Any]]:
+    """
+    Mengambil daftar postingan terbaru yang perlu dipantau komentarnya.
+    1. Mengambil langsung via Meta Graph API /{page-id}/published_posts.
+    2. Fallback: Menggabungkan dari riwayat lokal facebook_published_history.json.
+    """
+    posts = []
+    seen_ids = set()
+
+    # 1. Coba dari Meta Graph API langsung
+    if page_id and page_token:
+        url = f"https://graph.facebook.com/v19.0/{page_id}/published_posts?fields=id,message,created_time&limit={limit}&access_token={urllib.parse.quote(page_token)}"
+        try:
+            req = urllib.request.Request(url, method="GET")
+            with urllib.request.urlopen(req, timeout=15, context=SSL_CTX) as resp:
+                res = json.loads(resp.read().decode("utf-8"))
+                for item in res.get("data", []):
+                    pid = item.get("id")
+                    if pid and pid not in seen_ids:
+                        seen_ids.add(pid)
+                        posts.append({
+                            "id": pid,
+                            "context": item.get("message", "Postingan Berita Paduka Sambas")[:300]
+                        })
+        except Exception as e:
+            print(f"[i] Info API published_posts (menggunakan riwayat lokal): {e}")
+
+    # 2. Tambahkan dari riwayat foto harian lokal jika ada
+    hist_fb = os.path.join(REPO_ROOT, "facebook_published_history.json")
+    if os.path.exists(hist_fb):
+        try:
+            with open(hist_fb, "r", encoding="utf-8") as f:
+                items = json.load(f)
+                if isinstance(items, list):
+                    for it in items[-limit:]:
+                        # Jika postingan mencatat ID atau link
+                        title = it.get("title", "Berita Paduka Sambas")
+                        # Cari post ID dari URL jika ada
+                        posts.append({
+                            "id": None,
+                            "title": title,
+                            "context": f"{title}. Sumber: {it.get('source', '')}. Tema: {it.get('theme', '')}"
+                        })
+        except Exception:
+            pass
+
+    return posts
+
+
+def fetch_comments_for_post(post_id: str, page_token: str) -> List[Dict[str, Any]]:
+    """
+    Mengambil komentar pada postingan tertentu beserta sub-balasannya.
+    """
+    if not post_id or not page_token:
+        return []
+
+    url = (
+        f"https://graph.facebook.com/v19.0/{post_id}/comments"
+        f"?fields=id,from,message,created_time,comment_count,comments{{id,from,message}}"
+        f"&limit=30&access_token={urllib.parse.quote(page_token)}"
+    )
+
+    try:
+        req = urllib.request.Request(url, method="GET")
+        with urllib.request.urlopen(req, timeout=15, context=SSL_CTX) as resp:
+            res = json.loads(resp.read().decode("utf-8"))
+            return res.get("data", [])
+    except Exception as e:
+        print(f"[!] Gagal mengambil komentar post {post_id}: {e}")
+        return []
+
+
+def generate_organic_reply_with_gemini(
+    user_name: str,
+    user_comment: str,
+    post_context: str,
+    gemini_api_key: Optional[str] = None
+) -> str:
+    """
+    Menyusun balasan komentar redaksi yang 100% alami, ramah, dan kontekstual menggunakan Gemini AI.
+    """
+    first_name = user_name.split()[0] if user_name else "Rekan"
+    api_key_clean = str(gemini_api_key or os.environ.get("GEMINI_API_KEY", "")).strip().strip('"\'')
+
+    if api_key_clean:
+        prompt = f"""Kamu adalah admin redaksi dan pengelola komunitas Halaman Facebook Paduka Sambas.
+Tugasmu: Tulis 1 balasan komentar (Threaded Reply) kepada warganet yang berkomentar di postingan Halaman.
+
+Konteks Berita / Postingan: {post_context}
+Nama Warganet: {user_name}
+Komentar Warganet: "{user_comment}"
+
+PANDUAN KETAT BALASAN REDAKSI (HUMAN-TOUCH & RELEVAN):
+1. 100% RELEVAN & NYAMBUNG: Balasanmu wajib menanggapi langsung apa yang dikatakan oleh warganet tersebut.
+2. HANGAT & MENGAYOMI: Sapa nama warganet secara wajar (misal: "Terima kasih pandangannya, Kak {first_name}..." atau "Betul sekali, Kak {first_name}...").
+3. TIDAK DEFENSIVE / ANTI-DEBAT KUSIR: Jika warganet mengkritik, tanggapi secara bijak dan tanyakan pandangan solutifnya. Jika mereka mendoakan/mendukung, balas dengan doa dan apresiasi hangat.
+4. TANPA TEMPLATE: Tulis mengalir dan santai seperti percakapan manusia nyata, tepat 1-2 kalimat padat.
+5. DILARANG keras mencantumkan tautan/link apapun.
+6. BEBAS ENGAGEMENT BAIT: Dilarang meminta "Ketik 1", "Share ya", "Wajib bagikan".
+
+Balas HANYA dengan teks balasan tersebut, tanpa pengantar, tanpa tanda kutip."""
+
+        candidate_models = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-3.8-flash", "gemini-2.5-flash", "gemini-2.0-flash"]
+        for model in candidate_models:
+            endpoint = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key_clean}"
+            payload = {
+                "contents": [{"parts": [{"text": prompt}]}],
+                "generationConfig": {"temperature": 0.4}
+            }
+            req = urllib.request.Request(
+                endpoint,
+                data=json.dumps(payload).encode("utf-8"),
+                headers={"Content-Type": "application/json"},
+                method="POST"
+            )
+            try:
+                with urllib.request.urlopen(req, timeout=12, context=SSL_CTX) as resp:
+                    resp_json = json.loads(resp.read().decode("utf-8"))
+                    cand_text = resp_json["candidates"][0]["content"]["parts"][0]["text"].strip()
+                    cand_clean = cand_text.strip('"\'')
+                    if len(cand_clean) >= 15:
+                        return cand_clean
+            except Exception:
+                continue
+
+    # Fallback cerdas berbasis sentimen komentar jika Gemini tidak tersedia
+    c_lower = user_comment.lower()
+    if any(k in c_lower for k in ["aamiin", "amin", "semoga", "alhamdulillah", "sukses", "mantap", "bagus"]):
+        return (
+            f"Aamiin ya rabbal alamin, terima kasih banyak atas doa dan dukungannya, Kak {first_name}. "
+            f"Semoga kita semua senantiasa diberikan kelancaran dan kesehatan. Salam hangat dari Paduka Sambas!"
+        )
+    elif any(k in c_lower for k in ["hukum", "adil", "korupsi", "kecewa", "parah", "susah", "mahal"]):
+        return (
+            f"Terima kasih atas pandangan dan kepeduliannya, Kak {first_name}. "
+            f"Kritik serta keresahan seperti ini memang penting untuk terus kita suarakan bersama demi perbaikan yang nyata. Mari kita kawal terus perkembangannya."
+        )
+    else:
+        return (
+            f"Terima kasih sudah berbagi sudut pandang yang menarik di kolom komentar, Kak {first_name}. "
+            f"Masukan dan pandangan rekan-rekan pembaca selalu menjadi bahan pertimbangan berharga bagi ruang diskusi kita. Sehat selalu!"
+        )
+
+
+def post_reply_to_comment(comment_id: str, reply_text: str, page_token: str) -> bool:
+    """
+    Mengirimkan balasan komentar ke Meta Graph API:
+    POST /{comment-id}/comments (Threaded Reply)
+    """
+    if not comment_id or not reply_text or not page_token:
+        return False
+
+    url = f"https://graph.facebook.com/v19.0/{comment_id}/comments"
+    data = urllib.parse.urlencode({
+        "message": reply_text,
+        "access_token": page_token.strip().strip('"\'')
+    }).encode("utf-8")
+
+    req = urllib.request.Request(url, data=data, method="POST")
+    try:
+        with urllib.request.urlopen(req, timeout=15, context=SSL_CTX) as resp:
+            res = json.loads(resp.read().decode("utf-8"))
+            rid = res.get("id")
+            print(f"[✅ SUKSES BALAS KOMENTAR] Berhasil membalas ke ID {comment_id} (Reply ID: {rid})")
+            return True
+    except urllib.error.HTTPError as e:
+        err_msg = e.read().decode("utf-8")
+        print(f"[!] Gagal membalas komentar {comment_id}: {err_msg}")
+        return False
+    except Exception as e:
+        print(f"[!] Error membalas komentar {comment_id}: {e}")
+        return False
+
+
+def run_comment_replier_patrol(dry_run: bool = False, max_replies: int = 5) -> Dict[str, Any]:
+    """
+    Fungsi Patroli Utama:
+    1. Memindai postingan aktif di Facebook Page.
+    2. Mendeteksi komentar warga yang belum dibalas.
+    3. Menyusun dan mengirim balasan cerdas secara bertahap dengan jeda aman.
+    """
+    page_id = os.environ.get("FB_PAGE_ID", "").strip().strip('"\'')
+    page_token = os.environ.get("FB_PAGE_ACCESS_TOKEN", "").strip().strip('"\'')
+    gemini_key = os.environ.get("GEMINI_API_KEY", "").strip().strip('"\'')
+
+    print("\n" + "=" * 70)
+    print("PADUKA SAMBAS — AUTONOMOUS COMMUNITY DISCUSSION REPLIER (AGEN 06)")
+    print(f"Waktu Patroli: {get_wib_now().strftime('%Y-%m-%d %H:%M:%S WIB')}")
+    print("=" * 70)
+
+    if not page_id or not page_token:
+        print("[!] FB_PAGE_ID atau FB_PAGE_ACCESS_TOKEN belum disetel di environment.")
+        print("[!] Mode simulasi siaga diaktifkan.")
+        return {"replied_count": 0, "status": "NO_CREDENTIALS"}
+
+    replied_history = load_replied_history()
+    print(f"[*] Riwayat komentar yang telah dibalas sebelumnya: {len(replied_history)} komentar.")
+
+    posts = get_recent_posts_to_monitor(page_id, page_token, limit=8)
+    print(f"[*] Memeriksa {len(posts)} postingan aktif untuk komentar baru warga...")
+
+    total_replied = 0
+
+    for post in posts:
+        pid = post.get("id")
+        if not pid:
+            continue
+
+        p_context = post.get("context", "Berita Paduka Sambas")
+        comments = fetch_comments_for_post(pid, page_token)
+
+        for c in comments:
+            cid = c.get("id")
+            if not cid or cid in replied_history:
+                continue
+
+            author_info = c.get("from", {})
+            author_id = author_info.get("id", "")
+            author_name = author_info.get("name", "Warga")
+
+            # ATURAN 1: Jangan pernah membalas komentar dari Halaman Paduka Sambas sendiri
+            if author_id == page_id:
+                continue
+
+            # ATURAN 2: Periksa apakah sub-komentar sudah pernah dibalas oleh Page
+            sub_comments = c.get("comments", {}).get("data", [])
+            already_replied_by_page = any(sub.get("from", {}).get("id") == page_id for sub in sub_comments)
+            if already_replied_by_page:
+                replied_history[cid] = {"replied_at": "PREVIOUSLY_REPLIED", "note": "Sub-comment exists"}
+                continue
+
+            msg = c.get("message", "").strip()
+            if len(msg) < 2:
+                continue
+
+            print(f"\n[💬 KOMENTAR BARU TERDETEKSI] Dari '{author_name}': \"{msg[:80]}\"")
+            print(f"[*] Menyiapkan balasan cerdas via Gemini AI...")
+
+            reply_text = generate_organic_reply_with_gemini(author_name, msg, p_context, gemini_key)
+            print(f"[🤖 BALASAN REDAKSI]:\n\"{reply_text}\"")
+
+            if not dry_run:
+                ok = post_reply_to_comment(cid, reply_text, page_token)
+                if ok:
+                    total_replied += 1
+                    replied_history[cid] = {
+                        "user": author_name,
+                        "comment": msg[:100],
+                        "reply": reply_text,
+                        "replied_at": get_wib_now().strftime("%Y-%m-%d %H:%M:%S WIB")
+                    }
+                    save_replied_history(replied_history)
+                    # Jeda aman (Pacing) 4 detik antar balasan
+                    time.sleep(4)
+            else:
+                total_replied += 1
+                print(f"[DRY-RUN] Simulasi sukses membalas komentar '{author_name}'.")
+
+            if total_replied >= max_replies:
+                print(f"\n[🛡️ PACING LIMIT] Mencapai batas aman {max_replies} balasan per sesi patroli.")
+                break
+
+        if total_replied >= max_replies:
+            break
+
+    print("\n" + "-" * 70)
+    print(f"[🎉 SELESAI] Total komentar warga yang dibalas pada sesi ini: {total_replied}")
+    print("-" * 70 + "\n")
+
+    return {"replied_count": total_replied, "status": "COMPLETED"}
+
+
+if __name__ == "__main__":
+    import argparse
+    parser = argparse.ArgumentParser(description="Facebook Comment Auto Replier Paduka Sambas")
+    parser.add_argument("--dry-run", action="store_true", help="Simulasi pemindaian dan penyusunan balasan tanpa mengirim ke FB")
+    parser.add_argument("--limit", type=int, default=5, help="Jumlah maksimal komentar yang dibalas per sesi patroli")
+    args = parser.parse_args()
+
+    run_comment_replier_patrol(dry_run=args.dry_run, max_replies=args.limit)
