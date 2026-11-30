@@ -2,7 +2,8 @@
 title: "Babak Baru Gaza: Kabinet Israel Bahas Pasukan Stabilisasi Internasional di Tengah Tekanan Global"
 labels: ["Berita", "Hot"]
 description: "Kabinet Israel bahas pengerahan pasukan stabilisasi internasional ke Gaza di tengah tekanan global dan kecaman kelompok Hamas."
-status: "draft"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/11/babak-baru-gaza-kabinet-israel-bahas.html"
 date: "2026-11-30"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-11-30-babak-baru-gaza-kabinet-israel-bahas-pasukan-stabi.jpg"
 source: "detikNews"
