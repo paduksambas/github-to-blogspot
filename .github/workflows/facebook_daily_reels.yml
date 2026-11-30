@@ -52,11 +52,23 @@ jobs:
           pip install -r requirements.txt
           pip install --upgrade yt-dlp
 
+      - name: Setup YouTube Cookies
+        env:
+          YOUTUBE_COOKIES: ${{ secrets.YOUTUBE_COOKIES }}
+        run: |
+          if [ -n "$YOUTUBE_COOKIES" ]; then
+            echo "$YOUTUBE_COOKIES" > youtube_cookies.txt
+            echo "[+] Cookies YouTube terpasang untuk otentikasi streaming."
+          else
+            echo "[*] Secret YOUTUBE_COOKIES tidak diatur, menggunakan mode fallback."
+          fi
+
       - name: Run Daily Facebook Reels Publisher
         env:
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
           FB_PAGE_ACCESS_TOKEN: ${{ secrets.FB_PAGE_ACCESS_TOKEN }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          YOUTUBE_COOKIES: ${{ secrets.YOUTUBE_COOKIES }}
         run: |
           CMD="python scripts/facebook_reels_publisher.py"
           if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
@@ -71,6 +83,7 @@ jobs:
       - name: Commit and push history updates
         if: always()
         run: |
+          rm -f youtube_cookies.txt || true
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
           

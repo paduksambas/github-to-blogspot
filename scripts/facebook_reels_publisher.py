@@ -225,6 +225,22 @@ def extract_youtube_video_frames(youtube_url, target_dir, fps=10, target_duratio
 
     ffmpeg_dir = os.path.dirname(FFMPEG_EXE) if FFMPEG_EXE else None
 
+    # Deteksi Cookies YouTube (dari file lokal atau GitHub Secret YOUTUBE_COOKIES)
+    cookie_file = None
+    if os.path.exists("youtube_cookies.txt") and os.path.getsize("youtube_cookies.txt") > 20:
+        cookie_file = os.path.abspath("youtube_cookies.txt")
+    elif os.environ.get("YOUTUBE_COOKIES"):
+        c_path = os.path.join(target_dir, "yt_cookies_env.txt")
+        try:
+            with open(c_path, "w", encoding="utf-8") as f:
+                f.write(os.environ["YOUTUBE_COOKIES"])
+            cookie_file = c_path
+        except Exception:
+            pass
+
+    if cookie_file:
+        print("[+] Menggunakan Cookies Terotentikasi untuk mengunduh YouTube.")
+
     ydl_opts = {
         'format': 'bestvideo[height<=720]+bestaudio/best[height<=720]/best',
         'download_ranges': yt_dlp.utils.download_range_func(None, [(25.0, float(end_sec))]),
@@ -236,6 +252,8 @@ def extract_youtube_video_frames(youtube_url, target_dir, fps=10, target_duratio
         'remote_components': {'ejs': 'github'},
         'extractor_args': {'youtube': {'player_client': ['web', 'tv_samsung', 'android']}}
     }
+    if cookie_file:
+        ydl_opts['cookiefile'] = cookie_file
 
     try:
         with yt_dlp.YoutubeDL(ydl_opts) as ydl:
@@ -255,6 +273,8 @@ def extract_youtube_video_frames(youtube_url, target_dir, fps=10, target_duratio
                 "-o", outtmpl_pattern,
                 "--quiet"
             ]
+            if cookie_file:
+                cmd_dl.extend(["--cookies", cookie_file])
             subprocess.run(cmd_dl, timeout=35, check=True)
         except Exception as e2:
             print(f"[!] CLI yt-dlp juga terkendala: {e2}")
