@@ -121,7 +121,7 @@ EDITORIAL_FALLBACK_IMAGES = {
     "Bencana": "https://images.unsplash.com/photo-1547683905-f686c993aae5?w=1200&q=80",
     "Gadget": "https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=1200&q=80",
     "Teknologi": "https://images.unsplash.com/photo-1518770660439-4636190af475?w=1200&q=80",
-    "Olahraga": "https://images.unsplash.com/photo-1508098682722-e99c43a406b2?w=1200&q=80",
+    "Olahraga": "https://images.unsplash.com/photo-1522778119026-d647f0596c20?w=1200&q=80",
     "Otomotif": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1200&q=80",
     "Kesehatan": "https://images.unsplash.com/photo-1505751172876-fa1923c5c528?w=1200&q=80",
     "Daerah": "https://images.unsplash.com/photo-1596402184320-417e7178b2cd?w=1200&q=80",

@@ -526,9 +526,9 @@ CURATED_EDITORIAL_POOL = {
         "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200&q=80"
     ],
     "Bola": [
-        "https://images.unsplash.com/photo-1508098682722-e99c43a406b2?w=1200&q=80",
+        "https://images.unsplash.com/photo-1522778119026-d647f0596c20?w=1200&q=80",
         "https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=1200&q=80",
-        "https://images.unsplash.com/photo-1518091043644-c1d4457512c6?w=1200&q=80"
+        "https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?w=1200&q=80"
     ],
     "Tekno": [
         "https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=1200&q=80",

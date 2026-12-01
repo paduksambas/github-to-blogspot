@@ -296,6 +296,63 @@ def generate_facebook_news_card(data, output_path="posts/facebook_drafts/news_ca
             except Exception as e:
                 print(f"[!] Gagal unduh foto latar {photo_url}: {e}")
 
+    # Anti-404 Multi-Layer Backup Photo Guarantee (tidak pernah menghasilkan kotak abu-abu kosong!)
+    if not p_img:
+        theme_backups = {
+            "sports": [
+                "https://images.unsplash.com/photo-1522778119026-d647f0596c20?w=1200&q=80",
+                "https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=1200&q=80",
+            ],
+            "tech": [
+                "https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=1200&q=80",
+                "https://images.unsplash.com/photo-1518770660439-4636190af475?w=1200&q=80",
+            ],
+            "finance": [
+                "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=1200&q=80",
+                "https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?w=1200&q=80",
+            ],
+            "justice": [
+                "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=1200&q=80",
+                "https://images.unsplash.com/photo-1505664194779-8beaceb93744?w=1200&q=80",
+            ],
+            "daerah": [
+                "https://images.unsplash.com/photo-1596402184320-417e7178b2cd?w=1200&q=80",
+                "https://images.unsplash.com/photo-1541872703-74c5e44368f9?w=1200&q=80",
+            ],
+            "breaking": [
+                "https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=1200&q=80",
+                "https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?w=1200&q=80",
+            ],
+        }
+        backup_candidates = list(theme_backups.get(theme, [])) + [
+            "https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=1200&q=80"
+        ]
+        for b_url in backup_candidates:
+            try:
+                req = urllib.request.Request(b_url, headers={"User-Agent": "Mozilla/5.0"})
+                with urllib.request.urlopen(req, timeout=10) as resp:
+                    p_img = Image.open(io.BytesIO(resp.read())).convert("RGB")
+                print(f"[+] Foto utama gagal, otomatis pakai foto cadangan HD tema '{theme}': {b_url}")
+                break
+            except Exception as be:
+                print(f"[!] Cadangan foto gagal ({b_url}): {be}")
+
+    # Cadangan darurat lokal jika koneksi eksternal sedang terganggu
+    if not p_img:
+        local_fallbacks = [
+            f"docs/test_banner_{theme}.jpg",
+            "docs/test_banner_breaking.jpg",
+            "assets/lion_anchor_closed.jpg",
+        ]
+        for lf in local_fallbacks:
+            if os.path.exists(lf):
+                try:
+                    p_img = Image.open(lf).convert("RGB")
+                    print(f"[+] Menggunakan cadangan foto lokal: {lf}")
+                    break
+                except Exception:
+                    pass
+
     if not p_img:
         p_img = Image.new("RGB", (w, photo_box_h), (25, 30, 40))
         draw_p = ImageDraw.Draw(p_img)
