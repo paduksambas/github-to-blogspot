@@ -2,7 +2,8 @@
 title: "Evolusi Kompetisi Bola Basket Indonesia: Menelusuri Sejarah Panjang Liga dari Era Kobatama hingga IBL 2026"
 labels: ["Bola", "Berita", "Hot"]
 description: "Menelusuri sejarah panjang kompetisi bola basket profesional di Indonesia, mulai dari era Kobatama tahun 1982 hingga dinamika liga modern IBL 2026."
-status: "draft"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/11/evolusi-kompetisi-bola-basket-indonesia.html"
 date: "2026-12-01"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-01-evolusi-kompetisi-bola-basket-indonesia-menelusuri.jpg"
 source: "Media Nasional"

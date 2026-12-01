@@ -435,5 +435,17 @@
     "published_at": "2026-12-01 10:55:49 WIB",
     "image_card": "/home/runner/work/github-to-blogspot/github-to-blogspot/posts/facebook_drafts/fb_viral_card_1796097342.png",
     "region": "BERITA NASIONAL"
+  },
+  {
+    "title": "Netanyahu Ngotot Serang Iran Lagi Meski Trump Tak Setuju",
+    "url": "https://news.detik.com/internasional/d-8777803/netanyahu-ngotot-serang-iran-lagi-meski-trump-tak-setuju",
+    "source": "Detikcom Internasional",
+    "score": 175.0,
+    "quality_score": 93.1,
+    "quality_verdict": "PUBLISH_READY",
+    "theme": "breaking",
+    "published_at": "2026-12-01 13:13:48 WIB",
+    "image_card": "/home/runner/work/github-to-blogspot/github-to-blogspot/posts/facebook_drafts/fb_viral_card_1796105622.png",
+    "region": "BERITA GLOBAL"
   }
 ]
