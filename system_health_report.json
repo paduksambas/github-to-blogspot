@@ -1,6 +1,6 @@
 {
-  "timestamp": "2026-12-01 20:16:59 WIB",
-  "overall_system_status": "100_PERCENT_IMMORTAL_HEALTHY",
+  "timestamp": "2026-12-01 20:32:05 WIB",
+  "overall_system_status": "OPERATIONAL_WITH_FALLBACKS",
   "is_immortal_ready": true,
   "diagnostics": {
     "facebook_token": {
@@ -8,12 +8,12 @@
       "message": "Token Page aktif untuk 'Paduka Sambas' (ID: 128057603730117).",
       "page_name": "Paduka Sambas",
       "is_permanent": true,
-      "latency_ms": 266
+      "latency_ms": 336
     },
     "gemini_ai": {
       "status": "HEALTHY",
       "message": "Gemini API siap dan aktif (50 model tersedia).",
-      "latency_ms": 61
+      "latency_ms": 109
     },
     "youtube_extractor": {
       "status": "EXPIRED",
@@ -25,40 +25,46 @@
       "message": "yt-dlp v2026.11.23 siap. Status Cookies: EXPIRED — Perlu Buat Ulang Cookies!."
     },
     "news_feeds": {
-      "status": "HEALTHY",
+      "status": "WARNING",
       "total_tested": 8,
-      "healthy_count": 8,
-      "dead_count": 0,
-      "dead_feeds": [],
+      "healthy_count": 7,
+      "dead_count": 1,
+      "dead_feeds": [
+        {
+          "name": "Kumparan News",
+          "url": "https://news.google.com/rss/search?q=site:kumparan.com+when:2d&hl=id&gl=ID&ceid=ID:id",
+          "error": "HTTP Error 429: Too Many Requests"
+        }
+      ],
       "sample_healthy_feeds": [
         {
           "name": "YouTube Kompas TV",
-          "latency_ms": 11
+          "latency_ms": 225
         },
         {
           "name": "YouTube Narasi Newsroom",
-          "latency_ms": 186
+          "latency_ms": 24
         },
         {
           "name": "YouTube Metro TV",
-          "latency_ms": 10
+          "latency_ms": 177
         }
       ],
-      "message": "8/8 feed berita online dan responsif."
+      "message": "7/8 feed berita online dan responsif."
     },
     "github_cron_heartbeat": {
       "status": "HEALTHY",
-      "last_heartbeat": "2026-12-01 20:17:01 WIB",
+      "last_heartbeat": "2026-12-01 20:32:07 WIB",
       "protection_status": "IMMORTAL_ACTIVE",
       "message": "Denyut nadi (Heartbeat) otomatis aktif. GitHub tidak akan pernah menonaktifkan cron."
     },
     "storage_integrity": {
       "status": "HEALTHY",
-      "total_published_history_records": 146,
+      "total_published_history_records": 148,
       "valid_files": [
         {
           "file": "facebook_published_history.json",
-          "count": 44
+          "count": 45
         },
         {
           "file": "facebook_story_history.json",
@@ -78,7 +84,7 @@
         }
       ],
       "corrupted_files": [],
-      "message": "Integritas data 100% aman (146 riwayat publikasi tersimpan rapi)."
+      "message": "Integritas data 100% aman (148 riwayat publikasi tersimpan rapi)."
     }
   }
 }
