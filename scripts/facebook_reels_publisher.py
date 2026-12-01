@@ -237,14 +237,6 @@ def extract_youtube_video_frames(youtube_url, target_dir, fps=10, target_duratio
     video_snippet_base = os.path.join(target_dir, "yt_snippet_raw")
     outtmpl_pattern = video_snippet_base + ".%(ext)s"
     
-    # Detik Emas (Golden Offset): Mulai di detik 00:25 untuk melewati bumper/intro TV
-    start_time_str = "00:25"
-    end_sec = 25 + int(target_duration)
-    m, s = divmod(end_sec, 60)
-    end_time_str = f"{m:02d}:{s:02d}"
-
-    print(f"[*] Mengunduh cuplikan video YouTube Fair Use ({start_time_str} - {end_time_str})...")
-
     # Deteksi Cookies YouTube (dari file lokal atau GitHub Secret YOUTUBE_COOKIES)
     cookie_file = None
     if os.path.exists("youtube_cookies.txt") and os.path.getsize("youtube_cookies.txt") > 20:
@@ -261,9 +253,48 @@ def extract_youtube_video_frames(youtube_url, target_dir, fps=10, target_duratio
     if cookie_file:
         print("[+] Menggunakan Cookies Terotentikasi untuk mengunduh YouTube.")
 
+    # Smart Peak Retention (Heatmap Most Replayed) -> Fallback Golden Offset 00:25
+    start_sec = 25
+    try:
+        probe_opts = {
+            'quiet': True,
+            'no_warnings': True,
+            'skip_download': True,
+            'js_runtimes': {'deno': {}, 'node': {}},
+            'remote_components': {'ejs': 'github'},
+            'extractor_args': {'youtube': {'player_client': ['web', 'tv_samsung']}}
+        }
+        if cookie_file:
+            probe_opts['cookiefile'] = cookie_file
+        with yt_dlp.YoutubeDL(probe_opts) as ydl_probe:
+            meta = ydl_probe.extract_info(youtube_url, download=False)
+            hm = (meta or {}).get("heatmap") or []
+            vid_dur = float((meta or {}).get("duration") or 0)
+            if hm:
+                # Cari titik puncak retensi tertinggi (hindari 10 detik pertama intro)
+                candidates_hm = [pt for pt in hm if float(pt.get("start_time", 0)) >= 10.0] or hm
+                peak = max(candidates_hm, key=lambda x: float(x.get("value", 0)))
+                peak_st = int(max(0, float(peak.get("start_time", 25)) - 3))
+                if vid_dur > target_duration + 5:
+                    peak_st = min(peak_st, int(vid_dur - target_duration - 2))
+                start_sec = max(5, peak_st)
+                print(f"[🔥 PEAK RETENTION TERDETEKSI] Memotong pada momen Most Replayed YouTube mulai detik {start_sec}s!")
+            elif vid_dur > 0 and vid_dur <= 25 + target_duration:
+                start_sec = max(0, int((vid_dur - target_duration) // 2))
+    except Exception:
+        start_sec = 25
+
+    sm, ss = divmod(start_sec, 60)
+    start_time_str = f"{sm:02d}:{ss:02d}"
+    end_sec = start_sec + int(target_duration)
+    em, es = divmod(end_sec, 60)
+    end_time_str = f"{em:02d}:{es:02d}"
+
+    print(f"[*] Mengunduh cuplikan video YouTube Fair Use ({start_time_str} - {end_time_str})...")
+
     ydl_opts = {
         'format': 'bestvideo[height<=720]/best[height<=720]/bestvideo/best',
-        'download_ranges': yt_dlp.utils.download_range_func(None, [(25.0, float(end_sec))]),
+        'download_ranges': yt_dlp.utils.download_range_func(None, [(float(start_sec), float(end_sec))]),
         'outtmpl': outtmpl_pattern,
         'quiet': True,
         'no_warnings': True,
@@ -878,9 +909,9 @@ def run_reels_publisher(dry_run=False, force=False, mode="podcast"):
                 except ImportError:
                     from scripts.telegram_notifier import send_telegram_alert
                 send_telegram_alert(
-                    "⚠️ YOUTUBE_COOKIES PERLU DIPERBARUI",
-                    "YouTube menolak cookies di server Cloud saat merender Reels barusan.\n"
-                    "Silakan ekspor ulang cookies via Mode Incognito dan update GitHub Secret YOUTUBE_COOKIES agar video bergerak YouTube kembali aktif!"
+                    "⚠️ YouTube Cookies Perlu Diperbarui",
+                    "YouTube menolak cookies di server Cloud saat merender Reels barusan, sehingga Reels otomatis beralih ke mode Foto Motion Camera.\n"
+                    "Jika ingin video bergerak YouTube aktif kembali, ekspor ulang cookies via Mode Incognito lalu perbarui GitHub Secret YouTube Cookies."
                 )
             except Exception:
                 pass
