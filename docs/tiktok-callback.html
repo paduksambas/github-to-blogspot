@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TikTok OAuth Callback — Paduka Sambas</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; background: #0b0f19; color: #e2e8f0; max-width: 680px; margin: 60px auto; padding: 0 20px; text-align: center; }
+    .card { background: #131a2a; border: 1px solid #232d45; border-radius: 14px; padding: 32px; }
+    h1 { color: #f8fafc; margin-top: 0; }
+    .code-box { background: #090d16; border: 1px solid #38bdf8; border-radius: 8px; padding: 14px; font-family: monospace; word-break: break-all; color: #38bdf8; margin: 18px 0; font-size: 0.95rem; }
+    button { background: #0284c7; color: #fff; border: none; padding: 10px 20px; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 0.95rem; }
+    button:hover { background: #0369a1; }
+    .status { color: #94a3b8; font-size: 0.9rem; margin-top: 12px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>🎵 TikTok OAuth Callback</h1>
+    <p>Halaman resmi penerima otorisasi TikTok API untuk <strong>Paduka Sambas</strong>.</p>
+    <div id="result">Menunggu parameter otorisasi...</div>
+  </div>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const code = params.get("code");
+    const err = params.get("error");
+    const errDesc = params.get("error_description");
+    const el = document.getElementById("result");
+    if (code) {
+      el.innerHTML = `
+        <p style="color:#34d399; font-weight:700;">✅ Otorisasi TikTok Berhasil! Salin kode di bawah ini:</p>
+        <div class="code-box" id="auth-code">${code}</div>
+        <button onclick="navigator.clipboard.writeText(document.getElementById('auth-code').textContent); this.textContent='✅ Tersalin!';">Salin Kode OAuth</button>
+        <p class="status">Kode ini hanya berlaku beberapa menit untuk ditukar menjadi Access & Refresh Token.</p>
+      `;
+    } else if (err) {
+      el.innerHTML = `<p style="color:#f87171;">❌ Otorisasi dibatalkan/gagal: ${err} (${errDesc || ""})</p>`;
+    } else {
+      el.innerHTML = `<p class="status">Siap menerima redirect dari TikTok for Developers.</p>`;
+    }
+  </script>
+</body>
+</html>
