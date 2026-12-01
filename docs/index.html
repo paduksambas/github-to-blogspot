@@ -2169,6 +2169,89 @@
     .tt-status-box.ok { display: block; background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.45); color: #6ee7b7; }
     .tt-status-box.err { display: block; background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(239, 68, 68, 0.45); color: #fca5a5; }
 
+    /* AFFILIATE RESEARCH DATABASE PANEL */
+    .aff-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .aff-cat-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .aff-cat-pill {
+      background: #0b1120;
+      border: 1px solid #2b3854;
+      color: #cbd5e1;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .aff-cat-pill:hover { border-color: #25f4ee; color: #fff; }
+    .aff-cat-pill.active {
+      background: rgba(37, 244, 238, 0.16);
+      border-color: #25f4ee;
+      color: #25f4ee;
+    }
+    .aff-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 16px;
+    }
+    .aff-item {
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.92), rgba(9, 14, 26, 0.98));
+      border: 1px solid #23304c;
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: border-color 0.2s, transform 0.15s;
+    }
+    .aff-item:hover { border-color: rgba(250, 204, 21, 0.5); transform: translateY(-2px); }
+    .aff-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 0.74rem;
+    }
+    .aff-chip {
+      background: rgba(30, 41, 59, 0.85);
+      border: 1px solid #334155;
+      padding: 3px 8px;
+      border-radius: 6px;
+      color: #e2e8f0;
+      font-weight: 600;
+    }
+    .aff-hook-box {
+      background: rgba(250, 204, 21, 0.06);
+      border-left: 3px solid #facc15;
+      padding: 8px 10px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      color: #e2e8f0;
+      line-height: 1.45;
+    }
+    .aff-kw-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #070b14;
+      border: 1px dashed #334155;
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 0.76rem;
+    }
+    .aff-kw-row code { color: #38bdf8; word-break: break-word; }
+
   </style>
 </head>
 <body>
@@ -3315,6 +3398,36 @@
 
               <div id="tt-publish-status" class="tt-status-box"></div>
             </div>
+          </div>
+        </div>
+
+        <!-- STEP 3: DATABASE RISET PRODUK VIRAL TIKTOK SHOP INDONESIA -->
+        <div class="tt-card" id="tt-research-card">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin-bottom:14px;">
+            <div>
+              <h3 style="color:#fff; font-size:1.08rem; margin-bottom:3px;">🔎 3. Database Riset Produk Paling Dicari di TikTok Shop Indonesia</h3>
+              <p style="font-size:0.82rem; color:var(--muted);" id="aff-db-meta">Memuat database riset produk winning (Sweet Spot Rp30rb–Rp250rb • Komisi 8%–25% • Anti-Pelanggaran)...</p>
+            </div>
+            <span class="badge badge-green" id="aff-count-badge">22 Produk Winning</span>
+          </div>
+
+          <div style="background:rgba(16,185,129,0.08); border:1px solid rgba(16,185,129,0.3); border-radius:12px; padding:12px 14px; margin-bottom:16px; font-size:0.8rem; color:#d1fae5;">
+            <strong>🛡️ Aturan Emas Riset Affiliate:</strong> Pilih produk dari database di bawah → klik <strong>Salin Kata Kunci</strong> → cari di <em>Marketplace Produk TikTok Affiliate</em> HP Anda → wajib pilih toko <strong>Rating ≥ 4.8</strong> &amp; <strong>Terjual ≥ 500+</strong> (cek juga tombol <em>Minta Sampel Gratis</em>) → tempel Keranjang Kuning hanya pada video edukasi produk yang relevan!
+          </div>
+
+          <div class="aff-toolbar">
+            <input type="text" id="aff-search" class="tt-input" style="flex:1; min-width:220px;" placeholder="🔍 Cari produk, masalah penonton, atau kata kunci (misal: charger, hujan, buku, parfum)..." oninput="affRenderProducts()" />
+            <select id="aff-sort" class="tt-select" style="width:auto; min-width:230px;" onchange="affRenderProducts()">
+              <option value="priority">🏆 Prioritas Terbaik (Demand + Komisi + Fit)</option>
+              <option value="fit">🦁 Paling Cocok Audiens Paduka &amp; Lara</option>
+              <option value="demand">🔥 Paling Banyak Dicari (Demand)</option>
+              <option value="commission">💰 Komisi Tertinggi (%)</option>
+            </select>
+          </div>
+
+          <div class="aff-cat-bar" id="aff-cat-bar"></div>
+          <div class="aff-grid" id="aff-grid">
+            <div style="color:var(--muted); font-size:0.85rem;">Memuat data riset produk TikTok Shop...</div>
           </div>
         </div>
       </div>
@@ -5332,7 +5445,147 @@
       }
     }
 
+    /* ========================================================
+       DATABASE RISET PRODUK TIKTOK SHOP AFFILIATE INDONESIA
+       ======================================================== */
+    const affState = {
+      loaded: false,
+      products: [],
+      activeCategory: "ALL",
+      updatedAt: "",
+    };
+
+    async function affLoadResearchDb() {
+      if (affState.loaded) {
+        affRenderProducts();
+        return;
+      }
+      try {
+        const res = await fetch(`tiktok_affiliate_db.json?t=${Date.now()}`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        affState.products = Array.isArray(data.products) ? data.products : [];
+        affState.updatedAt = data.updated_at || "";
+        affState.loaded = true;
+        const metaEl = document.getElementById("aff-db-meta");
+        if (metaEl) {
+          metaEl.textContent = `Diperbarui: ${affState.updatedAt} • ${data.live_signals_scanned || 0} sinyal tren live Indonesia dipindai • Sweet Spot Rp30rb–Rp250rb`;
+        }
+        affRenderCategoryPills();
+        affRenderProducts();
+      } catch (err) {
+        const grid = document.getElementById("aff-grid");
+        if (grid) grid.innerHTML = `<div style="color:#fca5a5;">Gagal memuat database riset: ${err.message}</div>`;
+      }
+    }
+
+    function affRenderCategoryPills() {
+      const bar = document.getElementById("aff-cat-bar");
+      if (!bar) return;
+      const cats = ["ALL", ...new Set(affState.products.map(p => p.category))];
+      bar.innerHTML = cats.map(c => {
+        const count = c === "ALL" ? affState.products.length : affState.products.filter(p => p.category === c).length;
+        const label = c === "ALL" ? `Semua (${count})` : `${c} (${count})`;
+        const active = affState.activeCategory === c ? "active" : "";
+        return `<button class="aff-cat-pill ${active}" onclick="affSetCategory('${c.replace(/'/g, "\\'")}')">${label}</button>`;
+      }).join("");
+    }
+
+    function affSetCategory(cat) {
+      affState.activeCategory = cat;
+      affRenderCategoryPills();
+      affRenderProducts();
+    }
+
+    function affCopyText(btn, text) {
+      navigator.clipboard.writeText(text).then(() => {
+        const old = btn.textContent;
+        btn.textContent = "✅ Tersalin!";
+        setTimeout(() => { btn.textContent = old; }, 1400);
+      });
+    }
+
+    function affRenderProducts() {
+      const grid = document.getElementById("aff-grid");
+      const badge = document.getElementById("aff-count-badge");
+      if (!grid) return;
+
+      const q = (document.getElementById("aff-search")?.value || "").trim().toLowerCase();
+      const sortBy = document.getElementById("aff-sort")?.value || "priority";
+
+      let list = affState.products.filter(p => {
+        if (affState.activeCategory !== "ALL" && p.category !== affState.activeCategory) return false;
+        if (!q) return true;
+        const hay = `${p.product_name} ${p.category} ${p.search_keywords_tiktok} ${p.pain_point} ${p.hook_paduka_lara}`.toLowerCase();
+        return hay.includes(q);
+      });
+
+      list.sort((a, b) => {
+        if (sortBy === "fit") return (b.paduka_lara_fit_score || 0) - (a.paduka_lara_fit_score || 0);
+        if (sortBy === "demand") return (b.demand_score || 0) - (a.demand_score || 0);
+        if (sortBy === "commission") return (b.commission_num || 0) - (a.commission_num || 0);
+        return (b.total_priority_score || 0) - (a.total_priority_score || 0);
+      });
+
+      if (badge) badge.textContent = `${list.length} Produk Ditemukan`;
+
+      if (!list.length) {
+        grid.innerHTML = `<div style="color:var(--muted); font-size:0.85rem;">Tidak ada produk yang cocok dengan kata kunci "${q}".</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(p => {
+        const kwSafe = (p.search_keywords_tiktok || "").replace(/'/g, "\\'");
+        const hookSafe = (p.hook_paduka_lara || "").replace(/'/g, "\\'");
+        return `
+          <div class="aff-item">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+              <div>
+                <span style="font-size:0.7rem; font-weight:800; color:#25f4ee; text-transform:uppercase; letter-spacing:0.04em;">${p.category}</span>
+                <h4 style="color:#fff; font-size:0.95rem; margin-top:2px; line-height:1.35;">${p.product_name}</h4>
+              </div>
+              <span class="badge badge-green" style="flex-shrink:0;">Skor ${p.total_priority_score}</span>
+            </div>
+
+            <div class="aff-metrics">
+              <span class="aff-chip">💵 ${p.sweet_spot_price_idr}</span>
+              <span class="aff-chip" style="color:#34d399; border-color:rgba(16,185,129,0.4);">💰 Komisi ${p.avg_commission_pct}</span>
+              <span class="aff-chip">🔥 Demand ${p.demand_score}/100</span>
+              <span class="aff-chip">🦁 Fit ${p.paduka_lara_fit_score}/100</span>
+              <span class="aff-chip">⏰ ${p.recommended_post_time_wib}</span>
+            </div>
+
+            <div style="font-size:0.78rem; color:#94a3b8;">
+              <strong style="color:#e2e8f0;">Masalah Penonton:</strong> ${p.pain_point}
+            </div>
+
+            <div class="aff-hook-box">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+                <strong style="color:#facc15; font-size:0.72rem;">🎙️ HOOK PODCAST PADUKA &amp; LARA</strong>
+                <button class="tt-btn-secondary" style="padding:3px 8px; font-size:0.7rem;" onclick="affCopyText(this, '${hookSafe}')">📋 Salin Hook</button>
+              </div>
+              ${p.hook_paduka_lara}
+            </div>
+
+            <div class="aff-kw-row">
+              <div>
+                <div style="font-size:0.68rem; color:#64748b;">Kata Kunci Marketplace TikTok Shop:</div>
+                <code>${p.search_keywords_tiktok}</code>
+              </div>
+              <button class="tt-btn-secondary" style="padding:5px 9px; font-size:0.72rem; flex-shrink:0;" onclick="affCopyText(this, '${kwSafe}')">📋 Salin</button>
+            </div>
+
+            <div style="font-size:0.73rem; color:#94a3b8; border-top:1px solid rgba(255,255,255,0.06); padding-top:8px;">
+              <div>📡 <strong style="color:#38bdf8;">Tren Live:</strong> ${(p.live_trend_hook || "Evergreen").slice(0, 95)}</div>
+              <div style="margin-top:3px;">🛡️ <strong style="color:#fbbf24;">Aturan Aman:</strong> ${p.compliance_note}</div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
     async function ttInitStudio() {
+      affLoadResearchDb();
       const online = await ttCheckBridge();
       if (online) {
         await ttExchangeCodeIfPresent();
