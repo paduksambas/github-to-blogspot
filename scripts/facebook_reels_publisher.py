@@ -295,7 +295,7 @@ def extract_youtube_video_frames(youtube_url, target_dir, fps=10, target_duratio
             ]
             if cookie_file:
                 cmd_dl.extend(["--cookies", cookie_file])
-            subprocess.run(cmd_dl, timeout=35, check=True)
+            subprocess.run(cmd_dl, timeout=60, check=True)
         except Exception as e2:
             print(f"[!] CLI yt-dlp juga terkendala: {e2}")
             return []
@@ -798,14 +798,21 @@ def run_reels_publisher(dry_run=False, force=False, mode="podcast"):
     video_output_path = os.path.join(draft_dir, f"reel_video_{timestamp_id}.mp4")
 
     if mode == "podcast":
+        podcast_wav_path = os.path.join(draft_dir, f"reel_voice_{timestamp_id}.wav")
         dialogue = generate_podcast_dialogue_with_gemini(chosen, gemini_key)
-        cues, _dur = asyncio.run(
-            create_dual_host_podcast_audio_and_cues(dialogue, audio_path, FFMPEG_EXE)
+        cues, exact_dur = asyncio.run(
+            create_dual_host_podcast_audio_and_cues(dialogue, podcast_wav_path, FFMPEG_EXE)
         )
         render_dual_host_podcast_video(
-            chosen, dialogue, audio_path, cues, video_output_path,
-            ffmpeg_exe=FFMPEG_EXE, extract_yt_fn=extract_youtube_video_frames
+            chosen, dialogue, podcast_wav_path, cues, video_output_path,
+            ffmpeg_exe=FFMPEG_EXE, extract_yt_fn=extract_youtube_video_frames,
+            exact_duration=exact_dur
         )
+        try:
+            if os.path.exists(podcast_wav_path):
+                os.remove(podcast_wav_path)
+        except Exception:
+            pass
         # Format naskah percakapan untuk caption Facebook yang engaging
         dialogue_lines = []
         for turn in dialogue:

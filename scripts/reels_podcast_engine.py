@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-PADUKA SAMBAS — DUAL-HOST AI PODCAST REELS ENGINE (2-SUARA: PADUKA & LARA)
-==========================================================================
-Studio Video Pendek Vertikal 9:16 (1080 x 1920 px) dengan:
+PADUKA SAMBAS — DUAL-HOST AI PODCAST REELS ENGINE V2 (ZERO-DRIFT SYNC + REAL VIDEO B-ROLL)
+==========================================================================================
+Studio Video Pendek Vertikal 9:16 (1080 x 1920 px @ 15fps) dengan:
 1. Naskah Dialog 2 Presenter AI (Pria 'PADUKA' & Wanita 'LARA') bertempo cepat & memicu debat.
-2. Audio 2-Suara Alami Bahasa Indonesia via edge-tts (id-ID-ArdiNeural & id-ID-GadisNeural).
-3. Visual Studio Podcast Split-Host dengan Dynamic Spotlight, Lip-Sync, & Animated Equalizer.
-4. Subtitle Dinamis Berwarna Per Pembicara (High-Dopamine Reading) + Footage/Foto Ken Burns.
+2. Zero-Drift WAV PCM Audio Assembly + Exact WordBoundary Sync (presisi milidetik 0ms drift).
+3. Active Word Highlight Subtitle (CapCut-style) + Perpindahan Spotlight & Lip-Sync Eksak.
+4. Real Moving Video Background: Prioritas Video YouTube Berita Asli + Auto-Search YouTube B-Roll
+   (Fair Use), dengan fallback Multi-Cut Dynamic Motion Camera.
 """
 
 from __future__ import annotations
@@ -24,6 +25,7 @@ import subprocess
 import tempfile
 import textwrap
 import urllib.request
+import wave
 from typing import Any, Dict, List, Optional, Tuple
 
 from PIL import Image, ImageDraw, ImageEnhance, ImageOps
@@ -41,6 +43,7 @@ SSL_CONTEXT.verify_mode = ssl.CERT_NONE
 VOICE_PADUKA = "id-ID-ArdiNeural"
 VOICE_LARA = "id-ID-GadisNeural"
 PODCAST_RATE = "+8%"
+SAMPLE_RATE = 44100
 
 
 def _clean_tts_text(text: str) -> str:
@@ -57,14 +60,15 @@ def _build_fallback_dialogue(article: Dict[str, Any]) -> List[Dict[str, str]]:
     summary = _clean_tts_text(article.get("summary", ""))
     theme = detect_card_theme(title, article.get("category", ""))
 
-    # Ambil 1 kalimat ringkas dari summary bila tersedia
     detail_sentence = ""
     if summary and len(summary) > 25:
         first_sent = re.split(r"(?<=[.!?])\s+", summary)[0]
         if len(first_sent) > 125:
             first_sent = first_sent[:120].rsplit(" ", 1)[0]
-            # Hapus kata sambung menggantung di ujung
-            first_sent = re.sub(r"\b(dan|yang|di|ke|dari|untuk|dengan|pada|atau|serta|agar|karena)\s*$", "", first_sent, flags=re.IGNORECASE).strip(" ,;:-")
+            first_sent = re.sub(
+                r"\b(dan|yang|di|ke|dari|untuk|dengan|pada|atau|serta|agar|karena)\s*$",
+                "", first_sent, flags=re.IGNORECASE
+            ).strip(" ,;:-")
             first_sent += "."
         detail_sentence = first_sent
     else:
@@ -102,7 +106,7 @@ def generate_podcast_dialogue_with_gemini(
 ) -> List[Dict[str, str]]:
     """
     Menyusun naskah dialog Podcast Kilat 2-Suara (PADUKA & LARA) dalam format JSON array.
-    Target: 5-6 giliran cepat, total 65-85 kata (~25-33 detik), hook eksplosif + debat netizen.
+    Target: 5 giliran cepat, total 65-85 kata (~24-32 detik), hook eksplosif + debat netizen.
     """
     fallback = _build_fallback_dialogue(article)
     if not gemini_api_key:
@@ -165,7 +169,6 @@ SYARAT FORMAT KETAT:
             with urllib.request.urlopen(req, timeout=20, context=SSL_CONTEXT) as resp:
                 resp_json = json.loads(resp.read().decode("utf-8"))
                 raw_text = resp_json["candidates"][0]["content"]["parts"][0]["text"].strip()
-                # Ekstrak JSON array meski dibungkus ```json ... ```
                 m = re.search(r"\[.*\]", raw_text, re.DOTALL)
                 if not m:
                     continue
@@ -193,6 +196,12 @@ SYARAT FORMAT KETAT:
 
 def get_audio_duration_ffmpeg(audio_path: str, ffmpeg_exe: str) -> float:
     """Mendapatkan durasi audio akurat dalam detik."""
+    if audio_path.lower().endswith(".wav") and os.path.exists(audio_path):
+        try:
+            with wave.open(audio_path, "rb") as wf:
+                return wf.getnframes() / float(wf.getframerate())
+        except Exception:
+            pass
     try:
         proc = subprocess.run(
             [ffmpeg_exe, "-i", audio_path],
@@ -208,64 +217,108 @@ def get_audio_duration_ffmpeg(audio_path: str, ffmpeg_exe: str) -> float:
     return 3.0
 
 
-def _split_text_to_short_chunks(text: str, max_words: int = 6) -> List[str]:
-    """Memecah kalimat menjadi potongan pendek 4-6 kata agar subtitle pop-up cepat & enak dibaca."""
-    words = text.split()
-    if len(words) <= max_words:
-        return [text]
+async def _synthesize_turn_with_word_boundaries(
+    text: str,
+    voice: str,
+    out_mp3_path: str,
+    rate: str = PODCAST_RATE
+) -> List[Dict[str, Any]]:
+    """
+    Menghasilkan audio MP3 segmen sekaligus menangkap timestamp WordBoundary eksak tiap kata.
+    """
+    import edge_tts
+    comm = edge_tts.Communicate(text, voice, rate=rate, boundary="WordBoundary")
+    word_events: List[Dict[str, Any]] = []
+    with open(out_mp3_path, "wb") as f:
+        async for chunk in comm.stream():
+            ctype = chunk.get("type")
+            if ctype == "audio":
+                f.write(chunk["data"])
+            elif ctype == "WordBoundary":
+                st = chunk["offset"] / 10000000.0
+                dur = chunk["duration"] / 10000000.0
+                wtxt = str(chunk.get("text", "")).strip()
+                if wtxt:
+                    word_events.append({
+                        "start": st,
+                        "end": st + dur,
+                        "text": wtxt
+                    })
+    return word_events
 
-    chunks = []
-    cur = []
-    for w in words:
+
+def _group_words_into_cues(
+    speaker: str,
+    word_events: List[Dict[str, Any]],
+    time_offset: float,
+    turn_end_global: float,
+    max_words_per_cue: int = 5
+) -> List[Dict[str, Any]]:
+    """
+    Mengelompokkan WordBoundary menjadi potongan subtitle pendek (4-5 kata) dengan
+    timestamp kata-per-kata eksak untuk Active Word Highlighting.
+    """
+    if not word_events:
+        return []
+
+    groups: List[List[Dict[str, Any]]] = []
+    cur: List[Dict[str, Any]] = []
+    for i, w in enumerate(word_events):
         cur.append(w)
-        # Putus natural di tanda baca bila sudah >= 3 kata, atau saat mencapai max_words
-        if len(cur) >= max_words or (len(cur) >= 3 and w[-1] in ",.?!;:"):
-            chunks.append(" ".join(cur))
+        # Putus alami bila ada jeda > 0.32s ke kata berikutnya, atau panjang sudah pas
+        next_gap = (word_events[i + 1]["start"] - w["end"]) if (i + 1 < len(word_events)) else 0.0
+        if len(cur) >= max_words_per_cue or (len(cur) >= 3 and next_gap >= 0.30):
+            groups.append(cur)
             cur = []
     if cur:
-        if len(cur) <= 2 and chunks:
-            chunks[-1] = chunks[-1] + " " + " ".join(cur)
+        if len(cur) <= 2 and groups:
+            groups[-1].extend(cur)
         else:
-            chunks.append(" ".join(cur))
-    return chunks
+            groups.append(cur)
 
-
-async def _generate_single_tts_segment(text: str, voice: str, out_path: str, rate: str = PODCAST_RATE) -> None:
-    import edge_tts
-    communicate = edge_tts.Communicate(text, voice, rate=rate)
-    await communicate.save(out_path)
+    cues: List[Dict[str, Any]] = []
+    for g_idx, grp in enumerate(groups):
+        g_start = time_offset + grp[0]["start"]
+        if g_idx + 1 < len(groups):
+            g_end = time_offset + groups[g_idx + 1][0]["start"]
+        else:
+            g_end = max(time_offset + grp[-1]["end"] + 0.08, turn_end_global)
+        cues.append({
+            "speaker": speaker,
+            "start": round(g_start, 4),
+            "end": round(g_end, 4),
+            "text": " ".join(x["text"] for x in grp),
+            "words": [
+                {
+                    "start": round(time_offset + x["start"], 4),
+                    "end": round(time_offset + x["end"], 4),
+                    "text": x["text"]
+                }
+                for x in grp
+            ]
+        })
+    return cues
 
 
 async def create_dual_host_podcast_audio_and_cues(
     dialogue: List[Dict[str, str]],
     output_audio_path: str,
     ffmpeg_exe: str,
-    pause_between_turns: float = 0.16
+    pause_between_turns: float = 0.14
 ) -> Tuple[List[Dict[str, Any]], float]:
     """
-    Menghasilkan audio podcast 2-suara (PADUKA + LARA) yang digabung mulus via FFmpeg,
-    sekaligus menghasilkan timestamp subtitle (cues) akurat per pembicara.
+    ZERO-DRIFT AUDIO ENGINE:
+    1. Synthesize setiap giliran dengan WordBoundary eksak (tanpa menyentuh awal audio!).
+    2. Dekode setiap giliran ke WAV PCM 44100Hz 16-bit mono dan pangkas HANYA ekor hening di akhir.
+    3. Gabungkan semua segmen WAV secara sampel-eksak di Python (0.000ms drift!).
+    4. Simpan final audio (WAV/MP3) dengan timestamp subtitle + perpindahan pembicara 100% sinkron.
     """
-    tmp_audio_dir = tempfile.mkdtemp(prefix="podcast_audio_")
-    segment_files: List[str] = []
+    tmp_audio_dir = tempfile.mkdtemp(prefix="podcast_wav_sync_")
     cues: List[Dict[str, Any]] = []
-    cursor_time = 0.0
-
-    # Buat 1 file jeda mikro hening (silence) untuk transisi antar pembicara
-    silence_path = os.path.join(tmp_audio_dir, "micro_pause.mp3")
-    subprocess.run(
-        [
-            ffmpeg_exe, "-y",
-            "-f", "lavfi",
-            "-i", "anullsrc=r=44100:cl=mono",
-            "-t", f"{pause_between_turns:.2f}",
-            "-c:a", "libmp3lame",
-            "-b:a", "192k",
-            silence_path
-        ],
-        capture_output=True,
-        check=False
-    )
+    all_pcm_chunks: List[bytes] = []
+    total_samples_written = 0
+    silence_samples = int(round(pause_between_turns * SAMPLE_RATE))
+    silence_pcm = b"\x00\x00" * silence_samples  # 16-bit mono PCM silence eksak
 
     try:
         for idx, turn in enumerate(dialogue):
@@ -275,84 +328,138 @@ async def create_dual_host_podcast_audio_and_cues(
                 continue
 
             voice = VOICE_PADUKA if speaker == "PADUKA" else VOICE_LARA
-            raw_seg = os.path.join(tmp_audio_dir, f"turn_{idx:02d}_raw.mp3")
-            norm_seg = os.path.join(tmp_audio_dir, f"turn_{idx:02d}.mp3")
+            raw_mp3 = os.path.join(tmp_audio_dir, f"turn_{idx:02d}.mp3")
+            seg_wav = os.path.join(tmp_audio_dir, f"turn_{idx:02d}.wav")
 
-            await _generate_single_tts_segment(text, voice, raw_seg, rate=PODCAST_RATE)
+            word_events = await _synthesize_turn_with_word_boundaries(text, voice, raw_mp3, rate=PODCAST_RATE)
 
-            # Normalisasi sample rate & trim silence ujung berlebihan agar dialog rapat & energik
-            trim_cmd = [
-                ffmpeg_exe, "-y",
-                "-i", raw_seg,
-                "-af", "silenceremove=start_periods=1:start_silence=0.05:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_silence=0.08:start_threshold=-45dB,areverse",
-                "-ar", "44100",
-                "-ac", "1",
-                "-c:a", "libmp3lame",
-                "-b:a", "192k",
-                norm_seg
-            ]
-            tr = subprocess.run(trim_cmd, capture_output=True, text=True)
-            chosen_seg = norm_seg if (tr.returncode == 0 and os.path.exists(norm_seg) and os.path.getsize(norm_seg) > 1000) else raw_seg
+            # Decode MP3 -> WAV PCM 44100Hz 16-bit mono TANPA menggeser awal audio (t=0 tetap eksak!)
+            # Hanya pangkas ekor hening berlebih setelah kata terakhir (+0.12s) agar transisi rapat
+            dec_cmd = [ffmpeg_exe, "-y", "-i", raw_mp3]
+            if word_events:
+                trim_end = word_events[-1]["end"] + 0.12
+                dec_cmd.extend(["-t", f"{trim_end:.3f}"])
+            dec_cmd.extend(["-ar", str(SAMPLE_RATE), "-ac", "1", "-c:a", "pcm_s16le", seg_wav])
 
-            seg_dur = get_audio_duration_ffmpeg(chosen_seg, ffmpeg_exe)
-            if seg_dur < 0.4:
-                seg_dur = get_audio_duration_ffmpeg(raw_seg, ffmpeg_exe)
-                chosen_seg = raw_seg
+            res_dec = subprocess.run(dec_cmd, capture_output=True, text=True)
+            if res_dec.returncode != 0 or not os.path.exists(seg_wav):
+                raise RuntimeError(f"FFmpeg decode WAV gagal pada turn {idx}: {res_dec.stderr[-200:]}")
 
-            # Bagi segmen teks ke potongan subtitle cepat proporsional berdasarkan panjang karakter
-            chunks = _split_text_to_short_chunks(text, max_words=6)
-            total_chars = max(sum(len(c) for c in chunks), 1)
-            local_t = cursor_time
-            for c_idx, chunk_txt in enumerate(chunks):
-                frac = len(chunk_txt) / float(total_chars)
-                c_dur = seg_dur * frac
-                c_end = (cursor_time + seg_dur) if (c_idx == len(chunks) - 1) else (local_t + c_dur)
+            with wave.open(seg_wav, "rb") as wf:
+                nframes = wf.getnframes()
+                pcm_bytes = wf.readframes(nframes)
+
+            turn_start_global = total_samples_written / float(SAMPLE_RATE)
+            turn_dur_exact = nframes / float(SAMPLE_RATE)
+            turn_end_global = turn_start_global + turn_dur_exact
+
+            if word_events:
+                turn_cues = _group_words_into_cues(
+                    speaker=speaker,
+                    word_events=word_events,
+                    time_offset=turn_start_global,
+                    turn_end_global=turn_end_global,
+                    max_words_per_cue=5
+                )
+                cues.extend(turn_cues)
+            else:
+                # Fallback jika WordBoundary kosong
                 cues.append({
                     "speaker": speaker,
-                    "start": round(local_t, 3),
-                    "end": round(c_end, 3),
-                    "text": chunk_txt
+                    "start": round(turn_start_global, 4),
+                    "end": round(turn_end_global, 4),
+                    "text": text,
+                    "words": []
                 })
-                local_t = c_end
 
-            segment_files.append(chosen_seg)
-            cursor_time += seg_dur
+            all_pcm_chunks.append(pcm_bytes)
+            total_samples_written += nframes
 
-            # Tambahkan jeda mikro hening antar giliran (kecuali giliran terakhir)
-            if idx < len(dialogue) - 1 and os.path.exists(silence_path) and os.path.getsize(silence_path) > 200:
-                segment_files.append(silence_path)
-                cursor_time += pause_between_turns
+            # Tambahkan micro-pause presisi antar pergantian pembicara
+            if idx < len(dialogue) - 1:
+                all_pcm_chunks.append(silence_pcm)
+                total_samples_written += silence_samples
 
-        # Gabungkan seluruh segmen menggunakan FFmpeg filter_complex concat agar mulus tanpa glitch
-        if not segment_files:
+        if not all_pcm_chunks:
             raise RuntimeError("Tidak ada segmen audio podcast yang berhasil dibuat.")
 
-        cmd_concat = [ffmpeg_exe, "-y"]
-        for sf in segment_files:
-            cmd_concat.extend(["-i", sf])
+        # Tulis Master WAV Zero-Drift
+        master_wav = os.path.join(tmp_audio_dir, "master_podcast.wav")
+        with wave.open(master_wav, "wb") as out_wf:
+            out_wf.setnchannels(1)
+            out_wf.setsampwidth(2)
+            out_wf.setframerate(SAMPLE_RATE)
+            for chunk in all_pcm_chunks:
+                out_wf.writeframes(chunk)
 
-        n_seg = len(segment_files)
-        filter_inputs = "".join(f"[{i}:a]" for i in range(n_seg))
-        filter_str = f"{filter_inputs}concat=n={n_seg}:v=0:a=1[aout]"
+        exact_total_dur = total_samples_written / float(SAMPLE_RATE)
 
-        cmd_concat.extend([
-            "-filter_complex", filter_str,
-            "-map", "[aout]",
-            "-ar", "44100",
-            "-ac", "2",
-            "-c:a", "libmp3lame",
-            "-b:a", "192k",
-            output_audio_path
-        ])
-        res = subprocess.run(cmd_concat, capture_output=True, text=True)
-        if res.returncode != 0:
-            raise RuntimeError(f"FFmpeg concat podcast audio error: {res.stderr[-300:]}")
+        # Jika output diminta .wav langsung copy; jika .mp3/.m4a encode 1x dari master_wav
+        if output_audio_path.lower().endswith(".wav"):
+            shutil.copyfile(master_wav, output_audio_path)
+        else:
+            enc_cmd = [
+                ffmpeg_exe, "-y",
+                "-i", master_wav,
+                "-ar", str(SAMPLE_RATE),
+                "-ac", "2",
+                "-c:a", "libmp3lame",
+                "-b:a", "192k",
+                output_audio_path
+            ]
+            res_enc = subprocess.run(enc_cmd, capture_output=True, text=True)
+            if res_enc.returncode != 0:
+                raise RuntimeError(f"FFmpeg encode master audio gagal: {res_enc.stderr[-200:]}")
 
-        final_dur = get_audio_duration_ffmpeg(output_audio_path, ffmpeg_exe)
-        print(f"[+] Audio Podcast 2-Suara (PADUKA + LARA) sukses dibuat: {output_audio_path} ({final_dur:.1f} detik, {len(cues)} cues)")
-        return cues, final_dur
+        print(f"[+] Audio Podcast 2-Suara ZERO-DRIFT sukses dibuat: {output_audio_path} ({exact_total_dur:.2f} detik eksak, {len(cues)} cues)")
+        return cues, exact_total_dur
     finally:
         shutil.rmtree(tmp_audio_dir, ignore_errors=True)
+
+
+def search_youtube_broll_url(article_title: str) -> Tuple[Optional[str], Optional[str]]:
+    """
+    Mencari video YouTube berita/ulasan yang relevan (non-live, durasi 45s-2400s)
+    sebagai latar belakang video bergerak (Fair Use) untuk berita dari portal teks.
+    """
+    try:
+        import yt_dlp
+    except ImportError:
+        return None, None
+
+    # Bersihkan judul jadi kueri pencarian bersih (maks 8 kata kunci terkuat)
+    q = re.sub(r"[^\w\s-]", " ", str(article_title))
+    q_words = [w for w in q.split() if len(w) > 2][:8]
+    if not q_words:
+        return None, None
+    query = " ".join(q_words)
+
+    print(f"[*] Mencari video latar bergerak YouTube (B-Roll) untuk: '{query}'...")
+    opts = {
+        "quiet": True,
+        "no_warnings": True,
+        "extract_flat": True,
+        "skip_download": True,
+    }
+    try:
+        with yt_dlp.YoutubeDL(opts) as ydl:
+            info = ydl.extract_info(f"ytsearch5:{query}", download=False)
+            for entry in (info.get("entries") or []):
+                vid = entry.get("id")
+                dur = entry.get("duration") or 0
+                vtitle = str(entry.get("title", ""))
+                uploader = str(entry.get("channel") or entry.get("uploader") or "YouTube")
+                if not vid:
+                    continue
+                if entry.get("live_status") == "is_live" or "LIVE" in vtitle.upper():
+                    continue
+                if 45 <= float(dur) <= 2400:
+                    yt_url = f"https://www.youtube.com/watch?v={vid}"
+                    print(f"[+] B-Roll YouTube ditemukan: '{vtitle[:55]}' ({int(dur)}s) oleh {uploader}")
+                    return yt_url, uploader
+    except Exception as e:
+        print(f"[!] Pencarian B-Roll YouTube gagal (non-fatal): {e}")
+    return None, None
 
 
 def _load_host_images(
@@ -376,9 +483,105 @@ def _load_host_images(
         img_closed = Image.new("RGB", size, fallback_color)
         img_open = Image.new("RGB", size, fallback_color)
 
-    # Versi redup elegan saat host sedang menyimak giliran partnernya
-    img_dim = ImageEnhance.Brightness(img_closed).enhance(0.62)
+    img_dim = ImageEnhance.Brightness(img_closed).enhance(0.60)
     return img_open, img_closed, img_dim
+
+
+def _draw_active_word_subtitle_box(
+    frame: Image.Image,
+    draw: ImageDraw.ImageDraw,
+    cue: Dict[str, Any],
+    t: float,
+    w: int,
+    active_color: Tuple[int, int, int],
+    f_speaker_tag,
+    f_sub
+) -> None:
+    """
+    Menggambar kotak subtitle fleksibel bergaya CapCut:
+    - Badge pembicara aktif di kiri (PADUKA) atau kanan (LARA).
+    - Kata yang SEDANG DIUCAPKAN tepat di detik `t` menyala terang dengan highlight box!
+    """
+    active_speaker = cue["speaker"]
+    words = cue.get("words") or []
+    raw_text = cue.get("text", "")
+
+    # Susun baris kata (maks lebar 920px agar muat rapi dalam kotak 1000px)
+    max_line_w = w - 160
+    space_w = f_sub.getbbox(" ")[2] - f_sub.getbbox(" ")[0]
+    if space_w < 8:
+        space_w = 12
+
+    word_tokens: List[Dict[str, Any]] = []
+    if words:
+        for witem in words:
+            word_tokens.append({
+                "text": witem["text"],
+                "active": (witem["start"] <= t <= witem["end"] + 0.04)
+            })
+    else:
+        for tok in raw_text.split():
+            word_tokens.append({"text": tok, "active": False})
+
+    # Bungkus token ke baris-baris
+    lines: List[List[Dict[str, Any]]] = []
+    cur_line: List[Dict[str, Any]] = []
+    cur_w = 0
+    for tk in word_tokens:
+        bb = f_sub.getbbox(tk["text"])
+        tw = bb[2] - bb[0]
+        tk["w"] = tw
+        add_w = tw if not cur_line else (space_w + tw)
+        if cur_line and (cur_w + add_w > max_line_w):
+            lines.append(cur_line)
+            cur_line = [tk]
+            cur_w = tw
+        else:
+            cur_line.append(tk)
+            cur_w += add_w
+    if cur_line:
+        lines.append(cur_line)
+
+    line_h = 58
+    box_h = line_h * len(lines) + 38
+    box_y = 1148 - (box_h // 2)
+
+    sub_overlay = Image.new("RGBA", (w - 80, box_h), (6, 10, 20, 236))
+    ImageDraw.Draw(sub_overlay).rounded_rectangle(
+        [0, 0, w - 80, box_h], radius=22, outline=active_color, width=4
+    )
+    frame.paste(sub_overlay, (40, box_y), sub_overlay)
+
+    # Pill Nama Pembicara di atas Kotak Subtitle (Kiri jika PADUKA, Kanan jika LARA)
+    sp_label = "PADUKA BICARA" if active_speaker == "PADUKA" else "LARA BICARA"
+    bb_sp = f_speaker_tag.getbbox(sp_label)
+    sp_w = (bb_sp[2] - bb_sp[0]) + 34
+    sp_x = 68 if active_speaker == "PADUKA" else (w - 68 - sp_w)
+    draw.rounded_rectangle(
+        [sp_x, box_y - 26, sp_x + sp_w, box_y + 14],
+        radius=14, fill=active_color, outline=(10, 15, 28), width=2
+    )
+    draw.text((sp_x + 17, box_y - 20), sp_label, font=f_speaker_tag, fill=(10, 15, 28))
+
+    # Gambar setiap baris dengan Active Word Highlight
+    text_y = box_y + 22
+    for line_tokens in lines:
+        total_lw = sum(tk["w"] for tk in line_tokens) + space_w * max(len(line_tokens) - 1, 0)
+        cx = (w - total_lw) // 2
+        for tk in line_tokens:
+            if tk["active"]:
+                # Pill highlight terang di belakang kata yang sedang diucapkan
+                draw.rounded_rectangle(
+                    [cx - 8, text_y - 3, cx + tk["w"] + 8, text_y + 46],
+                    radius=10, fill=active_color
+                )
+                draw.text((cx, text_y), tk["text"], font=f_sub, fill=(10, 15, 28))
+            else:
+                for dx, dy in [(-2, 0), (2, 0), (0, -2), (0, 2), (2, 2)]:
+                    draw.text((cx + dx, text_y + dy), tk["text"], font=f_sub, fill=(0, 0, 0))
+                draw.text((cx, text_y), tk["text"], font=f_sub, fill=(248, 250, 252))
+            cx += tk["w"] + space_w
+        text_y += line_h
 
 
 def render_dual_host_podcast_video(
@@ -388,25 +591,25 @@ def render_dual_host_podcast_video(
     cues: List[Dict[str, Any]],
     output_video_path: str,
     ffmpeg_exe: str,
-    extract_yt_fn=None
+    extract_yt_fn=None,
+    exact_duration: Optional[float] = None
 ) -> str:
     """
-    Merender Video Facebook Reels Podcast 2-Suara (1080 x 1920 px, 9:16):
-    - Full-screen Footage YouTube / Foto HD Berita Ken Burns
-    - Header ON AIR Podcast Kilat + Headline + Sumber
-    - Subtitle Dinamis Berwarna Per Pembicara (PADUKA = Emas, LARA = Magenta Neon)
-    - Dual-Host Studio Deck: PADUKA (Kiri) vs LARA (Kanan) + Spotlight + Lip-Sync + Live Equalizer
+    Merender Video Facebook Reels Podcast 2-Suara V2 (1080 x 1920 px @ 15fps):
+    - Real Moving Video Background (YouTube Berita Asli atau Auto-Search YouTube B-Roll)
+    - Fallback Dynamic Multi-Cut Motion Camera (pan/zoom sinematik berganti tiap giliran host)
+    - Zero-Drift WordBoundary Active Word Highlight Subtitle & Lip-Sync Eksak
+    - Dual-Host Studio Deck: PADUKA (Kiri) vs LARA (Kanan) + Live Animated Equalizer
     """
     w, h = 1080, 1920
-    fps = 12
+    fps = 15
 
-    duration = get_audio_duration_ffmpeg(audio_path, ffmpeg_exe) + 0.5
-    total_frames = int(duration * fps)
+    duration = (exact_duration if exact_duration else get_audio_duration_ffmpeg(audio_path, ffmpeg_exe)) + 0.35
+    total_frames = int(round(duration * fps))
     theme = detect_card_theme(article.get("title", ""), article.get("category", ""))
 
-    print(f"[*] Merender {total_frames} frame Video Reels Podcast 2-Suara ({duration:.1f} detik @ {fps}fps)...")
+    print(f"[*] Merender {total_frames} frame Video Reels Podcast 2-Suara V2 ({duration:.2f} detik @ {fps}fps)...")
 
-    # Palet Warna Tema Berita & Warna Host
     theme_accents = {
         "finance": (0, 220, 255),
         "justice": (239, 68, 68),
@@ -420,7 +623,7 @@ def render_dual_host_podcast_video(
 
     color_paduka = (250, 204, 21)    # Emas Paduka
     color_lara = (244, 114, 182)     # Magenta Podcast Neon
-    color_idle = (71, 85, 105)       # Slate abu saat mendengarkan
+    color_idle = (71, 85, 105)       # Slate abu saat menyimak
 
     # 1. Muat Aset 2 Host (PADUKA kiri & LARA kanan)
     assets_dir = os.path.join(REPO_ROOT, "assets")
@@ -442,7 +645,6 @@ def render_dual_host_podcast_video(
         assets_dir, p_closed_f, p_open_f, host_size, (30, 41, 59)
     )
 
-    # Co-Host Wanita LARA (fallback ke lion_daerah jika file khusus belum tersedia)
     if os.path.exists(os.path.join(assets_dir, "lioness_cohost_closed.jpg")):
         l_closed_f, l_open_f = "lioness_cohost_closed.jpg", "lioness_cohost_speaking.jpg"
     else:
@@ -452,11 +654,10 @@ def render_dual_host_podcast_video(
         assets_dir, l_closed_f, l_open_f, host_size, (59, 30, 50)
     )
 
-    # Masker sudut membulat untuk kedua host
     host_mask = Image.new("L", host_size, 0)
     ImageDraw.Draw(host_mask).rounded_rectangle([0, 0, host_size[0], host_size[1]], radius=44, fill=255)
 
-    # 2. Muat Foto Berita Utama (Ken Burns fallback)
+    # 2. Foto HD Fallback (diperbesar 1.25x agar bisa pan/zoom bebas tanpa kotak hitam)
     photo_url = article.get("image_url", "")
     p_img_raw = None
     if photo_url and photo_url.startswith("http"):
@@ -467,11 +668,32 @@ def render_dual_host_podcast_video(
         except Exception:
             pass
     if not p_img_raw:
-        p_img_raw = Image.new("RGB", (w, h), (15, 23, 42))
+        p_img_raw = Image.new("RGB", (int(w * 1.25), int(h * 1.25)), (15, 23, 42))
     else:
-        p_img_raw = ImageOps.fit(p_img_raw, (w, h), method=Image.Resampling.LANCZOS)
+        p_img_raw = ImageOps.fit(p_img_raw, (int(w * 1.25), int(h * 1.25)), method=Image.Resampling.LANCZOS)
 
-    # 3. Fonts & Static Overlays
+    # 3. Video Bergerak YouTube (Langsung dari URL artikel ATAU Auto-Search B-Roll YouTube!)
+    tmp_frames_dir = tempfile.mkdtemp(prefix="podcast_reels_v2_")
+    yt_frames: List[str] = []
+    broll_uploader: Optional[str] = None
+
+    if extract_yt_fn:
+        yt_url = article.get("url") or article.get("link", "")
+        if yt_url and ("youtube.com" in yt_url or "youtu.be" in yt_url):
+            yt_frames = extract_yt_fn(yt_url, tmp_frames_dir, fps=fps, target_duration=int(duration) + 2)
+        if not yt_frames:
+            # Auto-Search video berita/review YouTube relevan sebagai latar video bergerak!
+            broll_url, broll_uploader = search_youtube_broll_url(article.get("title", ""))
+            if broll_url:
+                yt_frames = extract_yt_fn(broll_url, tmp_frames_dir, fps=fps, target_duration=int(duration) + 2)
+
+    total_yt_frames = len(yt_frames)
+    if total_yt_frames > 0:
+        print(f"[🎬 VIDEO BERGERAK AKTIF] Menggunakan {total_yt_frames} frame video bergerak YouTube @ {fps}fps!")
+    else:
+        print("[🎥 MOTION CAMERA AKTIF] Menggunakan Dynamic Multi-Cut Pan & Zoom Sinematik!")
+
+    # 4. Fonts & Static Overlays
     f_impact_l = get_system_font("impact", 36)
     f_pill = get_system_font("bold", 21)
     f_src = get_system_font("bold", 17)
@@ -486,23 +708,18 @@ def render_dual_host_podcast_video(
 
     title_lines = textwrap.wrap(article.get("title", ""), width=32)[:2]
     src_name = article.get("source") or article.get("source_name") or article.get("publisher") or "Portal Berita Terverifikasi"
-    if "youtube" in str(article.get("url", "") or article.get("link", "")).lower() or "youtube" in str(src_name).lower():
+    if broll_uploader:
+        src_label = f"SUMBER: {src_name.upper()} • VIDEO: {broll_uploader.upper()} (FAIR USE)"
+    elif total_yt_frames > 0 or "youtube" in str(src_name).lower():
         src_label = f"SUMBER: {src_name.upper()} • YOUTUBE (FAIR USE)"
     else:
         src_label = f"DOKUMENTASI: {src_name.upper()}"
+    if len(src_label) > 64:
+        src_label = src_label[:61] + "..."
 
-    # 4. Direktori frame sementara & opsional cuplikan YouTube
-    tmp_frames_dir = tempfile.mkdtemp(prefix="podcast_reels_frames_")
-    yt_frames = []
-    if extract_yt_fn:
-        yt_url = article.get("url") or article.get("link", "")
-        if yt_url and ("youtube.com" in yt_url or "youtu.be" in yt_url):
-            yt_frames = extract_yt_fn(yt_url, tmp_frames_dir, fps=fps, target_duration=duration)
-    total_yt_frames = len(yt_frames)
-
-    # Koordinat Dual-Host Studio Deck
     paduka_x, host_y = 40, 1415
-    lara_x = w - 40 - host_size[0]  # 700
+    lara_x = w - 40 - host_size[0]
+    pw_big, ph_big = p_img_raw.size
 
     try:
         for frame_idx in range(total_frames):
@@ -510,27 +727,64 @@ def render_dual_host_podcast_video(
             frame = Image.new("RGB", (w, h), (10, 14, 24))
             draw = ImageDraw.Draw(frame)
 
-            # A. Background Visual (YouTube Footage atau Ken Burns Foto HD)
+            # Deteksi cue & kata aktif secara eksak pada waktu t
+            active_cue: Optional[Dict[str, Any]] = None
+            active_cue_idx = -1
+            for c_i, cue in enumerate(cues):
+                if cue["start"] <= t <= cue["end"]:
+                    active_cue = cue
+                    active_cue_idx = c_i
+                    break
+
+            active_speaker = active_cue["speaker"] if active_cue else None
+            is_speaking = active_speaker is not None
+
+            # Cek apakah tepat pada detik `t` ada kata yang sedang terucap (untuk lip-sync super presisi!)
+            word_is_sounding = False
+            if active_cue:
+                c_words = active_cue.get("words") or []
+                if c_words:
+                    for witem in c_words:
+                        if witem["start"] <= t <= witem["end"] + 0.03:
+                            word_is_sounding = True
+                            break
+                else:
+                    word_is_sounding = True
+
+            active_color = color_paduka if active_speaker == "PADUKA" else (color_lara if active_speaker == "LARA" else accent)
+
+            # A. Background Video Bergerak 9:16 (YouTube Footage atau Multi-Cut Motion Camera)
             if total_yt_frames > 0:
-                yt_f = yt_frames[min(frame_idx, total_yt_frames - 1)]
+                # Loop mulus jika audio sedikit lebih panjang dari potongan video YouTube
+                yt_f = yt_frames[frame_idx % total_yt_frames]
                 try:
                     yt_img = Image.open(yt_f).convert("RGB")
                     if yt_img.size != (w, h):
                         yt_img = ImageOps.fit(yt_img, (w, h), method=Image.Resampling.BILINEAR)
                     frame.paste(yt_img, (0, 0))
                 except Exception:
-                    frame.paste(p_img_raw, (0, 0))
+                    frame.paste(p_img_raw.crop((0, 0, w, h)), (0, 0))
             else:
-                zoom = 1.0 + (t / max(duration, 1.0)) * 0.07
-                cw_z = int(w / zoom)
-                ch_z = int(h / zoom)
-                cx_z = (w - cw_z) // 2
-                cy_z = (h - ch_z) // 2
+                # Dynamic Multi-Cut Motion Camera (berubah arah pan & zoom tiap pembicara!)
+                prog = t / max(duration, 1.0)
+                if active_speaker == "PADUKA":
+                    zoom = 1.08 + 0.14 * ((t * 0.25) % 1.0)
+                    pan_x_ratio = 0.2 + 0.6 * (0.5 + 0.5 * math.sin(t * 0.55))
+                else:
+                    zoom = 1.22 - 0.14 * ((t * 0.25) % 1.0)
+                    pan_x_ratio = 0.8 - 0.6 * (0.5 + 0.5 * math.sin(t * 0.55))
+                cw_z = min(pw_big, int(w / (zoom / 1.25)))
+                ch_z = min(ph_big, int(h / (zoom / 1.25)))
+                cx_z = int((pw_big - cw_z) * pan_x_ratio)
+                cy_z = int((ph_big - ch_z) * (0.35 + 0.25 * math.cos(prog * math.pi)))
                 p_crop = p_img_raw.crop((cx_z, cy_z, cx_z + cw_z, cy_z + ch_z)).resize((w, h), Image.Resampling.BILINEAR)
                 frame.paste(p_crop, (0, 0))
 
-            # B. Overlay Atas & Bawah
+            # B. Overlay Atas & Bawah + Progress Bar Berjalan di Paling Atas (0-6 px)
             frame.paste(top_overlay, (0, 0), top_overlay)
+            prog_w = int(w * min(t / max(duration, 0.1), 1.0))
+            draw.rectangle([0, 0, w, 7], fill=(30, 41, 59))
+            draw.rectangle([0, 0, prog_w, 7], fill=active_color)
             draw.line([(0, 240), (w, 240)], fill=accent, width=3)
 
             frame.paste(bottom_overlay, (0, 1340), bottom_overlay)
@@ -567,55 +821,14 @@ def render_dual_host_podcast_video(
             draw.rounded_rectangle([sx, 188, sx + sw + 26, 224], radius=10, fill=(10, 15, 28), outline=accent, width=1)
             draw.text((sx + 13, 195), src_label, font=f_src, fill=(241, 245, 249))
 
-            # C. Deteksi Pembicara & Subtitle Aktif
-            active_speaker = None
-            active_subtitle = ""
-            for cue in cues:
-                if cue["start"] <= t <= cue["end"]:
-                    active_speaker = cue["speaker"]
-                    active_subtitle = cue["text"]
-                    break
-
-            is_speaking = active_speaker is not None
-            active_color = color_paduka if active_speaker == "PADUKA" else (color_lara if active_speaker == "LARA" else accent)
-
-            # D. Kotak Subtitle Dialog Dinamis (Tengah, Y ~ 1050 - 1270)
-            if active_subtitle:
-                sub_lines = textwrap.wrap(active_subtitle, width=25)
-                box_h = 54 * len(sub_lines) + 34
-                box_y = 1150 - (box_h // 2)
-
-                sub_overlay = Image.new("RGBA", (w - 80, box_h), (6, 10, 20, 238))
-                ImageDraw.Draw(sub_overlay).rounded_rectangle(
-                    [0, 0, w - 80, box_h], radius=22, outline=active_color, width=4
+            # C. Subtitle Fleksibel Active-Word Highlight (Tengah)
+            if active_cue:
+                _draw_active_word_subtitle_box(
+                    frame, draw, active_cue, t, w, active_color, f_speaker_tag, f_sub
                 )
-                frame.paste(sub_overlay, (40, box_y), sub_overlay)
 
-                # Pill Nama Pembicara di atas Kotak Subtitle (Kiri jika PADUKA, Kanan jika LARA)
-                sp_label = "PADUKA BICARA" if active_speaker == "PADUKA" else "LARA BICARA"
-                bb_sp = f_speaker_tag.getbbox(sp_label)
-                sp_w = (bb_sp[2] - bb_sp[0]) + 34
-                sp_x = 68 if active_speaker == "PADUKA" else (w - 68 - sp_w)
-                draw.rounded_rectangle(
-                    [sp_x, box_y - 26, sp_x + sp_w, box_y + 14],
-                    radius=14, fill=active_color, outline=(10, 15, 28), width=2
-                )
-                draw.text((sp_x + 17, box_y - 20), sp_label, font=f_speaker_tag, fill=(10, 15, 28))
-
-                # Teks Subtitle High-Contrast
-                text_fill = (255, 240, 110) if active_speaker == "PADUKA" else (255, 232, 245)
-                text_y = box_y + 22
-                for s_line in sub_lines:
-                    bb_l = f_sub.getbbox(s_line)
-                    lw = bb_l[2] - bb_l[0]
-                    lx = (w - lw) // 2
-                    for dx, dy in [(-2, 0), (2, 0), (0, -2), (0, 2), (2, 2)]:
-                        draw.text((lx + dx, text_y + dy), s_line, font=f_sub, fill=(0, 0, 0))
-                    draw.text((lx, text_y), s_line, font=f_sub, fill=text_fill)
-                    text_y += 54
-
-            # E. Dual-Host Studio Deck (PADUKA Kiri & LARA Kanan)
-            mouth_open = is_speaking and (int(t * 8) % 2 == 1)
+            # D. Dual-Host Studio Deck (PADUKA Kiri & LARA Kanan) + Lip-Sync Eksak Mengikuti WordBoundary
+            mouth_open = word_is_sounding and (int(t * 9) % 2 == 1)
 
             # --- HOST KIRI: PADUKA ---
             paduka_active = (active_speaker == "PADUKA")
@@ -628,7 +841,6 @@ def render_dual_host_podcast_video(
             p_sprite = (paduka_open if mouth_open else paduka_closed) if paduka_active else paduka_dim
             frame.paste(p_sprite, (paduka_x, host_y), host_mask)
 
-            # Nameplate PADUKA
             p_name = "PADUKA • ANCHOR"
             bb_pn = f_name.getbbox(p_name)
             pn_w = (bb_pn[2] - bb_pn[0]) + 28
@@ -650,7 +862,6 @@ def render_dual_host_podcast_video(
             l_sprite = (lara_open if mouth_open else lara_closed) if lara_active else lara_dim
             frame.paste(l_sprite, (lara_x, host_y), host_mask)
 
-            # Nameplate LARA
             l_name = "LARA • CO-HOST"
             bb_ln = f_name.getbbox(l_name)
             ln_w = (bb_ln[2] - bb_ln[0]) + 28
@@ -670,7 +881,6 @@ def render_dual_host_podcast_video(
             total_eq_w = num_bars * bar_w + (num_bars - 1) * bar_gap
             eq_start_x = eq_center_x - (total_eq_w // 2)
 
-            # Arah pembicara di atas Equalizer (ASCII 100% aman di Linux & Windows)
             dir_txt = "<< PADUKA" if paduka_active else ("LARA >>" if lara_active else "ON AIR")
             bb_d = f_onair.getbbox(dir_txt)
             dw = bb_d[2] - bb_d[0]
@@ -682,21 +892,23 @@ def render_dual_host_podcast_video(
 
             for b in range(num_bars):
                 bx = eq_start_x + b * (bar_w + bar_gap)
-                # Profil envelope lebih tinggi di tengah
                 env = 1.0 - abs(b - (num_bars - 1) / 2.0) / 5.5
-                if is_speaking:
-                    wave = 0.5 + 0.5 * math.sin(t * (14.0 + b * 2.7) + b * 1.3)
-                    bar_h = int(28 + 135 * env * wave)
+                if word_is_sounding:
+                    wave_v = 0.5 + 0.5 * math.sin(t * (16.0 + b * 2.9) + b * 1.4)
+                    bar_h = int(32 + 142 * env * wave_v)
+                    b_col = active_color
+                elif is_speaking:
+                    bar_h = int(22 + 22 * env)
                     b_col = active_color
                 else:
-                    bar_h = int(18 + 10 * env)
+                    bar_h = int(16 + 10 * env)
                     b_col = (71, 85, 105)
                 draw.rounded_rectangle(
                     [bx, eq_center_y - bar_h // 2, bx + bar_w, eq_center_y + bar_h // 2],
                     radius=7, fill=b_col
                 )
 
-            # F. Footer CTA Engagement Bar (1825 - 1920 px)
+            # E. Footer CTA Engagement Bar (1825 - 1920 px)
             draw.rectangle([0, 1825, w, 1920], fill=(220, 38, 38))
             cta_text = "TIM PADUKA ATAU TIM LARA? KOMEN DI BAWAH!"
             bb_cta = f_cta.getbbox(cta_text)
@@ -706,7 +918,7 @@ def render_dual_host_podcast_video(
             frame_file = os.path.join(tmp_frames_dir, f"frame_{frame_idx:04d}.jpg")
             frame.save(frame_file, "JPEG", quality=86)
 
-        # 5. Kompilasi Video MP4 dengan FFmpeg
+        # 5. Kompilasi Video MP4 dengan FFmpeg (audio + video persis 15fps zero-drift)
         cmd = [
             ffmpeg_exe, "-y",
             "-framerate", str(fps),
@@ -725,7 +937,7 @@ def render_dual_host_podcast_video(
         if res.returncode != 0:
             raise RuntimeError(f"FFmpeg render error: {res.stderr[-300:]}")
 
-        print(f"[+] Video Reels Podcast 2-Suara berhasil dirender: {output_video_path} ({os.path.getsize(output_video_path)} bytes)")
+        print(f"[+] Video Reels Podcast 2-Suara V2 berhasil dirender: {output_video_path} ({os.path.getsize(output_video_path)} bytes)")
         return output_video_path
     finally:
         shutil.rmtree(tmp_frames_dir, ignore_errors=True)
