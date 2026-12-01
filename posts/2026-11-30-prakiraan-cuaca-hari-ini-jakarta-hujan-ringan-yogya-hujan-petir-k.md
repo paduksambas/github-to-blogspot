@@ -3,7 +3,8 @@ title: "Prakiraan Cuaca Hari Ini: Jakarta Hujan Ringan, Yogya Hujan Petir - kump
 labels: ['Kebijakan', 'Nasional & Aktual', 'Berita']
 description: "Analisis mendalam mengenai Prakiraan Cuaca Hari Ini: Jakarta Hujan Ringan, Yogya Hujan Petir - kumparan.com - kumparan. Menelaah regulasi resmi, fakta lapa"
 status: "publish"
-date: "2026-11-30"
+blogger_url: "https://padukasambas.blogspot.com/2026/11/prakiraan-cuaca-hari-ini-jakarta-hujan.html"
+date: "2026-12-01"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-11-30-prakiraan-cuaca-hari-ini-jakarta-hujan-ringan-yogya-hujan-petir-k.jpg"
 ---
 
