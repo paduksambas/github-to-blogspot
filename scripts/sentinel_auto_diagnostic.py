@@ -167,16 +167,39 @@ def check_youtube_extractor_health() -> Dict[str, Any]:
     except Exception:
         pass
 
-    if has_env_cookies or has_file_cookies:
-        cookie_status = "TERPASANG (Aktif)"
+    # Cek hasil nyata Reels terakhir untuk memastikan apakah cookies benar-benar diterima YouTube
+    last_yt_ok = None
+    last_video_src = None
+    reels_hist_file = os.path.join(REPO_ROOT, "facebook_reels_history.json")
+    if os.path.exists(reels_hist_file):
+        try:
+            with open(reels_hist_file, "r", encoding="utf-8") as rf:
+                r_data = json.load(rf)
+                if isinstance(r_data, list) and r_data:
+                    latest_reel = r_data[-1]
+                    if "youtube_cookie_ok" in latest_reel:
+                        last_yt_ok = latest_reel.get("youtube_cookie_ok")
+                        last_video_src = latest_reel.get("video_source")
+        except Exception:
+            pass
+
+    if not (has_env_cookies or has_file_cookies):
+        yt_status = "WARNING"
+        cookie_status = "TIDAK TERPASANG (Mode Fallback Aktif)"
+    elif last_yt_ok is False:
+        yt_status = "EXPIRED"
+        cookie_status = "EXPIRED — Perlu Buat Ulang Cookies!"
     else:
-        cookie_status = "TIDAK TERPASANG (Mode Fallback Otomatis Aktif)"
+        yt_status = "HEALTHY" if code == 0 else "WARNING"
+        cookie_status = "Aktif & Terverifikasi (Video YT)"
 
     return {
-        "status": "HEALTHY" if code == 0 else "WARNING",
+        "status": yt_status,
         "yt_dlp_version": version,
         "cookie_status": cookie_status,
         "has_cookies": has_env_cookies or has_file_cookies,
+        "last_youtube_ok": last_yt_ok,
+        "last_video_source": last_video_src,
         "message": f"yt-dlp v{version} siap. Status Cookies: {cookie_status}."
     }
 

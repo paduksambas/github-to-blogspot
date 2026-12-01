@@ -3274,7 +3274,14 @@
 
       const diag = healthCache.diagnostics || {};
       if (ytVal && diag.youtube_extractor) {
-        ytVal.textContent = diag.youtube_extractor.has_cookies ? "Cookies Aktif & Terpasang" : "yt-dlp Auto-Fallback Siap";
+        const yt = diag.youtube_extractor;
+        if (yt.status === "EXPIRED") {
+          ytVal.innerHTML = `<span style="color:#f87171; font-weight:800;">🔴 EXPIRED — Perlu Buat Ulang!</span>`;
+        } else if (yt.has_cookies) {
+          ytVal.innerHTML = `<span style="color:#34d399; font-weight:700;">🟢 ${yt.cookie_status || "Aktif & Terverifikasi (Video YT)"}</span>`;
+        } else {
+          ytVal.textContent = "yt-dlp Auto-Fallback Siap";
+        }
       }
       if (geminiVal && diag.gemini_ai) {
         geminiVal.textContent = diag.gemini_ai.status === "HEALTHY" ? `Online (${diag.gemini_ai.latency_ms || 450}ms)` : "Online (Fallback Standar)";

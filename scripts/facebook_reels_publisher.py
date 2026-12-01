@@ -867,12 +867,32 @@ def run_reels_publisher(dry_run=False, force=False, mode="podcast"):
             except Exception as ce:
                 print(f"[!] Warning first comment reels: {ce}")
 
+        broll_src = chosen.get("_broll_source_type", "unknown")
+        yt_cookie_ok = (broll_src == "youtube")
+
+        # Jika gagal mengunduh video YouTube di Cloud padahal cookies terpasang, kirim peringatan dini ke Telegram!
+        if not yt_cookie_ok and os.environ.get("YOUTUBE_COOKIES"):
+            try:
+                try:
+                    from telegram_notifier import send_telegram_alert
+                except ImportError:
+                    from scripts.telegram_notifier import send_telegram_alert
+                send_telegram_alert(
+                    "⚠️ YOUTUBE_COOKIES PERLU DIPERBARUI",
+                    "YouTube menolak cookies di server Cloud saat merender Reels barusan.\n"
+                    "Silakan ekspor ulang cookies via Mode Incognito dan update GitHub Secret YOUTUBE_COOKIES agar video bergerak YouTube kembali aktif!"
+                )
+            except Exception:
+                pass
+
         record = {
             "title": chosen["title"],
             "url": chosen["url"],
             "video_id": video_id,
             "published_at": get_wib_now().strftime("%Y-%m-%d %H:%M:%S WIB"),
-            "video_file": video_output_path
+            "video_file": video_output_path,
+            "video_source": broll_src,
+            "youtube_cookie_ok": yt_cookie_ok
         }
         save_reels_history(record)
         

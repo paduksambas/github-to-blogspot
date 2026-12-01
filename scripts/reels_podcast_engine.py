@@ -957,6 +957,7 @@ def render_dual_host_podcast_video(
             broll_source_type = "pixabay"
 
     total_yt_frames = len(yt_frames)
+    article["_broll_source_type"] = broll_source_type
     if total_yt_frames > 0:
         print(f"[🎬 VIDEO BERGERAK AKTIF ({broll_source_type.upper()})] Menggunakan {total_yt_frames} frame video bergerak @ {fps}fps!")
     else:
