@@ -399,5 +399,13 @@
       "Berita",
       "Hot"
     ]
+  },
+  "https://www.youtube.com/watch?v=4KOcXjSTVf4": {
+    "title": "🔴BREAKING NEWS - Konpers Tim Ad Hoc MPR Terkait Mekanisme Pemilihan Cawapres",
+    "md_path": "posts/2026-12-01-breaking-news-konpers-tim-ad-hoc-mpr-terkait-mekanisme-pemilihan-.md",
+    "banner_path": "posts/images/2026-12-01-breaking-news-konpers-tim-ad-hoc-mpr-terkait-mekanisme-pemilihan-.jpg",
+    "created_at": "2026-12-01 14:04:32 WIB",
+    "published_at": null,
+    "status": "draft_ready"
   }
 }
