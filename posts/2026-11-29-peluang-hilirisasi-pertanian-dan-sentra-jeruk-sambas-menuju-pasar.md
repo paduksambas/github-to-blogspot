@@ -3,7 +3,8 @@ title: "Peluang Hilirisasi Pertanian dan Sentra Jeruk Sambas Menuju Pasar Nasion
 labels: ['Kebijakan', 'Sambas', 'Kalbar', 'Berita', 'Daerah', 'Ekonomi', 'Daerah & Pertanian']
 description: "Analisis mendalam mengenai Peluang Hilirisasi Pertanian dan Sentra Jeruk Sambas Menuju Pasar Nasional. Menelaah regulasi resmi, fakta lapangan, dan implika"
 status: "publish"
-date: "2026-11-29"
+blogger_url: "https://padukasambas.blogspot.com/2026/11/peluang-hilirisasi-pertanian-dan-sentra.html"
+date: "2026-12-01"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-11-29-peluang-hilirisasi-pertanian-dan-sentra-jeruk-sambas-menuju-pasar.jpg"
 ---
 

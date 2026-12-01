@@ -270,8 +270,9 @@
     "md_path": "posts/2026-11-29-peluang-hilirisasi-pertanian-dan-sentra-jeruk-sambas-menuju-pasar.md",
     "banner_path": "posts/images/2026-11-29-peluang-hilirisasi-pertanian-dan-sentra-jeruk-sambas-menuju-pasar.jpg",
     "created_at": "2026-11-29 21:57:54 WIB",
-    "published_at": null,
-    "status": "draft_ready"
+    "published_at": "2026-12-01 18:55:08",
+    "status": "published",
+    "blogger_url": "https://padukasambas.blogspot.com/2026/11/peluang-hilirisasi-pertanian-dan-sentra.html"
   },
   "https://www.cnnindonesia.com/nasional/20261129214540-20-1433007/prabowo-sebut-banyak-rakyat-susah-wudu-dan-tidak-punya-sabun": {
     "title": "Prabowo Sebut Banyak Rakyat Susah Wudu dan Tidak Punya Sabun",
@@ -439,5 +440,21 @@
     "created_at": "2026-12-01 17:34:54 WIB",
     "published_at": null,
     "status": "draft_ready"
+  },
+  "peluang hilirisasi pertanian dan sentra jeruk sambas menuju pasar nasional": {
+    "published_at": "2026-12-01 18:55:08",
+    "title": "Peluang Hilirisasi Pertanian dan Sentra Jeruk Sambas Menuju Pasar Nasional",
+    "file": "posts/2026-11-29-peluang-hilirisasi-pertanian-dan-sentra-jeruk-sambas-menuju-pasar.md",
+    "blogger_url": "https://padukasambas.blogspot.com/2026/11/peluang-hilirisasi-pertanian-dan-sentra.html",
+    "labels": [
+      "Kebijakan",
+      "Sambas",
+      "Kalbar",
+      "Berita",
+      "Daerah",
+      "Ekonomi",
+      "Daerah & Pertanian"
+    ],
+    "status": "published"
   }
 }
