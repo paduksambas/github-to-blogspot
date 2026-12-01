@@ -76,6 +76,19 @@ except ImportError:
     )
     from generate_facebook_post import get_system_font, detect_card_theme
 
+try:
+    from scripts.reels_podcast_engine import (
+        generate_podcast_dialogue_with_gemini,
+        create_dual_host_podcast_audio_and_cues,
+        render_dual_host_podcast_video
+    )
+except ImportError:
+    from reels_podcast_engine import (
+        generate_podcast_dialogue_with_gemini,
+        create_dual_host_podcast_audio_and_cues,
+        render_dual_host_podcast_video
+    )
+
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SSL_CONTEXT = ssl.create_default_context()
 SSL_CONTEXT.check_hostname = False
@@ -689,10 +702,10 @@ def publish_reels_to_facebook(video_path, caption, page_id=None, page_token=None
         return False
 
 
-def run_reels_publisher(dry_run=False, force=False):
-    """Menjalankan siklus otomatisasi Facebook Reels."""
+def run_reels_publisher(dry_run=False, force=False, mode="podcast"):
+    """Menjalankan siklus otomatisasi Facebook Reels (Default: Podcast 2-Suara AI: PADUKA & LARA)."""
     print("\n" + "=" * 70)
-    print("PADUKA SAMBAS — FACEBOOK REELS (9:16) PUBLISHER")
+    print(f"PADUKA SAMBAS — FACEBOOK REELS (9:16) PUBLISHER [MODE: {mode.upper()}]")
     print(f"Waktu Eksekusi: {get_wib_now().strftime('%Y-%m-%d %H:%M:%S WIB')}")
     print("=" * 70)
 
@@ -779,16 +792,33 @@ def run_reels_publisher(dry_run=False, force=False):
     os.makedirs(draft_dir, exist_ok=True)
     timestamp_id = int(datetime.now().timestamp())
 
-    # 2. Susun Naskah & Hasilkan Suara Narator AI + Timestamps Subtitle
+    # 2. Susun Naskah, Audio, & Render Video MP4 (Mode Podcast 2-Suara atau Single Anchor)
     gemini_key = os.environ.get("GEMINI_API_KEY", "")
-    reels_script = generate_reels_script_with_gemini(chosen, gemini_key)
     audio_path = os.path.join(draft_dir, f"reel_voice_{timestamp_id}.mp3")
-
-    cues = asyncio.run(create_voiceover_and_cues(reels_script, audio_path, voice="id-ID-ArdiNeural"))
-
-    # 3. Render Video MP4 dengan Animasi Maskot Singa Berjas & Subtitle Bergerak
     video_output_path = os.path.join(draft_dir, f"reel_video_{timestamp_id}.mp4")
-    render_and_compile_reels_video(chosen, reels_script, audio_path, cues, video_output_path)
+
+    if mode == "podcast":
+        dialogue = generate_podcast_dialogue_with_gemini(chosen, gemini_key)
+        cues, _dur = asyncio.run(
+            create_dual_host_podcast_audio_and_cues(dialogue, audio_path, FFMPEG_EXE)
+        )
+        render_dual_host_podcast_video(
+            chosen, dialogue, audio_path, cues, video_output_path,
+            ffmpeg_exe=FFMPEG_EXE, extract_yt_fn=extract_youtube_video_frames
+        )
+        # Format naskah percakapan untuk caption Facebook yang engaging
+        dialogue_lines = []
+        for turn in dialogue:
+            icon = "🦁 Paduka" if turn["speaker"] == "PADUKA" else "🎙️ Lara"
+            dialogue_lines.append(f"{icon}: \"{turn['text']}\"")
+        reels_script_caption = "\n".join(dialogue_lines)
+        headline_prefix = "🎙️ PODCAST KILAT 2-SUARA:"
+    else:
+        reels_script = generate_reels_script_with_gemini(chosen, gemini_key)
+        cues = asyncio.run(create_voiceover_and_cues(reels_script, audio_path, voice="id-ID-ArdiNeural"))
+        render_and_compile_reels_video(chosen, reels_script, audio_path, cues, video_output_path)
+        reels_script_caption = reels_script
+        headline_prefix = "📌"
 
     theme_detected = detect_card_theme(chosen.get("title", ""), chosen.get("category", ""))
     dynamic_tags = " ".join(f"#{t}" for t in get_dynamic_hashtags(theme_detected))
@@ -798,7 +828,7 @@ def run_reels_publisher(dry_run=False, force=False):
         src_clause = f"Dokumentasi: {src_title} (YouTube) • Diulas untuk telaah jurnalisme publik (Fair Use / Pasal 44 UU Hak Cipta No. 28/2014)"
     else:
         src_clause = f"Sumber: {src_title}"
-    raw_caption = f"📌 {chosen['title']}\n\n{reels_script}\n\n⚖️ {src_clause}\n\n{dynamic_tags}"
+    raw_caption = f"{headline_prefix} {chosen['title']}\n\n{reels_script_caption}\n\n⚖️ {src_clause}\n\n{dynamic_tags} #PodcastAI #ReelsIndonesia"
     caption = sanitize_caption_anti_clickbait(raw_caption)
 
     if dry_run:
@@ -849,8 +879,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Facebook Reels 9:16 Video Publisher")
     parser.add_argument("--dry-run", action="store_true", help="Render video tanpa unggah ke Facebook")
     parser.add_argument("--force", action="store_true", help="Abaikan riwayat Reels")
+    parser.add_argument("--mode", choices=["podcast", "single"], default="podcast", help="Mode format video: podcast (2-Suara AI) atau single (1 Anchor)")
     args = parser.parse_args()
 
-    ok = run_reels_publisher(dry_run=args.dry_run, force=args.force)
+    ok = run_reels_publisher(dry_run=args.dry_run, force=args.force, mode=args.mode)
     if not ok:
         sys.exit(1)

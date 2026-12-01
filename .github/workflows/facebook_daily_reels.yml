@@ -18,6 +18,14 @@ on:
         type: boolean
         required: false
         default: false
+      mode:
+        description: 'Format video Reels: podcast (2-Suara AI: Paduka & Lara) atau single (1 Anchor)'
+        type: choice
+        required: false
+        default: 'podcast'
+        options:
+          - 'podcast'
+          - 'single'
 
 concurrency:
   group: facebook-daily-reels-publisher
@@ -72,6 +80,11 @@ jobs:
           YOUTUBE_COOKIES: ${{ secrets.YOUTUBE_COOKIES }}
         run: |
           CMD="python scripts/facebook_reels_publisher.py"
+          if [ -n "${{ github.event.inputs.mode }}" ]; then
+            CMD="$CMD --mode ${{ github.event.inputs.mode }}"
+          else
+            CMD="$CMD --mode podcast"
+          fi
           if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
             CMD="$CMD --dry-run"
           fi
