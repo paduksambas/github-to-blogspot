@@ -451,11 +451,12 @@ def produce_and_package_blogger_post(
 
     # 4. Susun Full Markdown dengan Frontmatter YAML
     labels_str = str(article_res["labels"])
+    fm_status = "publish" if publish_now else "draft"
     full_markdown = f"""---
 title: "{title}"
 labels: {labels_str}
 description: "{article_res['meta_description']}"
-status: "publish"
+status: "{fm_status}"
 date: "{today_iso}"
 thumbnail: "{cdn_thumb_url}"
 ---

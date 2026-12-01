@@ -153,16 +153,43 @@ def parse_post_file(file_path):
 
 
 def find_draft_posts():
-    """Mencari semua berkas draf di posts/*.md, diurutkan FIFO (paling lama lebih dahulu)."""
+    """
+    Mencari semua berkas draf di posts/*.md, diurutkan FIFO (paling lama lebih dahulu).
+    Mendeteksi baik frontmatter status=='draft'/'draft_ready' MAUPUN entri 'draft_ready'
+    (tanpa blogger_url) di published_history.json.
+    """
+    draft_ready_paths = set()
+    published_paths = set()
+    history_file = "published_history.json"
+    if os.path.exists(history_file):
+        try:
+            with open(history_file, "r", encoding="utf-8") as hf:
+                h_data = json.load(hf)
+                if isinstance(h_data, dict):
+                    for _, v in h_data.items():
+                        if not isinstance(v, dict):
+                            continue
+                        p_rel = (v.get("md_path") or v.get("file") or "").replace("\\", "/")
+                        if not p_rel:
+                            continue
+                        if v.get("blogger_url"):
+                            published_paths.add(p_rel)
+                        elif v.get("status") == "draft_ready":
+                            draft_ready_paths.add(p_rel)
+        except Exception:
+            pass
+
     all_files = sorted(glob.glob("posts/*.md"))
     drafts = []
     for fp in all_files:
         fn = os.path.basename(fp)
         if "contoh" in fn.lower():
             continue
+        fp_norm = fp.replace("\\", "/")
+        if fp_norm in published_paths:
+            continue
         data = parse_post_file(fp)
-        if data["status"] == "draft":
-            # Urutkan berdasarkan tanggal modifikasi file atau nama
+        if data["status"] in ("draft", "draft_ready") or fp_norm in draft_ready_paths:
             mtime = os.path.getmtime(fp)
             drafts.append((mtime, fp, data))
 
@@ -519,12 +546,24 @@ def update_published_history(post_data, live_url):
             history = {}
 
     title_key = post_data["title"].lower().strip()
+    fp_norm = post_data["file_path"].replace("\\", "/")
+
+    # Perbarui juga entri lama berstatus 'draft_ready' yang merujuk file yang sama agar tidak terbit ganda
+    for k, v in list(history.items()):
+        if isinstance(v, dict):
+            old_p = (v.get("md_path") or v.get("file") or "").replace("\\", "/")
+            if old_p == fp_norm:
+                v["status"] = "published"
+                v["blogger_url"] = live_url
+                v["published_at"] = get_wib_now()
+
     history[title_key] = {
         "published_at": get_wib_now(),
         "title": post_data["title"],
-        "file": post_data["file_path"],
+        "file": fp_norm,
         "blogger_url": live_url,
-        "labels": post_data["labels"]
+        "labels": post_data["labels"],
+        "status": "published"
     }
 
     with open(history_file, "w", encoding="utf-8") as f:
@@ -627,16 +666,28 @@ def run_scheduled_publishing(target_file=None, limit=1, skip_fb=False, skip_tele
         target_posts = [parse_post_file(target_file)]
     else:
         drafts = find_draft_posts()
+        if not drafts and force and not dry_run:
+            print("[*] Stok draf kosong saat mode rescue! Memproduksi 1 artikel segar otomatis...")
+            try:
+                try:
+                    from scripts.blogger_autonomous_pipeline import produce_and_package_blogger_post
+                except ImportError:
+                    from blogger_autonomous_pipeline import produce_and_package_blogger_post
+                produce_and_package_blogger_post(publish_now=False)
+                drafts = find_draft_posts()
+            except Exception as pe:
+                print(f"[!] Gagal memproduksi draf darurat: {pe}")
         if not drafts:
             print("[INFO] Tidak ada artikel berstatus 'draft' yang ditemukan di posts/*.md.")
             print("Semua artikel sudah berstatus 'publish' atau direktori kosong.")
-            return True
+            return False if force else True
         print(f"[*] Ditemukan {len(drafts)} artikel draf yang menunggu jadwal tayang.")
         target_posts = drafts[:limit]
 
     print(f"[*] Memproses {len(target_posts)} artikel untuk dipublikasikan pada jadwal ini...")
 
     gemini_key = os.environ.get("GEMINI_API_KEY")
+    published_count = 0
 
     for i, post in enumerate(target_posts, 1):
         print(f"\n--- [{i}/{len(target_posts)}] Memproses: '{post['title']}' ---")
@@ -690,8 +741,13 @@ def run_scheduled_publishing(target_file=None, limit=1, skip_fb=False, skip_tele
 
         # 5. Catat riwayat
         update_published_history(post, live_url)
+        published_count += 1
 
-    print("\n🎉 Proses penerbitan draf terjadwal telah selesai dengan sukses!")
+    if not dry_run and published_count == 0:
+        print("\n[!] Tidak ada artikel yang berhasil diterbitkan ke Blogger.")
+        return False
+
+    print(f"\n🎉 Proses penerbitan draf terjadwal telah selesai dengan sukses ({published_count} artikel terbit)!")
     return True
 
 
