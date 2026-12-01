@@ -15,7 +15,11 @@ import argparse
 import json
 import math
 import os
+import re
+import shutil
+import subprocess
 import sys
+import tempfile
 import time
 from pathlib import Path
 from typing import Any, Dict, Optional
@@ -174,46 +178,104 @@ class TikTokPublisher:
                     )
 
     # ------------------------------------------------------------------
+    # TikTok Compatibility Normalizer (30 FPS / H.264 / yuv420p / AAC)
+    # ------------------------------------------------------------------
+    @staticmethod
+    def _find_ffmpeg() -> Optional[str]:
+        exe = shutil.which("ffmpeg")
+        if exe:
+            return exe
+        try:
+            import imageio_ffmpeg  # type: ignore
+            return imageio_ffmpeg.get_ffmpeg_exe()
+        except Exception:
+            return None
+
+    @classmethod
+    def ensure_tiktok_compatible_video(cls, video_path: Path) -> tuple[Path, bool]:
+        """
+        TikTok Content Posting API strictly requires 23-60 FPS (frame_rate_check)
+        and H.264 yuv420p + AAC. Automatically normalizes to 30 FPS if FPS < 24.
+        Returns (path_to_upload, is_temp_file).
+        """
+        ff = cls._find_ffmpeg()
+        if not ff:
+            return video_path, False
+
+        # Probe FPS quickly via ffmpeg stderr output
+        probe = subprocess.run([ff, "-i", str(video_path)], capture_output=True, text=True)
+        m = re.search(r"(\d+(?:\.\d+)?)\s*fps", probe.stderr or "")
+        fps = float(m.group(1)) if m else 0.0
+        if 24.0 <= fps <= 60.0:
+            return video_path, False
+
+        print(f"[*] Normalisasi video ke 30 FPS untuk syarat TikTok API (asal: {fps or '?'} fps)...")
+        fd, tmp_name = tempfile.mkstemp(prefix="tiktok_30fps_", suffix=".mp4")
+        os.close(fd)
+        tmp_path = Path(tmp_name)
+        cmd = [
+            ff, "-y",
+            "-i", str(video_path),
+            "-r", "30",
+            "-c:v", "libx264",
+            "-pix_fmt", "yuv420p",
+            "-preset", "fast",
+            "-crf", "23",
+            "-c:a", "aac",
+            "-ar", "44100",
+            "-b:a", "128k",
+            "-movflags", "+faststart",
+            str(tmp_path),
+        ]
+        subprocess.run(cmd, check=True, capture_output=True)
+        return tmp_path, True
+
+    # ------------------------------------------------------------------
     # Content Posting API: Inbox Draft (video.upload) & Direct Post (video.publish)
     # ------------------------------------------------------------------
     def upload_video_inbox_draft(self, access_token: str, video_path: Path, poll: bool = True) -> Dict[str, Any]:
         video_path = Path(video_path)
         if not video_path.exists():
             raise FileNotFoundError(f"Video tidak ditemukan: {video_path}")
-        video_size = video_path.stat().st_size
-        chunk_size, total_chunks = self._compute_chunks(video_size)
+        upload_path, is_tmp = self.ensure_tiktok_compatible_video(video_path)
+        try:
+            video_size = upload_path.stat().st_size
+            chunk_size, total_chunks = self._compute_chunks(video_size)
 
-        payload = {
-            "source_info": {
-                "source": "FILE_UPLOAD",
-                "video_size": video_size,
-                "chunk_size": chunk_size,
-                "total_chunk_count": total_chunks,
+            payload = {
+                "source_info": {
+                    "source": "FILE_UPLOAD",
+                    "video_size": video_size,
+                    "chunk_size": chunk_size,
+                    "total_chunk_count": total_chunks,
+                }
             }
-        }
-        init_resp = requests.post(
-            f"{TIKTOK_API_BASE}/v2/post/publish/inbox/video/init/",
-            headers={
-                "Authorization": f"Bearer {access_token}",
-                "Content-Type": "application/json; charset=UTF-8",
-            },
-            json=payload,
-            timeout=30,
-        )
-        init_data = init_resp.json()
-        err = init_data.get("error", {})
-        if init_resp.status_code != 200 or (err and err.get("code") not in (None, "ok")):
-            raise RuntimeError(f"Inbox video init gagal ({init_resp.status_code}): {init_data}")
+            init_resp = requests.post(
+                f"{TIKTOK_API_BASE}/v2/post/publish/inbox/video/init/",
+                headers={
+                    "Authorization": f"Bearer {access_token}",
+                    "Content-Type": "application/json; charset=UTF-8",
+                },
+                json=payload,
+                timeout=30,
+            )
+            init_data = init_resp.json()
+            err = init_data.get("error", {})
+            if init_resp.status_code != 200 or (err and err.get("code") not in (None, "ok")):
+                raise RuntimeError(f"Inbox video init gagal ({init_resp.status_code}): {init_data}")
 
-        publish_id = init_data["data"]["publish_id"]
-        upload_url = init_data["data"]["upload_url"]
-        self._upload_file_chunks(upload_url, video_path, video_size, chunk_size, total_chunks)
+            publish_id = init_data["data"]["publish_id"]
+            upload_url = init_data["data"]["upload_url"]
+            self._upload_file_chunks(upload_url, upload_path, video_size, chunk_size, total_chunks)
 
-        result = {"mode": "inbox", "publish_id": publish_id, "status": "UPLOADED"}
-        if poll:
-            result["poll"] = self.poll_publish_status(access_token, publish_id)
-            result["status"] = result["poll"].get("status", "UPLOADED")
-        return result
+            result = {"mode": "inbox", "publish_id": publish_id, "status": "UPLOADED"}
+            if poll:
+                result["poll"] = self.poll_publish_status(access_token, publish_id)
+                result["status"] = result["poll"].get("status", "UPLOADED")
+            return result
+        finally:
+            if is_tmp and upload_path.exists():
+                upload_path.unlink(missing_ok=True)
 
     def upload_video_direct_post(
         self,
@@ -231,54 +293,59 @@ class TikTokPublisher:
         video_path = Path(video_path)
         if not video_path.exists():
             raise FileNotFoundError(f"Video tidak ditemukan: {video_path}")
-        video_size = video_path.stat().st_size
-        chunk_size, total_chunks = self._compute_chunks(video_size)
+        upload_path, is_tmp = self.ensure_tiktok_compatible_video(video_path)
+        try:
+            video_size = upload_path.stat().st_size
+            chunk_size, total_chunks = self._compute_chunks(video_size)
 
-        post_info: Dict[str, Any] = {
-            "title": (title or "").strip()[:2200],
-            "privacy_level": privacy_level,
-            "disable_comment": bool(disable_comment),
-            "disable_duet": bool(disable_duet),
-            "disable_stitch": bool(disable_stitch),
-            "video_cover_timestamp_ms": 1000,
-        }
-        if brand_content_toggle:
-            post_info["brand_content_toggle"] = True
-        if brand_organic_toggle:
-            post_info["brand_organic_toggle"] = True
+            post_info: Dict[str, Any] = {
+                "title": (title or "").strip()[:2200],
+                "privacy_level": privacy_level,
+                "disable_comment": bool(disable_comment),
+                "disable_duet": bool(disable_duet),
+                "disable_stitch": bool(disable_stitch),
+                "video_cover_timestamp_ms": 1000,
+            }
+            if brand_content_toggle:
+                post_info["brand_content_toggle"] = True
+            if brand_organic_toggle:
+                post_info["brand_organic_toggle"] = True
 
-        payload = {
-            "post_info": post_info,
-            "source_info": {
-                "source": "FILE_UPLOAD",
-                "video_size": video_size,
-                "chunk_size": chunk_size,
-                "total_chunk_count": total_chunks,
-            },
-        }
-        init_resp = requests.post(
-            f"{TIKTOK_API_BASE}/v2/post/publish/video/init/",
-            headers={
-                "Authorization": f"Bearer {access_token}",
-                "Content-Type": "application/json; charset=UTF-8",
-            },
-            json=payload,
-            timeout=30,
-        )
-        init_data = init_resp.json()
-        err = init_data.get("error", {})
-        if init_resp.status_code != 200 or (err and err.get("code") not in (None, "ok")):
-            raise RuntimeError(f"Direct Post video init gagal ({init_resp.status_code}): {init_data}")
+            payload = {
+                "post_info": post_info,
+                "source_info": {
+                    "source": "FILE_UPLOAD",
+                    "video_size": video_size,
+                    "chunk_size": chunk_size,
+                    "total_chunk_count": total_chunks,
+                },
+            }
+            init_resp = requests.post(
+                f"{TIKTOK_API_BASE}/v2/post/publish/video/init/",
+                headers={
+                    "Authorization": f"Bearer {access_token}",
+                    "Content-Type": "application/json; charset=UTF-8",
+                },
+                json=payload,
+                timeout=30,
+            )
+            init_data = init_resp.json()
+            err = init_data.get("error", {})
+            if init_resp.status_code != 200 or (err and err.get("code") not in (None, "ok")):
+                raise RuntimeError(f"Direct Post video init gagal ({init_resp.status_code}): {init_data}")
 
-        publish_id = init_data["data"]["publish_id"]
-        upload_url = init_data["data"]["upload_url"]
-        self._upload_file_chunks(upload_url, video_path, video_size, chunk_size, total_chunks)
+            publish_id = init_data["data"]["publish_id"]
+            upload_url = init_data["data"]["upload_url"]
+            self._upload_file_chunks(upload_url, upload_path, video_size, chunk_size, total_chunks)
 
-        result = {"mode": "direct", "publish_id": publish_id, "status": "UPLOADED"}
-        if poll:
-            result["poll"] = self.poll_publish_status(access_token, publish_id)
-            result["status"] = result["poll"].get("status", "UPLOADED")
-        return result
+            result = {"mode": "direct", "publish_id": publish_id, "status": "UPLOADED"}
+            if poll:
+                result["poll"] = self.poll_publish_status(access_token, publish_id)
+                result["status"] = result["poll"].get("status", "UPLOADED")
+            return result
+        finally:
+            if is_tmp and upload_path.exists():
+                upload_path.unlink(missing_ok=True)
 
     def poll_publish_status(self, access_token: str, publish_id: str, max_wait: int = 45) -> Dict[str, Any]:
         deadline = time.time() + max_wait

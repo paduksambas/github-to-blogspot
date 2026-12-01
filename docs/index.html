@@ -5312,6 +5312,11 @@
           throw new Error(data.error || "Upload gagal.");
         }
 
+        if (data.status === "FAILED") {
+          const reason = data.poll?.fail_reason || "processing_failed";
+          throw new Error(`TikTok gagal memproses video (${reason}). Publish ID: ${data.publish_id}`);
+        }
+
         const modeLabel = data.mode === "inbox"
           ? "Terkirim ke TikTok Inbox Draft (video.upload)"
           : "Dipublikasikan via Direct Post (video.publish)";
