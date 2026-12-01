@@ -37,7 +37,7 @@ jobs:
           if git diff --staged --quiet; then
             echo "[*] Tidak ada perubahan pada database riset produk."
           else
-            git commit -m "chore(tiktok-affiliate): daily live trend refresh [skip ci]"
+            git commit -m "chore(tiktok-affiliate): daily live trend refresh"
             git pull --rebase origin main || true
             git push origin main
             echo "[+] Database riset produk TikTok Shop berhasil diperbarui ke dashboard!"
