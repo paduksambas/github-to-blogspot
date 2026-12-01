@@ -456,5 +456,13 @@
       "Daerah & Pertanian"
     ],
     "status": "published"
+  },
+  "https://www.youtube.com/watch?v=ietwY1gTGVE": {
+    "title": "🔴BREAKING NEWS - Tim Ad Hoc MPR Update Mekanisme Pemilihan Cawapres",
+    "md_path": "posts/2026-12-01-breaking-news-tim-ad-hoc-mpr-update-mekanisme-pemilihan-cawapres.md",
+    "banner_path": "posts/images/2026-12-01-breaking-news-tim-ad-hoc-mpr-update-mekanisme-pemilihan-cawapres.jpg",
+    "created_at": "2026-12-01 20:00:51 WIB",
+    "published_at": null,
+    "status": "draft_ready"
   }
 }
