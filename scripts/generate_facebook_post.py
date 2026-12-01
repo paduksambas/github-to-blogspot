@@ -407,14 +407,33 @@ def generate_facebook_news_card(data, output_path="posts/facebook_drafts/news_ca
     badge_cat = data.get("badge_gold", "TRENDING").upper()
     source_cr = data.get("source_credit", "Redaksi Media").upper()
     
-    # Deteksi jangkauan wilayah (Global / Nasional / Daerah)
+    # Deteksi jangkauan wilayah (Global / Nasional / Daerah) dengan batas kata agar "AS" tidak salah tangkap "TIMNAS"/"KASUS"/"SAMBAS"
     title_upper = (data.get("title", "") + " " + badge_cat).upper()
-    if any(k in title_upper for k in ["DUNIA", "GLOBAL", "INTERNASIONAL", "AS", "AMERIKA", "CHINA", "TIMUR TENGAH", "RUSIA"]):
-        region_tag = "BERITA GLOBAL"
-    elif any(k in title_upper for k in ["KALBAR", "SAMBAS", "PONTIANAK"]):
+    global_pattern = r"\b(DUNIA|GLOBAL|INTERNASIONAL|AS|AMERIKA|CHINA|TIONGKOK|TIMUR TENGAH|RUSIA|IRAN|ISRAEL|EROPA|JEPANG|KOREA|UKRAINA|TRUMP|PUTIN)\b"
+    daerah_pattern = r"\b(KALBAR|SAMBAS|PONTIANAK|SINGKAWANG|KALIMANTAN BARAT)\b"
+    if re.search(daerah_pattern, title_upper):
         region_tag = "KALIMANTAN BARAT"
+    elif re.search(global_pattern, title_upper):
+        region_tag = "BERITA GLOBAL"
     else:
         region_tag = "BERITA NASIONAL"
+
+    # Label Desk Topik Pembahasan untuk Footer Resmi (menyesuaikan tema kartu, tidak lagi kaku BERITA NASIONAL)
+    if theme == "sports":
+        topic_footer_tag = "ARENA OLAHRAGA"
+    elif theme == "tech":
+        if any(k in title_upper for k in ["HP", "SMARTPHONE", "GADGET", "IPHONE", "SAMSUNG", "XIAOMI", "SNAPDRAGON", "LAPTOP", "KAMERA"]):
+            topic_footer_tag = "GADGET & TEKNOLOGI"
+        else:
+            topic_footer_tag = "TEKNOLOGI & AI"
+    elif theme == "finance":
+        topic_footer_tag = "EKONOMI & BISNIS"
+    elif theme == "justice":
+        topic_footer_tag = "HUKUM & PUBLIK"
+    elif theme == "daerah":
+        topic_footer_tag = "KALIMANTAN BARAT"
+    else:
+        topic_footer_tag = region_tag
 
     sub_text = f"{badge_cat}  •  SUMBER: {source_cr}  •  {region_tag}"
     sub_size = 21
@@ -434,28 +453,34 @@ def generate_facebook_news_card(data, output_path="posts/facebook_drafts/news_ca
             draw.ellipse([cx, cy, cx + 5, cy + 5], fill=accent_color)
 
     # -------------------------------------------------------------
-    # 5. FOOTER RESMI (1225 - 1350 px)
+    # 5. FOOTER RESMI (1225 - 1350 px) — Menyesuaikan Topik Pembahasan
     # -------------------------------------------------------------
     draw.rectangle([0, 1225, w, 1350], fill=footer_bg)
     draw.line([(0, 1225), (w, 1225)], fill=accent_color, width=4)
 
-    f_foot = get_system_font("impact", 44)
     foot_1 = "PADUKA SAMBAS"
     foot_sep = " | "
-    foot_2 = region_tag
+    foot_2 = topic_footer_tag
 
-    b1 = f_foot.getbbox(foot_1)
-    b_s = f_foot.getbbox(foot_sep)
-    b2 = f_foot.getbbox(foot_2)
+    foot_size = 44
+    while foot_size > 26:
+        f_foot = get_system_font("impact", foot_size)
+        b1 = f_foot.getbbox(foot_1)
+        b_s = f_foot.getbbox(foot_sep)
+        b2 = f_foot.getbbox(foot_2)
+        tot_w = (b1[2] - b1[0]) + (b_s[2] - b_s[0]) + (b2[2] - b2[0])
+        if tot_w <= w - 80:
+            break
+        foot_size -= 2
 
-    tot_w = (b1[2] - b1[0]) + (b_s[2] - b_s[0]) + (b2[2] - b2[0])
     x_pos = (w - tot_w) // 2
+    y_foot = 1225 + (125 - (b1[3] - b1[1])) // 2 - 4
 
-    draw.text((x_pos, 1255), foot_1, font=f_foot, fill=accent_color)
+    draw.text((x_pos, y_foot), foot_1, font=f_foot, fill=accent_color)
     x_pos += (b1[2] - b1[0])
-    draw.text((x_pos, 1255), foot_sep, font=f_foot, fill=(255, 255, 255))
+    draw.text((x_pos, y_foot), foot_sep, font=f_foot, fill=(255, 255, 255))
     x_pos += (b_s[2] - b_s[0])
-    draw.text((x_pos, 1255), foot_2, font=f_foot, fill=(255, 255, 255))
+    draw.text((x_pos, y_foot), foot_2, font=f_foot, fill=(255, 255, 255))
 
     # Simpan dalam format PNG tanpa kompresi pecah
     card.save(output_path, "PNG")
