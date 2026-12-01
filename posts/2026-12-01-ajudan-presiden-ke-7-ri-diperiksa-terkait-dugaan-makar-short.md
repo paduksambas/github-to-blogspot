@@ -3,6 +3,7 @@ title: "AJUDAN PRESIDEN KE-7 RI DIPERIKSA TERKAIT DUGAAN MAKAR #short"
 labels: ['Berita', 'Kebijakan', 'Nasional & Breaking']
 description: "Analisis mendalam mengenai AJUDAN PRESIDEN KE-7 RI DIPERIKSA TERKAIT DUGAAN MAKAR #short. Menelaah regulasi resmi, fakta lapangan, dan implikasinya terhada"
 status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/ajudan-presiden-ke-7-ri-diperiksa.html"
 date: "2026-12-01"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-01-ajudan-presiden-ke-7-ri-diperiksa-terkait-dugaan-makar-short.jpg"
 ---

@@ -416,8 +416,9 @@
     "md_path": "posts/2026-12-01-ajudan-presiden-ke-7-ri-diperiksa-terkait-dugaan-makar-short.md",
     "banner_path": "posts/images/2026-12-01-ajudan-presiden-ke-7-ri-diperiksa-terkait-dugaan-makar-short.jpg",
     "created_at": "2026-12-01 17:00:49 WIB",
-    "published_at": null,
-    "status": "draft_ready"
+    "published_at": "2026-12-01 23:42:25",
+    "status": "published",
+    "blogger_url": "https://padukasambas.blogspot.com/2026/12/ajudan-presiden-ke-7-ri-diperiksa.html"
   },
   "https://www.youtube.com/watch?v=qsCpaamkIlA": {
     "title": "[FULL] Analis Militer soal Dugaan Ancaman Pembunuhan Prabowo, Pengamanan Ditambah? | KOMPAS PETANG",
@@ -496,6 +497,18 @@
       "Kebijakan",
       "Nasional & Aktual",
       "Berita"
+    ],
+    "status": "published"
+  },
+  "ajudan presiden ke-7 ri diperiksa terkait dugaan makar #short": {
+    "published_at": "2026-12-01 23:42:25",
+    "title": "AJUDAN PRESIDEN KE-7 RI DIPERIKSA TERKAIT DUGAAN MAKAR #short",
+    "file": "posts/2026-12-01-ajudan-presiden-ke-7-ri-diperiksa-terkait-dugaan-makar-short.md",
+    "blogger_url": "https://padukasambas.blogspot.com/2026/12/ajudan-presiden-ke-7-ri-diperiksa.html",
+    "labels": [
+      "Berita",
+      "Kebijakan",
+      "Nasional & Breaking"
     ],
     "status": "published"
   }
