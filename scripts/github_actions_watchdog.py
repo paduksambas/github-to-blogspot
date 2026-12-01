@@ -148,6 +148,24 @@ def run_gh_command(args: List[str]) -> Tuple[int, str, str]:
         return -1, "", str(e)
 
 
+def is_workflow_currently_running(wf_file: str) -> bool:
+    """Memeriksa apakah workflow tertentu sedang berjalan (in_progress/queued) agar tidak terjadi double-posting."""
+    code, out, err = run_gh_command([
+        "run", "list", "--workflow", wf_file, "--limit", "3", "--json", "status"
+    ])
+    if code != 0 or not out:
+        return False
+    try:
+        runs = json.loads(out)
+        for r in runs:
+            st = str(r.get("status", "")).lower()
+            if st in ("in_progress", "queued", "waiting", "pending", "requested"):
+                return True
+    except Exception:
+        pass
+    return False
+
+
 def inspect_workflow_health() -> List[Dict[str, Any]]:
     """Mengecek apakah ada workflow yang dinonaktifkan (inactivity warning)."""
     code, out, err = run_gh_command(["workflow", "list", "--json", "id,name,state,path"])
@@ -290,12 +308,17 @@ def evaluate_pillar_slots_dashboard_standard(pillar: Dict[str, Any]) -> Dict[str
     missed_slots = [s for s in evaluated_slots if s["status"] == "missed"]
     pending_slots = [s for s in evaluated_slots if s["status"] == "scheduled"]
     sweeper_slots = [s for s in evaluated_slots if s["status"] in ["sweeper_queue", "sweeper_retry"]]
+    proactive_slots = [
+        s for s in evaluated_slots
+        if s["status"] == "sweeper_retry" and (now - s["slot_dt"]).total_seconds() / 60.0 >= 12
+    ]
 
     return {
         "pillar": pillar,
         "all_slots": evaluated_slots,
         "live_count": len(live_slots),
         "missed_slots": missed_slots,
+        "proactive_slots": proactive_slots,
         "pending_count": len(pending_slots),
         "sweeper_count": len(sweeper_slots),
         "total_slots": len(evaluated_slots),
@@ -307,6 +330,11 @@ def execute_direct_cloud_rescue_for_pillar(pillar: Dict[str, Any], slot_label: s
     """Mengeksekusi langsung penerbitan kartu darurat di cloud runner."""
     pid = pillar["id"]
     wf_file = pillar["workflow_file"]
+
+    if is_workflow_currently_running(wf_file):
+        print(f"[⏳ SEDANG JALAN] Workflow '{wf_file}' sudah aktif/antre di GitHub Actions. Melewati duplikasi rescue.")
+        return True
+
     print(f"\n[⚡ CLOUD RESCUE] Menerbitkan kartu darurat untuk '{pillar['name']}' ({slot_label})...")
 
     if pid == "photo":
@@ -324,11 +352,11 @@ def execute_direct_cloud_rescue_for_pillar(pillar: Dict[str, Any], slot_label: s
     elif pid == "story":
         try:
             from facebook_story_publisher import run_story_publisher
-            return run_story_publisher(dry_run=False)
+            return run_story_publisher(dry_run=False, force=True)
         except Exception:
             try:
                 from scripts.facebook_story_publisher import run_story_publisher
-                return run_story_publisher(dry_run=False)
+                return run_story_publisher(dry_run=False, force=True)
             except Exception as e:
                 print(f"[!] Error story rescue: {e}")
                 return False
@@ -359,7 +387,12 @@ def execute_direct_cloud_rescue_for_pillar(pillar: Dict[str, Any], slot_label: s
 
     elif pid == "reels":
         code, out, err = run_gh_command(["workflow", "run", wf_file])
-        return code == 0
+        if code == 0:
+            print(f"[✅ REELS DISPATCH SUKSES] Workflow '{wf_file}' dipicu di Cloud Runner! {out}")
+            return True
+        else:
+            print(f"[❌ REELS DISPATCH GAGAL] code={code} err={err} out={out}")
+            return False
 
     return False
 
@@ -390,6 +423,7 @@ def scan_all_5_pillars_and_rescue_with_pacing(
         live_c = res["live_count"]
         tot_c = res["total_slots"]
         missed = res["missed_slots"]
+        proactive = res.get("proactive_slots", [])
 
         if missed:
             missed_labels = ", ".join([m["time_str"] for m in missed])
@@ -397,8 +431,21 @@ def scan_all_5_pillars_and_rescue_with_pacing(
             for m in missed:
                 red_cards_detected.append({
                     "pillar": pillar,
-                    "slot_label": m["time_str"]
+                    "slot_label": m["time_str"],
+                    "reason": "MISSED"
                 })
+        elif proactive:
+            pro_labels = ", ".join([m["time_str"] for m in proactive])
+            if is_workflow_currently_running(pillar["workflow_file"]):
+                print(f"[🔵 AKTIF] {p_name:<24} : Slot ({pro_labels}) sedang diproses runner ({live_c}/{tot_c} live).")
+            else:
+                print(f"[🟠 PROAKTIF] {p_name:<21} : Slot ({pro_labels}) tertunda >= 12 mnt & runner sepi -> Cegah Merah! [Live: {live_c}/{tot_c}]")
+                for m in proactive:
+                    red_cards_detected.append({
+                        "pillar": pillar,
+                        "slot_label": m["time_str"],
+                        "reason": "PROACTIVE_PREVENT_RED"
+                    })
         else:
             print(f"[🟢 HIJAU] {p_name:<24} : Semua slot aman & sesuai jadwal ({live_c}/{tot_c} live).")
 
@@ -457,7 +504,30 @@ def main():
     parser.add_argument("--delay", type=int, default=90, help="Jeda aman antar-pemulihan kartu dalam detik (default: 90)")
     parser.add_argument("--click-now", type=str, help="Klik paksa workflow tertentu (contoh: facebook_hourly.yml)")
     parser.add_argument("--enable-all", action="store_true", help="Paksa aktifkan semua workflow yang terblokir inaktivitas")
+    parser.add_argument("--check-and-wake", action="store_true", help="Mode alarm ringan: cek apakah ada slot merah/terlambat dan bangunkan Agen 09 via workflow_dispatch")
     args = parser.parse_args()
+
+    if args.check_and_wake:
+        print("\n[🔔 BACKUP ALARM] Memeriksa 5 pilar konten untuk membangunkan Agen 09 bila ada slot tertunda...")
+        needs_wake = []
+        for pillar in PILLARS_ROSTER:
+            res = evaluate_pillar_slots_dashboard_standard(pillar)
+            if res["missed_slots"] or res.get("proactive_slots"):
+                needs_wake.append(pillar["name"])
+        if needs_wake:
+            print(f"[🚨 TERDETEKSI TUNGGAKAN] Pilar perlu diselamatkan: {', '.join(needs_wake)}")
+            if is_workflow_currently_running("sentinel_watchdog.yml"):
+                print("[⏳] Agen 09 sudah sedang berjalan/antre di Cloud Runner.")
+            else:
+                print("[⚡ MEMBANGUNKAN AGEN 09] Mengirim perintah wake-up ke sentinel_watchdog.yml...")
+                code, out, err = run_gh_command(["workflow", "run", "sentinel_watchdog.yml"])
+                if code == 0:
+                    print("[✅ SUKSES] Agen 09 berhasil dibangunkan untuk eksekusi penyelamatan!")
+                else:
+                    print(f"[❌ GAGAL WAKE-UP] code={code} err={err}")
+        else:
+            print("[🟢 AMAN] Seluruh 5 pilar hijau sesuai jadwal. Agen 09 tidak perlu dibangunkan darurat.")
+        sys.exit(0)
 
     if args.click_now:
         print(f"[🖱️ MANUAL CLICK] Memicu workflow '{args.click_now}' secara instan...")

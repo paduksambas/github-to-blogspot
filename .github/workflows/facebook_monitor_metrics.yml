@@ -2,8 +2,9 @@ name: Facebook Health & Follower Metrics Monitor
 
 on:
   schedule:
-    # Berjalan setiap jam pada menit ke-25 (setelah postingan menit :17 selesai)
-    - cron: '25 * * * *'
+    # Berjalan setiap 30 menit pada menit :28 & :58 (offset 15 menit dari Agen 09 :13 & :43)
+    # Berfungsi ganda sebagai Backup Alarm Anti-Tidur untuk membangunkan Agen 09
+    - cron: '28,58 * * * *'
 
   workflow_dispatch:
 
@@ -15,6 +16,7 @@ jobs:
   check_metrics:
     runs-on: ubuntu-latest
     permissions:
+      actions: write
       contents: write
 
     steps:
@@ -35,8 +37,10 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           python scripts/facebook_health_and_metrics.py
+          python scripts/github_actions_watchdog.py --check-and-wake || true
 
       - name: Commit and push metrics update
         if: always()
