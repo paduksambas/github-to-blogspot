@@ -462,6 +462,132 @@ def search_youtube_broll_url(article_title: str) -> Tuple[Optional[str], Optiona
     return None, None
 
 
+def fetch_pexels_broll_frames(
+    article_title: str,
+    theme: str,
+    target_dir: str,
+    ffmpeg_exe: str,
+    fps: int = 15,
+    target_duration: int = 38
+) -> Tuple[List[str], Optional[str]]:
+    """
+    Lapis 2 Anti-Blokir Cloud (100% Resmi, Gratis, & Kebal Bot-Check Datacenter):
+    Mengunduh 2 klip video vertikal HD 9:16 dari Pexels Official Video API sesuai tema/topik berita
+    dan mengekstraknya menjadi frame bergerak 1080x1920 @ fps.
+    """
+    api_key = os.environ.get("PEXELS_API_KEY", "").strip().strip("\"'")
+    if not api_key:
+        return [], None
+
+    # Pemetaan kata kunci visual sinematik per tema berita
+    theme_queries = {
+        "finance": ["stock market trading chart", "modern financial district city"],
+        "justice": ["courthouse justice law", "police car lights city night"],
+        "tech": ["futuristic technology server", "artificial intelligence digital screen"],
+        "gadget": ["smartphone mobile hand", "modern gadget technology desk"],
+        "sports": ["stadium football crowd", "racing motorsport track"],
+        "daerah": ["tropical agriculture nature indonesia", "city traffic aerial road"],
+        "breaking": ["breaking news broadcast studio", "city skyline aerial timelapse"],
+    }
+
+    # Cek kata kunci spesifik di judul untuk query lebih relevan
+    t_low = str(article_title).lower()
+    queries = list(theme_queries.get(theme, theme_queries["breaking"]))
+    if any(k in t_low for k in ["hp", "samsung", "iphone", "xiaomi", "smartphone", "gadget", "android"]):
+        queries.insert(0, "smartphone technology hands")
+    elif any(k in t_low for k in ["bola", "timnas", "liga", "gol", "fifa", "sepakbola"]):
+        queries.insert(0, "soccer stadium match")
+    elif any(k in t_low for k in ["motogp", "balap", "marquez", "f1", "sirkuit"]):
+        queries.insert(0, "motorcycle racing track")
+    elif any(k in t_low for k in ["rupiah", "emas", "saham", "ekonomi", "bank", "danantara", "investasi"]):
+        queries.insert(0, "business finance office city")
+    elif any(k in t_low for k in ["polisi", "kpk", "korupsi", "sidang", "hukum", "tersangka"]):
+        queries.insert(0, "court law government building")
+
+    import random
+    import urllib.parse
+
+    chosen_clips: List[Tuple[str, str]] = []
+    seen_ids = set()
+
+    for q in queries[:3]:
+        if len(chosen_clips) >= 2:
+            break
+        url = f"https://api.pexels.com/videos/search?query={urllib.parse.quote(q)}&orientation=portrait&size=medium&per_page=8"
+        req = urllib.request.Request(
+            url,
+            headers={
+                "Authorization": api_key,
+                "User-Agent": "PadukaSambas-PodcastReels/2.0"
+            }
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=15, context=SSL_CONTEXT) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+                videos = data.get("videos") or []
+                random.shuffle(videos)
+                for v in videos:
+                    vid = v.get("id")
+                    if vid in seen_ids:
+                        continue
+                    vfiles = v.get("video_files") or []
+                    # Pilih file MP4 HD/SD yang cepat diunduh (lebar 540..1080)
+                    mp4s = [
+                        vf for vf in vfiles
+                        if vf.get("file_type") == "video/mp4" and vf.get("link") and (vf.get("width") or 0) >= 540
+                    ]
+                    mp4s.sort(key=lambda x: abs((x.get("width") or 720) - 720))
+                    if mp4s:
+                        seen_ids.add(vid)
+                        author = (v.get("user") or {}).get("name") or "Pexels"
+                        chosen_clips.append((mp4s[0]["link"], author))
+                        break
+        except Exception as e:
+            print(f"[!] Pexels API query '{q}' warning: {e}")
+
+    if not chosen_clips:
+        return [], None
+
+    frames_dir = os.path.join(target_dir, "pexels_broll_frames")
+    os.makedirs(frames_dir, exist_ok=True)
+    all_frames: List[str] = []
+    authors: List[str] = []
+    sec_per_clip = max(12, int(target_duration / len(chosen_clips)) + 2)
+
+    for c_idx, (clip_url, author) in enumerate(chosen_clips):
+        clip_mp4 = os.path.join(target_dir, f"pexels_clip_{c_idx}.mp4")
+        try:
+            print(f"[*] Mengunduh video B-Roll HD Pexels #{c_idx+1} ({author})...")
+            req = urllib.request.Request(clip_url, headers={"User-Agent": "Mozilla/5.0"})
+            with urllib.request.urlopen(req, timeout=30, context=SSL_CONTEXT) as r, open(clip_mp4, "wb") as f:
+                f.write(r.read())
+            if os.path.getsize(clip_mp4) < 50000:
+                continue
+
+            sub_dir = os.path.join(frames_dir, f"clip_{c_idx}")
+            os.makedirs(sub_dir, exist_ok=True)
+            cmd = [
+                ffmpeg_exe, "-y",
+                "-i", clip_mp4,
+                "-t", str(sec_per_clip),
+                "-vf", f"fps={fps},scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920",
+                os.path.join(sub_dir, "frame_%04d.jpg").replace("\\", "/")
+            ]
+            res = subprocess.run(cmd, capture_output=True, text=True)
+            if res.returncode == 0:
+                extracted = sorted([os.path.join(sub_dir, fn) for fn in os.listdir(sub_dir) if fn.endswith(".jpg")])
+                all_frames.extend(extracted)
+                authors.append(author)
+        except Exception as e:
+            print(f"[!] Gagal unduh klip Pexels #{c_idx+1}: {e}")
+
+    if all_frames:
+        credit = f"Pexels ({authors[0]})"
+        print(f"[+] B-Roll Video Bergerak Pexels HD sukses: {len(all_frames)} frame @ {fps}fps ({credit})!")
+        return all_frames, credit
+    return [], None
+
+
 def _load_host_images(
     assets_dir: str,
     closed_name: str,
@@ -672,24 +798,43 @@ def render_dual_host_podcast_video(
     else:
         p_img_raw = ImageOps.fit(p_img_raw, (int(w * 1.25), int(h * 1.25)), method=Image.Resampling.LANCZOS)
 
-    # 3. Video Bergerak YouTube (Langsung dari URL artikel ATAU Auto-Search B-Roll YouTube!)
+    # 3. Video Bergerak 3-Lapis Anti-Blokir:
+    #    Lapis 1: Video YouTube Berita Asli / Auto-Search YouTube B-Roll
+    #    Lapis 2: Pexels Official HD 9:16 Video B-Roll (100% Bebas Blokir Datacenter Cloud!)
+    #    Lapis 3: Dynamic Multi-Cut Motion Camera (Fallback jika semua video tidak tersedia)
     tmp_frames_dir = tempfile.mkdtemp(prefix="podcast_reels_v2_")
     yt_frames: List[str] = []
     broll_uploader: Optional[str] = None
+    broll_source_type: str = "photo"
 
     if extract_yt_fn:
         yt_url = article.get("url") or article.get("link", "")
         if yt_url and ("youtube.com" in yt_url or "youtu.be" in yt_url):
             yt_frames = extract_yt_fn(yt_url, tmp_frames_dir, fps=fps, target_duration=int(duration) + 2)
+            if yt_frames:
+                broll_source_type = "youtube"
         if not yt_frames:
-            # Auto-Search video berita/review YouTube relevan sebagai latar video bergerak!
             broll_url, broll_uploader = search_youtube_broll_url(article.get("title", ""))
             if broll_url:
                 yt_frames = extract_yt_fn(broll_url, tmp_frames_dir, fps=fps, target_duration=int(duration) + 2)
+                if yt_frames:
+                    broll_source_type = "youtube"
+                else:
+                    broll_uploader = None
+
+    if not yt_frames:
+        pexels_frames, pexels_credit = fetch_pexels_broll_frames(
+            article.get("title", ""), theme, tmp_frames_dir, ffmpeg_exe,
+            fps=fps, target_duration=int(duration) + 2
+        )
+        if pexels_frames:
+            yt_frames = pexels_frames
+            broll_uploader = pexels_credit
+            broll_source_type = "pexels"
 
     total_yt_frames = len(yt_frames)
     if total_yt_frames > 0:
-        print(f"[🎬 VIDEO BERGERAK AKTIF] Menggunakan {total_yt_frames} frame video bergerak YouTube @ {fps}fps!")
+        print(f"[🎬 VIDEO BERGERAK AKTIF ({broll_source_type.upper()})] Menggunakan {total_yt_frames} frame video bergerak @ {fps}fps!")
     else:
         print("[🎥 MOTION CAMERA AKTIF] Menggunakan Dynamic Multi-Cut Pan & Zoom Sinematik!")
 
