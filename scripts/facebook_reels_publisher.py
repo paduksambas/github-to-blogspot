@@ -813,13 +813,17 @@ def run_reels_publisher(dry_run=False, force=False, mode="podcast"):
                 os.remove(podcast_wav_path)
         except Exception:
             pass
-        # Format naskah percakapan untuk caption Facebook yang engaging
-        dialogue_lines = []
-        for turn in dialogue:
-            icon = "🦁 Paduka" if turn["speaker"] == "PADUKA" else "🎙️ Lara"
-            dialogue_lines.append(f"{icon}: \"{turn['text']}\"")
-        reels_script_caption = "\n".join(dialogue_lines)
-        headline_prefix = "🎙️ PODCAST KILAT 2-SUARA:"
+        # Format deskripsi Reels ringkas & profesional (tidak menampilkan transkrip skrip mentah)
+        # Ambil 1 kalimat ringkas konteks + 1 pertanyaan penutup pemicu diskusi dari dialog
+        closing_q = dialogue[-1]["text"] if dialogue else "Bagaimana pendapat Anda tentang kabar ini? Tulis di kolom komentar!"
+        if "?" not in closing_q:
+            closing_q = f"{closing_q} Bagaimana menurut Anda?"
+        lead_fact = dialogue[1]["text"] if len(dialogue) >= 2 else ""
+        if lead_fact:
+            reels_script_caption = f"{lead_fact}\n\n💬 {closing_q}"
+        else:
+            reels_script_caption = f"💬 {closing_q}"
+        headline_prefix = "📌"
     else:
         reels_script = generate_reels_script_with_gemini(chosen, gemini_key)
         cues = asyncio.run(create_voiceover_and_cues(reels_script, audio_path, voice="id-ID-ArdiNeural"))
@@ -832,10 +836,11 @@ def run_reels_publisher(dry_run=False, force=False, mode="podcast"):
     src_title = chosen.get("source_name") or chosen.get("publisher") or "Media Terverifikasi"
     is_yt = "youtube" in str(chosen.get("url", "")).lower() or "youtube" in str(src_title).lower()
     if is_yt:
-        src_clause = f"Dokumentasi: {src_title} (YouTube) • Diulas untuk telaah jurnalisme publik (Fair Use / Pasal 44 UU Hak Cipta No. 28/2014)"
+        clean_src = re.sub(r"\byoutube\b", "", str(src_title), flags=re.IGNORECASE).strip(" -|•") or "YouTube"
+        src_clause = f"Dokumentasi: {clean_src} (YouTube) • Diulas untuk telaah jurnalisme publik (Fair Use / Pasal 44 UU Hak Cipta No. 28/2014)"
     else:
         src_clause = f"Sumber: {src_title}"
-    raw_caption = f"{headline_prefix} {chosen['title']}\n\n{reels_script_caption}\n\n⚖️ {src_clause}\n\n{dynamic_tags} #PodcastAI #ReelsIndonesia"
+    raw_caption = f"{headline_prefix} {chosen['title']}\n\n{reels_script_caption}\n\n⚖️ {src_clause}\n\n{dynamic_tags} #ReelsIndonesia"
     caption = sanitize_caption_anti_clickbait(raw_caption)
 
     if dry_run:
