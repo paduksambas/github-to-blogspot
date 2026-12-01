@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-01 20:02:23 WIB",
+  "timestamp": "2026-12-01 20:04:21 WIB",
   "overall_system_status": "100_PERCENT_IMMORTAL_HEALTHY",
   "is_immortal_ready": true,
   "diagnostics": {
@@ -8,21 +8,21 @@
       "message": "Token Page aktif untuk 'Paduka Sambas' (ID: 128057603730117).",
       "page_name": "Paduka Sambas",
       "is_permanent": true,
-      "latency_ms": 243
+      "latency_ms": 188
     },
     "gemini_ai": {
       "status": "HEALTHY",
       "message": "Gemini API siap dan aktif (50 model tersedia).",
-      "latency_ms": 110
+      "latency_ms": 107
     },
     "youtube_extractor": {
-      "status": "HEALTHY",
+      "status": "EXPIRED",
       "yt_dlp_version": "2026.11.23",
-      "cookie_status": "Aktif & Terverifikasi (Video YT)",
+      "cookie_status": "EXPIRED — Perlu Buat Ulang Cookies!",
       "has_cookies": true,
-      "last_youtube_ok": null,
-      "last_video_source": null,
-      "message": "yt-dlp v2026.11.23 siap. Status Cookies: Aktif & Terverifikasi (Video YT)."
+      "last_youtube_ok": false,
+      "last_video_source": "photo",
+      "message": "yt-dlp v2026.11.23 siap. Status Cookies: EXPIRED — Perlu Buat Ulang Cookies!."
     },
     "news_feeds": {
       "status": "HEALTHY",
@@ -33,28 +33,28 @@
       "sample_healthy_feeds": [
         {
           "name": "YouTube Kompas TV",
-          "latency_ms": 40
+          "latency_ms": 159
         },
         {
           "name": "YouTube Narasi Newsroom",
-          "latency_ms": 37
+          "latency_ms": 110
         },
         {
           "name": "YouTube Metro TV",
-          "latency_ms": 38
+          "latency_ms": 194
         }
       ],
       "message": "8/8 feed berita online dan responsif."
     },
     "github_cron_heartbeat": {
       "status": "HEALTHY",
-      "last_heartbeat": "2026-12-01 20:02:25 WIB",
+      "last_heartbeat": "2026-12-01 20:04:23 WIB",
       "protection_status": "IMMORTAL_ACTIVE",
       "message": "Denyut nadi (Heartbeat) otomatis aktif. GitHub tidak akan pernah menonaktifkan cron."
     },
     "storage_integrity": {
       "status": "HEALTHY",
-      "total_published_history_records": 144,
+      "total_published_history_records": 145,
       "valid_files": [
         {
           "file": "facebook_published_history.json",
@@ -70,7 +70,7 @@
         },
         {
           "file": "facebook_reels_history.json",
-          "count": 19
+          "count": 20
         },
         {
           "file": "published_history.json",
@@ -78,7 +78,7 @@
         }
       ],
       "corrupted_files": [],
-      "message": "Integritas data 100% aman (144 riwayat publikasi tersimpan rapi)."
+      "message": "Integritas data 100% aman (145 riwayat publikasi tersimpan rapi)."
     }
   }
 }
