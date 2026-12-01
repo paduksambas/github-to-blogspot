@@ -2603,6 +2603,13 @@
             <span class="bureau-btn-sub">Jurnalisme Panjang (16:9)</span>
           </div>
         </div>
+        <div class="bureau-nav-btn" id="btn-bureau-tiktok_biro6" onclick="switchBureau('tiktok_biro6')">
+          <div class="bureau-btn-icon">🎵</div>
+          <div class="bureau-btn-info">
+            <span class="bureau-btn-title">6. Divisi TikTok Mandiri</span>
+            <span class="bureau-btn-sub">FYP + Affiliate (9:16 30fps)</span>
+          </div>
+        </div>
       </div>
 
       <!-- KARTU DETAIL BIRO TERPILIH -->
@@ -3240,6 +3247,47 @@
           <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
             <span class="badge badge-amber" id="tt-bridge-badge">⏳ Memeriksa Bridge Lokal...</span>
             <button class="tt-btn-secondary" onclick="ttCheckBridge()">🔄 Cek Koneksi</button>
+          </div>
+        </div>
+
+        <!-- MONITOR DIVISI AGEN TIKTOK MANDIRI (BIRO 6 — TERPISAH DARI FACEBOOK) -->
+        <div class="tt-card" id="tt-biro6-monitor">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin-bottom:14px;">
+            <div>
+              <h3 style="color:#fff; font-size:1.05rem; margin-bottom:3px;">🤖 Biro 6 — Divisi Agen Otonom TikTok Mandiri (Terpisah dari Facebook)</h3>
+              <p style="font-size:0.82rem; color:var(--muted);">5 Agen Khusus TikTok (TT-01 s/d TT-05) • Strategi 80/20: 2 Slot FYP Direct Post (08:30, 20:45 WIB) + 2 Slot Cuan Affiliate Inbox Draft (12:00, 19:00 WIB) • 30 FPS Native + TikTok Safe-Zone</p>
+            </div>
+            <span class="badge badge-green" id="tt-biro6-status">🟢 5 Agen Siap Cloud (4 Slot/Hari)</span>
+          </div>
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(190px, 1fr)); gap:10px; margin-bottom:14px;">
+            <div style="background:#0b1120; border:1px solid #23304c; border-radius:10px; padding:10px 12px;">
+              <div style="font-size:0.72rem; color:#25f4ee; font-weight:800;">AGEN TT-01 • RADAR</div>
+              <div style="font-size:0.82rem; color:#fff; font-weight:700; margin-top:2px;">Tren &amp; Produk Winning</div>
+              <div style="font-size:0.72rem; color:var(--muted);">Update otomatis 06:05 WIB</div>
+            </div>
+            <div style="background:#0b1120; border:1px solid #23304c; border-radius:10px; padding:10px 12px;">
+              <div style="font-size:0.72rem; color:#facc15; font-weight:800;">AGEN TT-02 • NASKAH</div>
+              <div style="font-size:0.82rem; color:#fff; font-weight:700; margin-top:2px;">Hook 2 Detik &amp; Soft-Sell</div>
+              <div style="font-size:0.72rem; color:var(--muted);">Dialog 2-Suara Paduka &amp; Lara</div>
+            </div>
+            <div style="background:#0b1120; border:1px solid #23304c; border-radius:10px; padding:10px 12px;">
+              <div style="font-size:0.72rem; color:#38bdf8; font-weight:800;">AGEN TT-03 • STUDIO</div>
+              <div style="font-size:0.82rem; color:#fff; font-weight:700; margin-top:2px;">Render 30 FPS Safe-Zone</div>
+              <div style="font-size:0.72rem; color:var(--muted);">Aman dari tombol &amp; Keranjang</div>
+            </div>
+            <div style="background:#0b1120; border:1px solid #23304c; border-radius:10px; padding:10px 12px;">
+              <div style="font-size:0.72rem; color:#34d399; font-weight:800;">AGEN TT-04 • KURATOR</div>
+              <div style="font-size:0.82rem; color:#fff; font-weight:700; margin-top:2px;">Anti-Overclaim Guard</div>
+              <div style="font-size:0.72rem; color:var(--muted);">Jaga relevansi TikTok Shop</div>
+            </div>
+            <div style="background:#0b1120; border:1px solid #23304c; border-radius:10px; padding:10px 12px;">
+              <div style="font-size:0.72rem; color:#f472b6; font-weight:800;">AGEN TT-05 • EKSEKUTOR</div>
+              <div style="font-size:0.82rem; color:#fff; font-weight:700; margin-top:2px;">Auto-Post + Telegram Ping</div>
+              <div style="font-size:0.72rem; color:var(--muted);" id="tt-biro6-count">Total Riwayat: 0 video</div>
+            </div>
+          </div>
+          <div id="tt-biro6-recent" style="font-size:0.78rem; color:var(--muted); background:#070b14; border:1px solid #1e293b; border-radius:10px; padding:10px 12px;">
+            Memuat riwayat tayang Divisi TikTok Mandiri...
           </div>
         </div>
 
@@ -4770,6 +4818,24 @@
           { no: "08", name: "Business Planner", role: "Audit kelulusan mutu 100% (QualityScorer ≥ 80%) & indeks bacaan" },
           { no: "09", name: "Operations Sentinel", role: "Watchdog alur GitHub Actions Blogger Autonomous Producer" }
         ]
+      },
+      tiktok_biro6: {
+        id: "tiktok_biro6",
+        icon: "🎵",
+        name: "Biro 6: Divisi Agen Otonom TikTok Mandiri (FYP + Affiliate)",
+        lead: "100% Terpisah dari Facebook — 5 Agen Khusus TikTok 30 FPS Safe-Zone dengan Strategi 80/20 (Traffic FYP + Cuan Keranjang Kuning)",
+        aspectRatio: "9:16 Video MP4 Native 30 FPS (1080 x 1920 px, Safe-Zone TikTok)",
+        targetAudience: "Pengguna TikTok Indonesia & pembeli impulse-buying TikTok Shop (Rp30rb–Rp250rb)",
+        slots: "08:30 (FYP), 12:00 (Affiliate), 19:00 (Affiliate), 20:45 WIB (FYP)",
+        status: "🟢 Mandiri & Siap Cloud (Menunggu Production Approved)",
+        accentColor: "#25f4ee",
+        agents: [
+          { no: "TT-01", name: "Radar Tren & Produk Winning", role: "Memindai Google Trends ID & database 22 produk viral setiap 06:05 WIB, rotasi anti-duplikat 7 hari" },
+          { no: "TT-02", name: "Penulis Naskah FYP & Soft-Sell", role: "Menyusun dialog 2-suara Paduka & Lara 25–32 detik dengan hook 2 detik & soft CTA Keranjang Kuning" },
+          { no: "TT-03", name: "Studio Render 30 FPS Safe-Zone", role: "LEAD BIRO: Render MP4 30 FPS native + margin aman kanan 165px & bawah 450px (bebas tombol & Keranjang Kuning)" },
+          { no: "TT-04", name: "Kurator Anti-Pelanggaran TikTok Shop", role: "Menyaring klaim berlebihan/overclaim medis & memisahkan ketat konten FYP berita dari Affiliate" },
+          { no: "TT-05", name: "Eksekutor & Monitor Mandiri", role: "Direct Post (FYP) + Inbox Draft (Affiliate) + Telegram Ping otomatis & riwayat tiktok_published_history.json" }
+        ]
       }
     };
 
@@ -4777,7 +4843,7 @@
       const data = bureausData[bureauKey];
       if (!data) return;
 
-      ['news_card', 'fb_story', 'discussion', 'reels', 'blogger'].forEach(k => {
+      ['news_card', 'fb_story', 'discussion', 'reels', 'blogger', 'tiktok_biro6'].forEach(k => {
         const btn = document.getElementById('btn-bureau-' + k);
         if (btn) btn.classList.toggle('active', k === bureauKey);
       });
@@ -5584,8 +5650,30 @@
       }).join("");
     }
 
+    async function ttLoadBiro6History() {
+      try {
+        const res = await fetch(`${RAW_BASE}/tiktok_published_history.json?t=${Date.now()}`);
+        if (!res.ok) return;
+        const hist = await res.json();
+        const countEl = document.getElementById("tt-biro6-count");
+        const recentEl = document.getElementById("tt-biro6-recent");
+        if (countEl) countEl.textContent = `Total Riwayat: ${Array.isArray(hist) ? hist.length : 0} video`;
+        if (recentEl) {
+          if (!Array.isArray(hist) || !hist.length) {
+            recentEl.innerHTML = "⏳ <strong>Status Biro 6:</strong> 5 Agen TikTok Mandiri sudah terpasang di Cloud (<code>tiktok_daily_studio.yml</code> • 4 slot/hari: 08:30, 12:00, 19:00, 20:45 WIB). Menunggu TikTok Production <em>Approved</em> + 3 GitHub Secrets untuk mulai publikasi otomatis penuh.";
+          } else {
+            const latest = hist.slice(-3).reverse().map(h =>
+              `• <strong>[${(h.slot_mode || 'fyp').toUpperCase()}]</strong> ${h.title} — <code>${h.api_status}</code> (${h.published_at})`
+            ).join("<br/>");
+            recentEl.innerHTML = `<strong style="color:#34d399;">📡 Riwayat Tayang Terakhir Biro 6:</strong><br/>${latest}`;
+          }
+        }
+      } catch (e) {}
+    }
+
     async function ttInitStudio() {
       affLoadResearchDb();
+      ttLoadBiro6History();
       const online = await ttCheckBridge();
       if (online) {
         await ttExchangeCodeIfPresent();

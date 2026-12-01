@@ -1,0 +1,111 @@
+name: Independent TikTok Autonomous Studio (Biro 6)
+
+on:
+  schedule:
+    # Strategi 80/20 Mandiri (Terpisah Total dari Facebook):
+    # - 08:30 WIB (01:30 UTC): Slot 1 FYP Traffic (Direct Post)
+    # - 12:00 WIB (05:00 UTC): Slot 2 Cuan Affiliate #1 (Inbox Draft + Telegram Ping)
+    # - 19:00 WIB (12:00 UTC): Slot 3 Cuan Affiliate #2 (Inbox Draft + Telegram Ping)
+    # - 20:45 WIB (13:45 UTC): Slot 4 FYP Traffic Malam (Direct Post)
+    - cron: '30 1 * * *'
+    - cron: '0 5,12 * * *'
+    - cron: '45 13 * * *'
+
+  workflow_dispatch:
+    inputs:
+      slot_mode:
+        description: 'Mode Divisi TikTok: auto (sesuai jam WIB), affiliate (Keranjang Kuning Inbox), atau fyp (Berita/Tren Direct Post)'
+        type: choice
+        required: false
+        default: 'auto'
+        options:
+          - 'auto'
+          - 'affiliate'
+          - 'fyp'
+      product_id:
+        description: 'Opsional: ID produk spesifik dari database riset (misal gdg-01, bku-01, oto-02)'
+        type: string
+        required: false
+        default: ''
+      dry_run:
+        description: 'Mode Uji Coba (Dry-Run): render video 30 FPS tanpa upload ke TikTok'
+        type: boolean
+        required: false
+        default: false
+
+concurrency:
+  group: tiktok-autonomous-studio-biro6
+  cancel-in-progress: false
+
+jobs:
+  run_tiktok_biro6:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install dependencies (FFmpeg + Python libs)
+        run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run Independent TikTok Autonomous Studio (5 Agen TT-01..TT-05)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+          TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+          TIKTOK_REFRESH_TOKEN: ${{ secrets.TIKTOK_REFRESH_TOKEN }}
+          TIKTOK_PRIVACY_LEVEL: ${{ secrets.TIKTOK_PRIVACY_LEVEL }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          CMD="python scripts/tiktok_autonomous_studio.py"
+          if [ -n "${{ github.event.inputs.slot_mode }}" ]; then
+            CMD="$CMD --mode ${{ github.event.inputs.slot_mode }}"
+          else
+            CMD="$CMD --mode auto"
+          fi
+          if [ -n "${{ github.event.inputs.product_id }}" ]; then
+            CMD="$CMD --product-id '${{ github.event.inputs.product_id }}'"
+          fi
+          if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
+            CMD="$CMD --dry-run"
+          fi
+          echo "[*] Menjalankan Biro 6 TikTok Mandiri: $CMD"
+          eval $CMD
+
+      - name: Commit and push TikTok history updates
+        if: always()
+        run: |
+          rm -rf posts/tiktok_drafts/*.mp4 || true
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git add tiktok_published_history.json || true
+          if git diff --staged --quiet; then
+            echo "[*] Tidak ada pembaruan riwayat TikTok yang perlu di-commit."
+          else
+            git commit -m "chore(tiktok): sync autonomous studio history [skip ci]"
+            git pull --rebase origin main || true
+            git push origin main
+            echo "[+] Riwayat Divisi TikTok berhasil disinkronkan."
+          fi
+
+      - name: Notify Telegram on Failure
+        if: failure()
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          python scripts/telegram_notifier.py --workflow "${{ github.workflow }}" --status "FAILURE" --run-url "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
