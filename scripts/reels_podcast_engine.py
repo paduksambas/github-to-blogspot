@@ -588,6 +588,120 @@ def fetch_pexels_broll_frames(
     return [], None
 
 
+def fetch_pixabay_broll_frames(
+    article_title: str,
+    theme: str,
+    target_dir: str,
+    ffmpeg_exe: str,
+    fps: int = 15,
+    target_duration: int = 38
+) -> Tuple[List[str], Optional[str]]:
+    """
+    Lapis 2B Anti-Blokir Cloud (Pixabay Official Video API — 100% Gratis, Instan, & Bebas Blokir Datacenter):
+    Mengunduh 2 klip video HD bergerak dari Pixabay sesuai tema/topik berita
+    dan mengekstraknya menjadi frame vertikal 1080x1920 @ fps.
+    """
+    api_key = os.environ.get("PIXABAY_API_KEY", "").strip().strip("\"'")
+    if not api_key:
+        return [], None
+
+    theme_queries = {
+        "finance": ["stock market finance", "city skyscrapers business"],
+        "justice": ["courthouse law gavel", "police lights night city"],
+        "tech": ["technology digital network", "artificial intelligence server"],
+        "gadget": ["smartphone mobile hand", "laptop technology modern"],
+        "sports": ["football stadium crowd", "motorcycle racing track"],
+        "daerah": ["indonesia nature agriculture", "city aerial traffic"],
+        "breaking": ["news broadcast studio", "city skyline timelapse"],
+    }
+
+    t_low = str(article_title).lower()
+    queries = list(theme_queries.get(theme, theme_queries["breaking"]))
+    if any(k in t_low for k in ["hp", "samsung", "iphone", "xiaomi", "smartphone", "gadget", "android"]):
+        queries.insert(0, "smartphone mobile")
+    elif any(k in t_low for k in ["bola", "timnas", "liga", "gol", "fifa", "sepakbola"]):
+        queries.insert(0, "soccer football stadium")
+    elif any(k in t_low for k in ["motogp", "balap", "marquez", "f1", "sirkuit"]):
+        queries.insert(0, "racing motorcycle")
+    elif any(k in t_low for k in ["rupiah", "emas", "saham", "ekonomi", "bank", "danantara", "investasi"]):
+        queries.insert(0, "business finance city")
+    elif any(k in t_low for k in ["polisi", "kpk", "korupsi", "sidang", "hukum", "tersangka"]):
+        queries.insert(0, "law court building")
+
+    import random
+    import urllib.parse
+
+    chosen_clips: List[Tuple[str, str]] = []
+    seen_ids = set()
+
+    for q in queries[:3]:
+        if len(chosen_clips) >= 2:
+            break
+        url = f"https://pixabay.com/api/videos/?key={urllib.parse.quote(api_key)}&q={urllib.parse.quote(q)}&per_page=10&safesearch=true"
+        req = urllib.request.Request(url, headers={"User-Agent": "PadukaSambas-PodcastReels/2.0"})
+        try:
+            with urllib.request.urlopen(req, timeout=15, context=SSL_CONTEXT) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+                hits = data.get("hits") or []
+                random.shuffle(hits)
+                for h in hits:
+                    vid = h.get("id")
+                    if vid in seen_ids:
+                        continue
+                    vids = h.get("videos") or {}
+                    chosen_v = vids.get("medium") or vids.get("small") or vids.get("large") or {}
+                    v_url = chosen_v.get("url")
+                    if v_url:
+                        seen_ids.add(vid)
+                        author = h.get("user") or "Pixabay"
+                        chosen_clips.append((v_url, author))
+                        break
+        except Exception as e:
+            print(f"[!] Pixabay API query '{q}' warning: {e}")
+
+    if not chosen_clips:
+        return [], None
+
+    frames_dir = os.path.join(target_dir, "pixabay_broll_frames")
+    os.makedirs(frames_dir, exist_ok=True)
+    all_frames: List[str] = []
+    authors: List[str] = []
+    sec_per_clip = max(12, int(target_duration / len(chosen_clips)) + 2)
+
+    for c_idx, (clip_url, author) in enumerate(chosen_clips):
+        clip_mp4 = os.path.join(target_dir, f"pixabay_clip_{c_idx}.mp4")
+        try:
+            print(f"[*] Mengunduh video B-Roll HD Pixabay #{c_idx+1} ({author})...")
+            req = urllib.request.Request(clip_url, headers={"User-Agent": "Mozilla/5.0"})
+            with urllib.request.urlopen(req, timeout=30, context=SSL_CONTEXT) as r, open(clip_mp4, "wb") as f:
+                f.write(r.read())
+            if os.path.getsize(clip_mp4) < 50000:
+                continue
+
+            sub_dir = os.path.join(frames_dir, f"clip_{c_idx}")
+            os.makedirs(sub_dir, exist_ok=True)
+            cmd = [
+                ffmpeg_exe, "-y",
+                "-i", clip_mp4,
+                "-t", str(sec_per_clip),
+                "-vf", f"fps={fps},scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920",
+                os.path.join(sub_dir, "frame_%04d.jpg").replace("\\", "/")
+            ]
+            res = subprocess.run(cmd, capture_output=True, text=True)
+            if res.returncode == 0:
+                extracted = sorted([os.path.join(sub_dir, fn) for fn in os.listdir(sub_dir) if fn.endswith(".jpg")])
+                all_frames.extend(extracted)
+                authors.append(author)
+        except Exception as e:
+            print(f"[!] Gagal unduh klip Pixabay #{c_idx+1}: {e}")
+
+    if all_frames:
+        credit = f"Pixabay ({authors[0]})"
+        print(f"[+] B-Roll Video Bergerak Pixabay HD sukses: {len(all_frames)} frame @ {fps}fps ({credit})!")
+        return all_frames, credit
+    return [], None
+
+
 def _load_host_images(
     assets_dir: str,
     closed_name: str,
@@ -831,6 +945,16 @@ def render_dual_host_podcast_video(
             yt_frames = pexels_frames
             broll_uploader = pexels_credit
             broll_source_type = "pexels"
+
+    if not yt_frames:
+        pixabay_frames, pixabay_credit = fetch_pixabay_broll_frames(
+            article.get("title", ""), theme, tmp_frames_dir, ffmpeg_exe,
+            fps=fps, target_duration=int(duration) + 2
+        )
+        if pixabay_frames:
+            yt_frames = pixabay_frames
+            broll_uploader = pixabay_credit
+            broll_source_type = "pixabay"
 
     total_yt_frames = len(yt_frames)
     if total_yt_frames > 0:
