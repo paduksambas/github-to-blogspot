@@ -916,10 +916,32 @@ def run_reels_publisher(dry_run=False, force=False, mode="podcast"):
             except Exception:
                 pass
 
+        # Official TikTok API Cross-Post (aktif otomatis jika secrets TikTok sudah diatur)
+        tiktok_publish_id = None
+        if os.environ.get("TIKTOK_CLIENT_SECRET") and os.environ.get("TIKTOK_REFRESH_TOKEN"):
+            try:
+                try:
+                    from tiktok_publisher import publish_from_env_cloud
+                except ImportError:
+                    from scripts.tiktok_publisher import publish_from_env_cloud
+                tt_mode = os.environ.get("TIKTOK_PUBLISH_MODE", "direct").strip().lower()
+                tt_privacy = os.environ.get("TIKTOK_PRIVACY_LEVEL", "PUBLIC_TO_EVERYONE").strip()
+                tt_res = publish_from_env_cloud(
+                    video_output_path,
+                    caption,
+                    mode=tt_mode if tt_mode in ("direct", "inbox") else "direct",
+                    privacy=tt_privacy,
+                )
+                if tt_res:
+                    tiktok_publish_id = tt_res.get("publish_id")
+            except Exception as tte:
+                print(f"[!] Warning TikTok auto-post (Reels Facebook tetap sukses): {tte}")
+
         record = {
             "title": chosen["title"],
             "url": chosen["url"],
             "video_id": video_id,
+            "tiktok_publish_id": tiktok_publish_id,
             "published_at": get_wib_now().strftime("%Y-%m-%d %H:%M:%S WIB"),
             "video_file": video_output_path,
             "video_source": broll_src,

@@ -6,37 +6,52 @@
   <title>TikTok OAuth Callback — Paduka Sambas</title>
   <style>
     body { font-family: system-ui, -apple-system, sans-serif; background: #0b0f19; color: #e2e8f0; max-width: 680px; margin: 60px auto; padding: 0 20px; text-align: center; }
-    .card { background: #131a2a; border: 1px solid #232d45; border-radius: 14px; padding: 32px; }
-    h1 { color: #f8fafc; margin-top: 0; }
-    .code-box { background: #090d16; border: 1px solid #38bdf8; border-radius: 8px; padding: 14px; font-family: monospace; word-break: break-all; color: #38bdf8; margin: 18px 0; font-size: 0.95rem; }
-    button { background: #0284c7; color: #fff; border: none; padding: 10px 20px; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 0.95rem; }
-    button:hover { background: #0369a1; }
+    .card { background: #131a2a; border: 1px solid #232d45; border-radius: 16px; padding: 32px; box-shadow: 0 12px 32px rgba(0,0,0,0.45); }
+    h1 { color: #f8fafc; margin-top: 0; font-size: 1.4rem; }
+    .code-box { background: #090d16; border: 1px solid #38bdf8; border-radius: 8px; padding: 14px; font-family: monospace; word-break: break-all; color: #38bdf8; margin: 18px 0; font-size: 0.9rem; }
+    .btn { background: linear-gradient(135deg, #fe2c55, #25f4ee); color: #090d16; border: none; padding: 11px 22px; border-radius: 10px; font-weight: 800; cursor: pointer; font-size: 0.95rem; text-decoration: none; display: inline-block; margin: 6px; }
+    .btn-sec { background: #1e293b; color: #e2e8f0; border: 1px solid #334155; padding: 10px 18px; border-radius: 10px; font-weight: 600; cursor: pointer; font-size: 0.9rem; margin: 6px; }
     .status { color: #94a3b8; font-size: 0.9rem; margin-top: 12px; }
   </style>
 </head>
 <body>
   <div class="card">
-    <h1>🎵 TikTok OAuth Callback</h1>
-    <p>Halaman resmi penerima otorisasi TikTok API untuk <strong>Paduka Sambas</strong>.</p>
+    <h1>🎵 TikTok OAuth Callback — Paduka Sambas</h1>
+    <p>Menerima otorisasi resmi dari <strong>TikTok Login Kit</strong> untuk Paduka Sambas Media Portal.</p>
     <div id="result">Menunggu parameter otorisasi...</div>
   </div>
   <script>
     const params = new URLSearchParams(window.location.search);
     const code = params.get("code");
+    const state = params.get("state") || "";
     const err = params.get("error");
     const errDesc = params.get("error_description");
     const el = document.getElementById("result");
+
     if (code) {
+      const targetUrl = `./?tiktok_code=${encodeURIComponent(code)}&tiktok_state=${encodeURIComponent(state)}#tiktok`;
       el.innerHTML = `
-        <p style="color:#34d399; font-weight:700;">✅ Otorisasi TikTok Berhasil! Salin kode di bawah ini:</p>
+        <p style="color:#34d399; font-weight:700;">✅ Otorisasi TikTok Berhasil! Mengarahkan otomatis ke TikTok Studio...</p>
         <div class="code-box" id="auth-code">${code}</div>
-        <button onclick="navigator.clipboard.writeText(document.getElementById('auth-code').textContent); this.textContent='✅ Tersalin!';">Salin Kode OAuth</button>
-        <p class="status">Kode ini hanya berlaku beberapa menit untuk ditukar menjadi Access & Refresh Token.</p>
+        <div>
+          <a class="btn" href="${targetUrl}">Lanjut ke TikTok Studio Sekarang →</a>
+          <button class="btn-sec" onclick="navigator.clipboard.writeText(document.getElementById('auth-code').textContent); this.textContent='✅ Tersalin!';">Salin Kode OAuth</button>
+        </div>
+        <p class="status">Anda akan dialihkan otomatis dalam 1 detik...</p>
       `;
+      setTimeout(() => {
+        window.location.replace(targetUrl);
+      }, 700);
     } else if (err) {
-      el.innerHTML = `<p style="color:#f87171;">❌ Otorisasi dibatalkan/gagal: ${err} (${errDesc || ""})</p>`;
+      el.innerHTML = `
+        <p style="color:#f87171; font-weight:700;">❌ Otorisasi dibatalkan/gagal: ${err} (${errDesc || ""})</p>
+        <a class="btn-sec" href="./#tiktok">← Kembali ke TikTok Studio</a>
+      `;
     } else {
-      el.innerHTML = `<p class="status">Siap menerima redirect dari TikTok for Developers.</p>`;
+      el.innerHTML = `
+        <p class="status">Siap menerima redirect dari TikTok for Developers.</p>
+        <a class="btn-sec" href="./#tiktok">← Buka TikTok Studio</a>
+      `;
     }
   </script>
 </body>

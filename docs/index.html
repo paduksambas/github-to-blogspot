@@ -1977,6 +1977,198 @@
       }
     }
 
+    /* ========================================================
+       TIKTOK STUDIO (LOGIN KIT + CONTENT POSTING API)
+       ======================================================== */
+    .tt-shell {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+    .tt-hero {
+      background: linear-gradient(135deg, rgba(254, 44, 85, 0.14) 0%, rgba(19, 26, 42, 0.96) 50%, rgba(37, 244, 238, 0.12) 100%);
+      border: 1px solid rgba(254, 44, 85, 0.35);
+      border-radius: 16px;
+      padding: 22px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .tt-hero h2 { font-size: 1.25rem; color: #fff; margin-bottom: 4px; }
+    .tt-hero p { font-size: 0.85rem; color: var(--muted); }
+    .tt-card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 22px;
+    }
+    .tt-grid {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    @media (max-width: 900px) {
+      .tt-grid { grid-template-columns: 1fr; }
+    }
+    .tt-btn-connect {
+      background: linear-gradient(135deg, #fe2c55 0%, #e11d48 100%);
+      color: #fff;
+      border: none;
+      padding: 12px 22px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 6px 20px rgba(254, 44, 85, 0.35);
+      transition: transform 0.15s ease, opacity 0.2s ease;
+    }
+    .tt-btn-connect:hover { transform: translateY(-1px); opacity: 0.95; }
+    .tt-btn-connect:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+    .tt-btn-secondary {
+      background: rgba(30, 41, 59, 0.9);
+      color: #e2e8f0;
+      border: 1px solid #334155;
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .tt-btn-secondary:hover { border-color: #38bdf8; color: #fff; }
+    .tt-profile-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .tt-creator-badge {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .tt-avatar {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #25f4ee;
+      background: #0f172a;
+    }
+    .tt-video-frame {
+      width: 100%;
+      max-width: 300px;
+      aspect-ratio: 9 / 16;
+      background: #050811;
+      border: 2px solid rgba(37, 244, 238, 0.3);
+      border-radius: 16px;
+      overflow: hidden;
+      margin: 0 auto 14px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
+    }
+    .tt-video-frame video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .tt-field { margin-bottom: 16px; }
+    .tt-label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #e2e8f0;
+      margin-bottom: 6px;
+    }
+    .tt-input, .tt-select, .tt-textarea {
+      width: 100%;
+      background: #0b1120;
+      border: 1px solid #2b3854;
+      color: #f8fafc;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.88rem;
+      font-family: inherit;
+    }
+    .tt-input:focus, .tt-select:focus, .tt-textarea:focus {
+      outline: none;
+      border-color: #25f4ee;
+    }
+    .tt-mode-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .tt-mode-opt {
+      background: #0b1120;
+      border: 2px solid #2b3854;
+      border-radius: 12px;
+      padding: 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      transition: all 0.2s;
+    }
+    .tt-mode-opt.active {
+      border-color: #25f4ee;
+      background: rgba(37, 244, 238, 0.08);
+    }
+    .tt-check-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .tt-check-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #0b1120;
+      border: 1px solid #2b3854;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+    .tt-check-pill.disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .tt-disclosure-box {
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid #2b3854;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+    .tt-consent-note {
+      font-size: 0.8rem;
+      color: #cbd5e1;
+      background: rgba(37, 244, 238, 0.07);
+      border-left: 3px solid #25f4ee;
+      padding: 10px 12px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+    }
+    .tt-consent-note a { color: #38bdf8; }
+    .tt-status-box {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      display: none;
+    }
+    .tt-status-box.info { display: block; background: rgba(59, 130, 246, 0.14); border: 1px solid rgba(59, 130, 246, 0.4); color: #93c5fd; }
+    .tt-status-box.ok { display: block; background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.45); color: #6ee7b7; }
+    .tt-status-box.err { display: block; background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(239, 68, 68, 0.45); color: #fca5a5; }
+
   </style>
 </head>
 <body>
@@ -2016,6 +2208,9 @@
       </button>
       <button class="tab-btn" id="tab-btn-templates" onclick="switchMainTab('templates')">
         🎨 Studio Template & Tema Visual
+      </button>
+      <button class="tab-btn" id="tab-btn-tiktok" onclick="switchMainTab('tiktok')">
+        🎵 TikTok Studio
       </button>
     </div>
 
@@ -2951,10 +3146,186 @@
 
     </div> <!-- /#tab-content-templates -->
 
+    <!-- TAB 4: TIKTOK STUDIO (LOGIN KIT + CONTENT POSTING API) -->
+    <div id="tab-content-tiktok" style="display:none;">
+      <div class="tt-shell">
+        <div class="tt-hero">
+          <div>
+            <h2>🎵 Paduka Sambas — TikTok Publishing Studio</h2>
+            <p>Official TikTok Integration: <strong>Login Kit</strong> (<code>user.info.basic</code>) &amp; <strong>Content Posting API</strong> (<code>video.upload</code>, <code>video.publish</code>)</p>
+          </div>
+          <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+            <span class="badge badge-amber" id="tt-bridge-badge">⏳ Memeriksa Bridge Lokal...</span>
+            <button class="tt-btn-secondary" onclick="ttCheckBridge()">🔄 Cek Koneksi</button>
+          </div>
+        </div>
+
+        <!-- STEP 1: CONNECT ACCOUNT (LOGIN KIT) -->
+        <div class="tt-card">
+          <div class="tt-profile-row" id="tt-disconnected-view">
+            <div>
+              <h3 style="color:#fff; font-size:1.05rem; margin-bottom:4px;">1. Hubungkan Akun TikTok (Login Kit)</h3>
+              <p style="font-size:0.84rem; color:var(--muted);">Masuk dengan akun TikTok Anda untuk menampilkan profil kreator (<code>user.info.basic</code>) dan mengambil izin publikasi resmi (<code>creator_info/query</code>).</p>
+            </div>
+            <button class="tt-btn-connect" id="tt-connect-btn" onclick="ttConnectOAuth()">
+              <span>🎵</span> Connect with TikTok
+            </button>
+          </div>
+
+          <div class="tt-profile-row" id="tt-connected-view" style="display:none;">
+            <div class="tt-creator-badge">
+              <img id="tt-avatar" class="tt-avatar" src="https://paduksambas.github.io/github-to-blogspot/preview_card_breaking.jpg" alt="TikTok Creator Avatar" />
+              <div>
+                <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                  <strong id="tt-display-name" style="color:#fff; font-size:1.05rem;">Creator Name</strong>
+                  <span class="badge badge-green">✅ Connected via Login Kit</span>
+                </div>
+                <div style="font-size:0.82rem; color:var(--muted); margin-top:2px;">
+                  Creator Nickname: <strong id="tt-creator-nickname" style="color:#38bdf8;">-</strong> •
+                  Max Duration: <strong id="tt-max-duration" style="color:#facc15;">-</strong>
+                </div>
+                <div style="font-size:0.75rem; color:#64748b; margin-top:2px;" id="tt-granted-scopes">Scopes: user.info.basic, video.upload, video.publish</div>
+              </div>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="tt-btn-secondary" onclick="ttRefreshCreatorInfo()">🔄 Refresh Creator Info</button>
+              <button class="tt-btn-secondary" style="border-color:#ef4444; color:#fca5a5;" onclick="ttDisconnect()">🔌 Disconnect</button>
+            </div>
+          </div>
+
+          <div id="tt-auth-status" class="tt-status-box"></div>
+        </div>
+
+        <!-- STEP 2 & 3: VIDEO PREVIEW + POST SETTINGS (CONTENT POSTING API) -->
+        <div class="tt-card">
+          <h3 style="color:#fff; font-size:1.05rem; margin-bottom:16px;">2. Video &amp; Pengaturan Publikasi (Content Posting API)</h3>
+
+          <div class="tt-grid">
+            <!-- LEFT: VIDEO PREVIEW -->
+            <div>
+              <div class="tt-video-frame">
+                <video id="tt-video-preview" src="preview_reels_breaking.mp4" controls playsinline></video>
+              </div>
+              <div class="tt-field">
+                <label class="tt-label" for="tt-sample-select">Pilih Video 9:16 Studio Paduka Sambas</label>
+                <select id="tt-sample-select" class="tt-select" onchange="ttSelectSampleVideo()">
+                  <option value="preview_reels_breaking.mp4">Breaking News Reels 9:16 (preview_reels_breaking.mp4)</option>
+                  <option value="preview_reels_tech.mp4">Tech &amp; AI Reels 9:16 (preview_reels_tech.mp4)</option>
+                  <option value="preview_reels_finance.mp4">Finance Reels 9:16 (preview_reels_finance.mp4)</option>
+                  <option value="preview_reels_justice.mp4">Hukum &amp; Publik Reels 9:16 (preview_reels_justice.mp4)</option>
+                </select>
+              </div>
+              <div class="tt-field">
+                <label class="tt-label" for="tt-file-input">Atau Pilih File Video (.mp4) dari Komputer Anda</label>
+                <input type="file" id="tt-file-input" class="tt-input" accept="video/mp4" onchange="ttHandleCustomFile(event)" />
+                <div id="tt-file-meta" style="font-size:0.76rem; color:var(--muted); margin-top:6px;">
+                  Sumber aktif: preview_reels_breaking.mp4 (Studio Sample)
+                </div>
+              </div>
+            </div>
+
+            <!-- RIGHT: TIKTOK DIRECT POST & INBOX SETTINGS -->
+            <div>
+              <div class="tt-field">
+                <label class="tt-label">Mode Publikasi (Content Posting API)</label>
+                <div class="tt-mode-grid">
+                  <label class="tt-mode-opt active" id="tt-mode-direct-card" onclick="ttSetMode('direct')">
+                    <input type="radio" name="tt_mode" value="direct" checked style="margin-top:3px;" />
+                    <div>
+                      <div style="font-weight:700; color:#fff; font-size:0.88rem;">🚀 Direct Post (<code>video.publish</code>)</div>
+                      <div style="font-size:0.74rem; color:var(--muted);">Publikasikan langsung ke profil TikTok dengan pengaturan judul &amp; privasi.</div>
+                    </div>
+                  </label>
+                  <label class="tt-mode-opt" id="tt-mode-inbox-card" onclick="ttSetMode('inbox')">
+                    <input type="radio" name="tt_mode" value="inbox" style="margin-top:3px;" />
+                    <div>
+                      <div style="font-weight:700; color:#fff; font-size:0.88rem;">📥 Upload to Inbox Draft (<code>video.upload</code>)</div>
+                      <div style="font-size:0.74rem; color:var(--muted);">Kirim video ke TikTok Inbox sebagai draft untuk diedit &amp; diposting di aplikasi TikTok.</div>
+                    </div>
+                  </label>
+                </div>
+              </div>
+
+              <div id="tt-direct-fields">
+                <div class="tt-field">
+                  <label class="tt-label" for="tt-title">Judul / Caption Video <span id="tt-title-count" style="color:var(--muted); font-weight:500;">(0 / 2200)</span></label>
+                  <textarea id="tt-title" class="tt-textarea" rows="3" maxlength="2200" placeholder="Tulis caption berita dan hashtag di sini..." oninput="ttUpdateFormState()">Update Berita Terkini Paduka Sambas 🦁 Ringkasan fakta harian terverifikasi. #PadukaSambas #BeritaTerkini #UpdateHarian</textarea>
+                </div>
+
+                <div class="tt-field">
+                  <label class="tt-label" for="tt-privacy">Who can view this video? (Privacy Level — Wajib Dipilih Manual)</label>
+                  <select id="tt-privacy" class="tt-select" onchange="ttUpdateFormState()">
+                    <option value="">-- Select Privacy Level (Required) --</option>
+                  </select>
+                  <div id="tt-privacy-hint" style="font-size:0.75rem; color:var(--muted); margin-top:5px;">
+                    Opsi privasi dimuat langsung dari akun TikTok Anda (<code>creator_info/query</code>). Tidak ada nilai bawaan yang dipilih otomatis.
+                  </div>
+                </div>
+
+                <div class="tt-field">
+                  <label class="tt-label">Allow users to (Interaction Settings — Tidak Dicentang Secara Bawaan)</label>
+                  <div class="tt-check-row">
+                    <label class="tt-check-pill" id="tt-wrap-comment">
+                      <input type="checkbox" id="tt-allow-comment" onchange="ttUpdateFormState()" />
+                      <span>💬 Allow Comment</span>
+                    </label>
+                    <label class="tt-check-pill" id="tt-wrap-duet">
+                      <input type="checkbox" id="tt-allow-duet" onchange="ttUpdateFormState()" />
+                      <span>🎭 Allow Duet</span>
+                    </label>
+                    <label class="tt-check-pill" id="tt-wrap-stitch">
+                      <input type="checkbox" id="tt-allow-stitch" onchange="ttUpdateFormState()" />
+                      <span>✂️ Allow Stitch</span>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="tt-disclosure-box">
+                  <label style="display:flex; align-items:center; gap:10px; cursor:pointer; font-weight:700; font-size:0.85rem; color:#fff;">
+                    <input type="checkbox" id="tt-commercial-toggle" onchange="ttToggleCommercial()" />
+                    <span>Disclose video content (Commercial Content Disclosure)</span>
+                  </label>
+                  <p style="font-size:0.75rem; color:var(--muted); margin-top:4px;">Aktifkan jika video ini mempromosikan bisnis Anda sendiri atau pihak ketiga.</p>
+
+                  <div id="tt-commercial-options" style="display:none; margin-top:12px; padding-top:10px; border-top:1px solid #232d45;">
+                    <label style="display:flex; align-items:flex-start; gap:8px; margin-bottom:8px; cursor:pointer; font-size:0.82rem;">
+                      <input type="checkbox" id="tt-brand-organic" onchange="ttUpdateFormState()" style="margin-top:3px;" />
+                      <span><strong>Your brand</strong> — You are promoting yourself or your own business. This content will be classified as Brand Organic.</span>
+                    </label>
+                    <label style="display:flex; align-items:flex-start; gap:8px; cursor:pointer; font-size:0.82rem;">
+                      <input type="checkbox" id="tt-brand-content" onchange="ttUpdateFormState()" style="margin-top:3px;" />
+                      <span><strong>Branded content</strong> — You are promoting another brand or a third party. This content will be classified as Branded Content.</span>
+                    </label>
+                    <div id="tt-commercial-notice" style="font-size:0.76rem; color:#facc15; margin-top:8px; display:none;"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div id="tt-inbox-hint" style="display:none; background:rgba(56,189,248,0.1); border:1px solid rgba(56,189,248,0.35); border-radius:10px; padding:12px; margin-bottom:16px; font-size:0.83rem; color:#bae6fd;">
+                📥 <strong>Mode Upload to Inbox Draft (<code>video.upload</code>):</strong> Video akan dikirim langsung ke kotak masuk (Inbox/Notifications) aplikasi TikTok Anda agar Anda dapat menambahkan musik, efek, dan caption sebelum mempublikasikannya di aplikasi TikTok.
+              </div>
+
+              <div class="tt-consent-note" id="tt-consent-note">
+                By posting, you agree to TikTok's <a href="https://www.tiktok.com/legal/page/global/music-usage-confirmation/en" target="_blank" rel="noopener">Music Usage Confirmation</a>.
+              </div>
+
+              <button class="tt-btn-connect" id="tt-publish-btn" onclick="ttPublishVideo()" disabled style="width:100%; justify-content:center; padding:14px;">
+                🚀 Direct Post to TikTok
+              </button>
+
+              <div id="tt-publish-status" class="tt-status-box"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div> <!-- /#tab-content-tiktok -->
+
     <div class="footer-note">
       Paduka Sambas Cloud Control Center • Pembaruan otomatis tiap 60 detik • Alarm Telegram Aktif •
       <a href="https://www.facebook.com/128057603730117" target="_blank">Facebook Page</a> •
-      <a href="https://padukasambas.blogspot.com/" target="_blank">Blog Portal</a>
+      <a href="https://padukasambas.blogspot.com/" target="_blank">Blog Portal</a> •
+      <a href="terms.html">Terms of Service</a> •
+      <a href="privacy.html">Privacy Policy</a>
     </div>
   </div>
 
@@ -4118,16 +4489,20 @@
       const monTab = document.getElementById("tab-content-monitoring");
       const crewTab = document.getElementById("tab-content-crew");
       const tplTab = document.getElementById("tab-content-templates");
+      const ttTab = document.getElementById("tab-content-tiktok");
       const monBtn = document.getElementById("tab-btn-monitoring");
       const crewBtn = document.getElementById("tab-btn-crew");
       const tplBtn = document.getElementById("tab-btn-templates");
+      const ttBtn = document.getElementById("tab-btn-tiktok");
 
       if (monTab) monTab.style.display = 'none';
       if (crewTab) crewTab.style.display = 'none';
       if (tplTab) tplTab.style.display = 'none';
+      if (ttTab) ttTab.style.display = 'none';
       if (monBtn) monBtn.classList.remove('active');
       if (crewBtn) crewBtn.classList.remove('active');
       if (tplBtn) tplBtn.classList.remove('active');
+      if (ttBtn) ttBtn.classList.remove('active');
 
       if (tabName === 'templates') {
         if (tplTab) tplTab.style.display = 'block';
@@ -4137,6 +4512,11 @@
         if (crewTab) crewTab.style.display = 'block';
         if (crewBtn) crewBtn.classList.add('active');
         window.location.hash = 'crew';
+      } else if (tabName === 'tiktok') {
+        if (ttTab) ttTab.style.display = 'block';
+        if (ttBtn) ttBtn.classList.add('active');
+        window.location.hash = 'tiktok';
+        if (typeof ttInitStudio === 'function') ttInitStudio();
       } else {
         if (monTab) monTab.style.display = 'block';
         if (monBtn) monBtn.classList.add('active');
@@ -4149,6 +4529,8 @@
         switchMainTab('templates');
       } else if (window.location.hash === '#crew') {
         switchMainTab('crew');
+      } else if (window.location.hash === '#tiktok') {
+        switchMainTab('tiktok');
       } else {
         switchMainTab('monitoring');
       }
@@ -4158,6 +4540,8 @@
       switchMainTab('templates');
     } else if (window.location.hash === '#crew') {
       switchMainTab('crew');
+    } else if (window.location.hash === '#tiktok' || new URLSearchParams(window.location.search).get('tiktok_code')) {
+      switchMainTab('tiktok');
     }
 
     /* ========================================================
@@ -4568,6 +4952,392 @@
         }
         if (playInd) playInd.style.opacity = '1';
       };
+    }
+
+    /* ========================================================
+       TIKTOK STUDIO (LOGIN KIT + CONTENT POSTING API)
+       ======================================================== */
+    const TT_BRIDGE_URL = "http://127.0.0.1:8765";
+    const TT_DEFAULT_CLIENT_KEY = "sbaw1gi46pp1bjj673";
+    const TT_REDIRECT_URI = "https://paduksambas.github.io/github-to-blogspot/tiktok-callback.html";
+    const TT_SCOPES = "user.info.basic,video.upload,video.publish";
+
+    const ttState = {
+      bridgeOnline: false,
+      clientKey: TT_DEFAULT_CLIENT_KEY,
+      connected: false,
+      userInfo: null,
+      creatorInfo: null,
+      mode: "direct",
+      customFile: null,
+      initialized: false,
+      exchanging: false,
+    };
+
+    const TT_PRIVACY_LABELS = {
+      PUBLIC_TO_EVERYONE: "Public to Everyone",
+      MUTUAL_FOLLOW_FRIENDS: "Friends (Mutual Followers)",
+      FOLLOWER_OF_CREATOR: "Followers",
+      SELF_ONLY: "Only Me (Private)",
+    };
+
+    function ttSetStatus(elId, type, html) {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      if (!html) {
+        el.className = "tt-status-box";
+        el.innerHTML = "";
+        return;
+      }
+      el.className = `tt-status-box ${type}`;
+      el.innerHTML = html;
+    }
+
+    function ttConnectOAuth() {
+      const csrfState = "ps_" + Math.random().toString(36).slice(2, 12);
+      sessionStorage.setItem("tt_oauth_state", csrfState);
+      const authUrl =
+        "https://www.tiktok.com/v2/auth/authorize/" +
+        `?client_key=${encodeURIComponent(ttState.clientKey)}` +
+        `&scope=${encodeURIComponent(TT_SCOPES)}` +
+        "&response_type=code" +
+        `&redirect_uri=${encodeURIComponent(TT_REDIRECT_URI)}` +
+        `&state=${encodeURIComponent(csrfState)}`;
+      window.location.href = authUrl;
+    }
+
+    function ttRenderConnection() {
+      const disc = document.getElementById("tt-disconnected-view");
+      const conn = document.getElementById("tt-connected-view");
+      if (!disc || !conn) return;
+
+      if (ttState.connected && (ttState.userInfo || ttState.creatorInfo)) {
+        disc.style.display = "none";
+        conn.style.display = "flex";
+        const u = ttState.userInfo || {};
+        const c = ttState.creatorInfo || {};
+        const avatar = c.creator_avatar_url || u.avatar_url || "preview_card_breaking.jpg";
+        document.getElementById("tt-avatar").src = avatar;
+        document.getElementById("tt-display-name").textContent = u.display_name || c.creator_nickname || "TikTok Creator";
+        document.getElementById("tt-creator-nickname").textContent = c.creator_nickname || c.creator_username || u.display_name || "-";
+        document.getElementById("tt-max-duration").textContent = c.max_video_post_duration_sec ? `${c.max_video_post_duration_sec} detik` : "600 detik";
+
+        // Populate Privacy Level dropdown strictly from creator_info (NO pre-selected default!)
+        const sel = document.getElementById("tt-privacy");
+        const currentVal = sel.value;
+        const options = Array.isArray(c.privacy_level_options) && c.privacy_level_options.length
+          ? c.privacy_level_options
+          : ["SELF_ONLY"];
+        sel.innerHTML = `<option value="">-- Select Privacy Level (Required) --</option>`;
+        options.forEach(opt => {
+          const o = document.createElement("option");
+          o.value = opt;
+          o.textContent = TT_PRIVACY_LABELS[opt] || opt;
+          sel.appendChild(o);
+        });
+        if (currentVal && options.includes(currentVal)) {
+          sel.value = currentVal;
+        }
+
+        // Interaction settings: unchecked by default, disabled if creator_info flags disabled
+        const applyInteract = (cbId, wrapId, isDisabled) => {
+          const cb = document.getElementById(cbId);
+          const wrap = document.getElementById(wrapId);
+          if (!cb || !wrap) return;
+          cb.disabled = !!isDisabled;
+          if (isDisabled) cb.checked = false;
+          wrap.classList.toggle("disabled", !!isDisabled);
+        };
+        applyInteract("tt-allow-comment", "tt-wrap-comment", c.comment_disabled);
+        applyInteract("tt-allow-duet", "tt-wrap-duet", c.duet_disabled);
+        applyInteract("tt-allow-stitch", "tt-wrap-stitch", c.stitch_disabled);
+      } else {
+        disc.style.display = "flex";
+        conn.style.display = "none";
+      }
+      ttUpdateFormState();
+    }
+
+    async function ttCheckBridge() {
+      const badge = document.getElementById("tt-bridge-badge");
+      try {
+        const res = await fetch(`${TT_BRIDGE_URL}/api/tiktok/health`, { method: "GET" });
+        const data = await res.json();
+        ttState.bridgeOnline = !!data.ok;
+        if (data.client_key) ttState.clientKey = data.client_key;
+        ttState.connected = !!data.connected;
+        ttState.userInfo = data.user_info || null;
+        ttState.creatorInfo = data.creator_info || null;
+        if (badge) {
+          badge.className = "badge badge-green";
+          badge.textContent = `🟢 Bridge Online (${ttState.clientKey.slice(0, 8)}…)`;
+        }
+        ttRenderConnection();
+        return true;
+      } catch (e) {
+        ttState.bridgeOnline = false;
+        if (badge) {
+          badge.className = "badge badge-amber";
+          badge.textContent = "🟡 Jalankan start_tiktok_bridge.bat";
+        }
+        ttRenderConnection();
+        return false;
+      }
+    }
+
+    async function ttExchangeCodeIfPresent() {
+      const params = new URLSearchParams(window.location.search);
+      const code = params.get("tiktok_code");
+      if (!code || ttState.exchanging) return;
+      ttState.exchanging = true;
+
+      ttSetStatus("tt-auth-status", "info", "⏳ Menukar kode OAuth TikTok Login Kit menjadi Access Token & memuat profil kreator...");
+      try {
+        const res = await fetch(`${TT_BRIDGE_URL}/api/tiktok/exchange`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ code, redirect_uri: TT_REDIRECT_URI }),
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          throw new Error(data.error || "Gagal menukar kode OAuth.");
+        }
+        ttState.connected = true;
+        ttState.userInfo = data.user_info;
+        ttState.creatorInfo = data.creator_info;
+        ttRenderConnection();
+        ttSetStatus("tt-auth-status", "ok", `✅ Login Kit berhasil! Terhubung sebagai <strong>${data.user_info?.display_name || data.creator_info?.creator_nickname}</strong>.`);
+        window.history.replaceState({}, document.title, window.location.pathname + "#tiktok");
+      } catch (err) {
+        ttSetStatus("tt-auth-status", "err", `❌ Gagal menyelesaikan Login TikTok: ${err.message}. Pastikan <code>start_tiktok_bridge.bat</code> sedang berjalan di komputer Anda.`);
+      } finally {
+        ttState.exchanging = false;
+      }
+    }
+
+    async function ttRefreshCreatorInfo() {
+      ttSetStatus("tt-auth-status", "info", "⏳ Menyegarkan creator_info dari TikTok API...");
+      try {
+        const res = await fetch(`${TT_BRIDGE_URL}/api/tiktok/creator-info`, { method: "POST" });
+        const data = await res.json();
+        if (!res.ok || !data.ok) throw new Error(data.error || "Gagal refresh creator_info");
+        ttState.userInfo = data.user_info;
+        ttState.creatorInfo = data.creator_info;
+        ttRenderConnection();
+        ttSetStatus("tt-auth-status", "ok", "✅ Creator Info & Privacy Options berhasil disegarkan dari TikTok API.");
+      } catch (err) {
+        ttSetStatus("tt-auth-status", "err", `❌ ${err.message}`);
+      }
+    }
+
+    async function ttDisconnect() {
+      try {
+        await fetch(`${TT_BRIDGE_URL}/api/tiktok/disconnect`, { method: "POST" });
+      } catch (e) {}
+      ttState.connected = false;
+      ttState.userInfo = null;
+      ttState.creatorInfo = null;
+      ttRenderConnection();
+      ttSetStatus("tt-auth-status", "info", "🔌 Koneksi akun TikTok telah diputuskan.");
+    }
+
+    function ttSelectSampleVideo() {
+      const sel = document.getElementById("tt-sample-select");
+      const video = document.getElementById("tt-video-preview");
+      const meta = document.getElementById("tt-file-meta");
+      const input = document.getElementById("tt-file-input");
+      if (input) input.value = "";
+      ttState.customFile = null;
+      if (video && sel) {
+        video.src = sel.value;
+        video.load();
+      }
+      if (meta && sel) meta.textContent = `Sumber aktif: ${sel.value} (Studio Sample)`;
+      ttUpdateFormState();
+    }
+
+    function ttHandleCustomFile(ev) {
+      const file = ev.target.files && ev.target.files[0];
+      const video = document.getElementById("tt-video-preview");
+      const meta = document.getElementById("tt-file-meta");
+      if (!file) return;
+      ttState.customFile = file;
+      const objUrl = URL.createObjectURL(file);
+      if (video) {
+        video.src = objUrl;
+        video.load();
+      }
+      const mb = (file.size / (1024 * 1024)).toFixed(2);
+      if (meta) meta.textContent = `File lokal terpilih: ${file.name} (${mb} MB)`;
+      ttUpdateFormState();
+    }
+
+    function ttSetMode(mode) {
+      ttState.mode = mode;
+      document.getElementById("tt-mode-direct-card").classList.toggle("active", mode === "direct");
+      document.getElementById("tt-mode-inbox-card").classList.toggle("active", mode === "inbox");
+      document.getElementById("tt-direct-fields").style.display = mode === "direct" ? "block" : "none";
+      document.getElementById("tt-inbox-hint").style.display = mode === "inbox" ? "block" : "none";
+      const radios = document.querySelectorAll('input[name="tt_mode"]');
+      radios.forEach(r => { r.checked = (r.value === mode); });
+      ttUpdateFormState();
+    }
+
+    function ttToggleCommercial() {
+      const on = document.getElementById("tt-commercial-toggle").checked;
+      document.getElementById("tt-commercial-options").style.display = on ? "block" : "none";
+      if (!on) {
+        document.getElementById("tt-brand-organic").checked = false;
+        document.getElementById("tt-brand-content").checked = false;
+      }
+      ttUpdateFormState();
+    }
+
+    function ttUpdateFormState() {
+      const titleEl = document.getElementById("tt-title");
+      const countEl = document.getElementById("tt-title-count");
+      const privacyEl = document.getElementById("tt-privacy");
+      const btn = document.getElementById("tt-publish-btn");
+      const consentEl = document.getElementById("tt-consent-note");
+      const noticeEl = document.getElementById("tt-commercial-notice");
+      if (!btn) return;
+
+      const titleVal = titleEl ? titleEl.value : "";
+      if (countEl) countEl.textContent = `(${titleVal.length} / 2200)`;
+
+      const commOn = document.getElementById("tt-commercial-toggle")?.checked || false;
+      const organic = document.getElementById("tt-brand-organic")?.checked || false;
+      const branded = document.getElementById("tt-brand-content")?.checked || false;
+
+      // Enforce TikTok Branded Content UX rule: cannot be SELF_ONLY
+      if (privacyEl) {
+        Array.from(privacyEl.options).forEach(opt => {
+          if (opt.value === "SELF_ONLY") {
+            opt.disabled = branded;
+            if (branded && privacyEl.value === "SELF_ONLY") {
+              privacyEl.value = "";
+            }
+          }
+        });
+      }
+
+      if (noticeEl) {
+        if (commOn && branded) {
+          noticeEl.style.display = "block";
+          noticeEl.textContent = "ℹ️ Your video will be labeled as 'Paid partnership'. Branded content visibility cannot be set to Private (Only Me).";
+        } else if (commOn && organic) {
+          noticeEl.style.display = "block";
+          noticeEl.textContent = "ℹ️ Your video will be labeled as 'Promotional content'.";
+        } else if (commOn) {
+          noticeEl.style.display = "block";
+          noticeEl.textContent = "⚠️ Pilih minimal satu opsi (Your brand / Branded content) untuk melanjutkan.";
+        } else {
+          noticeEl.style.display = "none";
+        }
+      }
+
+      if (consentEl) {
+        if (branded) {
+          consentEl.innerHTML = `By posting, you agree to TikTok's <a href="https://www.tiktok.com/legal/page/global/bc-policy/en" target="_blank" rel="noopener">Branded Content Policy</a> and <a href="https://www.tiktok.com/legal/page/global/music-usage-confirmation/en" target="_blank" rel="noopener">Music Usage Confirmation</a>.`;
+        } else {
+          consentEl.innerHTML = `By posting, you agree to TikTok's <a href="https://www.tiktok.com/legal/page/global/music-usage-confirmation/en" target="_blank" rel="noopener">Music Usage Confirmation</a>.`;
+        }
+      }
+
+      btn.textContent = ttState.mode === "inbox"
+        ? "📥 Upload to TikTok Inbox Draft"
+        : "🚀 Direct Post to TikTok";
+
+      let canSubmit = ttState.bridgeOnline && ttState.connected;
+      if (ttState.mode === "direct") {
+        if (!privacyEl || !privacyEl.value) canSubmit = false;
+        if (!titleVal.trim()) canSubmit = false;
+        if (commOn && !organic && !branded) canSubmit = false;
+      }
+      btn.disabled = !canSubmit;
+    }
+
+    async function ttPublishVideo() {
+      const btn = document.getElementById("tt-publish-btn");
+      btn.disabled = true;
+      ttSetStatus("tt-publish-status", "info", "⏳ Mengunggah video ke TikTok Content Posting API & memeriksa status pemrosesan...");
+
+      try {
+        const title = document.getElementById("tt-title").value.trim();
+        const privacy_level = document.getElementById("tt-privacy").value;
+        const disable_comment = !document.getElementById("tt-allow-comment").checked;
+        const disable_duet = !document.getElementById("tt-allow-duet").checked;
+        const disable_stitch = !document.getElementById("tt-allow-stitch").checked;
+        const brand_organic_toggle = document.getElementById("tt-brand-organic").checked;
+        const brand_content_toggle = document.getElementById("tt-brand-content").checked;
+
+        let res;
+        if (ttState.customFile) {
+          const qs = new URLSearchParams({
+            mode: ttState.mode,
+            title,
+            privacy_level,
+            disable_comment: String(disable_comment),
+            disable_duet: String(disable_duet),
+            disable_stitch: String(disable_stitch),
+            brand_organic_toggle: String(brand_organic_toggle),
+            brand_content_toggle: String(brand_content_toggle),
+          });
+          res = await fetch(`${TT_BRIDGE_URL}/api/tiktok/publish?${qs.toString()}`, {
+            method: "POST",
+            headers: { "Content-Type": "video/mp4" },
+            body: ttState.customFile,
+          });
+        } else {
+          const sample_file = document.getElementById("tt-sample-select").value;
+          res = await fetch(`${TT_BRIDGE_URL}/api/tiktok/publish`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              sample_file,
+              mode: ttState.mode,
+              title,
+              privacy_level,
+              disable_comment,
+              disable_duet,
+              disable_stitch,
+              brand_organic_toggle,
+              brand_content_toggle,
+            }),
+          });
+        }
+
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          throw new Error(data.error || "Upload gagal.");
+        }
+
+        const modeLabel = data.mode === "inbox"
+          ? "Terkirim ke TikTok Inbox Draft (video.upload)"
+          : "Dipublikasikan via Direct Post (video.publish)";
+        ttSetStatus(
+          "tt-publish-status",
+          "ok",
+          `✅ <strong>${modeLabel}</strong><br/>Status API: <code>${data.status}</code> • Publish ID: <code>${data.publish_id}</code><br/><span style="font-size:0.78rem; color:#cbd5e1;">Catatan: TikTok mungkin memerlukan beberapa menit untuk menyelesaikan pemrosesan video di profil atau kotak masuk (Inbox) Anda.</span>`
+        );
+      } catch (err) {
+        ttSetStatus("tt-publish-status", "err", `❌ Gagal mengunggah ke TikTok: ${err.message}`);
+      } finally {
+        ttUpdateFormState();
+      }
+    }
+
+    async function ttInitStudio() {
+      const online = await ttCheckBridge();
+      if (online) {
+        await ttExchangeCodeIfPresent();
+      } else if (new URLSearchParams(window.location.search).get("tiktok_code")) {
+        ttSetStatus("tt-auth-status", "err", "⚠️ Kode OAuth TikTok diterima, tetapi Local Bridge belum aktif. Jalankan <code>start_tiktok_bridge.bat</code> lalu klik 'Cek Koneksi' atau refresh halaman ini.");
+      }
+    }
+
+    if (window.location.hash === '#tiktok' || new URLSearchParams(window.location.search).get('tiktok_code')) {
+      ttInitStudio();
     }
 
     setInterval(updateClock, 1000);

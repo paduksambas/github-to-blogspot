@@ -2,6 +2,8 @@ __pycache__/
 *.py[cod]
 *$py.class
 .env
+.env.tiktok
+tiktok_tokens.json
 venv/
 .venv/
 .pytest_cache/
