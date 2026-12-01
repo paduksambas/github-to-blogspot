@@ -1483,6 +1483,7 @@
     }
     .ch-fb { background: rgba(59, 130, 246, 0.2); color: #60a5fa; border: 1px solid rgba(59, 130, 246, 0.4); }
     .ch-blog { background: rgba(255, 107, 53, 0.2); color: #ff8c5a; border: 1px solid rgba(255, 107, 53, 0.4); }
+    .ch-tiktok { background: rgba(37, 244, 238, 0.16); color: #25f4ee; border: 1px solid rgba(37, 244, 238, 0.42); }
     .ch-sre { background: rgba(16, 185, 129, 0.2); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.4); }
     .ch-core { background: rgba(250, 204, 21, 0.2); color: #facc15; border: 1px solid rgba(250, 204, 21, 0.4); }
 
@@ -1607,13 +1608,19 @@
     }
 
     /* ========================================================
-       5 KANTOR BIRO REDAKSI OTONOM STYLES
+       6 KANTOR BIRO REDAKSI OTONOM STYLES (3x2 SIMETRIS)
        ======================================================== */
     .bureau-nav-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      grid-template-columns: repeat(3, 1fr);
       gap: 12px;
       margin-bottom: 20px;
+    }
+    @media (max-width: 900px) {
+      .bureau-nav-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 560px) {
+      .bureau-nav-grid { grid-template-columns: 1fr; }
     }
     .bureau-nav-btn {
       background: rgba(15, 23, 42, 0.7);
@@ -1987,23 +1994,26 @@
       margin-bottom: 24px;
     }
     .tt-hero {
-      background: linear-gradient(135deg, rgba(254, 44, 85, 0.14) 0%, rgba(19, 26, 42, 0.96) 50%, rgba(37, 244, 238, 0.12) 100%);
-      border: 1px solid rgba(254, 44, 85, 0.35);
+      background: linear-gradient(135deg, rgba(20, 28, 48, 0.94) 0%, rgba(11, 16, 28, 0.98) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-top: 3px solid #25f4ee;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4), 0 0 20px rgba(37, 244, 238, 0.12);
       border-radius: 16px;
-      padding: 22px 24px;
+      padding: 24px 26px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
     }
-    .tt-hero h2 { font-size: 1.25rem; color: #fff; margin-bottom: 4px; }
-    .tt-hero p { font-size: 0.85rem; color: var(--muted); }
+    .tt-hero h2 { font-size: 1.35rem; font-weight: 800; color: #fff; margin-bottom: 6px; }
+    .tt-hero p { font-size: 0.86rem; color: var(--muted); }
     .tt-card {
-      background: var(--card);
-      border: 1px solid var(--card-border);
+      background: linear-gradient(180deg, rgba(20, 28, 48, 0.88) 0%, rgba(11, 16, 28, 0.96) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 16px;
       padding: 22px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
     }
     .tt-grid {
       display: grid;
@@ -2261,7 +2271,7 @@
         <div class="brand-icon">🦁</div>
         <div>
           <h1>Paduka Sambas — Live Automation Monitor</h1>
-          <p><span class="dot-pulse"></span>Sistem Pemantauan Terpadu: Facebook + Blogger Otomatisasi</p>
+          <p><span class="dot-pulse"></span>Sistem Pemantauan Terpadu: Facebook + Blogger + TikTok Otomatisasi</p>
         </div>
       </div>
       <div class="header-right">
@@ -2548,12 +2558,13 @@
       <div class="tpl-hero" style="border-top-color: #38bdf8; box-shadow: 0 12px 32px rgba(0,0,0,0.4), 0 0 20px rgba(56, 189, 248, 0.15);">
         <h2>🏛️ Command Center Redaksi Multi-Agent Paduka Sambas</h2>
         <p>
-          Struktur orkestrasi <strong>9 Spesialis Kecerdasan Buatan Otonom</strong> dengan pemisahan jalur redaksi:
-          <strong>📱 Facebook</strong> (Social Copy, Card 4:5, Story & Reels 9:16) dan 
-          <strong>📝 Blogger / Blogspot</strong> (Investigative Journalism 600–1200 kata, Kaidah Piramida Terbalik, Integrasi Data BPS Sambas, dan Cover Banner 16:9 HD).
+          Struktur orkestrasi <strong>15 Spesialis Kecerdasan Buatan Otonom</strong> dalam <strong>6 Biro Mandiri</strong>:
+          <strong>📱 Facebook</strong> (Card 4:5, Story &amp; Reels 9:16),
+          <strong>📝 Blogger / Blogspot</strong> (Jurnalisme 600–1200 kata, Data BPS Sambas &amp; Banner 16:9 HD), serta
+          <strong>🎵 TikTok Mandiri</strong> (Video 9:16 30 FPS Safe-Zone, FYP Direct Post &amp; Affiliate Keranjang Kuning).
         </p>
         <div class="tpl-pills-bar">
-          <span class="tpl-pill" style="border-color:#38bdf8; color:#38bdf8;">👥 14 Agen Spesialis Mandiri (9 Redaksi + 5 TikTok)</span>
+          <span class="tpl-pill" style="border-color:#38bdf8; color:#38bdf8;">👥 15 Agen Spesialis Mandiri (10 Redaksi + 5 TikTok)</span>
           <span class="tpl-pill" style="border-color:#10b981; color:#10b981;">⚖️ Standar Mutu Kelulusan 100% (Skor &ge; 80%)</span>
           <span class="tpl-pill" style="border-color:#facc15; color:#facc15;">📐 Triple Visual Engine (4:5 FB + 16:9 Blog + 9:16 TikTok 30fps)</span>
           <span class="tpl-pill" style="border-color:#ff6b35; color:#ff6b35;">📊 Integrasi Statistik BPS Sambas</span>
@@ -2830,9 +2841,9 @@
           <div class="crew-card-header">
             <div class="crew-avatar">🔎</div>
             <div class="crew-info">
-              <div class="crew-name">Agen TT-01: TikTok Trend &amp; Product Radar</div>
+              <div class="crew-name">Agen TT-01: Radar Tren &amp; Produk</div>
               <div class="crew-role">Winning Product &amp; FYP Selector</div>
-              <span class="crew-channel-badge" style="background:rgba(37,244,238,0.16); color:#25f4ee; border:1px solid rgba(37,244,238,0.4);">KANAL TIKTOK</span>
+              <span class="crew-channel-badge ch-tiktok">KANAL TIKTOK</span>
             </div>
           </div>
           <div class="crew-desc">
@@ -2850,9 +2861,9 @@
           <div class="crew-card-header">
             <div class="crew-avatar">🎙️</div>
             <div class="crew-info">
-              <div class="crew-name">Agen TT-02: TikTok Script &amp; Soft-Sell Writer</div>
+              <div class="crew-name">Agen TT-02: Penulis Naskah FYP</div>
               <div class="crew-role">Dual-Host FYP &amp; Affiliate Producer</div>
-              <span class="crew-channel-badge" style="background:rgba(37,244,238,0.16); color:#25f4ee; border:1px solid rgba(37,244,238,0.4);">KANAL TIKTOK</span>
+              <span class="crew-channel-badge ch-tiktok">KANAL TIKTOK</span>
             </div>
           </div>
           <div class="crew-desc">
@@ -2866,13 +2877,13 @@
         </div>
 
         <!-- Agen TT-03: Studio Render 9:16 30 FPS Safe-Zone -->
-        <div class="crew-card" style="border-left: 3px solid #fe2c55;">
+        <div class="crew-card" style="border-left: 3px solid #25f4ee;">
           <div class="crew-card-header">
             <div class="crew-avatar">🎬</div>
             <div class="crew-info">
-              <div class="crew-name">Agen TT-03: TikTok 30 FPS Safe-Zone Studio</div>
+              <div class="crew-name">Agen TT-03: Studio 30 FPS Safe-Zone</div>
               <div class="crew-role">Lead Biro 6 Video Renderer</div>
-              <span class="crew-channel-badge" style="background:rgba(254,44,85,0.18); color:#fda4af; border:1px solid rgba(254,44,85,0.45);">KANAL TIKTOK</span>
+              <span class="crew-channel-badge ch-tiktok">KANAL TIKTOK</span>
             </div>
           </div>
           <div class="crew-desc">
@@ -2890,9 +2901,9 @@
           <div class="crew-card-header">
             <div class="crew-avatar">🛡️</div>
             <div class="crew-info">
-              <div class="crew-name">Agen TT-04: TikTok Shop Compliance Guard</div>
+              <div class="crew-name">Agen TT-04: Kurator Kepatuhan</div>
               <div class="crew-role">Anti-Overclaim &amp; Relevance Auditor</div>
-              <span class="crew-channel-badge" style="background:rgba(37,244,238,0.16); color:#25f4ee; border:1px solid rgba(37,244,238,0.4);">KANAL TIKTOK</span>
+              <span class="crew-channel-badge ch-tiktok">KANAL TIKTOK</span>
             </div>
           </div>
           <div class="crew-desc">
@@ -2906,13 +2917,13 @@
         </div>
 
         <!-- Agen TT-05: Eksekutor & Telegram Ping TikTok -->
-        <div class="crew-card" style="border-left: 3px solid #fe2c55;">
+        <div class="crew-card" style="border-left: 3px solid #25f4ee;">
           <div class="crew-card-header">
             <div class="crew-avatar">🚀</div>
             <div class="crew-info">
-              <div class="crew-name">Agen TT-05: TikTok Autonomous Publisher</div>
+              <div class="crew-name">Agen TT-05: Eksekutor TikTok</div>
               <div class="crew-role">Direct Post, Inbox Draft &amp; Alerting</div>
-              <span class="crew-channel-badge" style="background:rgba(254,44,85,0.18); color:#fda4af; border:1px solid rgba(254,44,85,0.45);">KANAL TIKTOK</span>
+              <span class="crew-channel-badge ch-tiktok">KANAL TIKTOK</span>
             </div>
           </div>
           <div class="crew-desc">
