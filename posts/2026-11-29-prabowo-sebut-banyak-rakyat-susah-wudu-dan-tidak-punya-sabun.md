@@ -3,7 +3,8 @@ title: "Prabowo Sebut Banyak Rakyat Susah Wudu dan Tidak Punya Sabun"
 labels: ['Kebijakan', 'Berita', 'Nasional']
 description: "Analisis mendalam mengenai Prabowo Sebut Banyak Rakyat Susah Wudu dan Tidak Punya Sabun. Menelaah regulasi resmi, fakta lapangan, dan implikasinya terhadap"
 status: "publish"
-date: "2026-11-29"
+blogger_url: "https://padukasambas.blogspot.com/2026/11/prabowo-sebut-banyak-rakyat-susah-wudu.html"
+date: "2026-12-01"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-11-29-prabowo-sebut-banyak-rakyat-susah-wudu-dan-tidak-punya-sabun.jpg"
 ---
 

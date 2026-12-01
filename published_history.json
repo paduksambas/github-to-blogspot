@@ -279,8 +279,9 @@
     "md_path": "posts/2026-11-29-prabowo-sebut-banyak-rakyat-susah-wudu-dan-tidak-punya-sabun.md",
     "banner_path": "posts/images/2026-11-29-prabowo-sebut-banyak-rakyat-susah-wudu-dan-tidak-punya-sabun.jpg",
     "created_at": "2026-11-29 22:12:45 WIB",
-    "published_at": null,
-    "status": "draft_ready"
+    "published_at": "2026-12-01 23:23:41",
+    "status": "published",
+    "blogger_url": "https://padukasambas.blogspot.com/2026/11/prabowo-sebut-banyak-rakyat-susah-wudu.html"
   },
   "kebijakan tarif baru as usai pujian trump untuk prabowo: tantangan berat industri garmen nasional": {
     "published_at": "2026-11-30 01:48:43",
@@ -472,5 +473,17 @@
     "created_at": "2026-12-01 20:16:07 WIB",
     "published_at": null,
     "status": "draft_ready"
+  },
+  "prabowo sebut banyak rakyat susah wudu dan tidak punya sabun": {
+    "published_at": "2026-12-01 23:23:41",
+    "title": "Prabowo Sebut Banyak Rakyat Susah Wudu dan Tidak Punya Sabun",
+    "file": "posts/2026-11-29-prabowo-sebut-banyak-rakyat-susah-wudu-dan-tidak-punya-sabun.md",
+    "blogger_url": "https://padukasambas.blogspot.com/2026/11/prabowo-sebut-banyak-rakyat-susah-wudu.html",
+    "labels": [
+      "Kebijakan",
+      "Berita",
+      "Nasional"
+    ],
+    "status": "published"
   }
 }
