@@ -3,7 +3,8 @@ title: "[FULL] Analis Militer soal Dugaan Ancaman Pembunuhan Prabowo, Pengamanan
 labels: ['Berita', 'Nasional & Breaking', 'Kebijakan']
 description: "Analisis mendalam mengenai [FULL] Analis Militer soal Dugaan Ancaman Pembunuhan Prabowo, Pengamanan Ditambah? | KOMPAS PETANG. Menelaah regulasi resmi, fak"
 status: "publish"
-date: "2026-12-01"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/full-analis-militer-soal-dugaan-ancaman.html"
+date: "2026-12-03"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-01-full-analis-militer-soal-dugaan-ancaman-pembunuhan-prabowo-pengam.jpg"
 ---
 

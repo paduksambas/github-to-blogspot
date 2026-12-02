@@ -348,5 +348,40 @@
         "code": 200
       }
     }
+  },
+  "padukasambas.blogspot.com/2026/12/full-analis-militer-soal-dugaan-ancaman.html": {
+    "title": "[FULL] Analis Militer soal Dugaan Ancaman Pembunuhan Prabowo, Pengamanan Ditambah? | KOMPAS PETANG",
+    "url": "https://padukasambas.blogspot.com/2026/12/full-analis-militer-soal-dugaan-ancaman.html",
+    "pushed_at": "2026-12-03 04:59:08 WIB",
+    "google_websub": {
+      "https://pubsubhubbub.appspot.com/": {
+        "status": "success",
+        "code": 204,
+        "msg": "Publish signal accepted by hub"
+      },
+      "https://pubsubhubbub.superfeedr.com/": {
+        "status": "success",
+        "code": 204,
+        "msg": "Publish signal accepted by hub"
+      }
+    },
+    "indexnow": {
+      "https://api.indexnow.org/indexnow": {
+        "status": "success",
+        "code": 202,
+        "urls_count": 1
+      },
+      "https://www.bing.com/indexnow": {
+        "status": "success",
+        "code": 202,
+        "urls_count": 1
+      }
+    },
+    "aggregators": {
+      "pingomatic": {
+        "status": "success",
+        "code": 200
+      }
+    }
   }
 }
