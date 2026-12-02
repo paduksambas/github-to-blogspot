@@ -511,5 +511,13 @@
       "Nasional & Breaking"
     ],
     "status": "published"
+  },
+  "https://www.youtube.com/watch?v=p05AciGacvs": {
+    "title": "🔴LIVE - Potret Literasi Generasi Digital, Benarkah Anak Indonesia Malas Membaca? | BERKAS KOMPAS",
+    "md_path": "posts/2026-12-02-live-potret-literasi-generasi-digital-benarkah-anak-indonesia-mal.md",
+    "banner_path": "posts/images/2026-12-02-live-potret-literasi-generasi-digital-benarkah-anak-indonesia-mal.jpg",
+    "created_at": "2026-12-02 07:00:58 WIB",
+    "published_at": null,
+    "status": "draft_ready"
   }
 }
