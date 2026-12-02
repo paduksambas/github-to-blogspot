@@ -2,8 +2,9 @@
 title: "Diduga Hilang Kendali, Mobil Tabrak Separator Transjakarta di Gatot Subroto | KOMPAS PETANG"
 labels: ['Nasional & Breaking', 'Berita', 'Kebijakan']
 description: "Analisis mendalam mengenai Diduga Hilang Kendali, Mobil Tabrak Separator Transjakarta di Gatot Subroto | KOMPAS PETANG. Menelaah regulasi resmi, fakta lapa"
-status: "draft"
-date: "2026-12-01"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/diduga-hilang-kendali-mobil-tabrak.html"
+date: "2026-12-03"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-01-diduga-hilang-kendali-mobil-tabrak-separator-transjakarta-di-gato.jpg"
 ---
 
