@@ -207,5 +207,14 @@
     "type": "story_916",
     "quality_score": 83.15,
     "quality_verdict": "APPROVED"
+  },
+  {
+    "title": "Claude Hadir di Apple Watch, Bisa Apa Saja?",
+    "url": "https://gadget.jagatreview.com/2026/12/claude-hadir-di-apple-watch/",
+    "published_at": "2026-12-03 05:58:51 WIB",
+    "story_id": "PUBLISHED",
+    "type": "story_916",
+    "quality_score": 85.4,
+    "quality_verdict": "PUBLISH_READY"
   }
 ]
