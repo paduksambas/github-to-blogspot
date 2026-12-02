@@ -532,5 +532,13 @@
       "Nasional & Breaking"
     ],
     "status": "published"
+  },
+  "https://www.youtube.com/watch?v=CxxjrtTfrT0": {
+    "title": "🔴BREAKING NEWS - Bakom RI Sampaikan Capaian Dua Tahun Pemerintah",
+    "md_path": "posts/2026-12-02-breaking-news-bakom-ri-sampaikan-capaian-dua-tahun-pemerintah.md",
+    "banner_path": "posts/images/2026-12-02-breaking-news-bakom-ri-sampaikan-capaian-dua-tahun-pemerintah.jpg",
+    "created_at": "2026-12-02 12:00:49 WIB",
+    "published_at": null,
+    "status": "draft_ready"
   }
 }
