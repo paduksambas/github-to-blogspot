@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-02 10:00:33 WIB",
+  "updated_at": "2026-12-02 10:08:44 WIB",
   "workflows": [
     {
       "id": 431123918,
@@ -116,11 +116,29 @@
   ],
   "runs": [
     {
+      "id": 46800358610,
+      "name": "Facebook Health & Follower Metrics Monitor",
+      "event": "schedule",
+      "status": "in_progress",
+      "conclusion": null,
+      "created_at": "2026-12-02T03:08:37Z",
+      "html_url": "https://github.com/paduksambas/github-to-blogspot/actions/runs/46800358610"
+    },
+    {
+      "id": 46799361904,
+      "name": "Agen 09 Cloud Operations Sentinel & Watchdog",
+      "event": "workflow_run",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-02T03:00:43Z",
+      "html_url": "https://github.com/paduksambas/github-to-blogspot/actions/runs/46799361904"
+    },
+    {
       "id": 46799320871,
       "name": "Agen 09 Cloud Operations Sentinel & Watchdog",
       "event": "workflow_dispatch",
-      "status": "in_progress",
-      "conclusion": null,
+      "status": "completed",
+      "conclusion": "success",
       "created_at": "2026-12-02T03:00:25Z",
       "html_url": "https://github.com/paduksambas/github-to-blogspot/actions/runs/46799320871"
     },
@@ -128,8 +146,8 @@
       "id": 46799319747,
       "name": "Facebook Health & Follower Metrics Monitor",
       "event": "workflow_dispatch",
-      "status": "in_progress",
-      "conclusion": null,
+      "status": "completed",
+      "conclusion": "success",
       "created_at": "2026-12-02T03:00:25Z",
       "html_url": "https://github.com/paduksambas/github-to-blogspot/actions/runs/46799319747"
     },
@@ -231,24 +249,6 @@
       "conclusion": "success",
       "created_at": "2026-12-02T01:00:44Z",
       "html_url": "https://github.com/paduksambas/github-to-blogspot/actions/runs/46783712143"
-    },
-    {
-      "id": 46783653509,
-      "name": "Agen 09 Cloud Operations Sentinel & Watchdog",
-      "event": "workflow_dispatch",
-      "status": "completed",
-      "conclusion": "success",
-      "created_at": "2026-12-02T01:00:23Z",
-      "html_url": "https://github.com/paduksambas/github-to-blogspot/actions/runs/46783653509"
-    },
-    {
-      "id": 46783653416,
-      "name": "Facebook Health & Follower Metrics Monitor",
-      "event": "workflow_dispatch",
-      "status": "completed",
-      "conclusion": "success",
-      "created_at": "2026-12-02T01:00:23Z",
-      "html_url": "https://github.com/paduksambas/github-to-blogspot/actions/runs/46783653416"
     }
   ]
 }
