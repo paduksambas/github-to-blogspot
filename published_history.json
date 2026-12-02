@@ -540,5 +540,13 @@
     "created_at": "2026-12-02 12:00:49 WIB",
     "published_at": null,
     "status": "draft_ready"
+  },
+  "https://www.youtube.com/watch?v=v-o8sb05vXk": {
+    "title": "Tragedi Siswi SMA di Malang Tewas Dianiaya | PARASOT: Analisis Kebijakan, Realitas Lapangan, dan Dampaknya Bagi Masyarakat",
+    "md_path": "posts/2026-12-02-tragedi-siswi-sma-di-malang-tewas-dianiaya-parasot.md",
+    "banner_path": "posts/images/2026-12-02-tragedi-siswi-sma-di-malang-tewas-dianiaya-parasot.jpg",
+    "created_at": "2026-12-02 17:00:47 WIB",
+    "published_at": null,
+    "status": "draft_ready"
   }
 }
