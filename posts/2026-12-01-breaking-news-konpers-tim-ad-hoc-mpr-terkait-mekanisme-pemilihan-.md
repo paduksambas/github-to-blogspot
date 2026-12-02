@@ -3,7 +3,8 @@ title: "🔴BREAKING NEWS - Konpers Tim Ad Hoc MPR Terkait Mekanisme Pemilihan C
 labels: ['Kebijakan', 'Berita', 'Nasional & Breaking']
 description: "Analisis mendalam mengenai 🔴BREAKING NEWS - Konpers Tim Ad Hoc MPR Terkait Mekanisme Pemilihan Cawapres. Menelaah regulasi resmi, fakta lapangan, dan impli"
 status: "publish"
-date: "2026-12-01"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/breaking-news-konpers-tim-ad-hoc-mpr.html"
+date: "2026-12-02"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-01-breaking-news-konpers-tim-ad-hoc-mpr-terkait-mekanisme-pemilihan-.jpg"
 ---
 
