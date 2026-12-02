@@ -2,8 +2,9 @@
 title: "🔴BREAKING NEWS - Tim Ad Hoc MPR Update Mekanisme Pemilihan Cawapres"
 labels: ['Nasional & Breaking', 'Berita', 'Kebijakan']
 description: "Analisis mendalam mengenai 🔴BREAKING NEWS - Tim Ad Hoc MPR Update Mekanisme Pemilihan Cawapres. Menelaah regulasi resmi, fakta lapangan, dan implikasinya t"
-status: "draft"
-date: "2026-12-01"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/breaking-news-tim-ad-hoc-mpr-update.html"
+date: "2026-12-02"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-01-breaking-news-tim-ad-hoc-mpr-update-mekanisme-pemilihan-cawapres.jpg"
 ---
 
