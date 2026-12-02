@@ -443,8 +443,9 @@
     "md_path": "posts/2026-12-01-kasus-makar-ajudan-jokowi-akbp-syarif-diperiksa-bareskrim-polri-k.md",
     "banner_path": "posts/images/2026-12-01-kasus-makar-ajudan-jokowi-akbp-syarif-diperiksa-bareskrim-polri-k.jpg",
     "created_at": "2026-12-01 17:34:54 WIB",
-    "published_at": null,
-    "status": "draft_ready"
+    "published_at": "2026-12-03 05:07:55",
+    "status": "published",
+    "blogger_url": "https://padukasambas.blogspot.com/2026/12/kasus-makar-ajudan-jokowi-akbp-syarif.html"
   },
   "peluang hilirisasi pertanian dan sentra jeruk sambas menuju pasar nasional": {
     "published_at": "2026-12-01 18:55:08",
@@ -600,6 +601,18 @@
     "labels": [
       "Berita",
       "Nasional & Breaking",
+      "Kebijakan"
+    ],
+    "status": "published"
+  },
+  "kasus makar, ajudan jokowi akbp syarif diperiksa bareskrim polri | kompas petang": {
+    "published_at": "2026-12-03 05:07:55",
+    "title": "Kasus Makar, Ajudan Jokowi AKBP Syarif Diperiksa Bareskrim Polri | KOMPAS PETANG",
+    "file": "posts/2026-12-01-kasus-makar-ajudan-jokowi-akbp-syarif-diperiksa-bareskrim-polri-k.md",
+    "blogger_url": "https://padukasambas.blogspot.com/2026/12/kasus-makar-ajudan-jokowi-akbp-syarif.html",
+    "labels": [
+      "Nasional & Breaking",
+      "Berita",
       "Kebijakan"
     ],
     "status": "published"

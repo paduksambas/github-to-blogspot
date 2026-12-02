@@ -3,7 +3,8 @@ title: "Kasus Makar, Ajudan Jokowi AKBP Syarif Diperiksa Bareskrim Polri | KOMPA
 labels: ['Nasional & Breaking', 'Berita', 'Kebijakan']
 description: "Analisis mendalam mengenai Kasus Makar, Ajudan Jokowi AKBP Syarif Diperiksa Bareskrim Polri | KOMPAS PETANG. Menelaah regulasi resmi, fakta lapangan, dan i"
 status: "publish"
-date: "2026-12-01"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/kasus-makar-ajudan-jokowi-akbp-syarif.html"
+date: "2026-12-03"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-01-kasus-makar-ajudan-jokowi-akbp-syarif-diperiksa-bareskrim-polri-k.jpg"
 ---
 

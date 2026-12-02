@@ -383,5 +383,40 @@
         "code": 200
       }
     }
+  },
+  "padukasambas.blogspot.com/2026/12/kasus-makar-ajudan-jokowi-akbp-syarif.html": {
+    "title": "Kasus Makar, Ajudan Jokowi AKBP Syarif Diperiksa Bareskrim Polri | KOMPAS PETANG",
+    "url": "https://padukasambas.blogspot.com/2026/12/kasus-makar-ajudan-jokowi-akbp-syarif.html",
+    "pushed_at": "2026-12-03 05:07:53 WIB",
+    "google_websub": {
+      "https://pubsubhubbub.appspot.com/": {
+        "status": "success",
+        "code": 204,
+        "msg": "Publish signal accepted by hub"
+      },
+      "https://pubsubhubbub.superfeedr.com/": {
+        "status": "success",
+        "code": 204,
+        "msg": "Publish signal accepted by hub"
+      }
+    },
+    "indexnow": {
+      "https://api.indexnow.org/indexnow": {
+        "status": "success",
+        "code": 202,
+        "urls_count": 1
+      },
+      "https://www.bing.com/indexnow": {
+        "status": "success",
+        "code": 202,
+        "urls_count": 1
+      }
+    },
+    "aggregators": {
+      "pingomatic": {
+        "status": "success",
+        "code": 200
+      }
+    }
   }
 }
