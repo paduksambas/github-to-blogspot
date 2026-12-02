@@ -1414,8 +1414,48 @@
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
       gap: 16px;
-      margin-bottom: 28px;
+      margin-bottom: 22px;
     }
+    .crew-div-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .crew-div-pill {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #cbd5e1;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .crew-div-pill:hover { border-color: #38bdf8; color: #fff; }
+    .crew-div-pill.active {
+      background: rgba(56, 189, 248, 0.18);
+      border-color: #38bdf8;
+      color: #38bdf8;
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.2);
+    }
+    .crew-div-block { margin-bottom: 24px; }
+    .crew-div-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      border-radius: 10px;
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-left: 4px solid #38bdf8;
+    }
+    .crew-div-header h4 { font-size: 0.92rem; color: #fff; font-weight: 800; }
+    .crew-div-header span { font-size: 0.75rem; color: #94a3b8; }
 
     .crew-card {
       background: linear-gradient(135deg, rgba(20, 28, 48, 0.9) 0%, rgba(11, 16, 28, 0.98) 100%);
@@ -2580,42 +2620,42 @@
       </p>
 
       <div class="bureau-nav-grid">
-        <div class="bureau-nav-btn active" id="btn-bureau-news_card" onclick="switchBureau('news_card')">
+        <div class="bureau-nav-btn active" id="btn-bureau-news_card" onclick="switchBureau('news_card', true)">
           <div class="bureau-btn-icon">🎴</div>
           <div class="bureau-btn-info">
             <span class="bureau-btn-title">1. Master News Card</span>
             <span class="bureau-btn-sub">Feed Facebook (4:5)</span>
           </div>
         </div>
-        <div class="bureau-nav-btn" id="btn-bureau-fb_story" onclick="switchBureau('fb_story')">
+        <div class="bureau-nav-btn" id="btn-bureau-fb_story" onclick="switchBureau('fb_story', true)">
           <div class="bureau-btn-icon">📱</div>
           <div class="bureau-btn-info">
             <span class="bureau-btn-title">2. Facebook Story</span>
             <span class="bureau-btn-sub">Layar Penuh (9:16)</span>
           </div>
         </div>
-        <div class="bureau-nav-btn" id="btn-bureau-discussion" onclick="switchBureau('discussion')">
+        <div class="bureau-nav-btn" id="btn-bureau-discussion" onclick="switchBureau('discussion', true)">
           <div class="bureau-btn-icon">💬</div>
           <div class="bureau-btn-info">
             <span class="bureau-btn-title">3. Teks Diskusi Warga</span>
-            <span class="bureau-btn-sub">Opini Publik & Polling</span>
+            <span class="bureau-btn-sub">Opini Publik &amp; Polling</span>
           </div>
         </div>
-        <div class="bureau-nav-btn" id="btn-bureau-reels" onclick="switchBureau('reels')">
+        <div class="bureau-nav-btn" id="btn-bureau-reels" onclick="switchBureau('reels', true)">
           <div class="bureau-btn-icon">🦁</div>
           <div class="bureau-btn-info">
             <span class="bureau-btn-title">4. Reels Singa + Subtitle</span>
             <span class="bureau-btn-sub">Video Dinamis (9:16)</span>
           </div>
         </div>
-        <div class="bureau-nav-btn" id="btn-bureau-blogger" onclick="switchBureau('blogger')">
+        <div class="bureau-nav-btn" id="btn-bureau-blogger" onclick="switchBureau('blogger', true)">
           <div class="bureau-btn-icon">📝</div>
           <div class="bureau-btn-info">
             <span class="bureau-btn-title">5. Blog Paduka Sambas</span>
             <span class="bureau-btn-sub">Jurnalisme Panjang (16:9)</span>
           </div>
         </div>
-        <div class="bureau-nav-btn" id="btn-bureau-tiktok_biro6" onclick="switchBureau('tiktok_biro6')">
+        <div class="bureau-nav-btn" id="btn-bureau-tiktok_biro6" onclick="switchBureau('tiktok_biro6', true)">
           <div class="bureau-btn-icon">🎵</div>
           <div class="bureau-btn-info">
             <span class="bureau-btn-title">6. Divisi TikTok Mandiri</span>
@@ -2629,310 +2669,352 @@
         <!-- Render dinamis via switchBureau() -->
       </div>
 
-      <!-- BAGIAN 1: ROSTER 9 SPESIALIS AGEN REDAKSI -->
-      <div class="section-title">👥 Roster Spesialis Tim Konten Redaksi Paduka Sambas</div>
-      <p style="color:#94a3b8; font-size:0.82rem; margin-top:-8px; margin-bottom:16px;">
-        Setiap agen memiliki persona, pola pikir, dan tanggung jawab khusus untuk memastikan berita yang terbit akurat, berwibawa, dan bebas dari gaya bahasa bot yang kaku.
+      <!-- BAGIAN 1: ROSTER SPESIALIS PER DIVISI -->
+      <div class="section-title">👥 Roster Spesialis Tim Konten Redaksi Paduka Sambas (Per Divisi)</div>
+      <p style="color:#94a3b8; font-size:0.82rem; margin-top:-8px; margin-bottom:14px;">
+        Setiap agen dikelompokkan sesuai divisinya masing-masing — pilih tombol divisi di bawah (atau klik salah satu dari 6 Biro di atas) untuk menyaring tampilan roster:
       </p>
 
-      <div class="crew-grid">
-        <!-- Agen 01: Marketing Assistant -->
-        <div class="crew-card">
-          <div class="crew-card-header">
-            <div class="crew-avatar">🎯</div>
-            <div class="crew-info">
-              <div class="crew-name">Agen 01: Marketing Assistant</div>
-              <div class="crew-role">Chief Content Strategy Officer</div>
-              <span class="crew-channel-badge ch-core">CORE STRATEGY</span>
+      <div class="crew-div-bar" id="crew-div-bar">
+        <button class="crew-div-pill active" id="pill-div-all" onclick="switchCrewDivision('all')">🌐 Semua Divisi (15)</button>
+        <button class="crew-div-pill" id="pill-div-core" onclick="switchCrewDivision('core')">🎯 Inti Redaksi &amp; Cloud SRE (6)</button>
+        <button class="crew-div-pill" id="pill-div-facebook" onclick="switchCrewDivision('facebook')">📱 Divisi Facebook (3)</button>
+        <button class="crew-div-pill" id="pill-div-blogger" onclick="switchCrewDivision('blogger')">📝 Divisi Blogger (1)</button>
+        <button class="crew-div-pill" id="pill-div-tiktok" onclick="switchCrewDivision('tiktok')">🎵 Divisi TikTok Mandiri (5)</button>
+      </div>
+
+      <!-- DIVISI 1: INTI REDAKSI & CLOUD SRE (6 AGEN) -->
+      <div class="crew-div-block" id="crew-block-core">
+        <div class="crew-div-header" style="border-left-color:#facc15;">
+          <h4>🎯 Divisi Inti Redaksi &amp; Cloud SRE (Lintas Kanal)</h4>
+          <span>6 Agen Penjaga Strategi, Riset Data BPS, Jadwal, Mutu &ge; 80%, &amp; Watchdog 24 Jam</span>
+        </div>
+        <div class="crew-grid">
+          <!-- Agen 01: Marketing Assistant -->
+          <div class="crew-card">
+            <div class="crew-card-header">
+              <div class="crew-avatar">🎯</div>
+              <div class="crew-info">
+                <div class="crew-name">Agen 01: Marketing Assistant</div>
+                <div class="crew-role">Chief Content Strategy Officer</div>
+                <span class="crew-channel-badge ch-core">CORE STRATEGY</span>
+              </div>
+            </div>
+            <div class="crew-desc">
+              Menganalisis persona audiens, sudut pandang berita, dan memetakan positioning niche agar isu nasional dapat beresonansi relevan dengan hajat hidup warga Sambas dan Kalbar.
+            </div>
+            <div class="crew-tags">
+              <span class="crew-tag">Audience-First</span>
+              <span class="crew-tag">Content Pillars</span>
+              <span class="crew-tag">Strategic Hook</span>
             </div>
           </div>
-          <div class="crew-desc">
-            Menganalisis persona audiens, sudut pandang berita, dan memetakan positioning niche agar isu nasional dapat beresonansi relevan dengan hajat hidup warga Sambas dan Kalbar.
+
+          <!-- Agen 05: News Reporter -->
+          <div class="crew-card">
+            <div class="crew-card-header">
+              <div class="crew-avatar">📡</div>
+              <div class="crew-info">
+                <div class="crew-name">Agen 05: News Reporter</div>
+                <div class="crew-role">Trend &amp; News Intelligence</div>
+                <span class="crew-channel-badge ch-core">NEWS RADAR</span>
+              </div>
+            </div>
+            <div class="crew-desc">
+              Memindai ribuan sinyal berita nasional dan global secara berkala, memverifikasi klaim peristiwa terkini, dan memilih angle isu yang paling mendesak untuk diliput.
+            </div>
+            <div class="crew-tags">
+              <span class="crew-tag">Fact Checking</span>
+              <span class="crew-tag">Virality Detection</span>
+              <span class="crew-tag">Breaking Alert</span>
+            </div>
           </div>
-          <div class="crew-tags">
-            <span class="crew-tag">Audience-First</span>
-            <span class="crew-tag">Content Pillars</span>
-            <span class="crew-tag">Strategic Hook</span>
+
+          <!-- Agen 02: Research Assistant -->
+          <div class="crew-card">
+            <div class="crew-card-header">
+              <div class="crew-avatar">🔬</div>
+              <div class="crew-info">
+                <div class="crew-name">Agen 02: Research Assistant</div>
+                <div class="crew-role">Senior Content Researcher</div>
+                <span class="crew-channel-badge ch-core">FACT &amp; DATA</span>
+              </div>
+            </div>
+            <div class="crew-desc">
+              Memvalidasi keabsahan data, menyaring opini vs fakta, dan mengintegrasikan indikator statistik resmi (BPS Kabupaten Sambas 6101 &amp; Kalbar) ke dalam dossier riset.
+            </div>
+            <div class="crew-tags">
+              <span class="crew-tag">BPS Integration</span>
+              <span class="crew-tag">Evidence Dossier</span>
+              <span class="crew-tag">Misconception Guard</span>
+            </div>
+          </div>
+
+          <!-- Agen 07: Daily Planner -->
+          <div class="crew-card">
+            <div class="crew-card-header">
+              <div class="crew-avatar">📅</div>
+              <div class="crew-info">
+                <div class="crew-name">Agen 07: Daily Planner</div>
+                <div class="crew-role">Managing Editor &amp; Scheduler</div>
+                <span class="crew-channel-badge ch-core">PUBLICATION</span>
+              </div>
+            </div>
+            <div class="crew-desc">
+              Mengatur kalender editorial dan slot tayang: 9 slot Facebook (06:17–22:17 WIB) dan 4 slot khusus Blogger (07:30, 12:30, 17:30, 20:30 WIB) agar distribusi konten merata.
+            </div>
+            <div class="crew-tags">
+              <span class="crew-tag">Time Optimization</span>
+              <span class="crew-tag">Slot Dispatching</span>
+              <span class="crew-tag">Schedule Pacing</span>
+            </div>
+          </div>
+
+          <!-- Agen 08: Business Planner -->
+          <div class="crew-card">
+            <div class="crew-card-header">
+              <div class="crew-avatar">⚖️</div>
+              <div class="crew-info">
+                <div class="crew-name">Agen 08: Business Planner</div>
+                <div class="crew-role">Quality Scorer &amp; Growth Auditor</div>
+                <span class="crew-channel-badge ch-core">AUDIT GATE</span>
+              </div>
+            </div>
+            <div class="crew-desc">
+              Menjalankan evaluasi Standar Kualitas Konten 100% pada 8 metrik kelayakan. Hanya paket produksi dengan skor &ge; 80.0% yang disetujui terbit (PUBLISH_READY).
+            </div>
+            <div class="crew-tags">
+              <span class="crew-tag">100% Quality Gate</span>
+              <span class="crew-tag">Feedback Loop</span>
+              <span class="crew-tag">Meta Performance</span>
+            </div>
+          </div>
+
+          <!-- Agen 09: Operations Sentinel -->
+          <div class="crew-card" style="border-left: 3px solid #10b981;">
+            <div class="crew-card-header">
+              <div class="crew-avatar">🛡️</div>
+              <div class="crew-info">
+                <div class="crew-name">Agen 09: Operations Sentinel</div>
+                <div class="crew-role">Site Reliability Engineer (SRE)</div>
+                <span class="crew-channel-badge ch-sre">CLOUD SENTINEL</span>
+              </div>
+            </div>
+            <div class="crew-desc">
+              Penjaga keandalan cloud otomatis 24 jam. Mengawasi antrean runner gratis GitHub Actions, mendeteksi kartu merah secara presisi, dan memicu auto-dispatch instan saat jadwal terancam tertunda.
+            </div>
+            <div class="crew-tags">
+              <span class="crew-tag">Auto-Clicker</span>
+              <span class="crew-tag">Inactivity Bypass</span>
+              <span class="crew-tag">Rescue Dispatch</span>
+            </div>
           </div>
         </div>
+      </div>
 
-        <!-- Agen 05: News Reporter -->
-        <div class="crew-card">
-          <div class="crew-card-header">
-            <div class="crew-avatar">📡</div>
-            <div class="crew-info">
-              <div class="crew-name">Agen 05: News Reporter</div>
-              <div class="crew-role">Trend & News Intelligence</div>
-              <span class="crew-channel-badge ch-core">NEWS RADAR</span>
+      <!-- DIVISI 2: FACEBOOK (3 AGEN) -->
+      <div class="crew-div-block" id="crew-block-facebook">
+        <div class="crew-div-header" style="border-left-color:#3b82f6;">
+          <h4>📱 Divisi Facebook (Biro 1–4: Feed 4:5, Story 9:16, Diskusi &amp; Reels Singa)</h4>
+          <span>3 Agen Spesialis Narasi Sosial, Visual Multi-Rasio &amp; Moderasi Interaksi Warga</span>
+        </div>
+        <div class="crew-grid">
+          <!-- Agen 03: Writer (Facebook) -->
+          <div class="crew-card" style="border-left: 3px solid #3b82f6;">
+            <div class="crew-card-header">
+              <div class="crew-avatar">📱</div>
+              <div class="crew-info">
+                <div class="crew-name">Agen 03: Social Copywriter</div>
+                <div class="crew-role">Facebook Storytelling Specialist</div>
+                <span class="crew-channel-badge ch-fb">KANAL FACEBOOK</span>
+              </div>
+            </div>
+            <div class="crew-desc">
+              Menulis narasi Facebook yang ringkas (120–250 kata), hook empati 3 detik, paragraf renggang ramah mobile, serta memastikan lolos skor anti-mesin (Human-Voice Score &ge; 85%).
+            </div>
+            <div class="crew-tags">
+              <span class="crew-tag">Mobile Reading</span>
+              <span class="crew-tag">Anti-Clickbait</span>
+              <span class="crew-tag">Community Hook</span>
             </div>
           </div>
-          <div class="crew-desc">
-            Memindai ribuan sinyal berita nasional dan global secara berkala, memverifikasi klaim peristiwa terkini, dan memilih angle isu yang paling mendesak untuk diliput.
+
+          <!-- Agen 04: Visual Designer -->
+          <div class="crew-card" style="border-left: 3px solid #3b82f6;">
+            <div class="crew-card-header">
+              <div class="crew-avatar">🎨</div>
+              <div class="crew-info">
+                <div class="crew-name">Agen 04: Visual Designer</div>
+                <div class="crew-role">Editorial Art Director</div>
+                <span class="crew-channel-badge ch-fb">KANAL FACEBOOK</span>
+              </div>
+            </div>
+            <div class="crew-desc">
+              Merancang komposisi visual multi-rasio: Kartu Feed 4:5 anti-404, Story &amp; Reels Podcast 2-Suara Singa 9:16, serta Studio Banner 16:9 Landscape dengan palet warna adaptif.
+            </div>
+            <div class="crew-tags">
+              <span class="crew-tag">Cards 4:5 / 9:16</span>
+              <span class="crew-tag">Reels 2-Suara</span>
+              <span class="crew-tag">Banner 16:9 HD</span>
+            </div>
           </div>
-          <div class="crew-tags">
-            <span class="crew-tag">Fact Checking</span>
-            <span class="crew-tag">Virality Detection</span>
-            <span class="crew-tag">Breaking Alert</span>
+
+          <!-- Agen 06: Interviewer -->
+          <div class="crew-card" style="border-left: 3px solid #3b82f6;">
+            <div class="crew-card-header">
+              <div class="crew-avatar">💬</div>
+              <div class="crew-info">
+                <div class="crew-name">Agen 06: Interviewer</div>
+                <div class="crew-role">Audience Engagement Officer</div>
+                <span class="crew-channel-badge ch-fb">KANAL FACEBOOK</span>
+              </div>
+            </div>
+            <div class="crew-desc">
+              Merumuskan pertanyaan pemantik diskusi yang santun, opsi polling, serta skenario moderasi komentar warga agar kolom komentar aktif dan terhindar dari ujaran kebencian.
+            </div>
+            <div class="crew-tags">
+              <span class="crew-tag">Debate Starter</span>
+              <span class="crew-tag">Polling Creator</span>
+              <span class="crew-tag">Comment Moderation</span>
+            </div>
           </div>
         </div>
+      </div>
 
-        <!-- Agen 02: Research Assistant -->
-        <div class="crew-card">
-          <div class="crew-card-header">
-            <div class="crew-avatar">🔬</div>
-            <div class="crew-info">
-              <div class="crew-name">Agen 02: Research Assistant</div>
-              <div class="crew-role">Senior Content Researcher</div>
-              <span class="crew-channel-badge ch-core">FACT & DATA</span>
+      <!-- DIVISI 3: BLOGGER (1 AGEN SPESIALIS) -->
+      <div class="crew-div-block" id="crew-block-blogger">
+        <div class="crew-div-header" style="border-left-color:#ff6b35;">
+          <h4>📝 Divisi Blogger / Blogspot (Biro 5: Jurnalisme Panjang, BPS &amp; Auto-SEO)</h4>
+          <span>1 Penulis Investigatif Panjang (bersinergi dengan Agen 02 Data BPS &amp; Agen 04 Banner 16:9)</span>
+        </div>
+        <div class="crew-grid">
+          <!-- Agen 03B: Blogger Writer -->
+          <div class="crew-card" style="border-left: 3px solid #ff6b35;">
+            <div class="crew-card-header">
+              <div class="crew-avatar">📝</div>
+              <div class="crew-info">
+                <div class="crew-name">Agen 03B: Blogger Writer</div>
+                <div class="crew-role">Long-Form Investigative Journalist</div>
+                <span class="crew-channel-badge ch-blog">KANAL BLOGGER</span>
+              </div>
             </div>
-          </div>
-          <div class="crew-desc">
-            Memvalidasi keabsahan data, menyaring opini vs fakta, dan mengintegrasikan indikator statistik resmi (BPS Kabupaten Sambas 6101 & Kalbar) ke dalam dossier riset.
-          </div>
-          <div class="crew-tags">
-            <span class="crew-tag">BPS Integration</span>
-            <span class="crew-tag">Evidence Dossier</span>
-            <span class="crew-tag">Misconception Guard</span>
+            <div class="crew-desc">
+              Menyusun artikel panjang komprehensif (600–1200 kata) dengan kaidah piramida terbalik (5W+1H), subjudul H2/H3 berwibawa, Schema JSON-LD, Internal Link Cluster, dan Auto-Ping SEO Google/IndexNow.
+            </div>
+            <div class="crew-tags">
+              <span class="crew-tag">600–1200 Kata</span>
+              <span class="crew-tag">Inverted Pyramid</span>
+              <span class="crew-tag">Google SEO E-E-A-T</span>
+            </div>
           </div>
         </div>
+      </div>
 
-        <!-- Agen 03: Writer (Facebook) -->
-        <div class="crew-card" style="border-left: 3px solid #3b82f6;">
-          <div class="crew-card-header">
-            <div class="crew-avatar">📱</div>
-            <div class="crew-info">
-              <div class="crew-name">Agen 03: Social Copywriter</div>
-              <div class="crew-role">Facebook Storytelling Specialist</div>
-              <span class="crew-channel-badge ch-fb">KANAL FACEBOOK</span>
-            </div>
-          </div>
-          <div class="crew-desc">
-            Menulis narasi Facebook yang ringkas (120–250 kata), hook empati 3 detik, paragraf renggang ramah mobile, serta memastikan lolos skor anti-mesin (Human-Voice Score &ge; 85%).
-          </div>
-          <div class="crew-tags">
-            <span class="crew-tag">Mobile Reading</span>
-            <span class="crew-tag">Anti-Clickbait</span>
-            <span class="crew-tag">Community Hook</span>
-          </div>
+      <!-- DIVISI 4: TIKTOK MANDIRI — BIRO 6 (5 AGEN) -->
+      <div class="crew-div-block" id="crew-block-tiktok">
+        <div class="crew-div-header" style="border-left-color:#25f4ee;">
+          <h4>🎵 Divisi TikTok Mandiri (Biro 6: 4 Slot/Hari — FYP Direct Post + Affiliate Keranjang Kuning)</h4>
+          <span>5 Agen Independen 100% Terpisah dari Facebook (30 FPS Safe-Zone &amp; Anti-Overclaim)</span>
         </div>
-
-        <!-- Agen 03B: Blogger Writer -->
-        <div class="crew-card" style="border-left: 3px solid #ff6b35;">
-          <div class="crew-card-header">
-            <div class="crew-avatar">📝</div>
-            <div class="crew-info">
-              <div class="crew-name">Agen 03B: Blogger Writer</div>
-              <div class="crew-role">Long-Form Investigative Journalist</div>
-              <span class="crew-channel-badge ch-blog">KANAL BLOGGER</span>
+        <div class="crew-grid">
+          <!-- Agen TT-01: Radar Tren & Produk Winning TikTok -->
+          <div class="crew-card" style="border-left: 3px solid #25f4ee;">
+            <div class="crew-card-header">
+              <div class="crew-avatar">🔎</div>
+              <div class="crew-info">
+                <div class="crew-name">Agen TT-01: Radar Tren &amp; Produk</div>
+                <div class="crew-role">Winning Product &amp; FYP Selector</div>
+                <span class="crew-channel-badge ch-tiktok">KANAL TIKTOK</span>
+              </div>
+            </div>
+            <div class="crew-desc">
+              Memindai Google Trends ID &amp; berita setiap 06:05 WIB untuk memperbarui database 22 produk viral TikTok Shop, lalu memilih produk terbaik (anti-duplikat 7 hari) atau topik FYP segar.
+            </div>
+            <div class="crew-tags">
+              <span class="crew-tag">Daily 06:05 WIB</span>
+              <span class="crew-tag">Sweet Spot Rp30k–250k</span>
+              <span class="crew-tag">Anti-Duplicate</span>
             </div>
           </div>
-          <div class="crew-desc">
-            Menyusun artikel panjang komprehensif (600–1200 kata) dengan kaidah piramida terbalik (5W+1H), subjudul H2/H3 berwibawa, kutipan pakar, dan Frontmatter YAML siap terbit ke Blogspot.
-          </div>
-          <div class="crew-tags">
-            <span class="crew-tag">600–1200 Kata</span>
-            <span class="crew-tag">Inverted Pyramid</span>
-            <span class="crew-tag">Google SEO E-E-A-T</span>
-          </div>
-        </div>
 
-        <!-- Agen 06: Interviewer -->
-        <div class="crew-card">
-          <div class="crew-card-header">
-            <div class="crew-avatar">💬</div>
-            <div class="crew-info">
-              <div class="crew-name">Agen 06: Interviewer</div>
-              <div class="crew-role">Audience Engagement Officer</div>
-              <span class="crew-channel-badge ch-core">INTERACTION</span>
+          <!-- Agen TT-02: Penulis Naskah FYP & Soft-Selling Affiliate -->
+          <div class="crew-card" style="border-left: 3px solid #25f4ee;">
+            <div class="crew-card-header">
+              <div class="crew-avatar">🎙️</div>
+              <div class="crew-info">
+                <div class="crew-name">Agen TT-02: Penulis Naskah FYP</div>
+                <div class="crew-role">Dual-Host FYP &amp; Affiliate Producer</div>
+                <span class="crew-channel-badge ch-tiktok">KANAL TIKTOK</span>
+              </div>
+            </div>
+            <div class="crew-desc">
+              Menyusun dialog cepat 2-suara Paduka &amp; Lara (25–32 detik) dengan hook 2 detik pertama: mode debat seru untuk slot FYP, dan mode edukasi solutif + soft CTA Keranjang Kuning untuk slot Affiliate.
+            </div>
+            <div class="crew-tags">
+              <span class="crew-tag">2-Sec Hook</span>
+              <span class="crew-tag">Paduka &amp; Lara</span>
+              <span class="crew-tag">Soft-Selling</span>
             </div>
           </div>
-          <div class="crew-desc">
-            Merumuskan pertanyaan pemantik diskusi yang santun, opsi polling, serta skenario moderasi komentar warga agar kolom komentar aktif dan terhindar dari ujaran kebencian.
-          </div>
-          <div class="crew-tags">
-            <span class="crew-tag">Debate Starter</span>
-            <span class="crew-tag">Polling Creator</span>
-            <span class="crew-tag">Comment Moderation</span>
-          </div>
-        </div>
 
-        <!-- Agen 04: Visual Designer -->
-        <div class="crew-card">
-          <div class="crew-card-header">
-            <div class="crew-avatar">🎨</div>
-            <div class="crew-info">
-              <div class="crew-name">Agen 04: Visual Designer</div>
-              <div class="crew-role">Editorial Art Director</div>
-              <span class="crew-channel-badge ch-core">VISUAL ENGINE</span>
+          <!-- Agen TT-03: Studio Render 9:16 30 FPS Safe-Zone -->
+          <div class="crew-card" style="border-left: 3px solid #25f4ee;">
+            <div class="crew-card-header">
+              <div class="crew-avatar">🎬</div>
+              <div class="crew-info">
+                <div class="crew-name">Agen TT-03: Studio 30 FPS Safe-Zone</div>
+                <div class="crew-role">Lead Biro 6 Video Renderer</div>
+                <span class="crew-channel-badge ch-tiktok">KANAL TIKTOK</span>
+              </div>
+            </div>
+            <div class="crew-desc">
+              Merender video 1080×1920 @ 30 FPS native dengan audio Zero-Drift, subtitle CapCut sorot kata aktif, serta margin aman kanan 165px &amp; bawah 455px agar bebas dari tombol TikTok &amp; Keranjang Kuning.
+            </div>
+            <div class="crew-tags">
+              <span class="crew-tag">Native 30 FPS</span>
+              <span class="crew-tag">Safe-Zone UI</span>
+              <span class="crew-tag">Zero-Drift Sync</span>
             </div>
           </div>
-          <div class="crew-desc">
-            Merancang komposisi visual multi-rasio: Kartu Feed 4:5, Story/Reels 9:16, dan Studio Banner 16:9 Landscape (1200x675 px) lengkap dengan tipografi dan palet warna adaptif.
-          </div>
-          <div class="crew-tags">
-            <span class="crew-tag">Banner 16:9 HD</span>
-            <span class="crew-tag">Cards 4:5 / 9:16</span>
-            <span class="crew-tag">5 Palet Warna</span>
-          </div>
-        </div>
 
-        <!-- Agen 07: Daily Planner -->
-        <div class="crew-card">
-          <div class="crew-card-header">
-            <div class="crew-avatar">📅</div>
-            <div class="crew-info">
-              <div class="crew-name">Agen 07: Daily Planner</div>
-              <div class="crew-role">Managing Editor & Scheduler</div>
-              <span class="crew-channel-badge ch-core">PUBLICATION</span>
+          <!-- Agen TT-04: Kurator Anti-Pelanggaran TikTok Shop -->
+          <div class="crew-card" style="border-left: 3px solid #25f4ee;">
+            <div class="crew-card-header">
+              <div class="crew-avatar">🛡️</div>
+              <div class="crew-info">
+                <div class="crew-name">Agen TT-04: Kurator Kepatuhan</div>
+                <div class="crew-role">Anti-Overclaim &amp; Relevance Auditor</div>
+                <span class="crew-channel-badge ch-tiktok">KANAL TIKTOK</span>
+              </div>
+            </div>
+            <div class="crew-desc">
+              Menyaring klaim berlebihan/overclaim medis dan memisahkan tegas konten berita FYP dari Affiliate agar akun terbebas dari poin pelanggaran relevansi produk TikTok Shop.
+            </div>
+            <div class="crew-tags">
+              <span class="crew-tag">Anti-Overclaim</span>
+              <span class="crew-tag">Relevance Guard</span>
+              <span class="crew-tag">Account Safety</span>
             </div>
           </div>
-          <div class="crew-desc">
-            Mengatur kalender editorial dan slot tayang: 9 slot Facebook (06:17–22:17 WIB) dan 4 slot khusus Blogger (07:30, 12:30, 17:30, 20:30 WIB) agar distribusi konten merata.
-          </div>
-          <div class="crew-tags">
-            <span class="crew-tag">Time Optimization</span>
-            <span class="crew-tag">Slot Dispatching</span>
-            <span class="crew-tag">Schedule Pacing</span>
-          </div>
-        </div>
 
-        <!-- Agen 08: Business Planner -->
-        <div class="crew-card">
-          <div class="crew-card-header">
-            <div class="crew-avatar">⚖️</div>
-            <div class="crew-info">
-              <div class="crew-name">Agen 08: Business Planner</div>
-              <div class="crew-role">Quality Scorer & Growth Auditor</div>
-              <span class="crew-channel-badge ch-core">AUDIT GATE</span>
+          <!-- Agen TT-05: Eksekutor & Telegram Ping TikTok -->
+          <div class="crew-card" style="border-left: 3px solid #25f4ee;">
+            <div class="crew-card-header">
+              <div class="crew-avatar">🚀</div>
+              <div class="crew-info">
+                <div class="crew-name">Agen TT-05: Eksekutor TikTok</div>
+                <div class="crew-role">Direct Post, Inbox Draft &amp; Alerting</div>
+                <span class="crew-channel-badge ch-tiktok">KANAL TIKTOK</span>
+              </div>
             </div>
-          </div>
-          <div class="crew-desc">
-            Menjalankan evaluasi Standar Kualitas Konten 100% pada 8 metrik kelayakan. Hanya paket produksi dengan skor &ge; 80.0% yang disetujui terbit (PUBLISH_READY).
-          </div>
-          <div class="crew-tags">
-            <span class="crew-tag">100% Quality Gate</span>
-            <span class="crew-tag">Feedback Loop</span>
-            <span class="crew-tag">Meta Performance</span>
-          </div>
-        </div>
-
-        <!-- Agen 09: Operations Sentinel -->
-        <div class="crew-card" style="border-left: 3px solid #10b981;">
-          <div class="crew-card-header">
-            <div class="crew-avatar">🛡️</div>
-            <div class="crew-info">
-              <div class="crew-name">Agen 09: Operations Sentinel</div>
-              <div class="crew-role">Site Reliability Engineer (SRE)</div>
-              <span class="crew-channel-badge ch-sre">CLOUD SENTINEL</span>
+            <div class="crew-desc">
+              Menjalankan jadwal 4x/hari (08:30 &amp; 20:45 FYP Direct Post; 12:00 &amp; 19:00 Affiliate Inbox Draft), mencatat ke tiktok_published_history.json, dan mengirim ping Telegram saat draft siap ditempel Keranjang Kuning.
             </div>
-          </div>
-          <div class="crew-desc">
-            Penjaga keandalan cloud otomatis 24 jam. Mengawasi antrean runner gratis GitHub Actions, mendeteksi kartu merah secara presisi, dan memicu auto-dispatch instan saat jadwal terancam tertunda.
-          </div>
-          <div class="crew-tags">
-            <span class="crew-tag">Auto-Clicker</span>
-            <span class="crew-tag">Inactivity Bypass</span>
-            <span class="crew-tag">Rescue Dispatch</span>
-          </div>
-        </div>
-
-        <!-- Agen TT-01: Radar Tren & Produk Winning TikTok -->
-        <div class="crew-card" style="border-left: 3px solid #25f4ee;">
-          <div class="crew-card-header">
-            <div class="crew-avatar">🔎</div>
-            <div class="crew-info">
-              <div class="crew-name">Agen TT-01: Radar Tren &amp; Produk</div>
-              <div class="crew-role">Winning Product &amp; FYP Selector</div>
-              <span class="crew-channel-badge ch-tiktok">KANAL TIKTOK</span>
+            <div class="crew-tags">
+              <span class="crew-tag">4 Slot / Hari</span>
+              <span class="crew-tag">Inbox + Direct Post</span>
+              <span class="crew-tag">Telegram Ping</span>
             </div>
-          </div>
-          <div class="crew-desc">
-            Memindai Google Trends ID &amp; berita setiap 06:05 WIB untuk memperbarui database 22 produk viral TikTok Shop, lalu memilih produk terbaik (anti-duplikat 7 hari) atau topik FYP segar.
-          </div>
-          <div class="crew-tags">
-            <span class="crew-tag">Daily 06:05 WIB</span>
-            <span class="crew-tag">Sweet Spot Rp30k–250k</span>
-            <span class="crew-tag">Anti-Duplicate</span>
-          </div>
-        </div>
-
-        <!-- Agen TT-02: Penulis Naskah FYP & Soft-Selling Affiliate -->
-        <div class="crew-card" style="border-left: 3px solid #25f4ee;">
-          <div class="crew-card-header">
-            <div class="crew-avatar">🎙️</div>
-            <div class="crew-info">
-              <div class="crew-name">Agen TT-02: Penulis Naskah FYP</div>
-              <div class="crew-role">Dual-Host FYP &amp; Affiliate Producer</div>
-              <span class="crew-channel-badge ch-tiktok">KANAL TIKTOK</span>
-            </div>
-          </div>
-          <div class="crew-desc">
-            Menyusun dialog cepat 2-suara Paduka &amp; Lara (25–32 detik) dengan hook 2 detik pertama: mode debat seru untuk slot FYP, dan mode edukasi solutif + soft CTA Keranjang Kuning untuk slot Affiliate.
-          </div>
-          <div class="crew-tags">
-            <span class="crew-tag">2-Sec Hook</span>
-            <span class="crew-tag">Paduka &amp; Lara</span>
-            <span class="crew-tag">Soft-Selling</span>
-          </div>
-        </div>
-
-        <!-- Agen TT-03: Studio Render 9:16 30 FPS Safe-Zone -->
-        <div class="crew-card" style="border-left: 3px solid #25f4ee;">
-          <div class="crew-card-header">
-            <div class="crew-avatar">🎬</div>
-            <div class="crew-info">
-              <div class="crew-name">Agen TT-03: Studio 30 FPS Safe-Zone</div>
-              <div class="crew-role">Lead Biro 6 Video Renderer</div>
-              <span class="crew-channel-badge ch-tiktok">KANAL TIKTOK</span>
-            </div>
-          </div>
-          <div class="crew-desc">
-            Merender video 1080×1920 @ 30 FPS native dengan audio Zero-Drift, subtitle CapCut sorot kata aktif, serta margin aman kanan 165px &amp; bawah 455px agar bebas dari tombol TikTok &amp; Keranjang Kuning.
-          </div>
-          <div class="crew-tags">
-            <span class="crew-tag">Native 30 FPS</span>
-            <span class="crew-tag">Safe-Zone UI</span>
-            <span class="crew-tag">Zero-Drift Sync</span>
-          </div>
-        </div>
-
-        <!-- Agen TT-04: Kurator Anti-Pelanggaran TikTok Shop -->
-        <div class="crew-card" style="border-left: 3px solid #25f4ee;">
-          <div class="crew-card-header">
-            <div class="crew-avatar">🛡️</div>
-            <div class="crew-info">
-              <div class="crew-name">Agen TT-04: Kurator Kepatuhan</div>
-              <div class="crew-role">Anti-Overclaim &amp; Relevance Auditor</div>
-              <span class="crew-channel-badge ch-tiktok">KANAL TIKTOK</span>
-            </div>
-          </div>
-          <div class="crew-desc">
-            Menyaring klaim berlebihan/overclaim medis dan memisahkan tegas konten berita FYP dari Affiliate agar akun terbebas dari poin pelanggaran relevansi produk TikTok Shop.
-          </div>
-          <div class="crew-tags">
-            <span class="crew-tag">Anti-Overclaim</span>
-            <span class="crew-tag">Relevance Guard</span>
-            <span class="crew-tag">Account Safety</span>
-          </div>
-        </div>
-
-        <!-- Agen TT-05: Eksekutor & Telegram Ping TikTok -->
-        <div class="crew-card" style="border-left: 3px solid #25f4ee;">
-          <div class="crew-card-header">
-            <div class="crew-avatar">🚀</div>
-            <div class="crew-info">
-              <div class="crew-name">Agen TT-05: Eksekutor TikTok</div>
-              <div class="crew-role">Direct Post, Inbox Draft &amp; Alerting</div>
-              <span class="crew-channel-badge ch-tiktok">KANAL TIKTOK</span>
-            </div>
-          </div>
-          <div class="crew-desc">
-            Menjalankan jadwal 4x/hari (08:30 &amp; 20:45 FYP Direct Post; 12:00 &amp; 19:00 Affiliate Inbox Draft), mencatat ke tiktok_published_history.json, dan mengirim ping Telegram saat draft siap ditempel Keranjang Kuning.
-          </div>
-          <div class="crew-tags">
-            <span class="crew-tag">4 Slot / Hari</span>
-            <span class="crew-tag">Inbox + Direct Post</span>
-            <span class="crew-tag">Telegram Ping</span>
           </div>
         </div>
       </div>
@@ -4951,7 +5033,21 @@
       }
     };
 
-    function switchBureau(bureauKey) {
+    function switchCrewDivision(divKey) {
+      const divs = ['core', 'facebook', 'blogger', 'tiktok'];
+      ['all', ...divs].forEach(k => {
+        const pill = document.getElementById('pill-div-' + k);
+        if (pill) pill.classList.toggle('active', k === divKey);
+      });
+      divs.forEach(k => {
+        const block = document.getElementById('crew-block-' + k);
+        if (block) {
+          block.style.display = (divKey === 'all' || divKey === k) ? 'block' : 'none';
+        }
+      });
+    }
+
+    function switchBureau(bureauKey, syncRoster = false) {
       const data = bureausData[bureauKey];
       if (!data) return;
 
@@ -4959,6 +5055,16 @@
         const btn = document.getElementById('btn-bureau-' + k);
         if (btn) btn.classList.toggle('active', k === bureauKey);
       });
+
+      if (syncRoster) {
+        if (bureauKey === 'tiktok_biro6') {
+          switchCrewDivision('tiktok');
+        } else if (bureauKey === 'blogger') {
+          switchCrewDivision('blogger');
+        } else {
+          switchCrewDivision('facebook');
+        }
+      }
 
       const container = document.getElementById('bureau-detail-card');
       if (!container) return;
