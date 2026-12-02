@@ -561,5 +561,13 @@
       "Kebijakan"
     ],
     "status": "published"
+  },
+  "https://www.youtube.com/watch?v=Xiz3MTiW_Fo": {
+    "title": "Mitra MBG Klaim Rugi Besar, Surati Prabowo Minta Ribuan Dapur SPPG Diaktifkan Kembali | SAPA SIANG",
+    "md_path": "posts/2026-12-02-mitra-mbg-klaim-rugi-besar-surati-prabowo-minta-ribuan-dapur-sppg.md",
+    "banner_path": "posts/images/2026-12-02-mitra-mbg-klaim-rugi-besar-surati-prabowo-minta-ribuan-dapur-sppg.jpg",
+    "created_at": "2026-12-02 20:00:54 WIB",
+    "published_at": null,
+    "status": "draft_ready"
   }
 }
