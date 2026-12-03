@@ -3951,21 +3951,27 @@
               if (p.isBlogger) {
                 const fileMap = {};
                 Object.values(raw).forEach(v => {
+                  if (!v || typeof v !== "object") return;
                   let pubTime = v.published_at;
                   if (!pubTime && v.date) {
                     pubTime = formatISOToWIB(v.date);
                   }
+                  const fileRef = (v.file || v.md_path || "").trim();
+                  const liveUrl = (v.blogger_url || "").trim();
                   const item = {
-                    title: v.title || v.published_title || v.file || "(tanpa judul)",
+                    title: (v.title || v.published_title || fileRef || "(tanpa judul)").trim(),
                     published_at: pubTime || "-",
                     raw_time: v.published_at || v.date || "",
-                    url: v.blogger_url || v.original_url || "#",
-                    is_live: Boolean(v.blogger_url),
+                    url: liveUrl || v.original_url || "#",
+                    is_live: Boolean(liveUrl),
                     thumbnail: v.thumbnail || null,
-                    file: v.file || ""
+                    file: fileRef
                   };
-                  const fKey = item.file || item.title;
-                  if (!fileMap[fKey] || item.is_live) {
+                  // Deduplicate strictly by live Blogger URL first, then file/md_path, then normalized title
+                  const fKey = liveUrl
+                    ? ("url:" + liveUrl.toLowerCase())
+                    : (fileRef ? ("file:" + fileRef.toLowerCase()) : ("title:" + item.title.toLowerCase()));
+                  if (!fileMap[fKey] || (item.is_live && !fileMap[fKey].is_live)) {
                     fileMap[fKey] = item;
                   }
                 });
@@ -4603,8 +4609,19 @@
         return;
       }
 
-      // Tampilkan hingga 12 artikel live terbaru untuk backlink dofollow berbobot dari domain github.io
-      const displayArticles = liveArticles.slice().reverse().slice(0, 12);
+      // Tampilkan hingga 12 artikel live unik terbaru (anti-duplikat URL & judul)
+      const seenUrls = new Set();
+      const seenTitles = new Set();
+      const displayArticles = [];
+      for (const a of liveArticles.slice().reverse()) {
+        const uKey = (a.url || "").trim().toLowerCase();
+        const tKey = (a.title || "").trim().toLowerCase();
+        if (seenUrls.has(uKey) || seenTitles.has(tKey)) continue;
+        seenUrls.add(uKey);
+        seenTitles.add(tKey);
+        displayArticles.push(a);
+        if (displayArticles.length >= 12) break;
+      }
 
       function extractStrongestKeywordAnchor(title, index) {
         if (!title) return "Buka Artikel ↗";
