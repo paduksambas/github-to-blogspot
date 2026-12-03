@@ -616,5 +616,13 @@
       "Kebijakan"
     ],
     "status": "published"
+  },
+  "https://www.youtube.com/watch?v=NlPGwoCuD48": {
+    "title": "🔴LIVE DELAY - Sidang Roy Suryo Kasus Ijazah Jokowi: Keterangan Dosen hingga Kepala Perpustakaan UGM",
+    "md_path": "posts/2026-12-03-live-delay-sidang-roy-suryo-kasus-ijazah-jokowi-keterangan-dosen-.md",
+    "banner_path": "posts/images/2026-12-03-live-delay-sidang-roy-suryo-kasus-ijazah-jokowi-keterangan-dosen-.jpg",
+    "created_at": "2026-12-03 08:21:34 WIB",
+    "published_at": null,
+    "status": "draft_ready"
   }
 }
