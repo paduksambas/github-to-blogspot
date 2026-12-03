@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-03 09:00:31 WIB",
+  "updated_at": "2026-12-03 09:43:59 WIB",
   "workflows": [
     {
       "id": 431123918,
@@ -116,11 +116,83 @@
   ],
   "runs": [
     {
+      "id": 47022041450,
+      "name": "Facebook Health & Follower Metrics Monitor",
+      "event": "schedule",
+      "status": "in_progress",
+      "conclusion": null,
+      "created_at": "2026-12-03T02:43:50Z",
+      "html_url": "https://github.com/paduksambas/github-to-blogspot/actions/runs/47022041450"
+    },
+    {
+      "id": 47021729836,
+      "name": "Deploy Dashboard to GitHub Pages",
+      "event": "push",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-03T02:41:28Z",
+      "html_url": "https://github.com/paduksambas/github-to-blogspot/actions/runs/47021729836"
+    },
+    {
+      "id": 47020222145,
+      "name": "Agen 09 Cloud Operations Sentinel & Watchdog",
+      "event": "workflow_dispatch",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-03T02:30:18Z",
+      "html_url": "https://github.com/paduksambas/github-to-blogspot/actions/runs/47020222145"
+    },
+    {
+      "id": 47018199448,
+      "name": "Agen 09 Cloud Operations Sentinel & Watchdog",
+      "event": "workflow_dispatch",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-03T02:15:13Z",
+      "html_url": "https://github.com/paduksambas/github-to-blogspot/actions/runs/47018199448"
+    },
+    {
+      "id": 47017963650,
+      "name": "Deploy Dashboard to GitHub Pages",
+      "event": "push",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-03T02:13:24Z",
+      "html_url": "https://github.com/paduksambas/github-to-blogspot/actions/runs/47017963650"
+    },
+    {
+      "id": 47017856280,
+      "name": "Agen 09 Cloud Operations Sentinel & Watchdog",
+      "event": "schedule",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-03T02:12:36Z",
+      "html_url": "https://github.com/paduksambas/github-to-blogspot/actions/runs/47017856280"
+    },
+    {
+      "id": 47016974307,
+      "name": "Deploy Dashboard to GitHub Pages",
+      "event": "push",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-03T02:06:03Z",
+      "html_url": "https://github.com/paduksambas/github-to-blogspot/actions/runs/47016974307"
+    },
+    {
+      "id": 47016237789,
+      "name": "Agen 09 Cloud Operations Sentinel & Watchdog",
+      "event": "workflow_run",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-03T02:00:40Z",
+      "html_url": "https://github.com/paduksambas/github-to-blogspot/actions/runs/47016237789"
+    },
+    {
       "id": 47016196282,
       "name": "Agen 09 Cloud Operations Sentinel & Watchdog",
       "event": "workflow_dispatch",
-      "status": "in_progress",
-      "conclusion": null,
+      "status": "completed",
+      "conclusion": "success",
       "created_at": "2026-12-03T02:00:24Z",
       "html_url": "https://github.com/paduksambas/github-to-blogspot/actions/runs/47016196282"
     },
@@ -128,8 +200,8 @@
       "id": 47016196210,
       "name": "Facebook Health & Follower Metrics Monitor",
       "event": "workflow_dispatch",
-      "status": "in_progress",
-      "conclusion": null,
+      "status": "completed",
+      "conclusion": "success",
       "created_at": "2026-12-03T02:00:24Z",
       "html_url": "https://github.com/paduksambas/github-to-blogspot/actions/runs/47016196210"
     },
@@ -177,78 +249,6 @@
       "conclusion": "failure",
       "created_at": "2026-12-03T01:20:24Z",
       "html_url": "https://github.com/paduksambas/github-to-blogspot/actions/runs/47010725912"
-    },
-    {
-      "id": 47009999565,
-      "name": "Agen 09 Cloud Operations Sentinel & Watchdog",
-      "event": "workflow_dispatch",
-      "status": "completed",
-      "conclusion": "success",
-      "created_at": "2026-12-03T01:15:13Z",
-      "html_url": "https://github.com/paduksambas/github-to-blogspot/actions/runs/47009999565"
-    },
-    {
-      "id": 47007944497,
-      "name": "Agen 09 Cloud Operations Sentinel & Watchdog",
-      "event": "workflow_run",
-      "status": "completed",
-      "conclusion": "success",
-      "created_at": "2026-12-03T01:00:41Z",
-      "html_url": "https://github.com/paduksambas/github-to-blogspot/actions/runs/47007944497"
-    },
-    {
-      "id": 47007897995,
-      "name": "Agen 09 Cloud Operations Sentinel & Watchdog",
-      "event": "workflow_dispatch",
-      "status": "completed",
-      "conclusion": "success",
-      "created_at": "2026-12-03T01:00:23Z",
-      "html_url": "https://github.com/paduksambas/github-to-blogspot/actions/runs/47007897995"
-    },
-    {
-      "id": 47007897187,
-      "name": "Facebook Health & Follower Metrics Monitor",
-      "event": "workflow_dispatch",
-      "status": "completed",
-      "conclusion": "success",
-      "created_at": "2026-12-03T01:00:23Z",
-      "html_url": "https://github.com/paduksambas/github-to-blogspot/actions/runs/47007897187"
-    },
-    {
-      "id": 47005852596,
-      "name": "Agen 09 Cloud Operations Sentinel & Watchdog",
-      "event": "workflow_dispatch",
-      "status": "completed",
-      "conclusion": "success",
-      "created_at": "2026-12-03T00:45:12Z",
-      "html_url": "https://github.com/paduksambas/github-to-blogspot/actions/runs/47005852596"
-    },
-    {
-      "id": 47003809033,
-      "name": "Agen 09 Cloud Operations Sentinel & Watchdog",
-      "event": "workflow_dispatch",
-      "status": "completed",
-      "conclusion": "success",
-      "created_at": "2026-12-03T00:30:18Z",
-      "html_url": "https://github.com/paduksambas/github-to-blogspot/actions/runs/47003809033"
-    },
-    {
-      "id": 47001719200,
-      "name": "Agen 09 Cloud Operations Sentinel & Watchdog",
-      "event": "workflow_dispatch",
-      "status": "completed",
-      "conclusion": "success",
-      "created_at": "2026-12-03T00:15:13Z",
-      "html_url": "https://github.com/paduksambas/github-to-blogspot/actions/runs/47001719200"
-    },
-    {
-      "id": 46999737958,
-      "name": "Agen 09 Cloud Operations Sentinel & Watchdog",
-      "event": "workflow_run",
-      "status": "completed",
-      "conclusion": "success",
-      "created_at": "2026-12-03T00:01:12Z",
-      "html_url": "https://github.com/paduksambas/github-to-blogspot/actions/runs/46999737958"
     }
   ]
 }
