@@ -723,5 +723,17 @@
     "published_at": "2026-12-03 22:32:41 WIB",
     "image_card": "/home/runner/work/github-to-blogspot/github-to-blogspot/posts/facebook_drafts/fb_viral_card_1796311942.png",
     "region": "BERITA NASIONAL"
+  },
+  {
+    "title": "Jensen Huang says AI chips were smuggled into China in bruising Senate hearing",
+    "url": "https://www.bbc.co.uk/news/articles/cmrrgn7k29wdo?at_medium=RSS&at_campaign=rss",
+    "source": "BBC World",
+    "score": 145.0,
+    "quality_score": 91.6,
+    "quality_verdict": "PUBLISH_READY",
+    "theme": "tech",
+    "published_at": "2026-12-04 06:31:37 WIB",
+    "image_card": "/home/runner/work/github-to-blogspot/github-to-blogspot/posts/facebook_drafts/fb_viral_card_1796340692.png",
+    "region": "BERITA GLOBAL"
   }
 ]
