@@ -33,7 +33,7 @@
       "sample_healthy_feeds": [
         {
           "name": "YouTube Kompas TV",
-          "latency_ms": 128
+          "latency_ms": 54
         },
         {
           "name": "YouTube Narasi Newsroom",
