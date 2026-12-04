@@ -25,11 +25,17 @@
       "message": "yt-dlp v2026.11.23 siap. Status Cookies: EXPIRED — Perlu Buat Ulang Cookies!."
     },
     "news_feeds": {
-      "status": "HEALTHY",
+      "status": "WARNING",
       "total_tested": 8,
-      "healthy_count": 8,
-      "dead_count": 0,
-      "dead_feeds": [],
+      "healthy_count": 7,
+      "dead_count": 1,
+      "dead_feeds": [
+        {
+          "name": "Kumparan News",
+          "url": "https://news.google.com/rss/search?q=site:kumparan.com+when:2d&hl=id&gl=ID&ceid=ID:id",
+          "error": "HTTP Error 429: Too Many Requests"
+        }
+      ],
       "sample_healthy_feeds": [
         {
           "name": "YouTube Kompas TV",
@@ -44,7 +50,7 @@
           "latency_ms": 362
         }
       ],
-      "message": "8/8 feed berita online dan responsif."
+      "message": "7/8 feed berita online dan responsif."
     },
     "github_cron_heartbeat": {
       "status": "HEALTHY",
