@@ -851,6 +851,24 @@ def main():
     history = load_history()
     print(f"[*] Riwayat postingan tersimpan: {len(history)} artikel.")
 
+    # Cegah penumpukan antrean draf/penjadwalan (maksimal 4 draf siap tayang)
+    import glob as _glob
+    pending_drafts = 0
+    for _fp in _glob.glob("posts/*.md"):
+        if "contoh" in os.path.basename(_fp).lower():
+            continue
+        try:
+            with open(_fp, "r", encoding="utf-8") as _df:
+                _head = _df.read(800)
+            if re.search(r'^status:\s*["\']?(?:draft|draft_ready)["\']?', _head, re.M | re.I):
+                pending_drafts += 1
+        except Exception:
+            pass
+    if pending_drafts >= 4:
+        print(f"[i] Antrean draf Blogger sudah mencukupi ({pending_drafts}/4 draf menunggu slot tayang).")
+        print("[i] Melewati pembuatan draf baru agar daftar penjadwalan tidak menumpuk berlebihan.")
+        sys.exit(0)
+
     # Ambil katalog artikel yang sudah ada di blog untuk Internal Linking Kontekstual
     existing_articles = get_existing_blog_articles()
     print(f"[*] Terhubung dengan {len(existing_articles)} artikel live di blog untuk Internal Linking.")
@@ -958,32 +976,28 @@ source: "{source_name}"
     with open(file_path, "w", encoding="utf-8") as f:
         f.write(md_post)
 
-    print(f"[+] Artikel baru berhasil dibuat: {file_path}")
+    print(f"[+] Artikel baru berhasil disimpan ke antrean terjadwal: {file_path}")
     print(f"[+] Judul Baru: {title}")
 
-    # Terbitkan artikel ke Blogspot
-    print("\n[*] Menerbitkan ke Blogspot via skrip publish...")
-    success = publish_post(file_path)
-
-    if success:
-        history[news_item["title"].lower().strip()] = {
-            "date": datetime.now().isoformat(),
-            "published_title": title,
-            "file": file_path,
-            "thumbnail": thumbnail_url,
-            "bg_image": chosen_bg,
-            "original_url": news_item["link"]
-        }
-        if chosen_bg:
-            used_list = history.setdefault("__used_bg_images__", [])
-            if chosen_bg not in used_list:
-                used_list.append(chosen_bg)
-        save_history(history)
-        print(f"\n🎉 Berita viral '{title}' dengan THUMBNAIL OTOMATIS berhasil dipublikasikan ke Blogspot!")
-        send_telegram_alert(title, primary_category)
-    else:
-        print("\n[!] Gagal menerbitkan artikel ke Blogspot.")
-        sys.exit(1)
+    # Simpan sebagai draf antrean lokal saja (diterbitkan otomatis sesuai 4 slot oleh scheduled_publisher.py)
+    history[news_item["title"].lower().strip()] = {
+        "title": title,
+        "published_title": title,
+        "file": file_path,
+        "md_path": file_path,
+        "thumbnail": thumbnail_url,
+        "bg_image": chosen_bg,
+        "original_url": news_item["link"],
+        "created_at": datetime.now().strftime("%Y-%m-%d %H:%M:%S WIB"),
+        "published_at": None,
+        "status": "draft_ready"
+    }
+    if chosen_bg:
+        used_list = history.setdefault("__used_bg_images__", [])
+        if chosen_bg not in used_list:
+            used_list.append(chosen_bg)
+    save_history(history)
+    print("\n🎉 Draf berita viral siap tayang ditambahkan ke antrean terjadwal Blogspot!")
 
 
 if __name__ == "__main__":

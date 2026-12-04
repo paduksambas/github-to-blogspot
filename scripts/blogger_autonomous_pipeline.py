@@ -376,6 +376,24 @@ def produce_and_package_blogger_post(
     today_wib_str = now.strftime("%d %B %Y")
     history = load_history()
 
+    if not publish_now and not topic:
+        import glob as _glob
+        pending_drafts = 0
+        for _fp in _glob.glob(os.path.join(REPO_ROOT, "posts", "*.md")):
+            if "contoh" in os.path.basename(_fp).lower():
+                continue
+            try:
+                with open(_fp, "r", encoding="utf-8") as _df:
+                    _head = _df.read(800)
+                if re.search(r'^status:\s*["\']?(?:draft|draft_ready)["\']?', _head, re.M | re.I):
+                    pending_drafts += 1
+            except Exception:
+                pass
+        if pending_drafts >= 4:
+            print(f"[i] Antrean draf Blogger sudah mencukupi ({pending_drafts}/4 draf siap tayang).")
+            print("[i] Melewati produksi draf tambahan agar antrean penjadwalan tetap segar.")
+            return {"status": "SKIPPED_QUEUE_FULL", "pending_drafts": pending_drafts}
+
     # 1. Tentukan Topik
     if topic:
         selected_topic = {

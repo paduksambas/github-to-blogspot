@@ -198,8 +198,8 @@ def find_draft_posts():
             mtime = os.path.getmtime(fp)
             drafts.append((mtime, fp, data))
 
-    # Urutkan secara FIFO (mtime paling lama duluan)
-    drafts.sort(key=lambda x: (x[0], x[1]))
+    # Terbitkan berita terbaru lebih dahulu agar isu hangat hari ini tidak tertahan di belakang draf lama
+    drafts.sort(key=lambda x: (os.path.basename(x[1])[:10], x[0]), reverse=True)
     return [d[2] for d in drafts]
 
 
@@ -616,7 +616,7 @@ _Sistem penjadwalan otomatis Paduka Sambas telah sukses menayangkan berita ke pu
 
 
 def update_published_history(post_data, live_url):
-    """Menyimpan catatan riwayat publikasi ke published_history.json."""
+    """Menyimpan catatan riwayat publikasi ke published_history.json tanpa entri URL ganda."""
     history_file = "published_history.json"
     history = {}
     if os.path.exists(history_file):
@@ -628,24 +628,32 @@ def update_published_history(post_data, live_url):
 
     title_key = post_data["title"].lower().strip()
     fp_norm = post_data["file_path"].replace("\\", "/")
+    pub_wib = get_wib_now()
 
-    # Perbarui juga entri lama berstatus 'draft_ready' yang merujuk file yang sama agar tidak terbit ganda
+    updated_existing = False
     for k, v in list(history.items()):
-        if isinstance(v, dict):
-            old_p = (v.get("md_path") or v.get("file") or "").replace("\\", "/")
-            if old_p == fp_norm:
-                v["status"] = "published"
-                v["blogger_url"] = live_url
-                v["published_at"] = get_wib_now()
+        if not isinstance(v, dict):
+            continue
+        old_p = (v.get("md_path") or v.get("file") or "").replace("\\", "/")
+        old_t = (v.get("title") or v.get("published_title") or k).lower().strip()
+        if old_p == fp_norm or old_t == title_key:
+            v["status"] = "published"
+            v["title"] = post_data["title"]
+            v["file"] = fp_norm
+            v["blogger_url"] = live_url
+            v["labels"] = post_data["labels"]
+            v["published_at"] = pub_wib
+            updated_existing = True
 
-    history[title_key] = {
-        "published_at": get_wib_now(),
-        "title": post_data["title"],
-        "file": fp_norm,
-        "blogger_url": live_url,
-        "labels": post_data["labels"],
-        "status": "published"
-    }
+    if not updated_existing:
+        history[title_key] = {
+            "published_at": pub_wib,
+            "title": post_data["title"],
+            "file": fp_norm,
+            "blogger_url": live_url,
+            "labels": post_data["labels"],
+            "status": "published"
+        }
 
     with open(history_file, "w", encoding="utf-8") as f:
         json.dump(history, f, indent=2, ensure_ascii=False)

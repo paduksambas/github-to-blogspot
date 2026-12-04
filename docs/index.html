@@ -665,7 +665,7 @@
       display: flex;
       flex-direction: column;
       gap: 5px;
-      max-height: 220px;
+      max-height: 295px;
       overflow-y: auto;
       padding-right: 2px;
     }
@@ -812,7 +812,7 @@
       overflow: hidden;
       margin-bottom: 4px;
     }
-    .last-post-meta { font-size: 0.73rem; color: var(--muted); display: flex; justify-content: space-between; }
+    .last-post-meta { font-size: 0.73rem; color: var(--muted); display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
 
     /* Analytics & Preview Row */
     .analytics-grid {
@@ -3842,8 +3842,21 @@
       document.getElementById("wib-date").textContent = `${days[wib.getDay()]}, ${wib.getDate()} ${months[wib.getMonth()]} ${wib.getFullYear()}`;
       PILLARS.forEach(p => {
         const el = document.getElementById(`cd-${p.id}`);
-        if (el) el.innerHTML = formatCountdown(p.nextTimesWIB());
+        if (el) el.innerHTML = formatCountdown(getNextPillarTarget(p));
       });
+    }
+
+    function getNextPillarTarget(pillar) {
+      const now = getWIBDate();
+      const hist = historiesCache[pillar.id];
+      if (!hist || !pillar.slots || !pillar.slots.length) return pillar.nextTimesWIB();
+      const daily = calculateDailySlotStatus(pillar, hist);
+      const nextOpen = daily.slots.find(s => s.slotDate > now && s.status !== 'live');
+      if (nextOpen) return nextOpen.slotDate;
+      const tomorrow = new Date(now);
+      tomorrow.setDate(tomorrow.getDate() + 1);
+      tomorrow.setHours(pillar.slots[0].h, pillar.slots[0].m, 0, 0);
+      return tomorrow;
     }
 
     /* SMART OVERDUE DETECTOR (Only show button when schedule has passed by 5+ mins and min interval reached) */
@@ -3952,7 +3965,7 @@
               if (p.isBlogger) {
                 const fileMap = {};
                 Object.values(raw).forEach(v => {
-                  if (!v || typeof v !== "object") return;
+                  if (!v || typeof v !== "object" || Array.isArray(v)) return;
                   let pubTime = v.published_at;
                   if (!pubTime && v.date) {
                     pubTime = formatISOToWIB(v.date);
@@ -4222,7 +4235,7 @@
 
         const borderStyle = p.isBlogger ? ' style="border-left: 3px solid #ff6b35;"' : '';
         const lastLink = (p.isBlogger && latest && latest.url && latest.url !== '#')
-          ? `<a href="${latest.url}" target="_blank" style="color:#ff6b35; font-size:0.75rem; font-weight:700;">Buka Blogspot ↗</a>`
+          ? `<a href="${latest.url}" target="_blank" style="color:#ff6b35; font-size:0.75rem; font-weight:700; white-space:nowrap;">Buka Blogspot ↗</a>`
           : '';
         const totalLabel = p.isBlogger
           ? `<strong>${liveArticles.length}</strong> live (<strong>${hist.length - liveArticles.length}</strong> draf)`
@@ -4315,7 +4328,7 @@
                   </span>
                   <span style="font-size:0.65rem; color:#64748b; font-weight:700;">WIB</span>
                 </div>
-                <div class="countdown-val" id="cd-${p.id}">${formatCountdown(p.nextTimesWIB())}</div>
+                <div class="countdown-val" id="cd-${p.id}">${formatCountdown(getNextPillarTarget(p))}</div>
               </div>
 
               <!-- Target Progress Bar -->

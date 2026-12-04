@@ -211,15 +211,20 @@ def load_pillar_today_posts(history_file: str, is_blogger: bool = False) -> List
             data = json.load(f)
             today_items = []
             if is_blogger and isinstance(data, dict):
+                seen_urls = set()
                 for k, v in data.items():
-                    if isinstance(v, dict):
-                        pub_time = v.get("published_at") or ""
-                        # Di Blogger, hanya postingan yang memiliki blogger_url yang sah berstatus live
-                        is_live = bool(v.get("blogger_url"))
-                        dt = parse_datetime_to_wib(pub_time)
-                        if is_live and dt and dt.strftime("%Y-%m-%d") == today_str:
-                            v["_date_obj"] = dt
-                            today_items.append(v)
+                    if not isinstance(v, dict):
+                        continue
+                    pub_time = v.get("published_at") or ""
+                    # Di Blogger, hanya postingan yang memiliki blogger_url unik yang sah berstatus live
+                    live_url = (v.get("blogger_url") or "").strip().lower()
+                    if not live_url or live_url in seen_urls:
+                        continue
+                    dt = parse_datetime_to_wib(pub_time)
+                    if dt and dt.strftime("%Y-%m-%d") == today_str:
+                        seen_urls.add(live_url)
+                        v["_date_obj"] = dt
+                        today_items.append(v)
             elif isinstance(data, list):
                 for item in data:
                     if isinstance(item, dict):
