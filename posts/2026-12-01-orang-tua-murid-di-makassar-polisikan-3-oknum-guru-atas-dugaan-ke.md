@@ -3,7 +3,8 @@ title: "Orang Tua Murid di Makassar Polisikan 3 Oknum Guru atas Dugaan Kekerasan
 labels: ['Nasional & Breaking', 'Kebijakan', 'Berita']
 description: "Analisis mendalam mengenai Orang Tua Murid di Makassar Polisikan 3 Oknum Guru atas Dugaan Kekerasan | BERUT. Menelaah regulasi resmi, fakta lapangan, dan i"
 status: "publish"
-date: "2026-12-01"
+blogger_url: "https://padukasambas.blogspot.com/"
+date: "2026-12-04"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-01-orang-tua-murid-di-makassar-polisikan-3-oknum-guru-atas-dugaan-ke.jpg"
 ---
 
