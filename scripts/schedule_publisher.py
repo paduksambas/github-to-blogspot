@@ -17,8 +17,13 @@ import sys
 import re
 import glob
 import json
+import time
+import smtplib
 import urllib.request
 import urllib.parse
+import urllib.error
+from email.mime.multipart import MIMEMultipart
+from email.mime.text import MIMEText
 from datetime import datetime, timezone, timedelta
 
 # Import helper modul internal
@@ -218,59 +223,89 @@ def get_blogger_access_token():
     req = urllib.request.Request(token_url, data=token_data, method="POST")
     req.add_header("Content-Type", "application/x-www-form-urlencoded")
 
-    with urllib.request.urlopen(req, timeout=30) as resp:
-        res_json = json.loads(resp.read().decode("utf-8"))
-        token = res_json.get("access_token")
-        if not token:
-            raise RuntimeError(f"Gagal mendapatkan Blogger access token: {res_json}")
-        return token
+    try:
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            res_json = json.loads(resp.read().decode("utf-8"))
+            token = res_json.get("access_token")
+            if not token:
+                raise RuntimeError(f"Gagal mendapatkan Blogger access token: {res_json}")
+            return token
+    except urllib.error.HTTPError as e:
+        err_body = ""
+        try:
+            err_body = e.read().decode("utf-8", errors="ignore").strip()
+        except Exception:
+            pass
+        raise RuntimeError(f"OAuth token refresh gagal (HTTP {e.code}): {err_body or e.reason}") from e
+
+
+def _normalize_title_for_match(text):
+    t = (text or "").lower()
+    t = re.sub(r"[^\w\s]", "", t)
+    return " ".join(t.split())
+
+
+def lookup_live_url_from_feed(title, blog_url="https://padukasambas.blogspot.com", attempts=3, wait_seconds=5):
+    """Mencari URL artikel terbaru di RSS/JSON feed publik Blogger tanpa memerlukan OAuth."""
+    target_norm = _normalize_title_for_match(title)
+    feed_url = f"{blog_url.rstrip('/')}/feeds/posts/default?alt=json&max-results=10"
+    for i in range(attempts):
+        if i > 0 or wait_seconds > 0:
+            time.sleep(wait_seconds)
+        try:
+            req = urllib.request.Request(feed_url, headers={"User-Agent": "PadukaSambasPublisher/1.0"})
+            with urllib.request.urlopen(req, timeout=15) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+                for entry in data.get("feed", {}).get("entry", []):
+                    e_title = (entry.get("title") or {}).get("$t", "")
+                    e_norm = _normalize_title_for_match(e_title)
+                    if e_norm == target_norm or (len(e_norm) > 20 and (e_norm in target_norm or target_norm in e_norm)):
+                        for lnk in entry.get("link", []):
+                            if lnk.get("rel") == "alternate" and lnk.get("href"):
+                                return lnk["href"]
+        except Exception as exc:
+            print(f"[!] Info cek feed publik Blogger (percobaan {i + 1}): {exc}")
+    return f"{blog_url.rstrip('/')}/"
+
+
+def publish_post_via_email(post_data, html_content):
+    """Fallback penerbitan ke Blogger melalui Mail-to-Blogger (SMTP TLS) saat OAuth token bermasalah."""
+    secret_email = (os.environ.get("BLOGGER_SECRET_EMAIL") or "").strip()
+    sender_email = (os.environ.get("SENDER_EMAIL") or "").strip()
+    sender_password = (os.environ.get("SENDER_APP_PASSWORD") or "").strip()
+    smtp_host = (os.environ.get("SMTP_HOST") or "smtp.gmail.com").strip()
+    smtp_port = int((os.environ.get("SMTP_PORT") or "587").strip() or "587")
+
+    if not all([secret_email, sender_email, sender_password]):
+        raise ValueError("Kredensial Mail-to-Blogger tidak lengkap (BLOGGER_SECRET_EMAIL, SENDER_EMAIL, SENDER_APP_PASSWORD).")
+
+    print(f"[*] Mengalihkan ke Fallback Mail-to-Blogger ({secret_email}) untuk: '{post_data['title']}'...")
+    msg = MIMEMultipart("alternative")
+    msg["From"] = sender_email
+    msg["To"] = secret_email
+    msg["Subject"] = post_data["title"]
+    msg.attach(MIMEText(html_content, "html", "utf-8"))
+
+    with smtplib.SMTP(smtp_host, smtp_port, timeout=30) as server:
+        server.ehlo()
+        server.starttls()
+        server.ehlo()
+        server.login(sender_email, sender_password)
+        server.sendmail(sender_email, [secret_email], msg.as_string())
+
+    print("[+] Email artikel berhasil dikirim ke Blogger! Mengecek URL terbit di feed...")
+    live_url = lookup_live_url_from_feed(post_data["title"], attempts=3, wait_seconds=6)
+    print(f"[+] Status Mail-to-Blogger selesai. URL: {live_url}")
+    return live_url
 
 
 def publish_post_to_blogger(post_data):
     """
-    Mempublikasikan artikel ke Blogger API v3:
-    1. Cek apakah ada post (DRAFT/LIVE) dengan judul yang sama.
-    2. Jika ada di DRAFT: update isinya via PUT, lalu publish via POST /publish.
-    3. Jika belum ada: terbitkan langsung via POST /posts?isDraft=false.
+    Mempublikasikan artikel ke Blogger API v3 (dengan fallback otomatis ke Mail-to-Blogger):
+    1. Enrich konten dengan SEO Internal Link Builder.
+    2. Cek apakah ada post (DRAFT/LIVE) dengan judul yang sama via Blogger API v3.
+    3. Jika OAuth/API gagal, fallback ke Mail-to-Blogger jika kredensial email tersedia.
     """
-    blog_id = os.environ.get("BLOGGER_BLOG_ID")
-    if not blog_id:
-        raise ValueError("BLOGGER_BLOG_ID belum disetel di environment.")
-
-    access_token = get_blogger_access_token()
-
-    def normalize(text):
-        t = text.lower()
-        t = re.sub(r"[^\w\s]", "", t)
-        return " ".join(t.split())
-
-    target_norm = normalize(post_data["title"])
-    existing_post_id = None
-    existing_status = None
-    existing_url = None
-
-    print(f"[*] Mencari status artikel di Blogger untuk: '{post_data['title']}'...")
-    for st in ["DRAFT", "LIVE"]:
-        try:
-            list_url = f"https://www.googleapis.com/blogger/v3/blogs/{blog_id}/posts?status={st}&maxResults=100"
-            req = urllib.request.Request(list_url)
-            req.add_header("Authorization", f"Bearer {access_token}")
-            with urllib.request.urlopen(req, timeout=20) as resp:
-                res_data = json.loads(resp.read().decode("utf-8"))
-                for item in res_data.get("items", []):
-                    item_norm = normalize(item.get("title", ""))
-                    if item_norm == target_norm or (len(item_norm) > 20 and (item_norm in target_norm or target_norm in item_norm)):
-                        existing_post_id = item.get("id")
-                        existing_status = st
-                        existing_url = item.get("url")
-                        print(f"[+] Ditemukan di Blogger: ID={existing_post_id}, Status={existing_status}")
-                        break
-        except Exception as e:
-            print(f"[!] Info cek Blogger ({st}): {e}")
-        if existing_post_id:
-            break
-
-    # 0. Pengayaan SEO Internal Link Builder & Topic Cluster
     content_to_publish = post_data["html_content"]
     if enrich_article_with_seo_links:
         try:
@@ -278,65 +313,111 @@ def publish_post_to_blogger(post_data):
                 title=post_data["title"],
                 html_or_md_content=content_to_publish,
                 description=post_data.get("description", ""),
-                live_url=existing_url or "",
+                live_url="",
                 thumbnail=post_data.get("thumbnail", ""),
                 published_iso=datetime.now(timezone(timedelta(hours=7))).isoformat()
             )
         except Exception as e:
             print(f"[!] Peringatan SEO Link Builder: {e}")
 
-    payload = {
-        "kind": "blogger#post",
-        "title": post_data["title"],
-        "content": content_to_publish,
-        "labels": post_data["labels"]
-    }
-    if post_data.get("description"):
-        payload["customMetaData"] = post_data["description"]
+    blog_id = os.environ.get("BLOGGER_BLOG_ID")
+    try:
+        if not blog_id:
+            raise ValueError("BLOGGER_BLOG_ID belum disetel di environment.")
 
-    payload_bytes = json.dumps(payload).encode("utf-8")
+        access_token = get_blogger_access_token()
+        target_norm = _normalize_title_for_match(post_data["title"])
+        existing_post_id = None
+        existing_status = None
+        existing_url = None
 
-    if existing_post_id:
-        # Perbarui data artikel via PUT
-        print(f"[*] Memperbarui data artikel Blogger ID: {existing_post_id}...")
-        put_url = f"https://www.googleapis.com/blogger/v3/blogs/{blog_id}/posts/{existing_post_id}"
-        put_req = urllib.request.Request(put_url, data=payload_bytes, method="PUT")
-        put_req.add_header("Authorization", f"Bearer {access_token}")
-        put_req.add_header("Content-Type", "application/json")
-        try:
-            with urllib.request.urlopen(put_req, timeout=30) as p_resp:
-                updated_item = json.loads(p_resp.read().decode("utf-8"))
-                existing_url = updated_item.get("url", existing_url)
-        except Exception as e:
-            print(f"[!] Peringatan saat PUT artikel: {e}")
+        print(f"[*] Mencari status artikel di Blogger untuk: '{post_data['title']}'...")
+        for st in ["DRAFT", "LIVE"]:
+            try:
+                list_url = f"https://www.googleapis.com/blogger/v3/blogs/{blog_id}/posts?status={st}&maxResults=100"
+                req = urllib.request.Request(list_url)
+                req.add_header("Authorization", f"Bearer {access_token}")
+                with urllib.request.urlopen(req, timeout=20) as resp:
+                    res_data = json.loads(resp.read().decode("utf-8"))
+                    for item in res_data.get("items", []):
+                        item_norm = _normalize_title_for_match(item.get("title", ""))
+                        if item_norm == target_norm or (len(item_norm) > 20 and (item_norm in target_norm or target_norm in item_norm)):
+                            existing_post_id = item.get("id")
+                            existing_status = st
+                            existing_url = item.get("url")
+                            print(f"[+] Ditemukan di Blogger: ID={existing_post_id}, Status={existing_status}")
+                            break
+            except Exception as e:
+                print(f"[!] Info cek Blogger ({st}): {e}")
+            if existing_post_id:
+                break
 
-        # Jika sebelumnya DRAFT, ubah menjadi LIVE menggunakan endpoint publish resmi
-        if existing_status == "DRAFT":
-            print(f"[*] Mempublikasikan Draf ID {existing_post_id} menjadi LIVE...")
-            pub_url = f"https://www.googleapis.com/blogger/v3/blogs/{blog_id}/posts/{existing_post_id}/publish"
-            pub_req = urllib.request.Request(pub_url, data=b"", method="POST")
-            pub_req.add_header("Authorization", f"Bearer {access_token}")
-            with urllib.request.urlopen(pub_req, timeout=30) as pub_resp:
-                pub_data = json.loads(pub_resp.read().decode("utf-8"))
-                live_url = pub_data.get("url") or existing_url or f"https://padukasambas.blogspot.com/"
-                print(f"[+] Draf resmi beralih status ke LIVE: {live_url}")
-                return live_url
+        payload = {
+            "kind": "blogger#post",
+            "title": post_data["title"],
+            "content": content_to_publish,
+            "labels": post_data["labels"]
+        }
+        if post_data.get("description"):
+            payload["customMetaData"] = post_data["description"][:150]
+
+        payload_bytes = json.dumps(payload).encode("utf-8")
+
+        if existing_post_id:
+            print(f"[*] Memperbarui data artikel Blogger ID: {existing_post_id}...")
+            put_url = f"https://www.googleapis.com/blogger/v3/blogs/{blog_id}/posts/{existing_post_id}"
+            put_req = urllib.request.Request(put_url, data=payload_bytes, method="PUT")
+            put_req.add_header("Authorization", f"Bearer {access_token}")
+            put_req.add_header("Content-Type", "application/json")
+            try:
+                with urllib.request.urlopen(put_req, timeout=30) as p_resp:
+                    updated_item = json.loads(p_resp.read().decode("utf-8"))
+                    existing_url = updated_item.get("url", existing_url)
+            except urllib.error.HTTPError as e:
+                print(f"[!] Peringatan saat PUT artikel (HTTP {e.code}): {e.read().decode('utf-8', errors='ignore')}")
+            except Exception as e:
+                print(f"[!] Peringatan saat PUT artikel: {e}")
+
+            if existing_status == "DRAFT":
+                print(f"[*] Mempublikasikan Draf ID {existing_post_id} menjadi LIVE...")
+                pub_url = f"https://www.googleapis.com/blogger/v3/blogs/{blog_id}/posts/{existing_post_id}/publish"
+                pub_req = urllib.request.Request(pub_url, data=b"", method="POST")
+                pub_req.add_header("Authorization", f"Bearer {access_token}")
+                with urllib.request.urlopen(pub_req, timeout=30) as pub_resp:
+                    pub_data = json.loads(pub_resp.read().decode("utf-8"))
+                    live_url = pub_data.get("url") or existing_url or "https://padukasambas.blogspot.com/"
+                    print(f"[+] Draf resmi beralih status ke LIVE: {live_url}")
+                    return live_url
+            else:
+                print(f"[+] Artikel sudah berstatus LIVE sebelumnya: {existing_url}")
+                return existing_url or "https://padukasambas.blogspot.com/"
+
         else:
-            print(f"[+] Artikel sudah berstatus LIVE sebelumnya: {existing_url}")
-            return existing_url or f"https://padukasambas.blogspot.com/"
+            print("[*] Artikel belum ada di Blogger. Menerbitkan baru secara LIVE...")
+            create_url = f"https://www.googleapis.com/blogger/v3/blogs/{blog_id}/posts?isDraft=false"
+            c_req = urllib.request.Request(create_url, data=payload_bytes, method="POST")
+            c_req.add_header("Authorization", f"Bearer {access_token}")
+            c_req.add_header("Content-Type", "application/json")
+            try:
+                with urllib.request.urlopen(c_req, timeout=30) as c_resp:
+                    c_data = json.loads(c_resp.read().decode("utf-8"))
+                    live_url = c_data.get("url") or "https://padukasambas.blogspot.com/"
+                    print(f"[+] Artikel baru sukses diterbitkan LIVE: {live_url}")
+                    return live_url
+            except urllib.error.HTTPError as e:
+                err_detail = e.read().decode("utf-8", errors="ignore").strip()
+                raise RuntimeError(f"Blogger API POST gagal (HTTP {e.code}): {err_detail or e.reason}") from e
 
-    else:
-        # Buat artikel baru langsung LIVE
-        print(f"[*] Artikel belum ada di Blogger. Menerbitkan baru secara LIVE...")
-        create_url = f"https://www.googleapis.com/blogger/v3/blogs/{blog_id}/posts?isDraft=false"
-        c_req = urllib.request.Request(create_url, data=payload_bytes, method="POST")
-        c_req.add_header("Authorization", f"Bearer {access_token}")
-        c_req.add_header("Content-Type", "application/json")
-        with urllib.request.urlopen(c_req, timeout=30) as c_resp:
-            c_data = json.loads(c_resp.read().decode("utf-8"))
-            live_url = c_data.get("url") or f"https://padukasambas.blogspot.com/"
-            print(f"[+] Artikel baru sukses diterbitkan LIVE: {live_url}")
-            return live_url
+    except Exception as api_exc:
+        print(f"[!] Blogger API v3 gagal: {api_exc}")
+        # Cek dulu apakah artikel sebenarnya sudah ada di feed publik sebelum kirim ulang via email
+        existing_feed_url = lookup_live_url_from_feed(post_data["title"], attempts=1, wait_seconds=0)
+        if existing_feed_url.rstrip("/") != "https://padukasambas.blogspot.com":
+            print(f"[+] Artikel ditemukan sudah LIVE di feed Blogger: {existing_feed_url}")
+            return existing_feed_url
+        if all((os.environ.get(k) or "").strip() for k in ("BLOGGER_SECRET_EMAIL", "SENDER_EMAIL", "SENDER_APP_PASSWORD")):
+            return publish_post_via_email(post_data, content_to_publish)
+        raise
 
 
 def update_markdown_status_to_publish(file_path, live_url=None):

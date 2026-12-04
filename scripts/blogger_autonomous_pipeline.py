@@ -274,8 +274,8 @@ Mulai langsung dari naskah artikel:
     if any(k in raw_title.lower() for k in ["ekonomi", "uang", "pasar", "harga", "tani", "pangan"]):
         labels.append("Ekonomi")
 
-    # Deskripsi meta SEO
-    meta_desc = f"Analisis mendalam mengenai {raw_title}. Menelaah regulasi resmi, fakta lapangan, dan implikasinya terhadap stabilitas masyarakat."[:155]
+    # Deskripsi meta SEO (maksimal 150 karakter untuk Blogger customMetaData)
+    meta_desc = f"Analisis mendalam mengenai {raw_title}. Menelaah regulasi resmi, fakta lapangan, dan implikasinya terhadap stabilitas masyarakat."[:150]
 
     return {
         "title": article_title,

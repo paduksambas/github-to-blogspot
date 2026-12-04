@@ -66,6 +66,11 @@ jobs:
           BLOGGER_CLIENT_ID: ${{ secrets.BLOGGER_CLIENT_ID }}
           BLOGGER_CLIENT_SECRET: ${{ secrets.BLOGGER_CLIENT_SECRET }}
           BLOGGER_REFRESH_TOKEN: ${{ secrets.BLOGGER_REFRESH_TOKEN }}
+          BLOGGER_SECRET_EMAIL: ${{ secrets.BLOGGER_SECRET_EMAIL }}
+          SENDER_EMAIL: ${{ secrets.SENDER_EMAIL }}
+          SENDER_APP_PASSWORD: ${{ secrets.SENDER_APP_PASSWORD }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST || 'smtp.gmail.com' }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT || '587' }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
           FB_PAGE_ACCESS_TOKEN: ${{ secrets.FB_PAGE_ACCESS_TOKEN }}
@@ -111,6 +116,10 @@ jobs:
             echo "Tidak ada perubahan status artikel untuk di-commit."
           else
             git commit -m "Scheduled Publisher: Terbitkan draf ke Blogger & Push SEO Indexing [skip ci]"
-            git pull --rebase origin main || true
-            git push origin main
+            for i in 1 2 3; do
+              git fetch origin main
+              git rebase -X ours origin/main || (git rebase --abort; git merge origin/main -X ours -m "merge remote")
+              if git push origin main; then break; fi
+              sleep 2
+            done
           fi

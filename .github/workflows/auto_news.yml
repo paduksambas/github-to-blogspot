@@ -59,6 +59,10 @@ jobs:
             echo "Tidak ada perubahan artikel baru untuk di-commit."
           else
             git commit -m "Auto News: Tambah artikel viral terbaru [skip ci]"
-            git pull --rebase origin main || true
-            git push origin main
+            for i in 1 2 3; do
+              git fetch origin main
+              git rebase -X ours origin/main || (git rebase --abort; git merge origin/main -X ours -m "merge remote")
+              if git push origin main; then break; fi
+              sleep 2
+            done
           fi
