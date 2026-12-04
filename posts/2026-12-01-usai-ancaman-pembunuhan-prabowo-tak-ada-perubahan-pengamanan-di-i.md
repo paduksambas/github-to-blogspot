@@ -3,7 +3,8 @@ title: "Usai Ancaman Pembunuhan Prabowo, Tak Ada Perubahan Pengamanan di Istana 
 labels: ['Kebijakan', 'Nasional & Breaking', 'Berita']
 description: "Analisis mendalam mengenai Usai Ancaman Pembunuhan Prabowo, Tak Ada Perubahan Pengamanan di Istana | KOMPAS PETANG. Menelaah regulasi resmi, fakta lapangan"
 status: "publish"
-date: "2026-12-01"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/usai-ancaman-pembunuhan-prabowo-tak-ada.html"
+date: "2026-12-04"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-01-usai-ancaman-pembunuhan-prabowo-tak-ada-perubahan-pengamanan-di-i.jpg"
 ---
 
