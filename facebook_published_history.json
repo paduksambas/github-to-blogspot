@@ -831,5 +831,17 @@
     "published_at": "2026-12-04 22:32:01 WIB",
     "image_card": "/home/runner/work/github-to-blogspot/github-to-blogspot/posts/facebook_drafts/fb_viral_card_1796398315.png",
     "region": "BERITA NASIONAL"
+  },
+  {
+    "title": "Trump defends Jensen Huang day after Nvidia CEO's grilling in Congress",
+    "url": "https://www.bbc.co.uk/news/articles/cm4gn0k3yl1do?at_medium=RSS&at_campaign=rss",
+    "source": "BBC World",
+    "score": 160.0,
+    "quality_score": 91.6,
+    "quality_verdict": "PUBLISH_READY",
+    "theme": "tech",
+    "published_at": "2026-12-05 04:31:21 WIB",
+    "image_card": "/home/runner/work/github-to-blogspot/github-to-blogspot/posts/facebook_drafts/fb_viral_card_1796419874.png",
+    "region": "BERITA GLOBAL"
   }
 ]
