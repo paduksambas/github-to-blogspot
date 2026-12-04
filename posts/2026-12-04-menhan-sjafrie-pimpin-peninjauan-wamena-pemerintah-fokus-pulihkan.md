@@ -2,7 +2,8 @@
 title: "Menhan Sjafrie Pimpin Peninjauan Wamena, Pemerintah Fokus Pulihkan Situasi"
 labels: ['Kebijakan', 'Berita', 'Nasional & Breaking']
 description: "Analisis mendalam mengenai Menhan Sjafrie Pimpin Peninjauan Wamena, Pemerintah Fokus Pulihkan Situasi. Menelaah regulasi resmi, fakta lapangan, dan implika"
-status: "draft"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/menhan-sjafrie-pimpin-peninjauan-wamena.html"
 date: "2026-12-04"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-04-menhan-sjafrie-pimpin-peninjauan-wamena-pemerintah-fokus-pulihkan.jpg"
 ---
