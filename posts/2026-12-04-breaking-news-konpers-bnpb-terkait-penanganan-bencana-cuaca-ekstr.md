@@ -2,7 +2,8 @@
 title: "🔴BREAKING NEWS - Konpers BNPB Terkait Penanganan Bencana Cuaca Ekstrem dan Banjir"
 labels: ['Berita', 'Kebijakan', 'Nasional & Breaking']
 description: "Analisis mendalam mengenai 🔴BREAKING NEWS - Konpers BNPB Terkait Penanganan Bencana Cuaca Ekstrem dan Banjir. Menelaah regulasi resmi, fakta lapangan,"
-status: "draft"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/breaking-news-konpers-bnpb-terkait.html"
 date: "2026-12-04"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-04-breaking-news-konpers-bnpb-terkait-penanganan-bencana-cuaca-ekstr.jpg"
 ---
