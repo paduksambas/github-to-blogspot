@@ -2,8 +2,9 @@
 title: "🔴LIVE DELAY - Sidang Roy Suryo Kasus Ijazah Jokowi: Keterangan Dosen hingga Kepala Perpustakaan UGM"
 labels: ['Kebijakan', 'Berita', 'Nasional & Breaking']
 description: "Analisis mendalam mengenai 🔴LIVE DELAY - Sidang Roy Suryo Kasus Ijazah Jokowi: Keterangan Dosen hingga Kepala Perpustakaan UGM. Menelaah regulasi resmi, fa"
-status: "draft"
-date: "2026-12-03"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/live-delay-sidang-roy-suryo-kasus.html"
+date: "2026-12-06"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-03-live-delay-sidang-roy-suryo-kasus-ijazah-jokowi-keterangan-dosen-.jpg"
 ---
 
