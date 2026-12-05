@@ -2,8 +2,9 @@
 title: "Refly tegur Ekspresi Rektor UGM saat Sidang: Analisis Kebijakan, Realitas Lapangan, dan Dampaknya Bagi Masyarakat"
 labels: ['Nasional & Breaking', 'Kebijakan', 'Berita']
 description: "Analisis mendalam mengenai Refly tegur Ekspresi Rektor UGM saat Sidang. Menelaah regulasi resmi, fakta lapangan, dan implikasinya terhadap stabilitas masya"
-status: "draft"
-date: "2026-12-03"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/refly-tegur-ekspresi-rektor-ugm-saat.html"
+date: "2026-12-06"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-03-refly-tegur-ekspresi-rektor-ugm-saat-sidang.jpg"
 ---
 
