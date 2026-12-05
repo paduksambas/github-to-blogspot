@@ -2,8 +2,9 @@
 title: "Momen Hakim Tegur Debat Tifa dan Wakil Rektor Wening soal UGM Dibully"
 labels: ['Kebijakan', 'Berita', 'Nasional & Breaking']
 description: "Analisis mendalam mengenai Momen Hakim Tegur Debat Tifa dan Wakil Rektor Wening soal UGM Dibully. Menelaah regulasi resmi, fakta lapangan, dan implikasinya"
-status: "draft"
-date: "2026-12-04"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/momen-hakim-tegur-debat-tifa-dan-wakil.html"
+date: "2026-12-05"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-04-momen-hakim-tegur-debat-tifa-dan-wakil-rektor-wening-soal-ugm-dib.jpg"
 ---
 
