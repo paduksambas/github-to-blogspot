@@ -2,8 +2,9 @@
 title: "Prakiraan Cuaca BMKG Periode 4-10 Desember 2026: Musim Hujan Meluas Signifikan di Sebagian Besar Wilayah Indonesia"
 labels: ["Berita", "Kesehatan", "Hot"]
 description: "Simak prakiraan cuaca BMKG periode 4-10 Desember 2026. Musim hujan meluas dan mendominasi sebagian besar wilayah Indonesia, waspada potensi cuaca ekstrem."
-status: "draft"
-date: "2026-12-04"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/prakiraan-cuaca-bmkg-periode-4-10.html"
+date: "2026-12-05"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-04-prakiraan-cuaca-bmkg-periode-4-10-desember-2026-mu.jpg"
 source: "BMKG"
 ---
