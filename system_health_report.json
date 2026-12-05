@@ -1,6 +1,6 @@
 {
-  "timestamp": "2026-12-05 22:45:48 WIB",
-  "overall_system_status": "100_PERCENT_IMMORTAL_HEALTHY",
+  "timestamp": "2026-12-05 23:00:55 WIB",
+  "overall_system_status": "OPERATIONAL_WITH_FALLBACKS",
   "is_immortal_ready": true,
   "diagnostics": {
     "facebook_token": {
@@ -8,12 +8,12 @@
       "message": "Token Page aktif untuk 'Paduka Sambas' (ID: 128057603730117).",
       "page_name": "Paduka Sambas",
       "is_permanent": true,
-      "latency_ms": 198
+      "latency_ms": 344
     },
     "gemini_ai": {
       "status": "HEALTHY",
       "message": "Gemini API siap dan aktif (50 model tersedia).",
-      "latency_ms": 95
+      "latency_ms": 136
     },
     "youtube_extractor": {
       "status": "EXPIRED",
@@ -25,30 +25,41 @@
       "message": "yt-dlp v2026.11.23 siap. Status Cookies: EXPIRED — Perlu Buat Ulang Cookies!."
     },
     "news_feeds": {
-      "status": "HEALTHY",
+      "status": "WARNING",
       "total_tested": 8,
-      "healthy_count": 8,
-      "dead_count": 0,
-      "dead_feeds": [],
-      "sample_healthy_feeds": [
+      "healthy_count": 6,
+      "dead_count": 2,
+      "dead_feeds": [
         {
           "name": "YouTube Kompas TV",
-          "latency_ms": 33
+          "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC5BMIWZe9isJXLZZWPWvBlg",
+          "error": "<urlopen error _ssl.c:1001: The handshake operation timed out>"
         },
         {
+          "name": "Kumparan News",
+          "url": "https://news.google.com/rss/search?q=site:kumparan.com+when:2d&hl=id&gl=ID&ceid=ID:id",
+          "error": "HTTP Error 429: Too Many Requests"
+        }
+      ],
+      "sample_healthy_feeds": [
+        {
           "name": "YouTube Narasi Newsroom",
-          "latency_ms": 28
+          "latency_ms": 1077
         },
         {
           "name": "YouTube Metro TV",
-          "latency_ms": 28
+          "latency_ms": 1078
+        },
+        {
+          "name": "YouTube tvOne News",
+          "latency_ms": 53
         }
       ],
-      "message": "8/8 feed berita online dan responsif."
+      "message": "6/8 feed berita online dan responsif."
     },
     "github_cron_heartbeat": {
       "status": "HEALTHY",
-      "last_heartbeat": "2026-12-05 22:45:50 WIB",
+      "last_heartbeat": "2026-12-05 23:01:06 WIB",
       "protection_status": "IMMORTAL_ACTIVE",
       "message": "Denyut nadi (Heartbeat) otomatis aktif. GitHub tidak akan pernah menonaktifkan cron."
     },
