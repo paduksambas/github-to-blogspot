@@ -2,8 +2,9 @@
 title: "🔴BREAKING NEWS - Bakom RI Sampaikan Perkembangan Reformasi Integritas Pasar Modal Indonesia"
 labels: ['Nasional & Breaking', 'Kebijakan', 'Berita', 'Ekonomi']
 description: "Analisis mendalam mengenai 🔴BREAKING NEWS - Bakom RI Sampaikan Perkembangan Reformasi Integritas Pasar Modal Indonesia. Menelaah regulasi resmi, fakta lapa"
-status: "draft"
-date: "2026-12-03"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/breaking-news-bakom-ri-sampaikan.html"
+date: "2026-12-05"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-03-breaking-news-bakom-ri-sampaikan-perkembangan-reformasi-integrita.jpg"
 ---
 
