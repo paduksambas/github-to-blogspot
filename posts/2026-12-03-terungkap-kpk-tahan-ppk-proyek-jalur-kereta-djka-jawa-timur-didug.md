@@ -2,8 +2,9 @@
 title: "TERUNGKAP! KPK Tahan PPK Proyek Jalur Kereta DJKA Jawa Timur, Diduga Terima Suap Rp19,3 Miliar"
 labels: ['Kebijakan', 'Berita', 'Nasional & Breaking']
 description: "Analisis mendalam mengenai TERUNGKAP! KPK Tahan PPK Proyek Jalur Kereta DJKA Jawa Timur, Diduga Terima Suap Rp19,3 Miliar. Menelaah regulasi resmi, fakta l"
-status: "draft"
-date: "2026-12-03"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/terungkap-kpk-tahan-ppk-proyek-jalur.html"
+date: "2026-12-06"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-03-terungkap-kpk-tahan-ppk-proyek-jalur-kereta-djka-jawa-timur-didug.jpg"
 ---
 
