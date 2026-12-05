@@ -2,8 +2,9 @@
 title: "PANAS! Tifa ke Warek UGM Wening: Bahaya Ibu Ini, Yang Bentak-Bentak Siapa Bu?"
 labels: ['Kebijakan', 'Nasional & Breaking', 'Berita']
 description: "Analisis mendalam mengenai PANAS! Tifa ke Warek UGM Wening: Bahaya Ibu Ini, Yang Bentak-Bentak Siapa Bu?. Menelaah regulasi resmi, fakta lapangan, dan"
-status: "draft"
-date: "2026-12-04"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/panas-tifa-ke-warek-ugm-wening-bahaya.html"
+date: "2026-12-05"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-04-panas-tifa-ke-warek-ugm-wening-bahaya-ibu-ini-yang-bentak-bentak-.jpg"
 ---
 
