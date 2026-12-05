@@ -2,8 +2,9 @@
 title: "Aksi Polisi Tangkap Pencuri Kabel Tembaga untuk Judol & Narkoba di Bantaeng | SAPA SIANG"
 labels: ['Berita', 'Kebijakan', 'Nasional & Breaking']
 description: "Analisis mendalam mengenai Aksi Polisi Tangkap Pencuri Kabel Tembaga untuk Judol & Narkoba di Bantaeng | SAPA SIANG. Menelaah regulasi resmi, fakta lapanga"
-status: "draft"
-date: "2026-12-03"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/aksi-polisi-tangkap-pencuri-kabel.html"
+date: "2026-12-05"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-03-aksi-polisi-tangkap-pencuri-kabel-tembaga-untuk-judol-narkoba-di-.jpg"
 ---
 
