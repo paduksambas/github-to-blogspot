@@ -38,7 +38,13 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT / "scripts"))
 
 from generate_facebook_post import get_system_font
-from reels_podcast_engine import create_dual_host_podcast_audio_and_cues
+from reels_podcast_engine import (
+    create_dual_host_podcast_audio_and_cues,
+    extract_scene_visual_queries,
+    fetch_dialogue_synced_scene_images,
+    fetch_pexels_broll_frames,
+    fetch_pixabay_broll_frames,
+)
 from tiktok_publisher import TikTokPublisher
 
 HISTORY_FILE = REPO_ROOT / "tiktok_published_history.json"
@@ -403,8 +409,57 @@ def agent_tt03_render_tiktok_30fps(
 
     bg_raw = _load_bg_image(mode, item)
     bg_fitted = ImageOps.fit(bg_raw, (int(W * 1.12), int(H * 1.12)), method=Image.Resampling.LANCZOS)
-    bg_fitted = bg_fitted.filter(ImageFilter.GaussianBlur(radius=3))
-    bg_fitted = ImageEnhance.Brightness(bg_fitted).enhance(0.36)
+    bg_fitted = bg_fitted.filter(ImageFilter.GaussianBlur(radius=2))
+    bg_fitted = ImageEnhance.Brightness(bg_fitted).enhance(0.45)
+
+    # Video Bergerak HD Pixabay/Pexels Sinkron Adegan Dialog + Fallback Multi-Scene
+    tmp_broll_dir = tempfile.mkdtemp(prefix="tiktok_broll_")
+    broll_frames: List[str] = []
+    broll_source = "photo"
+    theme_hint = str(item.get("category") or mode or "breaking").lower()
+    scene_queries = extract_scene_visual_queries(
+        headline, dialogue, theme_hint, gemini_api_key=os.environ.get("GEMINI_API_KEY", "")
+    )
+    broll_fps = 15
+
+    if os.environ.get("PIXABAY_API_KEY", "").strip():
+        px_frames, _ = fetch_pixabay_broll_frames(
+            headline, theme_hint, tmp_broll_dir, ff,
+            fps=broll_fps, target_duration=int(exact_dur) + 2, scene_queries=scene_queries
+        )
+        if px_frames:
+            broll_frames = px_frames
+            broll_source = "pixabay"
+
+    if not broll_frames and os.environ.get("PEXELS_API_KEY", "").strip():
+        pe_frames, _ = fetch_pexels_broll_frames(
+            headline, theme_hint, tmp_broll_dir, ff,
+            fps=broll_fps, target_duration=int(exact_dur) + 2, scene_queries=scene_queries
+        )
+        if pe_frames:
+            broll_frames = pe_frames
+            broll_source = "pexels"
+
+    scene_images: List[Image.Image] = [bg_fitted]
+    if not broll_frames:
+        fetched_scenes = fetch_dialogue_synced_scene_images(
+            article={"url": item.get("url", ""), "title": headline},
+            scene_queries=scene_queries,
+            target_size=(int(W * 1.12), int(H * 1.12)),
+            primary_img=bg_fitted,
+        )
+        if fetched_scenes:
+            scene_images = [
+                ImageEnhance.Brightness(im.filter(ImageFilter.GaussianBlur(radius=1))).enhance(0.50)
+                for im in fetched_scenes
+            ]
+            if len(scene_images) > 1:
+                broll_source = "multi_scene_photo"
+
+    if broll_frames:
+        print(f"[Agen TT-03] 🎬 VIDEO BERGERAK AKTIF ({broll_source.upper()}): {len(broll_frames)} frame @ {broll_fps}fps (diputar mulus pada kanvas 30 FPS)!")
+    else:
+        print(f"[Agen TT-03] 🎥 MULTI-SCENE MOTION AKTIF: {len(scene_images)} adegan berbeda mengikuti percakapan!")
 
     avatars_raw = _load_host_avatars()
     av_size = 370
@@ -471,12 +526,24 @@ def agent_tt03_render_tiktok_30fps(
             t = f_idx / fps
             progress = f_idx / max(1, total_frames - 1)
 
-            # Smooth Ken Burns pan di background
-            max_dx = bg_fitted.width - W
-            max_dy = bg_fitted.height - H
-            cx = int(max_dx * (0.5 + 0.45 * math.sin(progress * math.pi)))
-            cy = int(max_dy * progress)
-            frame = bg_fitted.crop((cx, cy, cx + W, cy + H)).copy()
+            # Background Video Bergerak HD (Pixabay/Pexels) atau Multi-Scene Ken Burns sinkron dialog
+            if broll_frames:
+                bf_path = broll_frames[(f_idx // 2) % len(broll_frames)]
+                try:
+                    bf_img = Image.open(bf_path).convert("RGB")
+                    if bf_img.size != (W, H):
+                        bf_img = ImageOps.fit(bf_img, (W, H), method=Image.Resampling.BILINEAR)
+                    frame = ImageEnhance.Brightness(bf_img).enhance(0.55)
+                except Exception:
+                    frame = bg_fitted.crop((0, 0, W, H)).copy()
+            else:
+                sc_idx = min(len(scene_images) - 1, int(progress * len(scene_images)))
+                cur_bg = scene_images[sc_idx]
+                max_dx = max(0, cur_bg.width - W)
+                max_dy = max(0, cur_bg.height - H)
+                cx = int(max_dx * (0.5 + 0.45 * math.sin(progress * math.pi)))
+                cy = int(max_dy * progress)
+                frame = cur_bg.crop((cx, cy, cx + W, cy + H)).copy()
             draw = ImageDraw.Draw(frame, "RGBA")
 
             # Overlay gradient gelap tipis di atas & bawah agar teks ultra-tajam
@@ -590,6 +657,7 @@ def agent_tt03_render_tiktok_30fps(
     finally:
         proc.stdin.close()
         proc.wait()
+        shutil.rmtree(tmp_broll_dir, ignore_errors=True)
         if wav_path.exists():
             wav_path.unlink(missing_ok=True)
 
