@@ -77,6 +77,8 @@ jobs:
           SMTP_HOST: ${{ secrets.SMTP_HOST || 'smtp.gmail.com' }}
           SMTP_PORT: ${{ secrets.SMTP_PORT || '587' }}
           YOUTUBE_COOKIES: ${{ secrets.YOUTUBE_COOKIES }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
         run: |
           CMD_ARGS="--rescue"
           if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then

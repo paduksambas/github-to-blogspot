@@ -938,9 +938,9 @@ def run_reels_publisher(dry_run=False, force=False, mode="podcast"):
             ig_media_id = None
 
         broll_src = chosen.get("_broll_source_type", "unknown")
-        yt_cookie_ok = (broll_src == "youtube")
+        yt_cookie_ok = broll_src in ("youtube", "pixabay", "pexels")
 
-        # Jika gagal mengunduh video YouTube di Cloud padahal cookies terpasang, kirim peringatan dini ke Telegram!
+        # Hanya kirim peringatan cookies jika SEMUA sumber video bergerak (YouTube, Pixabay, Pexels) gagal!
         if not yt_cookie_ok and os.environ.get("YOUTUBE_COOKIES"):
             try:
                 try:

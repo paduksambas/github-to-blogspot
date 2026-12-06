@@ -183,7 +183,14 @@ def check_youtube_extractor_health() -> Dict[str, Any]:
         except Exception:
             pass
 
-    if not (has_env_cookies or has_file_cookies):
+    has_pixabay = bool(os.getenv("PIXABAY_API_KEY", "").strip())
+    has_pexels = bool(os.getenv("PEXELS_API_KEY", "").strip())
+
+    if has_pixabay or has_pexels or last_video_src in ("pixabay", "pexels"):
+        engine_lbl = "Pixabay HD" if (has_pixabay or last_video_src == "pixabay") else "Pexels HD"
+        yt_status = "HEALTHY"
+        cookie_status = f"Aktif ({engine_lbl} Anti-Expired)"
+    elif not (has_env_cookies or has_file_cookies):
         yt_status = "WARNING"
         cookie_status = "TIDAK TERPASANG (Mode Fallback Aktif)"
     elif last_yt_ok is False:
