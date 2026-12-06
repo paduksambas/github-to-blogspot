@@ -152,16 +152,28 @@ def agent_tt01_select_content(
 
     # Mode FYP: Berita / Fakta Viral khusus TikTok (terpisah dari riwayat Facebook!)
     print("[Agen TT-01] Memindai berita & tren FYP segar untuk Divisi TikTok...")
-    from facebook_viral_publisher import fetch_all_feeds, is_meta_compliant, score_article_virality
+    from facebook_viral_publisher import (
+        calculate_virality_score,
+        fetch_and_parse_feed,
+        is_meta_compliant,
+        load_mdv14_feed_catalog,
+    )
 
-    articles = fetch_all_feeds()
+    articles: List[Dict[str, Any]] = []
+    for feed_info in load_mdv14_feed_catalog():
+        try:
+            articles.extend(fetch_and_parse_feed(feed_info) or [])
+        except Exception:
+            continue
+    all_titles = [a.get("title", "") for a in articles if a.get("title")]
+
     candidates = []
     for art in articles:
         if art.get("url") in recent_urls:
             continue
         if not is_meta_compliant(art):
             continue
-        art["virality_score"] = score_article_virality(art)
+        art["virality_score"] = calculate_virality_score(art, all_titles)
         # Beri bobot ekstra topik ramah FYP TikTok (Tekno, Olahraga, Ekonomi, Tren Warga)
         cat_low = str(art.get("category", "")).lower()
         if any(k in cat_low for k in ["tekno", "gadget", "olahraga", "tren", "ekonomi", "otomotif"]):
