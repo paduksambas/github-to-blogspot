@@ -1,0 +1,9 @@
+{
+  "version": 2,
+  "outputDirectory": "docs",
+  "functions": {
+    "api/tiktok/[action].js": {
+      "maxDuration": 60
+    }
+  }
+}

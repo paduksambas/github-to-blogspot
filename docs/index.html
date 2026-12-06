@@ -5413,10 +5413,26 @@
     /* ========================================================
        TIKTOK STUDIO (LOGIN KIT + CONTENT POSTING API)
        ======================================================== */
-    const TT_BRIDGE_URL = "http://127.0.0.1:8765";
+    const TT_SESSION_KEY = "tt_cloud_session_v1";
+    const TT_CLOUD_DEFAULT = "https://github-to-blogspot.vercel.app";
+    let TT_BRIDGE_URL = window.location.hostname.endsWith(".vercel.app")
+      ? window.location.origin
+      : (localStorage.getItem("tt_cloud_bridge_url_v1") || TT_CLOUD_DEFAULT);
+    const TT_LOCAL_BRIDGE_URL = "http://127.0.0.1:8765";
     const TT_DEFAULT_CLIENT_KEY = "sbaw1gi46pp1bjj673";
     const TT_REDIRECT_URI = "https://paduksambas.github.io/github-to-blogspot/tiktok-callback.html";
     const TT_SCOPES = "user.info.basic,video.upload,video.publish";
+
+    function ttGetSessionHeaders(extra = {}) {
+      const sess = localStorage.getItem(TT_SESSION_KEY) || "";
+      return sess ? { ...extra, "X-TikTok-Session": sess } : { ...extra };
+    }
+    function ttSaveSession(tok) {
+      if (tok) localStorage.setItem(TT_SESSION_KEY, tok);
+    }
+    function ttClearSession() {
+      localStorage.removeItem(TT_SESSION_KEY);
+    }
 
     const ttState = {
       bridgeOnline: false,
@@ -5516,29 +5532,43 @@
 
     async function ttCheckBridge() {
       const badge = document.getElementById("tt-bridge-badge");
-      try {
-        const res = await fetch(`${TT_BRIDGE_URL}/api/tiktok/health`, { method: "GET" });
-        const data = await res.json();
-        ttState.bridgeOnline = !!data.ok;
-        if (data.client_key) ttState.clientKey = data.client_key;
-        ttState.connected = !!data.connected;
-        ttState.userInfo = data.user_info || null;
-        ttState.creatorInfo = data.creator_info || null;
-        if (badge) {
-          badge.className = "badge badge-green";
-          badge.textContent = `🟢 Bridge Online (${ttState.clientKey.slice(0, 8)}…)`;
+      const candidates = Array.from(new Set([TT_BRIDGE_URL, TT_CLOUD_DEFAULT, TT_LOCAL_BRIDGE_URL].filter(Boolean)));
+      for (const base of candidates) {
+        try {
+          const res = await fetch(`${base}/api/tiktok/health`, {
+            method: "GET",
+            headers: ttGetSessionHeaders(),
+          });
+          if (!res.ok) continue;
+          const data = await res.json();
+          if (!data.ok) continue;
+          TT_BRIDGE_URL = base;
+          ttState.bridgeOnline = true;
+          if (data.session_token) ttSaveSession(data.session_token);
+          if (data.client_key) ttState.clientKey = data.client_key;
+          ttState.connected = !!data.connected;
+          ttState.userInfo = data.user_info || null;
+          ttState.creatorInfo = data.creator_info || null;
+          const isCloud = base.startsWith("https://");
+          if (badge) {
+            badge.className = "badge badge-green";
+            badge.textContent = isCloud
+              ? `🟢 Cloud Bridge Online (${ttState.clientKey.slice(0, 8)}…)`
+              : `🟢 Bridge Lokal Online (${ttState.clientKey.slice(0, 8)}…)`;
+          }
+          ttRenderConnection();
+          return true;
+        } catch (_) {
+          continue;
         }
-        ttRenderConnection();
-        return true;
-      } catch (e) {
-        ttState.bridgeOnline = false;
-        if (badge) {
-          badge.className = "badge badge-amber";
-          badge.textContent = "🟡 Jalankan start_tiktok_bridge.bat";
-        }
-        ttRenderConnection();
-        return false;
       }
+      ttState.bridgeOnline = false;
+      if (badge) {
+        badge.className = "badge badge-amber";
+        badge.textContent = "🟡 Bridge Cloud/Lokal Belum Aktif";
+      }
+      ttRenderConnection();
+      return false;
     }
 
     async function ttExchangeCodeIfPresent() {
@@ -5551,13 +5581,14 @@
       try {
         const res = await fetch(`${TT_BRIDGE_URL}/api/tiktok/exchange`, {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: ttGetSessionHeaders({ "Content-Type": "application/json" }),
           body: JSON.stringify({ code, redirect_uri: TT_REDIRECT_URI }),
         });
         const data = await res.json();
         if (!res.ok || !data.ok) {
           throw new Error(data.error || "Gagal menukar kode OAuth.");
         }
+        if (data.session_token) ttSaveSession(data.session_token);
         ttState.connected = true;
         ttState.userInfo = data.user_info;
         ttState.creatorInfo = data.creator_info;
@@ -5565,7 +5596,7 @@
         ttSetStatus("tt-auth-status", "ok", `✅ Login Kit berhasil! Terhubung sebagai <strong>${data.user_info?.display_name || data.creator_info?.creator_nickname}</strong>.`);
         window.history.replaceState({}, document.title, window.location.pathname + "#tiktok");
       } catch (err) {
-        ttSetStatus("tt-auth-status", "err", `❌ Gagal menyelesaikan Login TikTok: ${err.message}. Pastikan <code>start_tiktok_bridge.bat</code> sedang berjalan di komputer Anda.`);
+        ttSetStatus("tt-auth-status", "err", `❌ Gagal menyelesaikan Login TikTok: ${err.message}.`);
       } finally {
         ttState.exchanging = false;
       }
@@ -5574,9 +5605,13 @@
     async function ttRefreshCreatorInfo() {
       ttSetStatus("tt-auth-status", "info", "⏳ Menyegarkan creator_info dari TikTok API...");
       try {
-        const res = await fetch(`${TT_BRIDGE_URL}/api/tiktok/creator-info`, { method: "POST" });
+        const res = await fetch(`${TT_BRIDGE_URL}/api/tiktok/creator-info`, {
+          method: "POST",
+          headers: ttGetSessionHeaders(),
+        });
         const data = await res.json();
         if (!res.ok || !data.ok) throw new Error(data.error || "Gagal refresh creator_info");
+        if (data.session_token) ttSaveSession(data.session_token);
         ttState.userInfo = data.user_info;
         ttState.creatorInfo = data.creator_info;
         ttRenderConnection();
@@ -5588,8 +5623,12 @@
 
     async function ttDisconnect() {
       try {
-        await fetch(`${TT_BRIDGE_URL}/api/tiktok/disconnect`, { method: "POST" });
+        await fetch(`${TT_BRIDGE_URL}/api/tiktok/disconnect`, {
+          method: "POST",
+          headers: ttGetSessionHeaders(),
+        });
       } catch (e) {}
+      ttClearSession();
       ttState.connected = false;
       ttState.userInfo = null;
       ttState.creatorInfo = null;
@@ -5741,14 +5780,14 @@
           });
           res = await fetch(`${TT_BRIDGE_URL}/api/tiktok/publish?${qs.toString()}`, {
             method: "POST",
-            headers: { "Content-Type": "video/mp4" },
+            headers: ttGetSessionHeaders({ "Content-Type": "video/mp4" }),
             body: ttState.customFile,
           });
         } else {
           const sample_file = document.getElementById("tt-sample-select").value;
           res = await fetch(`${TT_BRIDGE_URL}/api/tiktok/publish`, {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
+            headers: ttGetSessionHeaders({ "Content-Type": "application/json" }),
             body: JSON.stringify({
               sample_file,
               mode: ttState.mode,
@@ -5955,7 +5994,7 @@
       if (online) {
         await ttExchangeCodeIfPresent();
       } else if (new URLSearchParams(window.location.search).get("tiktok_code")) {
-        ttSetStatus("tt-auth-status", "err", "⚠️ Kode OAuth TikTok diterima, tetapi Local Bridge belum aktif. Jalankan <code>start_tiktok_bridge.bat</code> lalu klik 'Cek Koneksi' atau refresh halaman ini.");
+        ttSetStatus("tt-auth-status", "err", "⚠️ Kode OAuth TikTok diterima, tetapi Cloud Bridge Vercel belum aktif. Pastikan project Vercel sudah ter-deploy dengan Environment Variables TikTok, lalu klik 'Cek Koneksi'.");
       }
     }
 
