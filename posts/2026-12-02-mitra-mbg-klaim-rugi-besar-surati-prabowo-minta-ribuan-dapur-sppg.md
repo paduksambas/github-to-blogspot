@@ -2,8 +2,9 @@
 title: "Mitra MBG Klaim Rugi Besar, Surati Prabowo Minta Ribuan Dapur SPPG Diaktifkan Kembali | SAPA SIANG"
 labels: ['Nasional & Breaking', 'Kebijakan', 'Berita']
 description: "Analisis mendalam mengenai Mitra MBG Klaim Rugi Besar, Surati Prabowo Minta Ribuan Dapur SPPG Diaktifkan Kembali | SAPA SIANG. Menelaah regulasi resmi, fak"
-status: "draft"
-date: "2026-12-02"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/mitra-mbg-klaim-rugi-besar-surati.html"
+date: "2026-12-06"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-02-mitra-mbg-klaim-rugi-besar-surati-prabowo-minta-ribuan-dapur-sppg.jpg"
 ---
 
