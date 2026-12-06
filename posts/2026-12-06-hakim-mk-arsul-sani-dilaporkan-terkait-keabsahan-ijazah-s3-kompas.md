@@ -2,8 +2,9 @@
 title: "Hakim MK Arsul Sani Dilaporkan Terkait Keabsahan Ijazah S3 | KOMPAS PETANG"
 labels: ['Nasional & Breaking', 'Kebijakan', 'Berita']
 description: "Analisis mendalam mengenai Hakim MK Arsul Sani Dilaporkan Terkait Keabsahan Ijazah S3 | KOMPAS PETANG. Menelaah regulasi resmi, fakta lapangan, dan im"
-status: "draft"
-date: "2026-12-06"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/hakim-mk-arsul-sani-dilaporkan-terkait.html"
+date: "2026-12-07"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-06-hakim-mk-arsul-sani-dilaporkan-terkait-keabsahan-ijazah-s3-kompas.jpg"
 ---
 
