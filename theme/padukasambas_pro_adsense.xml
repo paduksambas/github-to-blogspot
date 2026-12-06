@@ -1,0 +1,2223 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html>
+<html b:css='false' b:defaultwidgetversion='2' b:layoutsVersion='3' b:responsive='true' expr:dir='data:blog.languageDirection' lang='id' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
+<head>
+  <meta charset='UTF-8'/>
+  <meta content='width=device-width, initial-scale=1.0, viewport-fit=cover' name='viewport'/>
+  <meta content='#0b192c' name='theme-color'/>
+  <meta content='yes' name='mobile-web-app-capable'/>
+  <meta content='yes' name='apple-mobile-web-app-capable'/>
+  <meta content='black-translucent' name='apple-mobile-web-app-status-bar-style'/>
+  <meta content='Paduka Sambas' name='apple-mobile-web-app-title'/>
+  <!-- GOOGLE DISCOVER & WIDE REACH ENGINE -->
+  <meta content='max-image-preview:large, index, follow' name='robots'/>
+  <meta content='id_ID' property='og:locale'/>
+  <meta expr:content='data:blog.title' property='og:site_name'/>
+  <meta content='summary_large_image' name='twitter:card'/>
+  <b:if cond='data:view.isSingleItem'>
+    <meta content='article' property='og:type'/>
+    <meta expr:content='data:blog.pageName' property='og:title'/>
+    <meta expr:content='data:blog.pageName' name='twitter:title'/>
+    <b:if cond='data:blog.postImageUrl'>
+      <meta expr:content='data:blog.postImageUrl' property='og:image'/>
+      <meta expr:content='data:blog.postImageUrl' name='twitter:image'/>
+      <meta content='1280' property='og:image:width'/>
+      <meta content='720' property='og:image:height'/>
+    </b:if>
+  <b:else/>
+    <meta content='website' property='og:type'/>
+    <meta expr:content='data:blog.title' property='og:title'/>
+  </b:if>
+
+  <b:if cond='data:view.isHomepage'>
+    <title><data:blog.title/> — Portal Berita Sambas, Kebijakan, Ekonomi &amp; Nasional</title>
+    <meta content='Portal berita daerah Kabupaten Sambas, Kalimantan Barat, kebijakan publik, ekonomi, bisnis, teknologi, olahraga, dan sorotan nasional terpercaya.' name='description'/>
+  <b:elseif cond='data:view.isSingleItem'/>
+    <title><data:blog.pageName/> | <data:blog.title/></title>
+    <b:if cond='data:blog.metaDescription'>
+      <meta expr:content='data:blog.metaDescription' name='description'/>
+    <b:else/>
+      <meta expr:content='data:blog.pageName + &quot; — Liputan lengkap, data terverifikasi, dan sorotan terkini di Paduka Sambas.&quot;' name='description'/>
+    </b:if>
+  <b:else/>
+    <title><data:blog.pageTitle/></title>
+  </b:if>
+
+  <b:include data='blog' name='all-head-content'/>
+  <link href='/favicon.ico' rel='icon' sizes='any'/>
+  <link href='data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Cdefs%3E%3ClinearGradient id=%22fg%22 x1=%220%22 y1=%220%22 x2=%220%22 y2=%221%22%3E%3Cstop offset=%220%25%22 stop-color=%22%23fdd64e%22/%3E%3Cstop offset=%22100%25%22 stop-color=%22%23c2780c%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpolygon points=%2250,4 89,16 86,58 72,80 50,96 28,80 14,58 11,16%22 fill=%22url(%23fg)%22/%3E%3Cpolygon points=%2250,9 84,19 81,57 69,77 50,91 31,77 19,57 16,19%22 fill=%22%230a1628%22/%3E%3Cpolygon points=%2219,73 84,25 81,57 69,77 50,91 31,77%22 fill=%22%23b45309%22/%3E%3Cpolygon points=%2250,17 53,21 50,25 47,21%22 fill=%22%23fdd64e%22/%3E%3Ctext x=%2250%22 y=%2264%22 text-anchor=%22middle%22 fill=%22%23ffffff%22 font-family=%22sans-serif%22 font-size=%2236%22 font-weight=%22900%22%3EPS%3C/text%3E%3C/svg%3E' rel='icon' type='image/svg+xml'/>
+
+  <!-- GOOGLE NEWS & SEARCH BRAND SCHEMA (WEBSITE + NEWSMEDIAORGANIZATION) -->
+  <script type='application/ld+json'>
+    {
+      &quot;@context&quot;: &quot;https://schema.org&quot;,
+      &quot;@graph&quot;: [
+        {
+          &quot;@type&quot;: &quot;WebSite&quot;,
+          &quot;@id&quot;: &quot;https://padukasambas.blogspot.com/#website&quot;,
+          &quot;url&quot;: &quot;https://padukasambas.blogspot.com/&quot;,
+          &quot;name&quot;: &quot;Paduka Sambas&quot;,
+          &quot;alternateName&quot;: [&quot;Paduka Sambas News&quot;, &quot;Portal Berita Sambas&quot;],
+          &quot;inLanguage&quot;: &quot;id-ID&quot;,
+          &quot;publisher&quot;: { &quot;@id&quot;: &quot;https://padukasambas.blogspot.com/#organization&quot; },
+          &quot;potentialAction&quot;: {
+            &quot;@type&quot;: &quot;SearchAction&quot;,
+            &quot;target&quot;: &quot;https://padukasambas.blogspot.com/search?q={search_term_string}&quot;,
+            &quot;query-input&quot;: &quot;required name=search_term_string&quot;
+          }
+        },
+        {
+          &quot;@type&quot;: &quot;NewsMediaOrganization&quot;,
+          &quot;@id&quot;: &quot;https://padukasambas.blogspot.com/#organization&quot;,
+          &quot;name&quot;: &quot;Paduka Sambas&quot;,
+          &quot;alternateName&quot;: &quot;Portal Berita Sambas&quot;,
+          &quot;url&quot;: &quot;https://padukasambas.blogspot.com/&quot;,
+          &quot;sameAs&quot;: [&quot;https://www.instagram.com/paduka_sambas/&quot;],
+          &quot;logo&quot;: {
+            &quot;@type&quot;: &quot;ImageObject&quot;,
+            &quot;url&quot;: &quot;https://padukasambas.blogspot.com/favicon.ico&quot;
+          },
+          &quot;publishingPrinciples&quot;: &quot;https://padukasambas.blogspot.com/p/disclaimer.html&quot;,
+          &quot;correctionsPolicy&quot;: &quot;https://padukasambas.blogspot.com/p/contact-me.html&quot;,
+          &quot;contactPoint&quot;: {
+            &quot;@type&quot;: &quot;ContactPoint&quot;,
+            &quot;contactType&quot;: &quot;editorial&quot;,
+            &quot;email&quot;: &quot;lihlasrj4@gmail.com&quot;,
+            &quot;url&quot;: &quot;https://padukasambas.blogspot.com/p/contact-me.html&quot;
+          }
+        }
+      ]
+    }
+  </script>
+
+  <!-- GOOGLE FONTS: NON-BLOCKING LOAD FOR INSTANT MOBILE NAVIGATION -->
+  <link href='https://fonts.googleapis.com' rel='preconnect'/>
+  <link crossorigin='anonymous' href='https://fonts.gstatic.com' rel='preconnect'/>
+  <link href='https://res.cloudinary.com' rel='dns-prefetch'/>
+  <link as='style' href='https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@700;800&amp;display=swap' rel='preload'/>
+  <link href='https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@700;800&amp;display=swap' media='print' onload='this.media=&quot;all&quot;' rel='stylesheet'/>
+  <noscript><link href='https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@700;800&amp;display=swap' rel='stylesheet'/></noscript>
+  <b:if cond='data:view.isSingleItem'>
+    <link expr:href='data:blog.homepageUrl' rel='prefetch'/>
+  </b:if>
+
+  <!-- GOOGLE ADSENSE (VERIFIED PUB ID - AUTO ADS + AUTO-COLLAPSE SAFE CONTAINERS) -->
+  <script async='async' crossorigin='anonymous' src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8038293465743805'/>
+
+  <b:skin><![CDATA[
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --navy: #0b192c;
+      --navy-2: #152a47;
+      --pitch: #d97706;
+      --pitch-dark: #b45309;
+      --pitch-soft: #fffbeb;
+      --gold: #d97706;
+      --ink: #0f172a;
+      --ink-2: #334155;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 12px;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+      --shadow-hover: 0 10px 26px rgba(15, 23, 42, 0.10);
+      /* FLUID ADAPTIVE EDITORIAL TYPOGRAPHY TOKENS */
+      --font-head: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --fs-h1: clamp(1.82rem, 2.4vw, 2.15rem);
+      --fs-h2: clamp(1.24rem, 1.8vw, 1.38rem);
+      --fs-h3: clamp(1.04rem, 1.4vw, 1.14rem);
+      --fs-body: 1.05rem;
+      --lh-body: 1.84;
+      --fs-lead-title: clamp(1.32rem, 2vw, 1.5rem);
+      --fs-card-title: 1.01rem;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: var(--fs-body);
+      line-height: var(--lh-body);
+      -webkit-font-smoothing: antialiased;
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    }
+    h1, h2, h3, .cb-brand-name, .cb-sec-title, .cb-lead-title, .cb-card-title, .cb-side-head, .cb-rel-title {
+      font-family: var(--font-head);
+      letter-spacing: -0.02em;
+    }
+    .cb-content table, .cb-byline, .cb-card-foot, .cb-meta-row {
+      font-variant-numeric: tabular-nums;
+    }
+    a { color: inherit; text-decoration: none; touch-action: manipulation; transition: color 0.14s ease, background-color 0.14s ease, opacity 0.12s ease; }
+    button, input { touch-action: manipulation; }
+    .cb-brand:active, .cb-nav-link:active, .cb-search-toggle:active, .cb-menu-toggle:active {
+      transform: scale(0.96);
+      opacity: 0.82;
+    }
+    img { max-width: 100%; height: auto; display: block; -webkit-user-drag: none; }
+    .cb-logo-crest, .cb-hero-img img, .cb-lead-thumb img, .cb-thumb img { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+
+    /* READING PROGRESS BAR + INSTANT NAV LOADING FEEDBACK */
+    #cb-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 0%;
+      height: 3px;
+      background: linear-gradient(90deg, #b45309, #f59e0b, #fbbf24);
+      z-index: 999;
+      transition: width 0.08s linear;
+    }
+    #cb-progress.cb-nav-loading {
+      width: 82% !important;
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* TOP UTILITY BAR */
+    .cb-topbar {
+      background: #07111f;
+      color: #cbd5e1;
+      font-size: 0.76rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .cb-topbar-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 6px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .cb-topbar-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+      color: #34d399;
+      letter-spacing: 0.3px;
+    }
+    .cb-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #10b981;
+      display: inline-block;
+    }
+    .cb-topbar-links { display: flex; gap: 14px; }
+    .cb-topbar-links a:hover { color: #ffffff; }
+
+    /* MAIN EDITORIAL HEADER (ALWAYS STICKY + GPU-LIGHT FROSTED GLASS ON SCROLL) */
+    .cb-header {
+      background: var(--navy);
+      color: #ffffff;
+      position: sticky;
+      top: 0;
+      z-index: 120;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      box-shadow: 0 4px 16px rgba(7, 17, 31, 0.18);
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+    .cb-header.cb-scrolled {
+      background: rgba(11, 25, 44, 0.80);
+      backdrop-filter: blur(10px) saturate(145%);
+      -webkit-backdrop-filter: blur(10px) saturate(145%);
+      border-bottom: 1px solid rgba(251, 191, 36, 0.24);
+      box-shadow: 0 6px 20px rgba(7, 17, 31, 0.20);
+    }
+    .cb-header-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 13px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .cb-brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+    .cb-logo-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--pitch), #10b981);
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 1.05rem;
+      display: grid;
+      place-items: center;
+      letter-spacing: -0.5px;
+      flex-shrink: 0;
+      box-shadow: 0 3px 10px rgba(5, 150, 105, 0.35);
+    }
+    .cb-brand-name {
+      font-size: 1.24rem;
+      font-weight: 900;
+      letter-spacing: -0.3px;
+      line-height: 1.1;
+      color: #ffffff;
+    }
+    .cb-brand-sub {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: #94a3b8;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-top: 2px;
+    }
+    .cb-search {
+      display: flex;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 999px;
+      padding: 3px 5px 3px 14px;
+      flex: 1;
+      max-width: 340px;
+    }
+    .cb-search input {
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #ffffff;
+      font-size: 0.85rem;
+      width: 100%;
+    }
+    .cb-search input::placeholder { color: #94a3b8; }
+    .cb-search button {
+      background: var(--pitch);
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .cb-search button:hover { background: var(--pitch-dark); }
+
+    /* LEAGUE NAVIGATION BAR */
+    .cb-nav {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    .cb-nav-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .cb-nav-inner::-webkit-scrollbar { display: none; }
+    .cb-nav-link {
+      white-space: nowrap;
+      padding: 12px 13px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--ink-2);
+      border-bottom: 3px solid transparent;
+    }
+    .cb-nav-link:hover, .cb-nav-link.active {
+      color: var(--pitch);
+      border-bottom-color: var(--pitch);
+    }
+
+    /* LIVE BREAKING NEWS TICKER BAR (PRO SPORTS PORTAL IDENTITY) */
+    .cb-ticker {
+      background: #0d1f36;
+      color: #e2e8f0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.8rem;
+    }
+    .cb-ticker-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 7px max(14px, env(safe-area-inset-left)) 7px max(14px, env(safe-area-inset-right));
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      overflow: hidden;
+    }
+    .cb-ticker-tag {
+      background: linear-gradient(135deg, var(--pitch), #10b981);
+      color: #ffffff;
+      font-family: var(--font-head);
+      font-size: 0.66rem;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 5px;
+      flex-shrink: 0;
+    }
+    .cb-ticker-link {
+      color: #f8fafc;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+      flex: 1;
+    }
+    .cb-ticker-link:hover { color: #34d399; }
+
+    /* TRENDING SIDEBAR NUMBERED RANK CARDS */
+    .cb-recent-item {
+      display: grid;
+      grid-template-columns: 86px minmax(0, 1fr);
+      gap: 11px;
+      align-items: center;
+      padding-bottom: 11px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+    .cb-recent-item:last-child { padding-bottom: 0; border-bottom: none; }
+    .cb-recent-thumb {
+      position: relative;
+      width: 86px;
+      height: 58px;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #0f172a;
+    }
+    .cb-rank-num {
+      position: absolute;
+      top: 4px;
+      left: 4px;
+      background: rgba(10, 22, 40, 0.88);
+      color: #ffffff;
+      font-family: var(--font-head);
+      font-size: 0.65rem;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 5px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    .cb-rank-1 { background: #d97706; color: #ffffff; border-color: #fde68a; }
+    .cb-rank-2 { background: #059669; color: #ffffff; border-color: #6ee7b7; }
+    .cb-recent-meta {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--pitch-dark);
+      margin-bottom: 2px;
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .cb-recent-date { color: var(--muted); font-weight: 600; }
+
+    /* MAIN CONTAINER */
+    .cb-container {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 22px 20px 44px;
+    }
+
+    /* LAYOUT: CONTENT + STICKY SIDEBAR */
+    .cb-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 320px;
+      gap: 26px;
+      align-items: start;
+      width: 100%;
+    }
+    .cb-main-col, .cb-sidebar, .cb-article-card, .cb-content, .cb-related-wrap {
+      min-width: 0;
+      max-width: 100%;
+    }
+    @media (max-width: 980px) {
+      .cb-layout {
+        display: block;
+        width: 100%;
+      }
+      .cb-sidebar {
+        position: static;
+        margin-top: 20px;
+      }
+    }
+
+    /* POLICY-SAFE ADSENSE WRAPPER (ANTI-INVALID-CLICK 36px CLEARANCE + AUTO-COLLAPSE) */
+    .cb-ad-wrap {
+      margin: 36px 0 !important;
+      padding: 12px 0;
+      border-top: 1px dashed #e2e8f0;
+      border-bottom: 1px dashed #e2e8f0;
+      text-align: center;
+      overflow: hidden;
+    }
+    .cb-ad-wrap:has(ins.adsbygoogle[data-ad-status="unfilled"]),
+    .cb-ad-wrap:has(ins.adsbygoogle:empty) {
+      display: none;
+      margin: 0 !important;
+      padding: 0;
+      border: none;
+    }
+    ins.adsbygoogle[data-ad-status="unfilled"] {
+      display: none !important;
+      height: 0 !important;
+    }
+    .cb-ad-caption {
+      display: block;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #94a3b8;
+      margin-bottom: 8px;
+    }
+    @media (max-width: 980px) {
+      .cb-side-ad { display: none !important; }
+    }
+    /* ANTI-CLS HERO IMAGE (PREVENTS AD JUMPING UNDER FINGER) */
+    .cb-hero-img img {
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      background: #0b192c;
+    }
+    /* VIRAL SHARE BAR (WIDE SOCIAL REACH) */
+    .cb-share-bar {
+      margin-top: 26px;
+      padding: 16px 18px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .cb-share-label {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+    .cb-share-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+    .cb-sbtn {
+      border: none;
+      border-radius: 8px;
+      padding: 7px 13px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #ffffff;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .cb-sbtn-wa { background: #16a34a; }
+    .cb-sbtn-fb { background: #1d4ed8; }
+    .cb-sbtn-x  { background: #0f172a; }
+    .cb-sbtn-tg { background: #0284c7; }
+    .cb-sbtn-cp { background: #475569; }
+    .cb-sbtn:hover { opacity: 0.9; transform: translateY(-1px); }
+
+    /* SECTION HEADING */
+    .cb-sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--border);
+    }
+    .cb-sec-title {
+      font-size: 1.08rem;
+      font-weight: 900;
+      color: var(--navy);
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .cb-sec-title::before {
+      content: "";
+      width: 5px;
+      height: 18px;
+      border-radius: 3px;
+      background: var(--pitch);
+      display: inline-block;
+    }
+
+    /* FEATURED LEAD STORY (FIRST HOMEPAGE POST) */
+    .cb-lead-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      margin-bottom: 22px;
+      transition: box-shadow 0.2s ease, transform 0.2s ease;
+    }
+    .cb-lead-card:hover { box-shadow: var(--shadow-hover); transform: translateY(-2px); }
+    @media (max-width: 720px) {
+      .cb-lead-card { grid-template-columns: 1fr; }
+    }
+    .cb-lead-thumb {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      background: #0f172a;
+      overflow: hidden;
+    }
+    .cb-lead-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+    .cb-lead-card:hover .cb-lead-thumb img { transform: scale(1.04); }
+    .cb-lead-body {
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 10px;
+    }
+    .cb-cat-badge {
+      display: inline-block;
+      align-self: flex-start;
+      background: var(--pitch-soft);
+      color: var(--pitch-dark);
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+    .cb-lead-title {
+      font-size: 1.42rem;
+      font-weight: 900;
+      line-height: 1.28;
+      color: var(--navy);
+    }
+    .cb-lead-title a:hover { color: var(--pitch); }
+    .cb-lead-excerpt {
+      font-size: 0.9rem;
+      color: var(--ink-2);
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .cb-meta-row {
+      font-size: 0.76rem;
+      color: var(--muted);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* MAGAZINE NEWS GRID */
+    .cb-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+    @media (max-width: 640px) {
+      .cb-grid { grid-template-columns: 1fr; }
+    }
+    .cb-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      transition: box-shadow 0.2s ease, transform 0.2s ease;
+    }
+    .cb-card:hover { box-shadow: var(--shadow-hover); transform: translateY(-2px); }
+    .cb-thumb {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      background: #0f172a;
+      overflow: hidden;
+    }
+    .cb-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+    .cb-card:hover .cb-thumb img { transform: scale(1.04); }
+    .cb-card-body {
+      padding: 15px 16px 17px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+    .cb-card-title {
+      font-size: 1.02rem;
+      font-weight: 800;
+      line-height: 1.38;
+      color: var(--navy);
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .cb-card-title a:hover { color: var(--pitch); }
+    .cb-card-foot {
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px solid #f1f5f9;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .cb-read-more { color: var(--pitch); font-weight: 700; }
+
+    /* SINGLE ARTICLE EDITORIAL VIEW */
+    .cb-article-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 32px;
+      box-shadow: var(--shadow);
+    }
+    @media (max-width: 640px) {
+      .cb-article-card { padding: 18px 16px; }
+    }
+    .cb-breadcrumb {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      font-weight: 600;
+    }
+    .cb-breadcrumb a { color: var(--pitch); }
+    .cb-h1 {
+      font-size: var(--fs-h1);
+      font-weight: 800;
+      line-height: 1.24;
+      color: var(--navy);
+      margin-bottom: 14px;
+      letter-spacing: -0.025em;
+    }
+    .cb-byline {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 0;
+      margin-bottom: 20px;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .cb-byline-author {
+      color: var(--navy);
+      font-weight: 800;
+    }
+    .cb-label-pill {
+      background: var(--pitch-soft);
+      color: var(--pitch-dark);
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-size: 0.73rem;
+      font-weight: 700;
+    }
+    .cb-label-pill:hover { background: var(--pitch); color: #ffffff; }
+
+    /* ARTICLE TYPOGRAPHY (HIGH READING TIME & CLEAN READABILITY) */
+    .cb-content {
+      font-size: var(--fs-body);
+      line-height: var(--lh-body);
+      color: #1e293b;
+      overflow-wrap: break-word;
+      word-wrap: break-word;
+    }
+    .cb-h1, .cb-breadcrumb, .cb-article-card {
+      overflow-wrap: break-word;
+      word-wrap: break-word;
+    }
+    .cb-content p { margin-bottom: 18px; }
+    .cb-content h2 {
+      font-size: var(--fs-h2);
+      font-weight: 800;
+      color: var(--navy);
+      margin: 28px 0 12px;
+      padding-left: 12px;
+      border-left: 4px solid var(--pitch);
+      line-height: 1.32;
+    }
+    .cb-content h3 {
+      font-size: var(--fs-h3);
+      font-weight: 800;
+      color: var(--navy-2);
+      margin: 22px 0 10px;
+    }
+    .cb-content ul, .cb-content ol {
+      margin: 14px 0 20px;
+      padding-left: 26px;
+    }
+    .cb-content li { margin-bottom: 8px; }
+    .cb-content blockquote {
+      background: var(--surface-soft);
+      border-left: 4px solid var(--pitch);
+      padding: 14px 18px;
+      margin: 20px 0;
+      border-radius: 0 10px 10px 0;
+      color: var(--ink-2);
+      font-style: italic;
+    }
+    .cb-content img {
+      border-radius: 10px;
+      margin: 16px auto 20px;
+      border: 1px solid var(--border);
+      width: 100%;
+    }
+    .cb-content a {
+      color: var(--pitch-dark);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .cb-content table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 18px 0;
+      font-size: 0.9rem;
+    }
+    .cb-content th, .cb-content td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+    }
+    .cb-content th { background: var(--surface-soft); font-weight: 800; color: var(--navy); }
+
+    /* E-E-A-T AUTHOR & EDITORIAL TRUST BOX */
+    .cb-eeat-box {
+      margin-top: 28px;
+      padding: 18px 20px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--navy);
+      border-radius: 10px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+    .cb-eeat-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--navy);
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 0.95rem;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .cb-eeat-title {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+    .cb-eeat-desc {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    /* RELATED ARTICLES GRID */
+    .cb-related-wrap {
+      margin-top: 28px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+    .cb-related-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    @media (max-width: 720px) {
+      .cb-related-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 480px) {
+      .cb-related-grid { grid-template-columns: 1fr; }
+    }
+    .cb-rel-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .cb-rel-card:hover { transform: translateY(-2px); border-color: var(--pitch); }
+    .cb-rel-thumb {
+      aspect-ratio: 16 / 10;
+      background: #0f172a;
+      overflow: hidden;
+    }
+    .cb-rel-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .cb-rel-title {
+      padding: 10px 12px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      line-height: 1.38;
+      color: var(--navy);
+    }
+
+    /* STICKY SIDEBAR */
+    .cb-sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      position: sticky;
+      top: 84px;
+    }
+    .cb-side-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+    .cb-side-head {
+      font-size: 0.92rem;
+      font-weight: 900;
+      color: var(--navy);
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      border-bottom: 2px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .cb-side-head::before {
+      content: "";
+      width: 4px;
+      height: 14px;
+      background: var(--pitch);
+      border-radius: 2px;
+    }
+    .cb-recent-list { display: flex; flex-direction: column; gap: 12px; }
+    .cb-recent-item {
+      display: grid;
+      grid-template-columns: 82px 1fr;
+      gap: 10px;
+      align-items: center;
+    }
+    .cb-recent-item:hover .cb-recent-t { color: var(--pitch); }
+    .cb-recent-thumb {
+      width: 82px;
+      height: 56px;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #0f172a;
+    }
+    .cb-recent-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .cb-recent-t {
+      font-size: 0.83rem;
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--navy);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .cb-league-tags { display: flex; flex-wrap: wrap; gap: 7px; }
+    .cb-league-tags a {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 8px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--ink-2);
+    }
+    .cb-league-tags a:hover {
+      background: var(--pitch);
+      border-color: var(--pitch);
+      color: #ffffff;
+    }
+
+    /* PAGINATION */
+    .cb-pager {
+      margin-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .cb-pager-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--navy);
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      box-shadow: var(--shadow);
+    }
+    .cb-pager-btn:hover { background: var(--pitch); border-color: var(--pitch); color: #ffffff; }
+
+    /* FOOTER */
+    .cb-footer {
+      background: var(--navy);
+      color: #94a3b8;
+      padding: 32px 20px;
+      margin-top: 24px;
+      border-top: 4px solid var(--pitch);
+    }
+    .cb-footer-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .cb-footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-bottom: 14px;
+    }
+    .cb-footer-links a {
+      color: #e2e8f0;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+    .cb-footer-links a:hover { color: #fbbf24; }
+    .cb-footer p { font-size: 0.8rem; }
+
+    /* ANDROID + iOS/iPadOS MOBILE-FIRST PRO OPTIMIZATION */
+    html, body {
+      overflow-x: clip;
+      max-width: 100%;
+      -webkit-text-size-adjust: 100%;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .cb-header-tools {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .cb-search-toggle, .cb-menu-toggle {
+      display: inline-flex;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.10);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+    .cb-search-toggle.active, .cb-menu-toggle.active {
+      background: rgba(217, 119, 6, 0.28);
+      border-color: rgba(251, 191, 36, 0.65);
+      color: #fde68a;
+    }
+    .cb-menu-toggle { display: none; }
+    .cb-table-scroll {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 18px 0;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+    .cb-table-scroll table { margin: 0 !important; width: 100%; min-width: 0; }
+    #cb-top-btn {
+      position: fixed;
+      right: max(16px, env(safe-area-inset-right));
+      bottom: calc(20px + env(safe-area-inset-bottom));
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--navy);
+      color: #fbbf24;
+      border: 2px solid rgba(251, 191, 36, 0.55);
+      box-shadow: 0 8px 22px rgba(7, 17, 31, 0.35);
+      font-size: 1.15rem;
+      font-weight: 900;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 200;
+    }
+    #cb-top-btn.show { display: flex; }
+
+    /* SAFE-AREA SUPPORT FOR FLAT-EDGE IPHONE (12-17 PRO / DYNAMIC ISLAND) PORTRAIT & LANDSCAPE */
+    .cb-header {
+      padding-top: env(safe-area-inset-top);
+      padding-left: env(safe-area-inset-left);
+      padding-right: env(safe-area-inset-right);
+    }
+    .cb-nav, .cb-footer {
+      padding-left: env(safe-area-inset-left);
+      padding-right: env(safe-area-inset-right);
+    }
+    .cb-footer {
+      padding-bottom: calc(28px + env(safe-area-inset-bottom));
+    }
+    .cb-container {
+      padding-left: max(14px, env(safe-area-inset-left));
+      padding-right: max(14px, env(safe-area-inset-right));
+    }
+
+    /* UNFOLDED FOLDABLES (GALAXY Z FOLD / FIND N / PIXEL FOLD) & iPAD PORTRAIT (600px - 980px) */
+    @media (min-width: 600px) and (max-width: 980px) {
+      :root {
+        --fs-h1: clamp(1.54rem, 3.3vw, 1.86rem);
+        --fs-h2: clamp(1.18rem, 2.3vw, 1.30rem);
+        --fs-h3: 1.06rem;
+        --fs-body: 1.03rem;
+        --lh-body: 1.82;
+      }
+      .cb-container { padding: 18px max(18px, env(safe-area-inset-left)) 40px max(18px, env(safe-area-inset-right)); }
+      .cb-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+      .cb-lead-card {
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      }
+      .cb-lead-title { font-size: clamp(1.22rem, 2.6vw, 1.42rem); }
+      .cb-card-title { font-size: 0.96rem; }
+      .cb-article-card, .cb-related-wrap {
+        max-width: 760px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .cb-related-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .cb-sidebar {
+        max-width: 760px;
+        margin: 20px auto 0;
+        position: static;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+      .cb-sidebar .cb-side-box:first-child { grid-column: 1 / -1; }
+      .cb-search input { font-size: 16px; }
+    }
+
+    /* ALL SMARTPHONES: ANDROID + FLAT-EDGE IPHONE (361px - 599px) */
+    @media (max-width: 599px) {
+      :root {
+        --fs-h1: clamp(1.30rem, 5.0vw, 1.52rem);
+        --fs-h2: clamp(1.08rem, 4.1vw, 1.22rem);
+        --fs-h3: 1.00rem;
+        --fs-body: clamp(0.96rem, 3.8vw, 1.02rem);
+        --lh-body: 1.76;
+      }
+      /* Compact single-row App Header (always sticky + GPU-light frosted glass on scroll) */
+      .cb-topbar { display: none; }
+      .cb-header-inner { padding: 8px 14px; gap: 10px; flex-wrap: wrap; }
+      .cb-header.cb-scrolled {
+        background: rgba(11, 25, 44, 0.78);
+        backdrop-filter: blur(10px) saturate(145%);
+        -webkit-backdrop-filter: blur(10px) saturate(145%);
+      }
+      .cb-header.cb-scrolled .cb-search-toggle,
+      .cb-header.cb-scrolled .cb-menu-toggle {
+        background: rgba(255, 255, 255, 0.13);
+        border-color: rgba(255, 255, 255, 0.22);
+      }
+      .cb-logo-crest { width: 38px !important; height: 38px !important; filter: none !important; }
+      .cb-logo-crest svg { width: 38px !important; height: 38px !important; }
+      .cb-brand-name { font-size: 1.06rem; }
+      .cb-brand-sub { font-size: 0.62rem; letter-spacing: 0.6px; }
+      .cb-header-tools { display: flex; }
+      .cb-search {
+        display: none;
+        width: 100%;
+        max-width: 100%;
+        order: 3;
+        margin-top: 4px;
+      }
+      .cb-search.open { display: flex; }
+      /* Prevent Safari iOS auto-zoom when tapping search input */
+      .cb-search input { font-size: 16px; }
+
+      /* CLEAN READER MODE ON MOBILE SINGLE ARTICLE: HIDE NAV & TICKER UNTIL HAMBURGER TAPPED */
+      body.cb-single-view .cb-nav { display: none; }
+      body.cb-single-view .cb-nav.open {
+        display: block;
+        position: fixed;
+        top: 56px;
+        left: 0;
+        right: 0;
+        z-index: 115;
+        background: rgba(255, 255, 255, 0.92);
+        backdrop-filter: blur(16px) saturate(165%);
+        -webkit-backdrop-filter: blur(16px) saturate(165%);
+        border-bottom: 1px solid rgba(11, 25, 44, 0.12);
+        box-shadow: 0 12px 28px rgba(7, 17, 31, 0.16);
+      }
+      body.cb-single-view .cb-ticker { display: none !important; }
+      body.cb-single-view .cb-menu-toggle { display: inline-flex; }
+
+      /* Swipeable League Pills with 44px tap height */
+      .cb-nav-inner { padding: 0 10px; gap: 4px; -webkit-overflow-scrolling: touch; }
+      .cb-nav-link { padding: 11px 11px; font-size: 0.81rem; }
+
+      /* Clean mobile container */
+      .cb-container { padding: 14px max(12px, env(safe-area-inset-left)) 34px max(12px, env(safe-area-inset-right)); }
+      .cb-sec-head { margin-bottom: 12px; padding-bottom: 8px; }
+      .cb-sec-title { font-size: 0.94rem; }
+
+      /* Lead Story Hero Card */
+      .cb-lead-card { grid-template-columns: minmax(0, 1fr); margin-bottom: 14px; border-radius: 12px; }
+      .cb-lead-body { padding: 14px 15px 16px; gap: 8px; }
+      .cb-lead-title { font-size: clamp(1.1rem, 4.6vw, 1.26rem); line-height: 1.3; }
+      .cb-lead-excerpt { font-size: 0.86rem; -webkit-line-clamp: 2; }
+
+      /* Horizontal Google News / Detik Style Cards */
+      .cb-grid { grid-template-columns: minmax(0, 1fr); gap: 11px; }
+      .cb-card {
+        flex-direction: row;
+        align-items: stretch;
+        border-radius: 11px;
+      }
+      .cb-thumb {
+        width: 116px;
+        min-width: 116px;
+        aspect-ratio: auto;
+        min-height: 92px;
+      }
+      .cb-card-body { padding: 10px 12px; gap: 5px; min-width: 0; }
+      .cb-cat-badge { font-size: 0.64rem; padding: 2px 7px; }
+      .cb-card-title { font-size: 0.88rem; line-height: 1.33; -webkit-line-clamp: 2; }
+      .cb-card-foot { padding-top: 4px; border-top: none; font-size: 0.7rem; }
+      .cb-read-more { display: none; }
+
+      /* Crisp Full-Width Article Reading Experience (Pilihan A: Ultra-Clean Mobile Header) */
+      .cb-article-card { padding: 14px 14px 20px; border-radius: 12px; }
+      .cb-breadcrumb { display: none; }
+      .cb-h1 { line-height: 1.26; margin-bottom: 6px; }
+      .cb-byline {
+        border: none;
+        padding: 0;
+        margin: 0 0 12px 0;
+        gap: 0;
+        font-size: 0.75rem;
+        color: var(--muted);
+      }
+      .cb-byline > *:not(.cb-iso-date) { display: none; }
+      .cb-content p { margin-bottom: 16px; }
+      .cb-content h2 { margin: 22px 0 10px; padding-left: 10px; }
+      .cb-content th, .cb-content td { padding: 7px 8px; font-size: 0.78rem; }
+      .cb-hero-img { margin: 0 0 18px 0 !important; width: 100%; }
+      .cb-hero-img img { width: 100%; border-radius: 10px !important; }
+
+      /* Thumb-Friendly Viral Share Bar (WhatsApp Full-Width Top Button!) */
+      .cb-share-bar { padding: 14px; flex-direction: column; align-items: stretch; gap: 10px; }
+      .cb-share-btns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .cb-sbtn { justify-content: center; min-height: 42px; font-size: 0.82rem; }
+      .cb-sbtn-wa { grid-column: 1 / -1; min-height: 44px; font-size: 0.86rem; }
+
+      /* Compact E-E-A-T & Related Cards */
+      .cb-eeat-box { padding: 14px; gap: 11px; }
+      .cb-related-wrap { padding: 15px 14px; margin-top: 18px; }
+      .cb-related-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+      .cb-rel-card { flex-direction: row; align-items: center; }
+      .cb-rel-thumb { width: 108px; min-width: 108px; height: 72px; aspect-ratio: auto; }
+      .cb-rel-title { font-size: 0.84rem; padding: 8px 11px; min-width: 0; }
+
+      /* Tap-Friendly Pagination & Footer */
+      .cb-pager-btn { min-height: 44px; display: inline-flex; align-items: center; padding: 10px 14px; font-size: 0.82rem; }
+      .cb-footer { padding: 24px 14px calc(24px + env(safe-area-inset-bottom)); }
+      .cb-footer-links { gap: 12px 16px; }
+    }
+
+    /* ULTRA-NARROW FOLDABLE COVER SCREENS & SMALL PHONES (280px - 360px: Z Fold Cover / Z Flip / SE) */
+    @media (max-width: 360px) {
+      :root {
+        --fs-h1: 1.20rem;
+        --fs-h2: 1.02rem;
+        --fs-h3: 0.95rem;
+        --fs-body: 0.93rem;
+        --lh-body: 1.70;
+      }
+      .cb-container { padding: 12px 10px 28px; }
+      .cb-header-inner { padding: 8px 10px; }
+      .cb-brand-name { font-size: 0.98rem; }
+      .cb-brand-sub { display: none; }
+      .cb-thumb { width: 92px; min-width: 92px; min-height: 80px; }
+      .cb-rel-thumb { width: 88px; min-width: 88px; height: 64px; }
+      .cb-card-body { padding: 8px 10px; }
+      .cb-card-title { font-size: 0.82rem; }
+      .cb-article-card { padding: 14px 11px 18px; }
+      .cb-recent-item { grid-template-columns: 72px minmax(0, 1fr); }
+      .cb-recent-thumb { width: 72px; height: 50px; }
+    }
+  ]]></b:skin>
+</head>
+
+<body expr:class='data:view.isSingleItem ? &quot;cb-single-view&quot; : &quot;cb-home-view&quot;'>
+  <div id='cb-progress'/>
+
+  <!-- TOP EDITORIAL UTILITY BAR -->
+  <div class='cb-topbar'>
+    <div class='cb-topbar-inner'>
+      <span class='cb-topbar-badge'><span class='cb-dot'/> PORTAL BERITA SAMBAS &amp; NASIONAL</span>
+      <div class='cb-topbar-links'>
+        <a href='/p/contact-me.html'>Kontak Redaksi</a>
+        <a href='/p/privacy-policy.html'>Kebijakan Privasi</a>
+        <a href='/p/disclaimer.html'>Disclaimer</a>
+        <a href='/p/terms-and-conditions.html'>Syarat &amp; Ketentuan</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN STICKY HEADER -->
+  <header class='cb-header' id='cb-header'>
+    <div class='cb-header-inner'>
+      <a class='cb-brand' expr:href='data:blog.homepageUrl'>
+        <span class='cb-logo-crest' style='width:46px;height:46px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;filter:drop-shadow(0 3px 8px rgba(0,0,0,0.4));'>
+          <svg aria-label='Logo Paduka Sambas' height='46' viewBox='0 0 100 100' width='46' xmlns='http://www.w3.org/2000/svg'>
+            <defs>
+              <linearGradient id='cbGoldH' x1='0' x2='0' y1='0' y2='1'>
+                <stop offset='0%' stop-color='#fdd64e'/>
+                <stop offset='100%' stop-color='#c2780c'/>
+              </linearGradient>
+              <clipPath id='cbClipH'>
+                <polygon points='50,9.5 83.5,19.5 81,56.5 68.5,76.5 50,90.5 31.5,76.5 19,56.5 16.5,19.5'/>
+              </clipPath>
+            </defs>
+            <polygon fill='url(#cbGoldH)' points='50,4 89,16 86,58 72,80 50,96 28,80 14,58 11,16'/>
+            <g clip-path='url(#cbClipH)'>
+              <rect fill='#0a1628' height='100' width='100' x='0' y='0'/>
+              <polygon fill='#b45309' points='12,76 88,24 92,95 12,95'/>
+              <line stroke='#fbbf24' stroke-opacity='0.85' stroke-width='2' x1='14' x2='86' y1='75' y2='25'/>
+              <polygon fill='#ffffff' fill-opacity='0.09' points='12,10 86,10 12,50'/>
+            </g>
+            <polygon fill='#fdd64e' points='50,17 53.5,21.5 50,26 46.5,21.5'/>
+            <text fill='#040c18' fill-opacity='0.75' font-family='Segoe UI,Arial,sans-serif' font-size='35' font-weight='900' letter-spacing='-1' text-anchor='middle' x='51.2' y='64.2'>PS</text>
+            <text fill='#ffffff' font-family='Segoe UI,Arial,sans-serif' font-size='35' font-weight='900' letter-spacing='-1' text-anchor='middle' x='50' y='63'>PS</text>
+            <polyline fill='none' points='38,77.5 50,83 62,77.5' stroke='#fbbf24' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.4'/>
+          </svg>
+        </span>
+        <div>
+          <span class='cb-brand-name'><data:blog.title/></span>
+          <span class='cb-brand-sub'>Berita Sambas, Kebijakan &amp; Nasional</span>
+        </div>
+      </a>
+
+      <div class='cb-header-tools'>
+        <button aria-label='Buka pencarian' class='cb-search-toggle' id='cb-search-toggle' type='button'>
+          <svg fill='none' height='20' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.4' viewBox='0 0 24 24' width='20' xmlns='http://www.w3.org/2000/svg'>
+            <circle cx='11' cy='11' r='8'/>
+            <line x1='21' x2='16.65' y1='21' y2='16.65'/>
+          </svg>
+        </button>
+        <button aria-label='Buka menu rubrik' class='cb-menu-toggle' id='cb-menu-toggle' type='button'>
+          <svg fill='none' height='20' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.4' viewBox='0 0 24 24' width='20' xmlns='http://www.w3.org/2000/svg'>
+            <line x1='3' x2='21' y1='6' y2='6'/>
+            <line x1='3' x2='21' y1='12' y2='12'/>
+            <line x1='3' x2='21' y1='18' y2='18'/>
+          </svg>
+        </button>
+      </div>
+
+      <form action='/search' class='cb-search' id='cb-search-form' method='get'>
+        <input aria-label='Cari berita Paduka Sambas' name='q' placeholder='Cari berita Sambas, kebijakan, bisnis, teknologi...' type='search'/>
+        <button type='submit'>Cari</button>
+      </form>
+    </div>
+  </header>
+
+  <!-- CLEAN CATEGORY NAVIGATION (VERIFIED LIVE LABELS) -->
+  <nav aria-label='Kategori Berita' class='cb-nav' id='cb-nav'>
+    <div class='cb-nav-inner'>
+      <a class='cb-nav-link' expr:href='data:blog.homepageUrl'>Beranda</a>
+      <a class='cb-nav-link' href='/search/label/Berita?max-results=8'>Berita</a>
+      <a class='cb-nav-link' href='/search/label/Nasional%20%26%20Breaking?max-results=8'>Nasional &amp; Breaking</a>
+      <a class='cb-nav-link' href='/search/label/Kebijakan?max-results=8'>Kebijakan</a>
+      <a class='cb-nav-link' href='/search/label/Hot?max-results=8'>Hot</a>
+      <a class='cb-nav-link' href='/search/label/Bisnis?max-results=8'>Bisnis</a>
+      <a class='cb-nav-link' href='/search/label/Jembatan%20Sambas%20Besar?max-results=8'>Jembatan Sambas</a>
+      <a class='cb-nav-link' href='/search/label/Teknologi?max-results=8'>Teknologi</a>
+      <a class='cb-nav-link' href='/search/label/Bola?max-results=8'>Bola</a>
+    </div>
+  </nav>
+
+  <!-- LIVE BREAKING NEWS TICKER -->
+  <div class='cb-ticker' id='cb-ticker' style='display:none;'>
+    <div class='cb-ticker-inner'>
+      <span class='cb-ticker-tag'>TERKINI</span>
+      <a class='cb-ticker-link' href='/' id='cb-ticker-link'>Memuat berita terbaru Paduka Sambas...</a>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT + STICKY SIDEBAR -->
+  <main class='cb-container'>
+    <div class='cb-layout'>
+      <section class='cb-main-col'>
+        <b:section class='main' id='main' name='Main Blog Posts' showaddelement='yes'>
+          <b:widget id='Blog1' locked='true' title='Blog Posts' type='Blog' version='2' visible='true'>
+            <b:widget-settings>
+              <b:widget-setting name='showDateHeader'>false</b:widget-setting>
+              <b:widget-setting name='showShareButtons'>false</b:widget-setting>
+              <b:widget-setting name='showTimestamp'>true</b:widget-setting>
+              <b:widget-setting name='showAuthor'>false</b:widget-setting>
+              <b:widget-setting name='showLabels'>true</b:widget-setting>
+              <b:widget-setting name='showLocation'>false</b:widget-setting>
+            </b:widget-settings>
+            <b:includable id='main' var='this'>
+              <!-- HOMEPAGE / LABEL / SEARCH VIEW -->
+              <b:if cond='data:view.isMultipleItems'>
+                <div class='cb-sec-head'>
+                  <b:if cond='data:view.isLabelSearch'>
+                    <h1 class='cb-sec-title'>Kategori: <data:view.search.label/></h1>
+                  <b:elseif cond='data:view.isSearch'/>
+                    <h1 class='cb-sec-title'>Hasil Pencarian: <data:view.search.query/></h1>
+                  <b:else/>
+                    <h1 class='cb-sec-title'>Berita Utama &amp; Sorotan Terkini</h1>
+                  </b:if>
+                </div>
+
+                <!-- FEATURED LEAD STORY (FIRST POST ON HOMEPAGE) -->
+                <b:loop index='idx' values='data:posts' var='post'>
+                  <b:if cond='data:idx == 0'>
+                    <article class='cb-lead-card'>
+                      <a class='cb-lead-thumb' expr:href='data:post.url'>
+                        <b:if cond='data:post.featuredImage'>
+                          <img decoding='async' expr:alt='data:post.title' expr:src='resizeImage(data:post.featuredImage, 760, &quot;16:10&quot;)' fetchpriority='high'/>
+                        <b:else/>
+                          <img decoding='async' expr:alt='data:post.title' src='data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 760 475%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%25%22 stop-color=%22%230b192c%22/%3E%3Cstop offset=%22100%25%22 stop-color=%22%23b45309%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%22760%22 height=%22475%22 fill=%22url(%23g)%22/%3E%3Ctext x=%2250%25%22 y=%2252%25%22 fill=%22%23ffffff%22 font-family=%22sans-serif%22 font-size=%2234%22 font-weight=%22900%22 text-anchor=%22middle%22%3EPADUKA SAMBAS%3C/text%3E%3C/svg%3E'/>
+                        </b:if>
+                      </a>
+                      <div class='cb-lead-body'>
+                        <b:if cond='data:post.labels'>
+                          <b:loop index='li' values='data:post.labels' var='label'>
+                            <b:if cond='data:li == 0'>
+                              <a class='cb-cat-badge' expr:href='data:label.url'><data:label.name/></a>
+                            </b:if>
+                          </b:loop>
+                        <b:else/>
+                          <span class='cb-cat-badge'>Berita</span>
+                        </b:if>
+                        <h2 class='cb-lead-title'>
+                          <a expr:href='data:post.url'><data:post.title/></a>
+                        </h2>
+                        <p class='cb-lead-excerpt'><b:eval expr='snippet(data:post.body, {length: 165, links: false, linebreaks: false})'/></p>
+                        <div class='cb-meta-row'>
+                          <span>Tim Redaksi Paduka Sambas</span>
+                          <span>&#8226;</span>
+                          <span class='cb-iso-date' expr:data-iso='data:post.date.iso8601'><data:post.date/></span>
+                        </div>
+                      </div>
+                    </article>
+                  </b:if>
+                </b:loop>
+
+                <!-- GRID FOR REMAINING ARTICLES -->
+                <div class='cb-grid'>
+                  <b:loop index='idx' values='data:posts' var='post'>
+                    <b:if cond='data:idx &gt; 0'>
+                      <article class='cb-card'>
+                        <a class='cb-thumb' expr:href='data:post.url'>
+                          <b:if cond='data:post.featuredImage'>
+                            <img decoding='async' expr:alt='data:post.title' expr:src='resizeImage(data:post.featuredImage, 540, &quot;16:10&quot;)' loading='lazy'/>
+                          <b:else/>
+                            <img decoding='async' expr:alt='data:post.title' loading='lazy' src='data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 540 338%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%25%22 stop-color=%22%230b192c%22/%3E%3Cstop offset=%22100%25%22 stop-color=%22%23b45309%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%22540%22 height=%22338%22 fill=%22url(%23g)%22/%3E%3Ctext x=%2250%25%22 y=%2252%25%22 fill=%22%23ffffff%22 font-family=%22sans-serif%22 font-size=%2226%22 font-weight=%22900%22 text-anchor=%22middle%22%3EPADUKA SAMBAS%3C/text%3E%3C/svg%3E'/>
+                          </b:if>
+                        </a>
+                        <div class='cb-card-body'>
+                          <b:if cond='data:post.labels'>
+                            <b:loop index='li' values='data:post.labels' var='label'>
+                              <b:if cond='data:li == 0'>
+                                <a class='cb-cat-badge' expr:href='data:label.url'><data:label.name/></a>
+                              </b:if>
+                            </b:loop>
+                          <b:else/>
+                            <span class='cb-cat-badge'>Berita</span>
+                          </b:if>
+                          <h2 class='cb-card-title'>
+                            <a expr:href='data:post.url'><data:post.title/></a>
+                          </h2>
+                          <div class='cb-card-foot'>
+                            <span class='cb-iso-date' expr:data-iso='data:post.date.iso8601'><data:post.date/></span>
+                            <a class='cb-read-more' expr:href='data:post.url'>Baca Selengkapnya &#8594;</a>
+                          </div>
+                        </div>
+                      </article>
+                    </b:if>
+                  </b:loop>
+                </div>
+
+                <!-- PAGINATION -->
+                <nav class='cb-pager'>
+                  <b:if cond='data:newerPageUrl'>
+                    <a class='cb-pager-btn' expr:href='data:newerPageUrl'>&#8592; Berita Lebih Baru</a>
+                  <b:else/>
+                    <span/>
+                  </b:if>
+                  <b:if cond='data:olderPageUrl'>
+                    <a class='cb-pager-btn' expr:href='data:olderPageUrl'>Berita Sebelumnya &#8594;</a>
+                  </b:if>
+                </nav>
+
+              <!-- SINGLE ARTICLE OR STATIC PAGE VIEW -->
+              <b:else/>
+                <b:loop values='data:posts' var='post'>
+                  <article class='cb-article-card'>
+                    <nav aria-label='Breadcrumb' class='cb-breadcrumb'>
+                      <a expr:href='data:blog.homepageUrl'>Beranda</a>
+                      <span>/</span>
+                      <b:if cond='data:post.labels'>
+                        <b:loop index='li' values='data:post.labels' var='label'>
+                          <b:if cond='data:li == 0'>
+                            <a expr:href='data:label.url'><data:label.name/></a>
+                            <span>/</span>
+                          </b:if>
+                        </b:loop>
+                      </b:if>
+                      <span><data:post.title/></span>
+                    </nav>
+
+                    <h1 class='cb-h1' id='cb-post-title'><data:post.title/></h1>
+
+                    <b:if cond='data:view.isPost'>
+                      <div class='cb-byline'>
+                        <span class='cb-byline-author'>Tim Redaksi Paduka Sambas</span>
+                        <span>&#8226;</span>
+                        <span class='cb-iso-date' expr:data-iso='data:post.date.iso8601'><data:post.date/></span>
+                        <span>&#8226;</span>
+                        <span id='cb-read-time'>4 menit baca</span>
+                        <b:if cond='data:post.labels'>
+                          <b:loop values='data:post.labels' var='label'>
+                            <a class='cb-label-pill' expr:href='data:label.url'><data:label.name/></a>
+                          </b:loop>
+                        </b:if>
+                      </div>
+                    </b:if>
+
+                    <!-- ADSENSE AUTO ADS READY: Setelah Paduka Sambas disetujui AdSense, slot manual Post Top bisa ditambahkan di sini -->
+
+                    <div class='cb-content' id='cb-post-body'>
+                      <data:post.body/>
+                    </div>
+
+                    <b:if cond='data:view.isPost'>
+                      <!-- VIRAL SOCIAL SHARE BAR (BOOSTS ORGANIC REACH) -->
+                      <div class='cb-share-bar'>
+                        <span class='cb-share-label'>Bagikan Berita Ini:</span>
+                        <div class='cb-share-btns'>
+                          <a class='cb-sbtn cb-sbtn-wa' id='cb-share-wa' rel='noopener noreferrer' target='_blank'>WhatsApp</a>
+                          <a class='cb-sbtn cb-sbtn-fb' id='cb-share-fb' rel='noopener noreferrer' target='_blank'>Facebook</a>
+                          <a class='cb-sbtn cb-sbtn-x' id='cb-share-x' rel='noopener noreferrer' target='_blank'>X / Twitter</a>
+                          <a class='cb-sbtn cb-sbtn-tg' id='cb-share-tg' rel='noopener noreferrer' target='_blank'>Telegram</a>
+                          <button class='cb-sbtn cb-sbtn-cp' id='cb-share-copy' type='button'>Salin Link</button>
+                        </div>
+                      </div>
+
+                      <!-- E-E-A-T EDITORIAL AUTHORITY BOX -->
+                      <div class='cb-eeat-box'>
+                        <div class='cb-eeat-avatar' style='background:transparent;width:48px;height:48px;'>
+                          <svg aria-label='PS Crest' height='48' viewBox='0 0 100 100' width='48' xmlns='http://www.w3.org/2000/svg'>
+                            <defs>
+                              <linearGradient id='cbGoldE' x1='0' x2='0' y1='0' y2='1'>
+                                <stop offset='0%' stop-color='#fdd64e'/>
+                                <stop offset='100%' stop-color='#c2780c'/>
+                              </linearGradient>
+                              <clipPath id='cbClipE'>
+                                <polygon points='50,9.5 83.5,19.5 81,56.5 68.5,76.5 50,90.5 31.5,76.5 19,56.5 16.5,19.5'/>
+                              </clipPath>
+                            </defs>
+                            <polygon fill='url(#cbGoldE)' points='50,4 89,16 86,58 72,80 50,96 28,80 14,58 11,16'/>
+                            <g clip-path='url(#cbClipE)'>
+                              <rect fill='#0a1628' height='100' width='100' x='0' y='0'/>
+                              <polygon fill='#b45309' points='12,76 88,24 92,95 12,95'/>
+                              <line stroke='#fbbf24' stroke-opacity='0.85' stroke-width='2' x1='14' x2='86' y1='75' y2='25'/>
+                            </g>
+                            <polygon fill='#fdd64e' points='50,17 53.5,21.5 50,26 46.5,21.5'/>
+                            <text fill='#ffffff' font-family='Segoe UI,Arial,sans-serif' font-size='35' font-weight='900' letter-spacing='-1' text-anchor='middle' x='50' y='63'>PS</text>
+                            <polyline fill='none' points='38,77.5 50,83 62,77.5' stroke='#fbbf24' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.4'/>
+                          </svg>
+                        </div>
+                        <div>
+                          <div class='cb-eeat-title'><a href='/p/contact-me.html'>Ditulis oleh Tim Redaksi <data:blog.title/></a></div>
+                          <p class='cb-eeat-desc'>
+                            Redaksi media independen yang menyajikan informasi terpercaya seputar Kabupaten Sambas, Kalimantan Barat, kebijakan publik, ekonomi, bisnis, teknologi, dan sorotan nasional dengan verifikasi fakta berlapis. <a href='/p/contact-me.html' style='color:#b45309;font-weight:700;'>Laporkan koreksi</a>.
+                          </p>
+                        </div>
+                      </div>
+
+                      <!-- ADSENSE AUTO ADS READY: Setelah Paduka Sambas disetujui AdSense, slot manual Post Bottom bisa ditambahkan di sini -->
+
+                      <!-- NEWSARTICLE JSON-LD SCHEMA (GOOGLE NEWS & DISCOVER READY) -->
+                      <script type='application/ld+json'>
+                        {
+                          &quot;@context&quot;: &quot;https://schema.org&quot;,
+                          &quot;@type&quot;: &quot;NewsArticle&quot;,
+                          &quot;inLanguage&quot;: &quot;id-ID&quot;,
+                          &quot;isAccessibleForFree&quot;: true,
+                          &quot;headline&quot;: &quot;<data:post.title.jsonEscaped/>&quot;,
+                          <b:if cond='data:post.featuredImage'>&quot;image&quot;: [&quot;<data:post.featuredImage.jsonEscaped/>&quot;],</b:if>
+                          <b:if cond='data:post.labels'><b:loop index='sl' values='data:post.labels' var='slbl'><b:if cond='data:sl == 0'>&quot;articleSection&quot;: &quot;<data:slbl.name.jsonEscaped/>&quot;,</b:if></b:loop><b:else/>&quot;articleSection&quot;: &quot;Berita&quot;,</b:if>
+                          &quot;datePublished&quot;: &quot;<data:post.date.iso8601.jsonEscaped/>&quot;,
+                          &quot;dateModified&quot;: &quot;<data:post.lastUpdated.iso8601.jsonEscaped/>&quot;,
+                          &quot;author&quot;: {
+                            &quot;@type&quot;: &quot;Organization&quot;,
+                            &quot;name&quot;: &quot;Tim Redaksi <data:blog.title.jsonEscaped/>&quot;,
+                            &quot;url&quot;: &quot;https://padukasambas.blogspot.com/p/contact-me.html&quot;
+                          },
+                          &quot;publisher&quot;: {
+                            &quot;@type&quot;: &quot;NewsMediaOrganization&quot;,
+                            &quot;@id&quot;: &quot;https://padukasambas.blogspot.com/#organization&quot;,
+                            &quot;name&quot;: &quot;<data:blog.title.jsonEscaped/>&quot;,
+                            &quot;url&quot;: &quot;https://padukasambas.blogspot.com/&quot;,
+                            &quot;logo&quot;: {
+                              &quot;@type&quot;: &quot;ImageObject&quot;,
+                              &quot;url&quot;: &quot;https://padukasambas.blogspot.com/favicon.ico&quot;
+                            }
+                          },
+                          &quot;mainEntityOfPage&quot;: {
+                            &quot;@type&quot;: &quot;WebPage&quot;,
+                            &quot;@id&quot;: &quot;<data:post.url.canonical.jsonEscaped/>&quot;
+                          }
+                        }
+                      </script>
+                    </b:if>
+                  </article>
+
+                  <!-- RELATED NEWS (BOOSTS PAGES PER SESSION) -->
+                  <b:if cond='data:view.isPost'>
+                    <section class='cb-related-wrap' id='cb-related-wrap' style='display:none;'>
+                      <div class='cb-sec-head'>
+                        <h3 class='cb-sec-title'>Berita &amp; Sorotan Terkait</h3>
+                      </div>
+                      <div class='cb-related-grid' id='cb-related-grid'/>
+                    </section>
+                  </b:if>
+                </b:loop>
+              </b:if>
+            </b:includable>
+          </b:widget>
+        </b:section>
+      </section>
+
+      <!-- STICKY EDITORIAL SIDEBAR -->
+      <aside class='cb-sidebar'>
+        <div class='cb-side-box'>
+          <div class='cb-side-head'>Trending Paduka Sambas</div>
+          <div class='cb-recent-list' id='cb-sidebar-recent'>
+            <p style='font-size:0.82rem; color:#64748b;'>Memuat berita trending...</p>
+          </div>
+        </div>
+
+        <div class='cb-side-box'>
+          <div class='cb-side-head'>Rubrik &amp; Topik Pilihan</div>
+          <div class='cb-league-tags'>
+            <a href='/search/label/Berita'>Berita</a>
+            <a href='/search/label/Nasional%20%26%20Breaking'>Nasional &amp; Breaking</a>
+            <a href='/search/label/Kebijakan'>Kebijakan</a>
+            <a href='/search/label/Hot'>Hot</a>
+            <a href='/search/label/Bisnis'>Bisnis</a>
+            <a href='/search/label/Jembatan%20Sambas%20Besar'>Jembatan Sambas Besar</a>
+            <a href='/search/label/Teknologi'>Teknologi</a>
+            <a href='/search/label/Bola'>Bola</a>
+            <a href='/search/label/Ekonomi'>Ekonomi</a>
+            <a href='/search/label/Hukum'>Hukum</a>
+            <a href='/search/label/Politik'>Politik</a>
+          </div>
+        </div>
+
+        <div class='cb-side-box'>
+          <div class='cb-side-head'>Standar Editorial</div>
+          <p style='font-size:0.82rem; color:#475569; line-height:1.6;'>
+            <strong><data:blog.title/></strong> berfokus pada jurnalisme daerah dan nasional yang berimbang, menyajikan liputan Kabupaten Sambas, kebijakan publik, ekonomi, teknologi, dan informasi aktual secara akurat.
+          </p>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- COMPLIANCE FOOTER -->
+  <footer class='cb-footer'>
+    <div class='cb-footer-inner'>
+      <div class='cb-footer-links'>
+        <a expr:href='data:blog.homepageUrl'>Beranda</a>
+        <a href='/p/contact-me.html'>Kontak Redaksi</a>
+        <a href='/p/privacy-policy.html'>Privacy Policy</a>
+        <a href='/p/disclaimer.html'>Disclaimer</a>
+        <a href='/p/terms-and-conditions.html'>Terms &amp; Conditions</a>
+        <a href='/p/sitemap.html'>Sitemap</a>
+      </div>
+      <p>&#169; <span id='cb-year'>2026</span> <data:blog.title/> — Portal Berita Daerah Sambas, Ekonomi, Kebijakan &amp; Nasional.</p>
+    </div>
+  </footer>
+
+  <!-- FLOATING BACK-TO-TOP BUTTON (THUMB-FRIENDLY ANDROID) -->
+  <button aria-label='Kembali ke atas' id='cb-top-btn' type='button'>&#8593;</button>
+
+  <!-- LIGHTWEIGHT VANILLA JS: READING PROGRESS + READ TIME + CLOUDINARY/BLOGGER FEED ENGINE -->
+  <script type='text/javascript'>
+  //<![CDATA[
+  (function() {
+    // LEVEL 1 ADSENSE-SAFE ANTI-CLONE SHIELD (DOMAIN LOCK + ANTI-IFRAME + SMART ATTRIBUTION)
+    var _h = (window.location.hostname || "").toLowerCase();
+    var _okHost = !_h ||
+      /^([a-z0-9-]+\.)*padukasambas\.blogspot\.[a-z.]+$/.test(_h) ||
+      /(^|\.)(blogger\.com|googleusercontent\.com|google\.com|google\.[a-z.]+|translate\.goog|localhost|127\.0\.0\.1)$/.test(_h);
+    if (!_okHost) {
+      try { window.location.replace("https://padukasambas.blogspot.com/"); } catch (e) {}
+      return;
+    }
+    if (window.top !== window.self) {
+      var _ref = (document.referrer || "").toLowerCase();
+      var _safeFrame = !_ref || /(blogger\.com|google\.com|googleusercontent\.com|googlesyndication\.com|doubleclick\.net|ampproject\.org)/.test(_ref);
+      if (!_safeFrame) {
+        try { window.top.location = window.self.location.href; } catch (e) {}
+      }
+    }
+    document.addEventListener("copy", function(ev) {
+      try {
+        var sel = window.getSelection ? window.getSelection() : null;
+        if (!sel || sel.isCollapsed) return;
+        var txt = sel.toString();
+        if (txt.length >= 120 && ev.clipboardData) {
+          ev.preventDefault();
+          ev.clipboardData.setData("text/plain", txt + "\n\nSumber resmi Paduka Sambas: " + window.location.href);
+        }
+      } catch (e) {}
+    });
+    document.addEventListener("contextmenu", function(ev) {
+      var t = ev.target;
+      if (t && (t.tagName === "IMG" || (t.closest && t.closest(".cb-logo-crest")))) {
+        ev.preventDefault();
+      }
+    });
+    document.addEventListener("dragstart", function(ev) {
+      var t = ev.target;
+      if (t && (t.tagName === "IMG" || (t.closest && t.closest(".cb-logo-crest")))) {
+        ev.preventDefault();
+      }
+    });
+
+    var yr = document.getElementById("cb-year");
+    if (yr) yr.textContent = new Date().getFullYear();
+
+    // Mobile Search & League Menu Drawer Toggles (Always Accessible at Any Scroll Position)
+    var sToggle = document.getElementById("cb-search-toggle");
+    var sForm = document.getElementById("cb-search-form");
+    var mToggle = document.getElementById("cb-menu-toggle");
+    var navBar = document.getElementById("cb-nav");
+    var headerEl = document.getElementById("cb-header");
+
+    function syncNavDrawerTop() {
+      if (navBar && headerEl && navBar.classList.contains("open")) {
+        navBar.style.top = Math.round(headerEl.getBoundingClientRect().bottom) + "px";
+      }
+    }
+    function closeDrawers() {
+      if (navBar) navBar.classList.remove("open");
+      if (sForm) sForm.classList.remove("open");
+      if (mToggle) mToggle.classList.remove("active");
+      if (sToggle) sToggle.classList.remove("active");
+    }
+
+    if (sToggle && sForm) {
+      sToggle.addEventListener("click", function(ev) {
+        ev.stopPropagation();
+        var willOpen = !sForm.classList.contains("open");
+        closeDrawers();
+        if (willOpen) {
+          sForm.classList.add("open");
+          sToggle.classList.add("active");
+          var inp = sForm.querySelector("input");
+          if (inp) inp.focus();
+        }
+      });
+    }
+    if (mToggle && navBar) {
+      mToggle.addEventListener("click", function(ev) {
+        ev.stopPropagation();
+        var willOpen = !navBar.classList.contains("open");
+        closeDrawers();
+        if (willOpen) {
+          navBar.classList.add("open");
+          mToggle.classList.add("active");
+          syncNavDrawerTop();
+        }
+      });
+    }
+    document.addEventListener("click", function(ev) {
+      if (headerEl && headerEl.contains(ev.target)) return;
+      if (navBar && navBar.contains(ev.target)) return;
+      closeDrawers();
+    });
+    window.addEventListener("resize", syncNavDrawerTop, { passive: true });
+
+    // Always-Sticky Frosted Translucent Glass Header (RAF-Throttled Zero-Jank) + Instant Nav Speedup
+    var topBtn = document.getElementById("cb-top-btn");
+    var barEl = document.getElementById("cb-progress");
+    var scrollTicking = false;
+    function handleHeaderScroll() {
+      scrollTicking = false;
+      var st = document.documentElement.scrollTop || document.body.scrollTop || 0;
+      if (headerEl) {
+        if (st > 20) headerEl.classList.add("cb-scrolled");
+        else headerEl.classList.remove("cb-scrolled");
+      }
+      if (topBtn) {
+        if (st > 420) topBtn.classList.add("show");
+        else topBtn.classList.remove("show");
+      }
+    }
+    window.addEventListener("scroll", function() {
+      if (!scrollTicking) {
+        scrollTicking = true;
+        (window.requestAnimationFrame || setTimeout)(handleHeaderScroll, 16);
+      }
+    }, { passive: true });
+    handleHeaderScroll();
+    if (topBtn) {
+      topBtn.addEventListener("click", function() {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    }
+
+    // Instant Mobile Tap Navigation: bfcache Fast-Back to Homepage + Touchstart Prefetch + Loading Pulse
+    var prefetched = {};
+    function prefetchUrl(href) {
+      if (!href || prefetched[href]) return;
+      try {
+        var u = new URL(href, window.location.origin);
+        if (u.origin !== window.location.origin) return;
+        prefetched[href] = true;
+        var lnk = document.createElement("link");
+        lnk.rel = "prefetch";
+        lnk.href = u.href;
+        document.head.appendChild(lnk);
+      } catch (e) {}
+    }
+    function isHomeUrl(href) {
+      try {
+        var u = new URL(href, window.location.origin);
+        return u.origin === window.location.origin && (u.pathname === "/" || u.pathname === "");
+      } catch (e) { return false; }
+    }
+    function isRefHome() {
+      if (!document.referrer) return false;
+      try {
+        var r = new URL(document.referrer);
+        return r.origin === window.location.origin && (r.pathname === "/" || r.pathname === "");
+      } catch (e) { return false; }
+    }
+    document.addEventListener("touchstart", function(ev) {
+      var a = ev.target && ev.target.closest ? ev.target.closest("a[href]") : null;
+      if (a && a.href) prefetchUrl(a.href);
+    }, { passive: true });
+    document.addEventListener("pointerdown", function(ev) {
+      var a = ev.target && ev.target.closest ? ev.target.closest("a[href]") : null;
+      if (a && a.href) prefetchUrl(a.href);
+    }, { passive: true });
+
+    // Eliminate Blogger Mobile 302 (?m=1) Redirect Delay + Chrome Speculation Rules Instant Prefetch
+    var isMobileM1 = /[?&]m=1(&|$)/.test(window.location.search);
+    if (isMobileM1) {
+      var internalAs = document.querySelectorAll(".cb-brand, .cb-nav-link, .cb-lead-card a, .cb-card a, .cb-breadcrumb a, .cb-league-tags a");
+      for (var mi = 0; mi < internalAs.length; mi++) {
+        var rawH = internalAs[mi].getAttribute("href") || "";
+        if (!rawH || rawH.charAt(0) === "#" || rawH.indexOf("javascript:") === 0) continue;
+        try {
+          var mu = new URL(rawH, window.location.origin);
+          if (mu.origin === window.location.origin && !mu.searchParams.has("m")) {
+            mu.searchParams.set("m", "1");
+            internalAs[mi].setAttribute("href", mu.pathname + mu.search + mu.hash);
+          }
+        } catch (e) {}
+      }
+    }
+    if (window.HTMLScriptElement && HTMLScriptElement.supports && HTMLScriptElement.supports("speculationrules")) {
+      (window.requestIdleCallback || function(fn) { return setTimeout(fn, 120); })(function() {
+        try {
+          var spec = document.createElement("script");
+          spec.type = "speculationrules";
+          spec.textContent = JSON.stringify({
+            prefetch: [
+              {
+                source: "document",
+                where: {
+                  and: [
+                    { href_matches: "/*" },
+                    { selector_matches: ".cb-nav-link, .cb-brand" }
+                  ]
+                },
+                eagerness: "eager"
+              }
+            ]
+          });
+          document.head.appendChild(spec);
+        } catch (e) {}
+      });
+    }
+
+    var homeLinks = document.querySelectorAll(".cb-brand, .cb-nav-link");
+    for (var hi = 0; hi < homeLinks.length; hi++) {
+      homeLinks[hi].addEventListener("click", function(ev) {
+        var href = this.getAttribute("href") || "";
+        if (!href || ev.metaKey || ev.ctrlKey || ev.shiftKey) return;
+        var curPath = window.location.pathname || "/";
+        var targetPath = href.split("?")[0] || "/";
+        if (targetPath === curPath && curPath !== "/") {
+          ev.preventDefault();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+          return;
+        }
+        if (isHomeUrl(href)) {
+          if (curPath === "/" || curPath === "") {
+            var stNow = document.documentElement.scrollTop || document.body.scrollTop || 0;
+            if (stNow > 30) {
+              ev.preventDefault();
+              window.scrollTo({ top: 0, behavior: "smooth" });
+              return;
+            }
+          } else if (isRefHome() && window.history.length > 1) {
+            ev.preventDefault();
+            if (barEl) barEl.classList.add("cb-nav-loading");
+            window.history.back();
+            return;
+          }
+        }
+        if (barEl) barEl.classList.add("cb-nav-loading");
+      });
+    }
+    window.addEventListener("pageshow", function() {
+      if (barEl) {
+        barEl.classList.remove("cb-nav-loading");
+        if (!document.getElementById("cb-post-body")) barEl.style.width = "0%";
+      }
+      closeDrawers();
+    });
+
+    // Reading Progress Bar, Estimated Read Time & Responsive Table Wrapper (Zero Android Overflow)
+    var postBody = document.getElementById("cb-post-body");
+    var bar = document.getElementById("cb-progress");
+    if (postBody) {
+      var tables = postBody.querySelectorAll("table");
+      for (var ti = 0; ti < tables.length; ti++) {
+        if (!tables[ti].parentElement || !tables[ti].parentElement.classList.contains("cb-table-scroll")) {
+          var twrap = document.createElement("div");
+          twrap.className = "cb-table-scroll";
+          tables[ti].parentNode.insertBefore(twrap, tables[ti]);
+          twrap.appendChild(tables[ti]);
+        }
+      }
+      var words = (postBody.innerText || "").trim().split(/\s+/).filter(Boolean).length;
+      var mins = Math.max(2, Math.round(words / 210));
+      var rt = document.getElementById("cb-read-time");
+      if (rt) rt.textContent = mins + " menit baca";
+
+      if (bar) {
+        window.addEventListener("scroll", function() {
+          var h = document.documentElement;
+          var st = h.scrollTop || document.body.scrollTop;
+          var sh = h.scrollHeight - h.clientHeight;
+          bar.style.width = sh > 0 ? Math.min(100, (st / sh) * 100) + "%" : "0%";
+        }, { passive: true });
+      }
+    }
+
+    var fallbackSvg =
+      'data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 480 300%22%3E' +
+      '%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E' +
+      '%3Cstop offset=%220%25%22 stop-color=%22%230b192c%22/%3E%3Cstop offset=%22100%25%22 stop-color=%22%23b45309%22/%3E' +
+      '%3C/linearGradient%3E%3C/defs%3E%3Crect width=%22480%22 height=%22300%22 fill=%22url(%23g)%22/%3E' +
+      '%3Ctext x=%2250%25%22 y=%2253%25%22 fill=%22%23ffffff%22 font-family=%22sans-serif%22 font-size=%2224%22 font-weight=%22900%22 text-anchor=%22middle%22%3EPADUKA SAMBAS%3C/text%3E%3C/svg%3E';
+
+    function extractThumb(entry, w, h) {
+      var raw = "";
+      if (entry["media$thumbnail"] && entry["media$thumbnail"].url) {
+        raw = entry["media$thumbnail"].url;
+      } else {
+        var htmlBody = (entry.content && entry.content.$t) ? entry.content.$t : "";
+        var m = htmlBody.match(/<img[^>]+src=["']([^"']+)["']/i);
+        if (m && m[1]) raw = m[1];
+      }
+      if (!raw) return fallbackSvg;
+      if (raw.indexOf("res.cloudinary.com") !== -1 && raw.indexOf("/upload/") !== -1) {
+        var clean = raw.replace(/\/upload\/(?:[^/]+\/)?(v\d+\/)/i, "/upload/$1");
+        return clean.replace("/upload/", "/upload/c_fill,g_auto,w_" + w + ",h_" + h + ",q_auto:good,f_auto/");
+      }
+      if (raw.indexOf("blogger.googleusercontent.com") !== -1 || raw.indexOf("bp.blogspot.com") !== -1) {
+        return raw.replace(/\/(s\d+(-c)?|w\d+(-h\d+)?(-[a-z0-9-]+)?)\//i, "/w" + w + "-h" + h + "-p-k-no-nu/");
+      }
+      return raw;
+    }
+
+    function getLink(entry) {
+      var links = entry.link || [];
+      for (var i = 0; i < links.length; i++) {
+        if (links[i].rel === "alternate") return links[i].href;
+      }
+      return "";
+    }
+
+    // Format ISO dates into clean Indonesian journalistic dates (e.g. "3 Desember 2026, 23:30 WIB")
+    var ID_MONTHS = ["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+    var ID_MONTHS_SHORT = ["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"];
+    function formatIdDate(isoStr, withTime) {
+      if (!isoStr) return "";
+      var d = new Date(isoStr);
+      if (isNaN(d.getTime())) return "";
+      var w = new Date(d.getTime() + (d.getTimezoneOffset() + 420) * 60000);
+      var day = w.getDate();
+      var mon = withTime ? ID_MONTHS[w.getMonth()] : ID_MONTHS_SHORT[w.getMonth()];
+      var yr4 = w.getFullYear();
+      if (!withTime) return day + " " + mon + " " + yr4;
+      var hh = String(w.getHours()).padStart(2, "0");
+      var mm = String(w.getMinutes()).padStart(2, "0");
+      return day + " " + mon + " " + yr4 + ", " + hh + ":" + mm + " WIB";
+    }
+    var isoEls = document.querySelectorAll(".cb-iso-date");
+    for (var di = 0; di < isoEls.length; di++) {
+      var isoVal = isoEls[di].getAttribute("data-iso");
+      var isSingleByline = !!isoEls[di].closest(".cb-byline");
+      var fmt = formatIdDate(isoVal, isSingleByline);
+      if (fmt) isoEls[di].textContent = fmt;
+    }
+
+    // Highlight active league link in top navigation
+    var curHref = window.location.pathname;
+    var navLinks = document.querySelectorAll(".cb-nav-link");
+    for (var ni = 0; ni < navLinks.length; ni++) {
+      var nh = (navLinks[ni].getAttribute("href") || "").split("?")[0];
+      if ((curHref === "/" && (nh === "/" || nh.slice(-1) === "/")) ||
+          (curHref !== "/" && nh.indexOf("/search/label/") !== -1 && curHref.toLowerCase().indexOf(nh.toLowerCase()) !== -1)) {
+        navLinks[ni].classList.add("active");
+      }
+    }
+
+    var LEAGUE_PRIORITY = ["Nasional & Breaking","Kebijakan","Jembatan Sambas Besar","Bisnis","Teknologi","Hot","Bola","Ekonomi","Berita"];
+    function pickPrimaryLeague(entry) {
+      var cats = entry.category || [];
+      for (var p = 0; p < LEAGUE_PRIORITY.length; p++) {
+        for (var c = 0; c < cats.length; c++) {
+          if ((cats[c].term || "").toLowerCase() === LEAGUE_PRIORITY[p].toLowerCase()) return cats[c].term;
+        }
+      }
+      return (cats[0] && cats[0].term) ? cats[0].term : "Berita";
+    }
+
+    // Load Sidebar Trending Paduka Sambas (01-05 Ranked) + Live Breaking Ticker
+    window.cbRenderSidebar = function(json) {
+      var entries = (json && json.feed && json.feed.entry) ? json.feed.entry : [];
+      var box = document.getElementById("cb-sidebar-recent");
+      if (!entries.length) return;
+
+      // Populate Live Breaking Ticker (cycles top 4 headlines every 5s)
+      var tickerWrap = document.getElementById("cb-ticker");
+      var tickerLink = document.getElementById("cb-ticker-link");
+      var tickerItems = [];
+      for (var k = 0; k < entries.length && tickerItems.length < 4; k++) {
+        var tkT = (entries[k].title && entries[k].title.$t) ? entries[k].title.$t.trim() : "";
+        var tkU = getLink(entries[k]);
+        if (tkT && tkU) tickerItems.push({ t: tkT, u: tkU });
+      }
+      if (tickerWrap && tickerLink && tickerItems.length) {
+        var tIdx = 0;
+        var showTick = function() {
+          tickerLink.textContent = tickerItems[tIdx].t;
+          tickerLink.href = tickerItems[tIdx].u;
+          tIdx = (tIdx + 1) % tickerItems.length;
+        };
+        showTick();
+        tickerWrap.style.display = "block";
+        if (tickerItems.length > 1) setInterval(showTick, 5000);
+      }
+
+      if (!box) return;
+      var html = "";
+      var rank = 0;
+      for (var i = 0; i < entries.length && rank < 5; i++) {
+        var e = entries[i];
+        var t = (e.title && e.title.$t) ? e.title.$t.trim() : "";
+        var u = getLink(e);
+        if (!t || !u) continue;
+        rank++;
+        var th = extractThumb(e, 240, 160);
+        var lg = pickPrimaryLeague(e);
+        var dt = formatIdDate(e.published && e.published.$t, false);
+        var rCls = rank === 1 ? "cb-rank-num cb-rank-1" : (rank === 2 ? "cb-rank-num cb-rank-2" : "cb-rank-num");
+        html +=
+          '<a class="cb-recent-item" href="' + u + '">' +
+            '<div class="cb-recent-thumb">' +
+              '<img loading="lazy" src="' + th + '" alt="' + t.replace(/"/g, "") + '"/>' +
+              '<span class="' + rCls + '">0' + rank + '</span>' +
+            '</div>' +
+            '<div style="min-width:0;">' +
+              '<div class="cb-recent-meta"><span>' + lg + '</span>' + (dt ? '<span class="cb-recent-date">&#8226; ' + dt + '</span>' : '') + '</div>' +
+              '<div class="cb-recent-t">' + t + '</div>' +
+            '</div>' +
+          '</a>';
+      }
+      if (html) box.innerHTML = html;
+    };
+    var runIdle = window.requestIdleCallback || function(fn) { return setTimeout(fn, 140); };
+    runIdle(function() {
+      var scSide = document.createElement("script");
+      scSide.src = "/feeds/posts/default?alt=json-in-script&max-results=6&callback=cbRenderSidebar";
+      document.body.appendChild(scSide);
+    });
+
+    // Load Related News Articles on Single Post
+    if (postBody) {
+      var pills = document.querySelectorAll(".cb-label-pill");
+      var firstCat = pills.length > 0 ? pills[0].textContent.trim() : "";
+      var curPath = window.location.pathname;
+
+      window.cbRenderRelated = function(json) {
+        var entries = (json && json.feed && json.feed.entry) ? json.feed.entry : [];
+        var grid = document.getElementById("cb-related-grid");
+        var wrap = document.getElementById("cb-related-wrap");
+        if (!grid || !wrap || !entries.length) return;
+        var html = "";
+        var shown = 0;
+        for (var i = 0; i < entries.length && shown < 6; i++) {
+          var e = entries[i];
+          var t = (e.title && e.title.$t) ? e.title.$t.trim() : "";
+          var u = getLink(e);
+          if (!t || !u || u.indexOf(curPath) !== -1) continue;
+          var th = extractThumb(e, 480, 300);
+          html +=
+            '<a class="cb-rel-card" href="' + u + '">' +
+              '<div class="cb-rel-thumb"><img loading="lazy" src="' + th + '" alt="' + t.replace(/"/g, "") + '"/></div>' +
+              '<div class="cb-rel-title">' + t + '</div>' +
+            '</a>';
+          shown++;
+        }
+        if (shown > 0) {
+          grid.innerHTML = html;
+          wrap.style.display = "block";
+        }
+      };
+
+      var relBase = firstCat
+        ? "/feeds/posts/default/-/" + encodeURIComponent(firstCat)
+        : "/feeds/posts/default";
+      runIdle(function() {
+        var scRel = document.createElement("script");
+        scRel.src = relBase + "?alt=json-in-script&max-results=10&callback=cbRenderRelated";
+        document.body.appendChild(scRel);
+      });
+
+      // Viral Social Share Wiring
+      var shareUrl = encodeURIComponent(window.location.href);
+      var shareTitle = encodeURIComponent((document.getElementById("cb-post-title") || {}).textContent || document.title);
+      var wa = document.getElementById("cb-share-wa");
+      var fb = document.getElementById("cb-share-fb");
+      var tw = document.getElementById("cb-share-x");
+      var tg = document.getElementById("cb-share-tg");
+      var cp = document.getElementById("cb-share-copy");
+      if (wa) wa.href = "https://api.whatsapp.com/send?text=" + shareTitle + "%20" + shareUrl;
+      if (fb) fb.href = "https://www.facebook.com/sharer/sharer.php?u=" + shareUrl;
+      if (tw) tw.href = "https://twitter.com/intent/tweet?text=" + shareTitle + "&url=" + shareUrl;
+      if (tg) tg.href = "https://t.me/share/url?url=" + shareUrl + "&text=" + shareTitle;
+      if (cp) {
+        cp.addEventListener("click", function() {
+          if (navigator.clipboard) {
+            navigator.clipboard.writeText(window.location.href).then(function() {
+              cp.textContent = "Link Tersalin!";
+              setTimeout(function() { cp.textContent = "Salin Link"; }, 2200);
+            });
+          }
+        });
+      }
+    }
+
+    // ANTI-INVALID-CLICK & CLICK-BOMB SHIELD (ADSENSE POLICY SAFE)
+    // Protects ca-pub-8038293465743805 from repeated accidental clicks or click-bombing
+    (function initAntiInvalidClick() {
+      var GUARD_KEY = "ps_ads_click_guard_v1";
+      var MAX_CLICKS_24H = 3;
+      var DAY_MS = 24 * 60 * 60 * 1000;
+
+      function hideAdContainers() {
+        var ads = document.querySelectorAll(".cb-ad-wrap, ins.adsbygoogle");
+        for (var i = 0; i < ads.length; i++) {
+          ads[i].style.setProperty("display", "none", "important");
+        }
+      }
+
+      // 1. Auto-hide ads in Blogger preview mode so owner never triggers invalid clicks
+      if (window.location.pathname.indexOf("/b/post-preview") !== -1 ||
+          (document.referrer || "").indexOf("draft.blogger.com") !== -1) {
+        hideAdContainers();
+        return;
+      }
+
+      // 2. Enforce 24-hour click cap per visitor browser
+      var now = Date.now();
+      var state = { count: 0, since: now };
+      try {
+        var saved = JSON.parse(localStorage.getItem(GUARD_KEY) || "null");
+        if (saved && (now - saved.since) < DAY_MS) state = saved;
+      } catch (e) {}
+
+      if (state.count >= MAX_CLICKS_24H) {
+        hideAdContainers();
+        return;
+      }
+
+      // Detect ad-iframe click via window blur while activeElement is Google Ad iframe
+      window.addEventListener("blur", function() {
+        var el = document.activeElement;
+        if (el && el.tagName === "IFRAME") {
+          var src = (el.getAttribute("src") || "") + " " + (el.getAttribute("id") || "");
+          if (src.indexOf("google") !== -1 || src.indexOf("aswift") !== -1 || el.closest("ins.adsbygoogle")) {
+            state.count += 1;
+            try { localStorage.setItem(GUARD_KEY, JSON.stringify(state)); } catch (e) {}
+            if (state.count >= MAX_CLICKS_24H) {
+              setTimeout(hideAdContainers, 400);
+            }
+          }
+        }
+      });
+    })();
+  })();
+  //]]>
+  </script>
+</body>
+</html>
