@@ -2,8 +2,9 @@
 title: "🔴BREAKING NEWS - Bakom RI Sampaikan Capaian Dua Tahun Pemerintah"
 labels: ['Kebijakan', 'Nasional & Breaking', 'Berita']
 description: "Analisis mendalam mengenai 🔴BREAKING NEWS - Bakom RI Sampaikan Capaian Dua Tahun Pemerintah. Menelaah regulasi resmi, fakta lapangan, dan implikasinya terh"
-status: "draft"
-date: "2026-12-02"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/breaking-news-bakom-ri-sampaikan_02059117315.html"
+date: "2026-12-06"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-02-breaking-news-bakom-ri-sampaikan-capaian-dua-tahun-pemerintah.jpg"
 ---
 
