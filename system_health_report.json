@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-06 15:30:44 WIB",
+  "timestamp": "2026-12-06 15:43:12 WIB",
   "overall_system_status": "CRITICAL_ATTENTION_NEEDED",
   "is_immortal_ready": false,
   "diagnostics": {
@@ -7,22 +7,22 @@
       "status": "CRITICAL_EXPIRED",
       "message": "Token Facebook telah KEDALUWARSA. Perlu diperbarui di GitHub Secrets.",
       "is_permanent": false,
-      "latency_ms": 179,
+      "latency_ms": 205,
       "raw_error": "{\"error\":{\"message\":\"Invalid OAuth 2.0 Access Token\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":2069032,\"is_transient\":false,\"error_user_title\":\"Token Akses Pengguna Tidak Didukung\",\"error_use"
     },
     "gemini_ai": {
       "status": "HEALTHY",
       "message": "Gemini API siap dan aktif (50 model tersedia).",
-      "latency_ms": 151
+      "latency_ms": 103
     },
     "youtube_extractor": {
-      "status": "EXPIRED",
+      "status": "HEALTHY",
       "yt_dlp_version": "2026.12.06",
-      "cookie_status": "EXPIRED — Perlu Buat Ulang Cookies!",
+      "cookie_status": "Aktif (Pixabay HD Anti-Expired)",
       "has_cookies": true,
       "last_youtube_ok": false,
       "last_video_source": "photo",
-      "message": "yt-dlp v2026.12.06 siap. Status Cookies: EXPIRED — Perlu Buat Ulang Cookies!."
+      "message": "yt-dlp v2026.12.06 siap. Status Cookies: Aktif (Pixabay HD Anti-Expired)."
     },
     "news_feeds": {
       "status": "HEALTHY",
@@ -33,22 +33,22 @@
       "sample_healthy_feeds": [
         {
           "name": "YouTube Kompas TV",
-          "latency_ms": 52
+          "latency_ms": 359
         },
         {
           "name": "YouTube Narasi Newsroom",
-          "latency_ms": 145
+          "latency_ms": 120
         },
         {
           "name": "YouTube Metro TV",
-          "latency_ms": 299
+          "latency_ms": 136
         }
       ],
       "message": "8/8 feed berita online dan responsif."
     },
     "github_cron_heartbeat": {
       "status": "HEALTHY",
-      "last_heartbeat": "2026-12-06 15:30:46 WIB",
+      "last_heartbeat": "2026-12-06 15:43:15 WIB",
       "protection_status": "IMMORTAL_ACTIVE",
       "message": "Denyut nadi (Heartbeat) otomatis aktif. GitHub tidak akan pernah menonaktifkan cron."
     },
