@@ -462,13 +462,193 @@ def search_youtube_broll_url(article_title: str) -> Tuple[Optional[str], Optiona
     return None, None
 
 
+def extract_scene_visual_queries(
+    article_title: str,
+    dialogue: List[Dict[str, str]],
+    theme: str,
+    gemini_api_key: Optional[str] = None,
+) -> List[str]:
+    """
+    Menghasilkan 1 query visual spesifik (bahasa Inggris, 3-5 kata) per giliran dialog
+    agar klip video B-Roll / gambar adegan 100% sinkron dengan topik yang sedang dibicarakan.
+    """
+    num_scenes = max(3, min(len(dialogue) if dialogue else 4, 6))
+    turns_preview = "\n".join(
+        f"{i+1}. [{d.get('speaker','HOST')}]: {d.get('text','')}"
+        for i, d in enumerate((dialogue or [])[:num_scenes])
+    )
+    api_key = (gemini_api_key or os.environ.get("GEMINI_API_KEY", "")).strip().strip("\"'")
+
+    if api_key and turns_preview:
+        prompt = f"""Buat tepat {num_scenes} query pencarian video/foto B-Roll (bahasa Inggris, 2-4 kata per query) yang BERBEDA-BEDA dan 100% sesuai dengan isi tiap giliran percakapan berita berikut.
+
+Judul Berita: {article_title}
+Percakapan:
+{turns_preview}
+
+Aturan:
+- Setiap query HARUS berbeda satu sama lain dan menggambarkan objek/suasana nyata yang sedang dibahas pada giliran tersebut (misal: "president podium speech", "government budget chart", "diplomat meeting conference", "public crowd protest").
+- Kembalikan HANYA JSON array string tanpa markdown, contoh: ["query 1", "query 2", "query 3", "query 4"]"""
+        for model in ("gemini-2.5-flash", "gemini-2.0-flash", "gemini-3.1-flash-lite"):
+            endpoint = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
+            payload = {"contents": [{"parts": [{"text": prompt}]}], "generationConfig": {"temperature": 0.3}}
+            req = urllib.request.Request(
+                endpoint,
+                data=json.dumps(payload).encode("utf-8"),
+                headers={"Content-Type": "application/json"},
+                method="POST",
+            )
+            try:
+                with urllib.request.urlopen(req, timeout=15, context=SSL_CONTEXT) as resp:
+                    rj = json.loads(resp.read().decode("utf-8"))
+                    txt = rj["candidates"][0]["content"]["parts"][0]["text"].strip()
+                    m = re.search(r"\[.*\]", txt, re.DOTALL)
+                    if m:
+                        arr = [str(x).strip() for x in json.loads(m.group(0)) if str(x).strip()]
+                        if len(arr) >= 3:
+                            print(f"[+] Scene Visual Queries ({len(arr)} adegan sinkron dialog): {arr}")
+                            return arr[:num_scenes]
+            except Exception:
+                continue
+
+    # Deterministic per-turn keyword fallback (tetap beragam antar adegan)
+    keyword_map = [
+        (["prabowo", "presiden", "istana", "menteri", "pemerintah", "negara"], "indonesia government podium speech"),
+        (["elon", "musk", "doge", "teknologi", "ai", "digital", "server"], "modern technology digital analytics"),
+        (["ekonomi", "rupiah", "saham", "bank", "anggaran", "investasi", "uang"], "finance economy chart office"),
+        (["polisi", "kpk", "korupsi", "sidang", "hukum", "pengadilan", "tersangka"], "courthouse justice gavel law"),
+        (["bola", "timnas", "liga", "gol", "sepakbola", "stadion"], "football stadium match crowd"),
+        (["hp", "samsung", "iphone", "xiaomi", "smartphone", "gadget", "android"], "smartphone mobile technology hand"),
+        (["cuaca", "banjir", "bencana", "bmkg", "hujan", "angin"], "storm weather rain clouds city"),
+        (["sambas", "kalimantan", "daerah", "desa", "petani", "pertanian"], "indonesia tropical city road"),
+    ]
+    base_pool = [
+        "news studio broadcast desk",
+        "city skyline aerial timelapse",
+        "people discussion meeting office",
+        "public press conference microphone",
+    ]
+    queries: List[str] = []
+    seen = set()
+    for d in (dialogue or [])[:num_scenes]:
+        blob = f"{d.get('text', '')} {article_title}".lower()
+        picked = ""
+        for keys, q in keyword_map:
+            if any(k in blob for k in keys) and q not in seen:
+                picked = q
+                break
+        if not picked:
+            for bq in base_pool:
+                if bq not in seen:
+                    picked = bq
+                    break
+        if picked:
+            seen.add(picked)
+            queries.append(picked)
+    while len(queries) < 3:
+        queries.append(base_pool[len(queries) % len(base_pool)])
+    return queries
+
+
+def _extract_yt_video_id(url: str) -> str:
+    if not url:
+        return ""
+    m = re.search(r"(?:v=|youtu\.be/|shorts/|embed/)([A-Za-z0-9_-]{11})", url)
+    return m.group(1) if m else ""
+
+
+def fetch_dialogue_synced_scene_images(
+    article: Dict[str, Any],
+    scene_queries: List[str],
+    target_size: Tuple[int, int],
+    primary_img: Optional[Image.Image] = None,
+    extra_yt_url: str = "",
+) -> List[Image.Image]:
+    """
+    Fallback visual multi-adegan sinkron dialog (100% gratis, bebas blokir cloud):
+    Mengumpulkan gambar berbeda per adegan dari:
+    1) Frame storyboard asli YouTube (1.jpg, 2.jpg, 3.jpg — momen berbeda dari video berita asli!)
+    2) Wikimedia Commons API berdasarkan scene_queries spesifik tiap giliran dialog!
+    """
+    import urllib.parse
+    scenes: List[Image.Image] = []
+    seen_hashes = set()
+
+    def _add_img_bytes(raw_bytes: bytes) -> bool:
+        try:
+            im = Image.open(io.BytesIO(raw_bytes)).convert("RGB")
+            if im.width < 240 or im.height < 180:
+                return False
+            # Deduplikasi sederhana berdasarkan thumbnail 8x8
+            sig = tuple(im.resize((8, 8)).getdata())
+            if sig in seen_hashes:
+                return False
+            seen_hashes.add(sig)
+            scenes.append(ImageOps.fit(im, target_size, method=Image.Resampling.LANCZOS))
+            return True
+        except Exception:
+            return False
+
+    if primary_img is not None:
+        sig = tuple(primary_img.resize((8, 8)).getdata())
+        seen_hashes.add(sig)
+        scenes.append(primary_img)
+
+    # 1. Ambil frame storyboard asli dari video YouTube (momen berbeda di awal, tengah, akhir video!)
+    yt_id = _extract_yt_video_id(article.get("url") or article.get("link") or "") or _extract_yt_video_id(extra_yt_url)
+    if yt_id:
+        for thumb_name in ("hqdefault.jpg", "1.jpg", "2.jpg", "3.jpg"):
+            if len(scenes) >= max(4, len(scene_queries)):
+                break
+            t_url = f"https://i.ytimg.com/vi/{yt_id}/{thumb_name}"
+            try:
+                req = urllib.request.Request(t_url, headers={"User-Agent": "Mozilla/5.0"})
+                with urllib.request.urlopen(req, timeout=8, context=SSL_CONTEXT) as resp:
+                    _add_img_bytes(resp.read())
+            except Exception:
+                continue
+
+    # 2. Lengkapi dengan foto relevan per scene_query dari Wikimedia Commons (gratis, tanpa API key)
+    for q in scene_queries:
+        if len(scenes) >= max(4, len(scene_queries)):
+            break
+        wiki_url = (
+            "https://commons.wikimedia.org/w/api.php?action=query&format=json"
+            "&generator=search&gsrnamespace=6&gsrlimit=4"
+            f"&gsrsearch={urllib.parse.quote(q)}"
+            "&prop=imageinfo&iiprop=url|mime&iiurlwidth=1080"
+        )
+        try:
+            req = urllib.request.Request(wiki_url, headers={"User-Agent": "PadukaSambasReels/2.0 (https://padukasambas.com)"})
+            with urllib.request.urlopen(req, timeout=10, context=SSL_CONTEXT) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+                pages = (data.get("query") or {}).get("pages") or {}
+                for p in pages.values():
+                    info = (p.get("imageinfo") or [{}])[0]
+                    mime = str(info.get("mime") or "")
+                    if not mime.startswith("image/jpeg") and not mime.startswith("image/png"):
+                        continue
+                    img_u = info.get("thumburl") or info.get("url")
+                    if img_u:
+                        ireq = urllib.request.Request(img_u, headers={"User-Agent": "PadukaSambasReels/2.0"})
+                        with urllib.request.urlopen(ireq, timeout=10, context=SSL_CONTEXT) as ir:
+                            if _add_img_bytes(ir.read()):
+                                break
+        except Exception:
+            continue
+
+    print(f"[+] Multi-Scene Visual Fallback siap: {len(scenes)} adegan berbeda (sinkron dialog).")
+    return scenes
+
+
 def fetch_pexels_broll_frames(
     article_title: str,
     theme: str,
     target_dir: str,
     ffmpeg_exe: str,
     fps: int = 15,
-    target_duration: int = 38
+    target_duration: int = 38,
+    scene_queries: Optional[List[str]] = None,
 ) -> Tuple[List[str], Optional[str]]:
     """
     Lapis 2 Anti-Blokir Cloud (100% Resmi, Gratis, & Kebal Bot-Check Datacenter):
@@ -492,26 +672,28 @@ def fetch_pexels_broll_frames(
 
     # Cek kata kunci spesifik di judul untuk query lebih relevan
     t_low = str(article_title).lower()
-    queries = list(theme_queries.get(theme, theme_queries["breaking"]))
-    if any(k in t_low for k in ["hp", "samsung", "iphone", "xiaomi", "smartphone", "gadget", "android"]):
-        queries.insert(0, "smartphone technology hands")
-    elif any(k in t_low for k in ["bola", "timnas", "liga", "gol", "fifa", "sepakbola"]):
-        queries.insert(0, "soccer stadium match")
-    elif any(k in t_low for k in ["motogp", "balap", "marquez", "f1", "sirkuit"]):
-        queries.insert(0, "motorcycle racing track")
-    elif any(k in t_low for k in ["rupiah", "emas", "saham", "ekonomi", "bank", "danantara", "investasi"]):
-        queries.insert(0, "business finance office city")
-    elif any(k in t_low for k in ["polisi", "kpk", "korupsi", "sidang", "hukum", "tersangka"]):
-        queries.insert(0, "court law government building")
+    queries = list(scene_queries or []) + list(theme_queries.get(theme, theme_queries["breaking"]))
+    if not scene_queries:
+        if any(k in t_low for k in ["hp", "samsung", "iphone", "xiaomi", "smartphone", "gadget", "android"]):
+            queries.insert(0, "smartphone technology hands")
+        elif any(k in t_low for k in ["bola", "timnas", "liga", "gol", "fifa", "sepakbola"]):
+            queries.insert(0, "soccer stadium match")
+        elif any(k in t_low for k in ["motogp", "balap", "marquez", "f1", "sirkuit"]):
+            queries.insert(0, "motorcycle racing track")
+        elif any(k in t_low for k in ["rupiah", "emas", "saham", "ekonomi", "bank", "danantara", "investasi"]):
+            queries.insert(0, "business finance office city")
+        elif any(k in t_low for k in ["polisi", "kpk", "korupsi", "sidang", "hukum", "tersangka"]):
+            queries.insert(0, "court law government building")
 
     import random
     import urllib.parse
 
     chosen_clips: List[Tuple[str, str]] = []
     seen_ids = set()
+    max_clips = min(4, max(2, len(scene_queries or [])))
 
-    for q in queries[:3]:
-        if len(chosen_clips) >= 2:
+    for q in queries[:6]:
+        if len(chosen_clips) >= max_clips:
             break
         url = f"https://api.pexels.com/videos/search?query={urllib.parse.quote(q)}&orientation=portrait&size=medium&per_page=8"
         req = urllib.request.Request(
@@ -594,7 +776,8 @@ def fetch_pixabay_broll_frames(
     target_dir: str,
     ffmpeg_exe: str,
     fps: int = 15,
-    target_duration: int = 38
+    target_duration: int = 38,
+    scene_queries: Optional[List[str]] = None,
 ) -> Tuple[List[str], Optional[str]]:
     """
     Lapis 2B Anti-Blokir Cloud (Pixabay Official Video API — 100% Gratis, Instan, & Bebas Blokir Datacenter):
@@ -616,26 +799,28 @@ def fetch_pixabay_broll_frames(
     }
 
     t_low = str(article_title).lower()
-    queries = list(theme_queries.get(theme, theme_queries["breaking"]))
-    if any(k in t_low for k in ["hp", "samsung", "iphone", "xiaomi", "smartphone", "gadget", "android"]):
-        queries.insert(0, "smartphone mobile")
-    elif any(k in t_low for k in ["bola", "timnas", "liga", "gol", "fifa", "sepakbola"]):
-        queries.insert(0, "soccer football stadium")
-    elif any(k in t_low for k in ["motogp", "balap", "marquez", "f1", "sirkuit"]):
-        queries.insert(0, "racing motorcycle")
-    elif any(k in t_low for k in ["rupiah", "emas", "saham", "ekonomi", "bank", "danantara", "investasi"]):
-        queries.insert(0, "business finance city")
-    elif any(k in t_low for k in ["polisi", "kpk", "korupsi", "sidang", "hukum", "tersangka"]):
-        queries.insert(0, "law court building")
+    queries = list(scene_queries or []) + list(theme_queries.get(theme, theme_queries["breaking"]))
+    if not scene_queries:
+        if any(k in t_low for k in ["hp", "samsung", "iphone", "xiaomi", "smartphone", "gadget", "android"]):
+            queries.insert(0, "smartphone mobile")
+        elif any(k in t_low for k in ["bola", "timnas", "liga", "gol", "fifa", "sepakbola"]):
+            queries.insert(0, "soccer football stadium")
+        elif any(k in t_low for k in ["motogp", "balap", "marquez", "f1", "sirkuit"]):
+            queries.insert(0, "racing motorcycle")
+        elif any(k in t_low for k in ["rupiah", "emas", "saham", "ekonomi", "bank", "danantara", "investasi"]):
+            queries.insert(0, "business finance city")
+        elif any(k in t_low for k in ["polisi", "kpk", "korupsi", "sidang", "hukum", "tersangka"]):
+            queries.insert(0, "law court building")
 
     import random
     import urllib.parse
 
     chosen_clips: List[Tuple[str, str]] = []
     seen_ids = set()
+    max_clips = min(4, max(2, len(scene_queries or [])))
 
-    for q in queries[:3]:
-        if len(chosen_clips) >= 2:
+    for q in queries[:6]:
+        if len(chosen_clips) >= max_clips:
             break
         url = f"https://pixabay.com/api/videos/?key={urllib.parse.quote(api_key)}&q={urllib.parse.quote(q)}&per_page=10&safesearch=true"
         req = urllib.request.Request(url, headers={"User-Agent": "PadukaSambas-PodcastReels/2.0"})
@@ -832,7 +1017,8 @@ def render_dual_host_podcast_video(
     output_video_path: str,
     ffmpeg_exe: str,
     extract_yt_fn=None,
-    exact_duration: Optional[float] = None
+    exact_duration: Optional[float] = None,
+    gemini_api_key: Optional[str] = None,
 ) -> str:
     """
     Merender Video Facebook Reels Podcast 2-Suara V2 (1080 x 1920 px @ 15fps):
@@ -912,14 +1098,19 @@ def render_dual_host_podcast_video(
     else:
         p_img_raw = ImageOps.fit(p_img_raw, (int(w * 1.25), int(h * 1.25)), method=Image.Resampling.LANCZOS)
 
-    # 3. Video Bergerak 3-Lapis Anti-Blokir:
+    # 3. Video Bergerak 3-Lapis Anti-Blokir + Sinkronisasi Visual Per Adegan Dialog:
     #    Lapis 1: Video YouTube Berita Asli / Auto-Search YouTube B-Roll
-    #    Lapis 2: Pexels Official HD 9:16 Video B-Roll (100% Bebas Blokir Datacenter Cloud!)
-    #    Lapis 3: Dynamic Multi-Cut Motion Camera (Fallback jika semua video tidak tersedia)
+    #    Lapis 2: Pexels / Pixabay HD Video B-Roll (1 klip berbeda per adegan dialog)
+    #    Lapis 3: Multi-Scene Storyboard & Wikimedia Commons (1 gambar berbeda per adegan dialog)
     tmp_frames_dir = tempfile.mkdtemp(prefix="podcast_reels_v2_")
     yt_frames: List[str] = []
     broll_uploader: Optional[str] = None
     broll_source_type: str = "photo"
+    found_broll_yt_url: str = ""
+
+    scene_queries = extract_scene_visual_queries(
+        article.get("title", ""), dialogue, theme, gemini_api_key=gemini_api_key
+    )
 
     if extract_yt_fn:
         yt_url = article.get("url") or article.get("link", "")
@@ -930,6 +1121,7 @@ def render_dual_host_podcast_video(
         if not yt_frames:
             broll_url, broll_uploader = search_youtube_broll_url(article.get("title", ""))
             if broll_url:
+                found_broll_yt_url = broll_url
                 yt_frames = extract_yt_fn(broll_url, tmp_frames_dir, fps=fps, target_duration=int(duration) + 2)
                 if yt_frames:
                     broll_source_type = "youtube"
@@ -939,7 +1131,7 @@ def render_dual_host_podcast_video(
     if not yt_frames:
         pexels_frames, pexels_credit = fetch_pexels_broll_frames(
             article.get("title", ""), theme, tmp_frames_dir, ffmpeg_exe,
-            fps=fps, target_duration=int(duration) + 2
+            fps=fps, target_duration=int(duration) + 2, scene_queries=scene_queries
         )
         if pexels_frames:
             yt_frames = pexels_frames
@@ -949,19 +1141,33 @@ def render_dual_host_podcast_video(
     if not yt_frames:
         pixabay_frames, pixabay_credit = fetch_pixabay_broll_frames(
             article.get("title", ""), theme, tmp_frames_dir, ffmpeg_exe,
-            fps=fps, target_duration=int(duration) + 2
+            fps=fps, target_duration=int(duration) + 2, scene_queries=scene_queries
         )
         if pixabay_frames:
             yt_frames = pixabay_frames
             broll_uploader = pixabay_credit
             broll_source_type = "pixabay"
 
+    scene_images: List[Image.Image] = [p_img_raw]
+    if not yt_frames:
+        fetched_scenes = fetch_dialogue_synced_scene_images(
+            article=article,
+            scene_queries=scene_queries,
+            target_size=(int(w * 1.25), int(h * 1.25)),
+            primary_img=p_img_raw if photo_url else None,
+            extra_yt_url=found_broll_yt_url,
+        )
+        if fetched_scenes:
+            scene_images = fetched_scenes
+            if len(scene_images) > 1:
+                broll_source_type = "multi_scene_photo"
+
     total_yt_frames = len(yt_frames)
     article["_broll_source_type"] = broll_source_type
     if total_yt_frames > 0:
         print(f"[🎬 VIDEO BERGERAK AKTIF ({broll_source_type.upper()})] Menggunakan {total_yt_frames} frame video bergerak @ {fps}fps!")
     else:
-        print("[🎥 MOTION CAMERA AKTIF] Menggunakan Dynamic Multi-Cut Pan & Zoom Sinematik!")
+        print(f"[🎥 MULTI-SCENE MOTION CAMERA AKTIF] Menggunakan {len(scene_images)} adegan berbeda (berganti otomatis mengikuti percakapan)!")
 
     # 4. Fonts & Static Overlays
     f_impact_l = get_system_font("impact", 36)
@@ -1035,19 +1241,22 @@ def render_dual_host_podcast_video(
                 except Exception:
                     frame.paste(p_img_raw.crop((0, 0, w, h)), (0, 0))
             else:
-                # Dynamic Multi-Cut Motion Camera (berubah arah pan & zoom tiap pembicara!)
+                # Dynamic Multi-Scene Motion Camera: berganti adegan foto berbeda mengikuti progres percakapan!
                 prog = t / max(duration, 1.0)
+                scene_idx = min(len(scene_images) - 1, int(prog * len(scene_images)))
+                cur_scene_img = scene_images[scene_idx]
+                sw_big, sh_big = cur_scene_img.size
                 if active_speaker == "PADUKA":
                     zoom = 1.08 + 0.14 * ((t * 0.25) % 1.0)
                     pan_x_ratio = 0.2 + 0.6 * (0.5 + 0.5 * math.sin(t * 0.55))
                 else:
                     zoom = 1.22 - 0.14 * ((t * 0.25) % 1.0)
                     pan_x_ratio = 0.8 - 0.6 * (0.5 + 0.5 * math.sin(t * 0.55))
-                cw_z = min(pw_big, int(w / (zoom / 1.25)))
-                ch_z = min(ph_big, int(h / (zoom / 1.25)))
-                cx_z = int((pw_big - cw_z) * pan_x_ratio)
-                cy_z = int((ph_big - ch_z) * (0.35 + 0.25 * math.cos(prog * math.pi)))
-                p_crop = p_img_raw.crop((cx_z, cy_z, cx_z + cw_z, cy_z + ch_z)).resize((w, h), Image.Resampling.BILINEAR)
+                cw_z = min(sw_big, int(w / (zoom / 1.25)))
+                ch_z = min(sh_big, int(h / (zoom / 1.25)))
+                cx_z = int((sw_big - cw_z) * pan_x_ratio)
+                cy_z = int((sh_big - ch_z) * (0.35 + 0.25 * math.cos(prog * math.pi)))
+                p_crop = cur_scene_img.crop((cx_z, cy_z, cx_z + cw_z, cy_z + ch_z)).resize((w, h), Image.Resampling.BILINEAR)
                 frame.paste(p_crop, (0, 0))
 
             # B. Overlay Atas & Bawah + Progress Bar Berjalan di Paling Atas (0-6 px)

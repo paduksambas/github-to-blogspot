@@ -262,7 +262,7 @@ def extract_youtube_video_frames(youtube_url, target_dir, fps=10, target_duratio
             'skip_download': True,
             'js_runtimes': {'deno': {}, 'node': {}},
             'remote_components': {'ejs': 'github'},
-            'extractor_args': {'youtube': {'player_client': ['web', 'tv_samsung']}}
+            'extractor_args': {'youtube': {'player_client': ['android_vr', 'mweb']}}
         }
         if cookie_file:
             probe_opts['cookiefile'] = cookie_file
@@ -292,40 +292,68 @@ def extract_youtube_video_frames(youtube_url, target_dir, fps=10, target_duratio
 
     print(f"[*] Mengunduh cuplikan video YouTube Fair Use ({start_time_str} - {end_time_str})...")
 
-    ydl_opts = {
-        'format': 'bestvideo[height<=720]/best[height<=720]/bestvideo/best',
-        'download_ranges': yt_dlp.utils.download_range_func(None, [(float(start_sec), float(end_sec))]),
-        'outtmpl': outtmpl_pattern,
-        'quiet': True,
-        'no_warnings': True,
-        'ffmpeg_location': FFMPEG_EXE,
-        'js_runtimes': {'deno': {}, 'node': {}},
-        'remote_components': {'ejs': 'github'},
-        'extractor_args': {'youtube': {'player_client': ['web', 'tv_samsung']}}
-    }
-    if cookie_file:
-        ydl_opts['cookiefile'] = cookie_file
+    # Multi-client anti-crash ladder (menghindari bug 'new_player_ytcfg' dari tv_samsung di yt-dlp 2026)
+    strategies = [
+        ("android_vr+mweb (tanpa cookies)", ["android_vr", "mweb"], False),
+        ("default+deno (dengan cookies)", None, True),
+        ("ios+web_embedded", ["ios", "web_embedded"], True),
+        ("web+deno (tanpa cookies)", ["web"], False),
+    ]
 
-    try:
-        with yt_dlp.YoutubeDL(ydl_opts) as ydl:
-            ydl.download([youtube_url])
-    except Exception as e:
-        print(f"[!] Unduh via yt-dlp API: {e}, mencoba via CLI...")
+    downloaded_ok = False
+    for strat_label, clients, use_cookies in strategies:
+        # Bersihkan sisa file partial sebelum mencoba strategi berikutnya
+        for fn in os.listdir(target_dir):
+            if fn.startswith("yt_snippet_raw"):
+                try:
+                    os.remove(os.path.join(target_dir, fn))
+                except Exception:
+                    pass
+
+        ydl_opts = {
+            'format': 'bestvideo[height<=720][ext=mp4]/best[height<=720][ext=mp4]/bestvideo[height<=720]/best[height<=720]/best',
+            'download_ranges': yt_dlp.utils.download_range_func(None, [(float(start_sec), float(end_sec))]),
+            'outtmpl': outtmpl_pattern,
+            'quiet': True,
+            'no_warnings': True,
+            'ffmpeg_location': FFMPEG_EXE,
+            'js_runtimes': {'deno': {}, 'node': {}},
+            'remote_components': {'ejs': 'github'},
+        }
+        if clients:
+            ydl_opts['extractor_args'] = {'youtube': {'player_client': clients}}
+        if use_cookies and cookie_file:
+            ydl_opts['cookiefile'] = cookie_file
+
+        try:
+            with yt_dlp.YoutubeDL(ydl_opts) as ydl:
+                ydl.download([youtube_url])
+            found = [
+                os.path.join(target_dir, f) for f in os.listdir(target_dir)
+                if f.startswith("yt_snippet_raw") and not f.endswith(".part") and os.path.getsize(os.path.join(target_dir, f)) > 10000
+            ]
+            if found:
+                print(f"[+] Strategi yt-dlp '{strat_label}' berhasil mengunduh video!")
+                downloaded_ok = True
+                break
+        except Exception as e:
+            print(f"[!] Strategi yt-dlp '{strat_label}' gagal: {str(e)[:140]}")
+
+    if not downloaded_ok:
+        # Fallback terakhir via CLI dengan android_vr,mweb (tanpa tv_samsung)
         try:
             cmd_dl = [
                 sys.executable, "-m", "yt_dlp",
                 "--ffmpeg-location", FFMPEG_EXE,
                 "--js-runtimes", "deno",
                 "--remote-components", "ejs:github",
-                "--extractor-args", "youtube:player_client=web,tv_samsung",
+                "--extractor-args", "youtube:player_client=android_vr,mweb",
                 "--download-sections", f"*{start_time_str}-{end_time_str}",
-                "-f", "bestvideo[height<=720]/best[height<=720]/bestvideo/best",
+                "-f", "bestvideo[height<=720]/best[height<=720]/best",
                 youtube_url,
                 "-o", outtmpl_pattern,
                 "--quiet"
             ]
-            if cookie_file:
-                cmd_dl.extend(["--cookies", cookie_file])
             subprocess.run(cmd_dl, timeout=60, check=True)
         except Exception as e2:
             print(f"[!] CLI yt-dlp juga terkendala: {e2}")
@@ -837,7 +865,7 @@ def run_reels_publisher(dry_run=False, force=False, mode="podcast"):
         render_dual_host_podcast_video(
             chosen, dialogue, podcast_wav_path, cues, video_output_path,
             ffmpeg_exe=FFMPEG_EXE, extract_yt_fn=extract_youtube_video_frames,
-            exact_duration=exact_dur
+            exact_duration=exact_dur, gemini_api_key=gemini_key
         )
         try:
             if os.path.exists(podcast_wav_path):
