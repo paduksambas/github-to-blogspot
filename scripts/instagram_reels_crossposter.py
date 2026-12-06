@@ -111,10 +111,16 @@ def crosspost_reel_to_instagram(
     tok = (page_token or os.environ.get("FB_PAGE_ACCESS_TOKEN", "")).strip().strip('"\'')
 
     if ig_token:
-        api_base = IG_GRAPH_BASE
+        if ig_token.startswith("IG"):
+            api_base = IG_GRAPH_BASE
+            ig_target = "me"
+            ig_label = "@paduka_sambas (Instagram Login API)"
+        else:
+            # Unified Login / System User Access Token (awalan EAA...) -> gunakan graph.facebook.com + IG_USER_ID
+            api_base = GRAPH_BASE
+            ig_target = os.environ.get("IG_USER_ID", "").strip().strip('"\'') or "me"
+            ig_label = f"@paduka_sambas (Unified Login ID {ig_target})"
         auth_tok = ig_token
-        ig_target = "me"
-        ig_label = "@paduka_sambas (Instagram Login API)"
     else:
         if not (pid and tok):
             return None
