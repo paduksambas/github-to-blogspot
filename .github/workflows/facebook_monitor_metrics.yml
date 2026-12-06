@@ -41,7 +41,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           python scripts/facebook_health_and_metrics.py
-          python scripts/facebook_comment_auto_replier.py --limit 4 || true
+          python scripts/facebook_comment_auto_replier.py --limit 2 || true
           python scripts/github_actions_watchdog.py --check-and-wake || true
 
       - name: Commit and push metrics update

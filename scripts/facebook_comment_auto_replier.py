@@ -16,6 +16,7 @@ import json
 import time
 import ssl
 import re
+import random
 import urllib.request
 import urllib.parse
 from datetime import datetime, timezone, timedelta
@@ -202,7 +203,93 @@ Balas HANYA dengan teks balasan tersebut, tanpa pengantar, tanpa tanda kutip."""
         )
 
 
-DM_TRIGGER_KEYWORDS = ("link", "mau", "info", "produk", "beli", "harga", "tools", "cek link")
+DM_TRIGGER_KEYWORDS = ("link", "mau link", "minta link", "beli dimana", "harga", "produk", "info link")
+MAX_REPLIES_PER_24H = 12
+SPAM_BLOCK_PATTERNS = (
+    "http://", "https://", "www.", "wa.me", "t.me/", "bit.ly",
+    "slot", "gacor", "maxwin", "judol", "togel", "rtp ", "deposit",
+    "pinjol", "dana kaget", "cek bio", "cek profil", "follow balik",
+)
+QUESTION_HINTS = ("?", "gimana", "bagaimana", "berapa", "dimana", "di mana", "kapan", "kenapa", "mengapa", "cara", "link", "harga")
+
+
+def is_worthy_comment(msg: str) -> Tuple[bool, str]:
+    """
+    Filter anti-spam ketat sesuai kebijakan Meta:
+    - Tolak link eksternal, spam judol/promosi, emoji saja, atau komentar terlalu pendek.
+    - Hanya loloskan komentar substantif (>=4 kata & >=15 karakter) atau pertanyaan/permintaan info jelas.
+    """
+    raw = (msg or "").strip()
+    low = raw.lower()
+    if any(p in low for p in SPAM_BLOCK_PATTERNS):
+        return False, "spam_or_external_link"
+
+    words = re.findall(r"[a-zA-Z0-9\u00C0-\u024F]{2,}", raw)
+    has_question = any(q in low for q in QUESTION_HINTS)
+    if has_question and len(words) >= 2 and len(raw) >= 8:
+        return True, "question_or_info"
+    if len(words) >= 4 and len(raw) >= 15:
+        return True, "substantive_discussion"
+    return False, "too_short_or_emoji_only"
+
+
+def is_within_dm_window(created_time: str, max_days: int = 6) -> bool:
+    """Pastikan komentar masih berusia < 6 hari (aman di bawah batas 7 hari Private Reply Meta)."""
+    if not created_time:
+        return False
+    try:
+        ts_clean = created_time.replace("Z", "+00:00")
+        if re.search(r"[+-]\d{4}$", ts_clean):
+            ts_clean = ts_clean[:-2] + ":" + ts_clean[-2:]
+        dt = datetime.fromisoformat(ts_clean)
+        age = datetime.now(timezone.utc) - dt.astimezone(timezone.utc)
+        return timedelta(seconds=0) <= age <= timedelta(days=max_days)
+    except Exception:
+        return False
+
+
+def count_replies_last_24h(history: Dict[str, Any]) -> int:
+    """Hitung jumlah balasan otomatis yang sudah dikirim dalam 24 jam terakhir."""
+    cutoff = get_wib_now() - timedelta(hours=24)
+    cnt = 0
+    for entry in history.values():
+        if not isinstance(entry, dict):
+            continue
+        ts_str = str(entry.get("replied_at") or "")
+        if not ts_str or ts_str == "PREVIOUSLY_REPLIED":
+            continue
+        try:
+            dt = datetime.strptime(ts_str.replace(" WIB", "").strip(), "%Y-%m-%d %H:%M:%S").replace(tzinfo=WIB)
+            if dt >= cutoff:
+                cnt += 1
+        except Exception:
+            continue
+    return cnt
+
+
+def is_duplicate_reply_text(reply_text: str, history: Dict[str, Any]) -> bool:
+    """Cegah pengiriman teks balasan yang identik dengan 15 balasan terakhir (anti-repetitive Meta)."""
+    norm = re.sub(r"\s+", " ", (reply_text or "").strip().lower())
+    if not norm:
+        return True
+    recent = [
+        re.sub(r"\s+", " ", str(v.get("reply") or "").strip().lower())
+        for v in list(history.values())[-15:]
+        if isinstance(v, dict) and v.get("reply")
+    ]
+    return norm in recent
+
+
+def build_varied_dm_message(author_name: str) -> str:
+    """Variasi kalimat Private Reply DM agar tidak pernah copy-paste identik."""
+    name = (author_name or "Kak").split()[0]
+    templates = [
+        f"Halo {name}, terima kasih sudah mampir di Paduka Sambas! Info lengkap artikel & tools gratis kami bisa langsung dicek di https://www.ddwfly.com/ dan https://tools.ddwfly.com/ ya.",
+        f"Hai {name}, makasih sudah berkomentar! Untuk panduan lengkap dan kumpulan alat bantu gratis kami, silakan kunjungi https://www.ddwfly.com/ atau https://tools.ddwfly.com/.",
+        f"Salam hangat {name}! Sesuai pertanyaan di komentar tadi, detail lengkapnya sudah kami rangkum di https://www.ddwfly.com/ (dan tools gratis di https://tools.ddwfly.com/). Semoga bermanfaat!",
+        f"Terima kasih responnya, {name}! Kamu bisa langsung lihat rangkuman info & tools praktis Paduka Sambas lewat https://www.ddwfly.com/ dan https://tools.ddwfly.com/.",
+    ]
+    return random.choice(templates)
 
 
 def send_private_reply_dm(comment_id: str, dm_message: str, page_token: str) -> bool:
@@ -262,12 +349,13 @@ def post_reply_to_comment(comment_id: str, reply_text: str, page_token: str) -> 
         return False
 
 
-def run_comment_replier_patrol(dry_run: bool = False, max_replies: int = 5) -> Dict[str, Any]:
+def run_comment_replier_patrol(dry_run: bool = False, max_replies: int = 2) -> Dict[str, Any]:
     """
-    Fungsi Patroli Utama:
-    1. Memindai postingan aktif di Facebook Page.
-    2. Mendeteksi komentar warga yang belum dibalas.
-    3. Menyusun dan mengirim balasan cerdas secara bertahap dengan jeda aman.
+    Fungsi Patroli Utama (Diperketat sesuai Meta Anti-Spam Policy):
+    1. Batas ketat maksimal 2 balasan/sesi & 12 balasan/24 jam.
+    2. Selektif hanya membalas komentar substantif atau pertanyaan (abaikan spam/emoji).
+    3. Maksimal 1x balasan per user per postingan + anti-duplikat teks + jeda acak 8-18 detik.
+    4. Auto-DM hanya untuk komentar berusia < 6 hari yang eksplisit meminta link/info.
     """
     page_id = os.environ.get("FB_PAGE_ID", "").strip().strip('"\'')
     page_token = os.environ.get("FB_PAGE_ACCESS_TOKEN", "").strip().strip('"\'')
@@ -284,10 +372,24 @@ def run_comment_replier_patrol(dry_run: bool = False, max_replies: int = 5) -> D
         return {"replied_count": 0, "status": "NO_CREDENTIALS"}
 
     replied_history = load_replied_history()
-    print(f"[*] Riwayat komentar yang telah dibalas sebelumnya: {len(replied_history)} komentar.")
+    replied_24h = count_replies_last_24h(replied_history)
+    print(f"[*] Riwayat komentar dibalas: {len(replied_history)} total | {replied_24h}/{MAX_REPLIES_PER_24H} dalam 24 jam terakhir.")
+    if replied_24h >= MAX_REPLIES_PER_24H:
+        print(f"[🛡️ KUOTA HARIAN AMAN] Batas {MAX_REPLIES_PER_24H} balasan/24 jam sudah tercapai. Patroli ditunda demi keamanan Page.")
+        return {"replied_count": 0, "status": "DAILY_CAP_REACHED"}
+
+    remaining_daily = max(0, MAX_REPLIES_PER_24H - replied_24h)
+    effective_limit = min(max_replies, remaining_daily)
+
+    # Kumpulkan pasangan (post_id, user_id) yang sudah pernah dibalas agar maks 1x per user per post
+    replied_user_per_post = {
+        (str(v.get("post_id", "")), str(v.get("user_id", "")))
+        for v in replied_history.values()
+        if isinstance(v, dict) and v.get("post_id") and v.get("user_id")
+    }
 
     posts = get_recent_posts_to_monitor(page_id, page_token, limit=8)
-    print(f"[*] Memeriksa {len(posts)} postingan aktif untuk komentar baru warga...")
+    print(f"[*] Memeriksa {len(posts)} postingan aktif untuk komentar layak balas (limit sesi: {effective_limit})...")
 
     total_replied = 0
 
@@ -305,14 +407,18 @@ def run_comment_replier_patrol(dry_run: bool = False, max_replies: int = 5) -> D
                 continue
 
             author_info = c.get("from", {})
-            author_id = author_info.get("id", "")
+            author_id = str(author_info.get("id", ""))
             author_name = author_info.get("name", "Warga")
 
             # ATURAN 1: Jangan pernah membalas komentar dari Halaman Paduka Sambas sendiri
             if author_id == page_id:
                 continue
 
-            # ATURAN 2: Periksa apakah sub-komentar sudah pernah dibalas oleh Page
+            # ATURAN 2: Maksimal 1x balasan ke orang yang sama pada postingan yang sama
+            if author_id and (str(pid), author_id) in replied_user_per_post:
+                continue
+
+            # ATURAN 3: Periksa apakah sub-komentar sudah pernah dibalas oleh Page
             sub_comments = c.get("comments", {}).get("data", [])
             already_replied_by_page = any(sub.get("from", {}).get("id") == page_id for sub in sub_comments)
             if already_replied_by_page:
@@ -320,28 +426,33 @@ def run_comment_replier_patrol(dry_run: bool = False, max_replies: int = 5) -> D
                 continue
 
             msg = c.get("message", "").strip()
-            if len(msg) < 2:
+            worthy, reason = is_worthy_comment(msg)
+            if not worthy:
+                print(f"[🛡️ SKIP {reason}] Komentar '{author_name}': \"{msg[:50]}\"")
                 continue
 
-            print(f"\n[💬 KOMENTAR BARU TERDETEKSI] Dari '{author_name}': \"{msg[:80]}\"")
-            print(f"[*] Menyiapkan balasan cerdas via Gemini AI...")
+            print(f"\n[💬 KOMENTAR LAYAK ({reason})] Dari '{author_name}': \"{msg[:80]}\"")
+            print(f"[*] Menyiapkan balasan unik via Gemini AI...")
 
             reply_text = generate_organic_reply_with_gemini(author_name, msg, p_context, gemini_key)
+            if is_duplicate_reply_text(reply_text, replied_history):
+                print("[🛡️ SKIP DUPLICATE] Teks balasan terlalu mirip dengan balasan sebelumnya, dilewati demi anti-spam.")
+                continue
             print(f"[🤖 BALASAN REDAKSI]:\n\"{reply_text}\"")
 
             if not dry_run:
                 ok = post_reply_to_comment(cid, reply_text, page_token)
                 if ok:
                     total_replied += 1
+                    if author_id:
+                        replied_user_per_post.add((str(pid), author_id))
                     dm_sent = False
-                    if any(kw in msg.lower() for kw in DM_TRIGGER_KEYWORDS):
-                        dm_body = (
-                            f"Halo {author_name}! Terima kasih sudah berkomentar di Paduka Sambas.\n"
-                            f"Selengkapnya & katalog portal/tools resmi kami bisa langsung diakses di:\n"
-                            f"https://www.ddwfly.com/ dan https://tools.ddwfly.com/"
-                        )
+                    if any(kw in msg.lower() for kw in DM_TRIGGER_KEYWORDS) and is_within_dm_window(c.get("created_time", ""), max_days=6):
+                        dm_body = build_varied_dm_message(author_name)
                         dm_sent = send_private_reply_dm(cid, dm_body, page_token)
                     replied_history[cid] = {
+                        "post_id": str(pid),
+                        "user_id": author_id,
                         "user": author_name,
                         "comment": msg[:100],
                         "reply": reply_text,
@@ -349,17 +460,20 @@ def run_comment_replier_patrol(dry_run: bool = False, max_replies: int = 5) -> D
                         "replied_at": get_wib_now().strftime("%Y-%m-%d %H:%M:%S WIB")
                     }
                     save_replied_history(replied_history)
-                    # Jeda aman (Pacing) 4 detik antar balasan
-                    time.sleep(4)
+                    # Jeda acak manusiawi 8-18 detik antar balasan (anti-velocity throttling)
+                    if total_replied < effective_limit:
+                        delay = round(random.uniform(8.0, 18.0), 1)
+                        print(f"[⏱️ PACING MANUSIAWI] Menunggu {delay} detik sebelum balasan berikutnya...")
+                        time.sleep(delay)
             else:
                 total_replied += 1
                 print(f"[DRY-RUN] Simulasi sukses membalas komentar '{author_name}'.")
 
-            if total_replied >= max_replies:
-                print(f"\n[🛡️ PACING LIMIT] Mencapai batas aman {max_replies} balasan per sesi patroli.")
+            if total_replied >= effective_limit:
+                print(f"\n[🛡️ PACING LIMIT] Mencapai batas aman {effective_limit} balasan pada sesi patroli ini.")
                 break
 
-        if total_replied >= max_replies:
+        if total_replied >= effective_limit:
             break
 
     print("\n" + "-" * 70)
@@ -373,7 +487,7 @@ if __name__ == "__main__":
     import argparse
     parser = argparse.ArgumentParser(description="Facebook Comment Auto Replier Paduka Sambas")
     parser.add_argument("--dry-run", action="store_true", help="Simulasi pemindaian dan penyusunan balasan tanpa mengirim ke FB")
-    parser.add_argument("--limit", type=int, default=5, help="Jumlah maksimal komentar yang dibalas per sesi patroli")
+    parser.add_argument("--limit", type=int, default=2, help="Jumlah maksimal komentar yang dibalas per sesi patroli (default aman: 2)")
     args = parser.parse_args()
 
     run_comment_replier_patrol(dry_run=args.dry_run, max_replies=args.limit)
