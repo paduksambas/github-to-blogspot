@@ -200,7 +200,7 @@ def _fallback_affiliate_dialogue(prod: Dict[str, Any]) -> List[Dict[str, str]]:
         {"speaker": "PADUKA", "text": f"Nah, ini alasan {name} lagi ramai banget dicari di TikTok Shop bulan ini."},
         {"speaker": "LARA", "text": "Emang bedanya apa sama barang biasa yang gampang rusak?"},
         {"speaker": "PADUKA", "text": f"Selain lebih praktis dan awet dipakai harian, kisarannya juga ramah kantong di {price}."},
-        {"speaker": "LARA", "text": "Yang mau cek detail warna dan promo hari ini, langsung klik keranjang kuning di pojok kiri bawah ya!"},
+        {"speaker": "LARA", "text": "Yang mau cek detail warna dan promo hari ini, langsung cek Showcase atau Link di Bio profil Paduka Sambas ya!"},
     ]
 
 
@@ -231,7 +231,7 @@ def agent_tt02_write_tiktok_script(
         cat_tag = re.sub(r"[^a-zA-Z0-9]", "", item.get("category", "Rekomendasi"))
         caption = (
             f"Solusi praktis buat kamu: {headline} ✨\n\n"
-            f"Cek detail & stok promo di keranjang kuning pojok kiri bawah ya! 👇\n\n"
+            f"Cek detail produk, varian & promo lengkapnya di Showcase / Link Bio profil Paduka Sambas ya! 👇\n\n"
             f"#PadukaSambas #RekomendasiTikTok #{cat_tag} #RacunTikTok #TipsHarian"
         )
     else:
@@ -260,7 +260,7 @@ Buat naskah dialog 5 giliran cepat (TOTAL 65-80 kata, durasi ~26-32 detik) berga
 ATURAN WAJIB:
 1. Giliran 1 (LARA): Hook 2 detik pertama yang menyebut masalah nyata penonton agar tidak scroll.
 2. Giliran 2-4 (PADUKA & LARA): Edukasi praktis & alasan kenapa produk ini solutif (natural, tidak kaku, tidak terdengar seperti robot iklan).
-3. Giliran 5 (LARA): Soft CTA ramah mengarahkan cek keranjang kuning di pojok kiri bawah.
+3. Giliran 5 (LARA): Soft CTA ramah mengarahkan penonton cek Showcase atau Link di Bio profil Paduka Sambas.
 4. DILARANG KERAS overclaim medis ("100% sembuh", "langsung putih dalam 1 menit", "dijamin permanen").
 5. Jawab HANYA JSON array murni format:
 [{{"speaker": "LARA", "text": "..."}}, {{"speaker": "PADUKA", "text": "..."}}]"""
@@ -655,7 +655,7 @@ def agent_tt03_render_tiktok_30fps(
                 draw.rounded_rectangle([55, 1295, SAFE_RIGHT, 1465], radius=20, fill=(13, 25, 42, 235), outline=accent + (210,), width=3)
                 price_txt = f"Kisaran Harga: {item.get('sweet_spot_price_idr', 'Terjangkau')}"
                 draw.text((85, 1320), price_txt, font=font_info, fill=accent_gold)
-                draw.text((85, 1365), "Cek detail & promo di Keranjang Kuning pojok kiri bawah", font=font_small, fill=(226, 232, 240))
+                draw.text((85, 1365), "Cek detail produk & promo di Showcase / Link Bio Paduka Sambas", font=font_small, fill=(226, 232, 240))
                 draw.text((85, 1408), "PADUKA SAMBAS  •  EDUKASI & REKOMENDASI PILIHAN", font=font_small, fill=accent)
             else:
                 draw.rounded_rectangle([55, 1315, SAFE_RIGHT, 1440], radius=20, fill=(20, 14, 28, 225), outline=accent + (190,), width=2)
@@ -705,7 +705,8 @@ def agent_tt05_publish_and_record(
     client_secret = os.environ.get("TIKTOK_CLIENT_SECRET", "").strip()
     refresh_token = os.environ.get("TIKTOK_REFRESH_TOKEN", "").strip()
 
-    tiktok_mode = "inbox" if mode == "affiliate" else "direct"
+    # Opsi A: 100% Otomatis Direct Post (Judul + Deskripsi + Hashtag langsung tayang ke Profil!)
+    tiktok_mode = "direct"
     record: Dict[str, Any] = {
         "slot_mode": mode,
         "tiktok_api_mode": tiktok_mode,
@@ -737,13 +738,11 @@ def agent_tt05_publish_and_record(
     tok = pub.refresh_access_token(refresh_token)
     access_token = tok["access_token"]
 
-    if tiktok_mode == "inbox":
-        res = pub.upload_video_inbox_draft(access_token, video_path, poll=True)
-    else:
-        creator = pub.query_creator_info(access_token)
-        allowed = creator.get("privacy_level_options", ["SELF_ONLY"])
-        desired = os.environ.get("TIKTOK_PRIVACY_LEVEL", "PUBLIC_TO_EVERYONE").strip()
-        chosen_privacy = desired if desired in allowed else allowed[0]
+    creator = pub.query_creator_info(access_token)
+    allowed = creator.get("privacy_level_options", ["SELF_ONLY"])
+    desired = os.environ.get("TIKTOK_PRIVACY_LEVEL", "PUBLIC_TO_EVERYONE").strip() or "PUBLIC_TO_EVERYONE"
+    chosen_privacy = desired if desired in allowed else allowed[0]
+    try:
         res = pub.upload_video_direct_post(
             access_token=access_token,
             video_path=video_path,
@@ -754,19 +753,38 @@ def agent_tt05_publish_and_record(
             disable_stitch=bool(creator.get("stitch_disabled", False)),
             poll=True,
         )
+    except Exception as exc:
+        # Sandbox app TikTok hanya mengizinkan SELF_ONLY sampai lulus App Review Production
+        if "unaudited_client_can_only_post_to_private_accounts" in str(exc) and chosen_privacy != "SELF_ONLY":
+            print("[Agen TT-05] App TikTok masih mode Sandbox -> otomatis beralih privasi ke SELF_ONLY.")
+            chosen_privacy = "SELF_ONLY"
+            res = pub.upload_video_direct_post(
+                access_token=access_token,
+                video_path=video_path,
+                title=caption,
+                privacy_level=chosen_privacy,
+                disable_comment=bool(creator.get("comment_disabled", False)),
+                disable_duet=bool(creator.get("duet_disabled", False)),
+                disable_stitch=bool(creator.get("stitch_disabled", False)),
+                poll=True,
+            )
+        else:
+            raise
 
+    record["privacy_level"] = chosen_privacy
     record["publish_id"] = res.get("publish_id")
     record["api_status"] = res.get("status")
     save_tiktok_history(record)
-    print(f"[Agen TT-05] TikTok Mandiri SUKSES! Mode={tiktok_mode} Status={record['api_status']} ID={record['publish_id']}")
+    print(f"[Agen TT-05] TikTok Mandiri SUKSES! Mode={tiktok_mode} Privacy={chosen_privacy} Status={record['api_status']} ID={record['publish_id']}")
 
-    if mode == "affiliate" and record["api_status"] != "FAILED":
+    if record["api_status"] != "FAILED":
+        safe_title = re.sub(r"[*_`\[\]<>]", "", str(headline or ""))
         _send_telegram_ping(
-            "📥 Video Affiliate TikTok Masuk Inbox Draft!",
-            f"Produk: {item.get('product_name')}\n"
-            f"Kata Kunci Marketplace: {item.get('search_keywords_tiktok')}\n"
-            f"Status API: {record['api_status']}\n\n"
-            f"Buka aplikasi TikTok HP Anda → Kotak Masuk → Tap Keranjang Kuning → Posting!",
+            "TikTok Biro 6 Direct Post Sukses",
+            f"Mode: {mode.upper()} ({chosen_privacy})\n"
+            f"Judul: {safe_title}\n"
+            f"Status API: {record['api_status']}\n"
+            f"Publish ID: {record['publish_id']}",
         )
 
     return record
