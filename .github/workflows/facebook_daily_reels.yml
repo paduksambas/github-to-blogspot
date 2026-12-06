@@ -26,6 +26,11 @@ on:
         options:
           - 'podcast'
           - 'single'
+      ig_only:
+        description: 'Tes upload ke Instagram Reels SAJA (tanpa posting ke Facebook Page)'
+        type: boolean
+        required: false
+        default: false
 
 concurrency:
   group: facebook-daily-reels-publisher
@@ -85,6 +90,11 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
+          if [ "${{ github.event.inputs.ig_only }}" = "true" ]; then
+            echo "[*] Mode IG-ONLY aktif: Menguji unggah langsung ke Instagram Reels (@paduka_sambas)..."
+            python scripts/instagram_reels_crossposter.py --video docs/preview_reels_tech.mp4
+            exit $?
+          fi
           CMD="python scripts/facebook_reels_publisher.py"
           if [ -n "${{ github.event.inputs.mode }}" ]; then
             CMD="$CMD --mode ${{ github.event.inputs.mode }}"

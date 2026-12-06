@@ -162,3 +162,19 @@ def crosspost_reel_to_instagram(
 
     print(f"[IG-CROSSPOST] Gagal publish Instagram Reels: {p_resp.text[:200]}")
     return None
+
+
+if __name__ == "__main__":
+    import argparse
+    import sys
+
+    parser = argparse.ArgumentParser(description="Test publish 1 Reel directly to Instagram (@paduka_sambas)")
+    parser.add_argument("--video", default="docs/preview_reels_tech.mp4", help="Path ke file MP4 9:16")
+    parser.add_argument(
+        "--caption",
+        default="🚀 Update Teknologi & Berita Pilihan Paduka Sambas! #PadukaSambas #ReelsIndonesia #InfoTekno",
+        help="Caption Instagram Reels",
+    )
+    args = parser.parse_args()
+    mid = crosspost_reel_to_instagram(args.video, args.caption)
+    sys.exit(0 if mid else 1)
