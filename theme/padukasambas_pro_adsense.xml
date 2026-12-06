@@ -2017,16 +2017,34 @@
       if (fmt) isoEls[di].textContent = fmt;
     }
 
-    // Highlight active league link in top navigation
-    var curHref = window.location.pathname;
+    // Highlight active category tab & auto-scroll it into view on mobile
+    var curHref = window.location.pathname || "/";
+    var curDecoded = curHref;
+    try { curDecoded = decodeURIComponent(curHref); } catch (e) {}
     var navLinks = document.querySelectorAll(".cb-nav-link");
+    var activeNavLink = null;
     for (var ni = 0; ni < navLinks.length; ni++) {
-      var nh = (navLinks[ni].getAttribute("href") || "").split("?")[0];
-      if ((curHref === "/" && (nh === "/" || nh.slice(-1) === "/")) ||
-          (curHref !== "/" && nh.indexOf("/search/label/") !== -1 && curHref.toLowerCase().indexOf(nh.toLowerCase()) !== -1)) {
+      var rawNh = (navLinks[ni].getAttribute("href") || "").split("?")[0];
+      var nhPath = rawNh;
+      try { nhPath = new URL(rawNh, window.location.origin).pathname; } catch (e) {}
+      var nhDecoded = nhPath;
+      try { nhDecoded = decodeURIComponent(nhPath); } catch (e) {}
+      if (((curHref === "/" || curHref === "") && (nhPath === "/" || nhPath === "")) ||
+          (curHref !== "/" && nhPath.indexOf("/search/label/") !== -1 && curDecoded.toLowerCase() === nhDecoded.toLowerCase())) {
         navLinks[ni].classList.add("active");
+        activeNavLink = navLinks[ni];
       }
     }
+    function centerActiveNavTab() {
+      if (!activeNavLink) return;
+      var navInner = document.querySelector(".cb-nav-inner");
+      if (!navInner) return;
+      var targetLeft = activeNavLink.offsetLeft - (navInner.clientWidth - activeNavLink.offsetWidth) / 2;
+      navInner.scrollLeft = Math.max(0, targetLeft);
+    }
+    centerActiveNavTab();
+    window.addEventListener("pageshow", centerActiveNavTab);
+    window.addEventListener("resize", centerActiveNavTab, { passive: true });
 
     var LEAGUE_PRIORITY = ["Nasional & Breaking","Kebijakan","Jembatan Sambas Besar","Bisnis","Teknologi","Hot","Bola","Ekonomi","Berita"];
     function pickPrimaryLeague(entry) {
