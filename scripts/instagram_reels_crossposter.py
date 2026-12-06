@@ -52,6 +52,8 @@ def discover_instagram_account(page_id: str, page_token: str) -> Optional[Dict[s
 def upload_video_to_cloudinary(video_path: str) -> Optional[str]:
     """Upload MP4 video to Cloudinary (resource_type=video) so Instagram Graph API can pull it."""
     raw_url = os.environ.get("CLOUDINARY_URL", "").strip().strip('"\'')
+    if raw_url.upper().startswith("CLOUDINARY_URL="):
+        raw_url = raw_url.split("=", 1)[1].strip().strip('"\'')
     if not raw_url.startswith("cloudinary://"):
         return None
     if not video_path or not Path(video_path).exists():
