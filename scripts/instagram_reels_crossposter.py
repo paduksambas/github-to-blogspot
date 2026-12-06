@@ -55,8 +55,10 @@ def upload_video_to_cloudinary(video_path: str) -> Optional[str]:
     if raw_url.upper().startswith("CLOUDINARY_URL="):
         raw_url = raw_url.split("=", 1)[1].strip().strip('"\'')
     if not raw_url.startswith("cloudinary://"):
+        print("[IG-CROSSPOST] Format CLOUDINARY_URL tidak diawali 'cloudinary://' (pastikan format: cloudinary://API_KEY:API_SECRET@CLOUD_NAME).")
         return None
     if not video_path or not Path(video_path).exists():
+        print(f"[IG-CROSSPOST] File video MP4 tidak ditemukan: {video_path}")
         return None
 
     parsed = urllib.parse.urlparse(raw_url)
@@ -64,6 +66,7 @@ def upload_video_to_cloudinary(video_path: str) -> Optional[str]:
     api_secret = parsed.password or ""
     cloud_name = parsed.hostname or ""
     if not (api_key and api_secret and cloud_name):
+        print("[IG-CROSSPOST] Format CLOUDINARY_URL tidak lengkap (harus memuat API_KEY, API_SECRET, dan CLOUD_NAME tanpa spasi atau tanda <>).")
         return None
 
     ts = str(int(time.time()))
