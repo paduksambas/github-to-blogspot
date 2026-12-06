@@ -2,8 +2,9 @@
 title: "Razia Gabungan di Rutan Kelas I Depok, Polisi Temukan 6 Tahanan Positif Narkoba | BORGOL"
 labels: ['Berita', 'Nasional & Breaking', 'Kebijakan']
 description: "Analisis mendalam mengenai Razia Gabungan di Rutan Kelas I Depok, Polisi Temukan 6 Tahanan Positif Narkoba | BORGOL. Menelaah regulasi resmi, fakta la"
-status: "draft"
-date: "2026-12-06"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/razia-gabungan-di-rutan-kelas-i-depok.html"
+date: "2026-12-07"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-06-razia-gabungan-di-rutan-kelas-i-depok-polisi-temukan-6-tahanan-po.jpg"
 ---
 
