@@ -202,6 +202,36 @@ Balas HANYA dengan teks balasan tersebut, tanpa pengantar, tanpa tanda kutip."""
         )
 
 
+DM_TRIGGER_KEYWORDS = ("link", "mau", "info", "produk", "beli", "harga", "tools", "cek link")
+
+
+def send_private_reply_dm(comment_id: str, dm_message: str, page_token: str) -> bool:
+    """
+    Auto-DM / Private Reply resmi Meta Graph API (membutuhkan izin pages_messaging).
+    Mengirim pesan Messenger pribadi 1x kepada komentator yang meminta link/info.
+    """
+    if not comment_id or not dm_message or not page_token:
+        return False
+    url = f"https://graph.facebook.com/v19.0/{comment_id}/private_replies"
+    payload = urllib.parse.urlencode({
+        "message": dm_message[:900],
+        "access_token": page_token.strip().strip('"\''),
+    }).encode("utf-8")
+    req = urllib.request.Request(url, data=payload, method="POST")
+    try:
+        with urllib.request.urlopen(req, timeout=15, context=SSL_CTX) as resp:
+            res = json.loads(resp.read().decode("utf-8"))
+            print(f"[📩 AUTO-DM TERKIRIM] Private Reply sukses ke komentar {comment_id} (ID: {res.get('id')})")
+            return True
+    except urllib.error.HTTPError as e:
+        err_msg = e.read().decode("utf-8", errors="ignore")
+        print(f"[i] Auto-DM dilewati (butuh izin pages_messaging / batas 7 hari): {err_msg[:160]}")
+        return False
+    except Exception as e:
+        print(f"[i] Auto-DM dilewati: {e}")
+        return False
+
+
 def post_reply_to_comment(comment_id: str, reply_text: str, page_token: str) -> bool:
     """
     Mengirimkan balasan komentar ke Meta Graph API:
@@ -303,10 +333,19 @@ def run_comment_replier_patrol(dry_run: bool = False, max_replies: int = 5) -> D
                 ok = post_reply_to_comment(cid, reply_text, page_token)
                 if ok:
                     total_replied += 1
+                    dm_sent = False
+                    if any(kw in msg.lower() for kw in DM_TRIGGER_KEYWORDS):
+                        dm_body = (
+                            f"Halo {author_name}! Terima kasih sudah berkomentar di Paduka Sambas.\n"
+                            f"Selengkapnya & katalog portal/tools resmi kami bisa langsung diakses di:\n"
+                            f"https://www.ddwfly.com/ dan https://tools.ddwfly.com/"
+                        )
+                        dm_sent = send_private_reply_dm(cid, dm_body, page_token)
                     replied_history[cid] = {
                         "user": author_name,
                         "comment": msg[:100],
                         "reply": reply_text,
+                        "dm_sent": dm_sent,
                         "replied_at": get_wib_now().strftime("%Y-%m-%d %H:%M:%S WIB")
                     }
                     save_replied_history(replied_history)

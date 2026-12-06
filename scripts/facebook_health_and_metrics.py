@@ -76,7 +76,8 @@ def check_and_collect_metrics():
 
     url = (
         f"https://graph.facebook.com/v19.0/{page_id}"
-        f"?fields=name,followers_count,fan_count&access_token={urllib.parse.quote(page_token)}"
+        f"?fields=name,followers_count,fan_count,instagram_business_account{{id,username,followers_count}}"
+        f"&access_token={urllib.parse.quote(page_token)}"
     )
 
     try:
@@ -86,12 +87,43 @@ def check_and_collect_metrics():
             followers = res.get("followers_count", data.get("followers_count", 0))
             fans = res.get("fan_count", data.get("fan_count", 0))
             name = res.get("name", "Paduka Sambas")
+            ig_acct = res.get("instagram_business_account") or {}
 
             data["page_name"] = name
             data["followers_count"] = followers
             data["fan_count"] = fans
             data["token_status"] = "ONLINE"
             data["error_message"] = ""
+            data["instagram"] = {
+                "connected": bool(ig_acct.get("id")),
+                "ig_user_id": ig_acct.get("id", ""),
+                "username": ig_acct.get("username", ""),
+                "followers_count": ig_acct.get("followers_count", 0),
+            }
+
+            # Tarik Page Insights nyata (membutuhkan izin read_insights — fallback aman bila belum aktif)
+            insights_summary = {"available": False, "period": "days_28", "metrics": {}}
+            try:
+                ins_url = (
+                    f"https://graph.facebook.com/v19.0/{page_id}/insights"
+                    f"?metric=page_impressions_unique,page_post_engagements,page_views_total"
+                    f"&period=days_28&access_token={urllib.parse.quote(page_token)}"
+                )
+                ireq = urllib.request.Request(ins_url, method="GET")
+                with urllib.request.urlopen(ireq, timeout=15, context=SSL_CONTEXT) as iresp:
+                    ins_res = json.loads(iresp.read().decode("utf-8"))
+                    for m_item in ins_res.get("data", []):
+                        m_name = m_item.get("name")
+                        vals = m_item.get("values") or []
+                        if m_name and vals:
+                            latest_val = vals[-1].get("value", 0)
+                            if isinstance(latest_val, (int, float)):
+                                insights_summary["metrics"][m_name] = latest_val
+                    if insights_summary["metrics"]:
+                        insights_summary["available"] = True
+            except Exception as ie:
+                insights_summary["note"] = f"read_insights belum aktif/tersedia: {str(ie)[:100]}"
+            data["insights_28d"] = insights_summary
 
             # Simpan riwayat harian (maks 30 hari terakhir)
             hist = data.get("history", [])
@@ -113,7 +145,9 @@ def check_and_collect_metrics():
             with open(METRICS_FILE, "w", encoding="utf-8") as f:
                 json.dump(data, f, indent=2, ensure_ascii=False)
 
-            print(f"[+] Token Facebook ONLINE! Halaman: {name} | Pengikut: {followers} | Suka: {fans}")
+            ig_info = f" | IG: @{ig_acct.get('username')} ({ig_acct.get('followers_count', 0)})" if ig_acct.get("id") else " | IG: belum terhubung"
+            ins_info = f" | Insights 28h: {insights_summary['metrics']}" if insights_summary["available"] else " | Insights: butuh izin read_insights"
+            print(f"[+] Token Facebook ONLINE! Halaman: {name} | Pengikut: {followers} | Suka: {fans}{ig_info}{ins_info}")
             return True
 
     except urllib.error.HTTPError as e:

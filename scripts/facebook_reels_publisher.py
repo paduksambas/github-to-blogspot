@@ -926,6 +926,17 @@ def run_reels_publisher(dry_run=False, force=False, mode="podcast"):
             except Exception as ce:
                 print(f"[!] Warning first comment reels: {ce}")
 
+        # Cross-Post Otomatis ke Instagram Reels (jika IG Professional terhubung + CLOUDINARY_URL aktif)
+        try:
+            try:
+                from instagram_reels_crossposter import crosspost_reel_to_instagram
+            except ImportError:
+                from scripts.instagram_reels_crossposter import crosspost_reel_to_instagram
+            ig_media_id = crosspost_reel_to_instagram(video_output_path, caption)
+        except Exception as ig_exc:
+            print(f"[IG-CROSSPOST] Info dilewati: {ig_exc}")
+            ig_media_id = None
+
         broll_src = chosen.get("_broll_source_type", "unknown")
         yt_cookie_ok = (broll_src == "youtube")
 
