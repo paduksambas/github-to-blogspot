@@ -82,7 +82,6 @@
           &quot;contactPoint&quot;: {
             &quot;@type&quot;: &quot;ContactPoint&quot;,
             &quot;contactType&quot;: &quot;editorial&quot;,
-            &quot;email&quot;: &quot;lihlasrj4@gmail.com&quot;,
             &quot;url&quot;: &quot;https://padukasambas.blogspot.com/p/contact-me.html&quot;
           }
         }
@@ -101,8 +100,7 @@
     <link expr:href='data:blog.homepageUrl' rel='prefetch'/>
   </b:if>
 
-  <!-- GOOGLE ADSENSE (VERIFIED PUB ID - AUTO ADS + AUTO-COLLAPSE SAFE CONTAINERS) -->
-  <script async='async' crossorigin='anonymous' src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8038293465743805'/>
+  <!-- BERSIH TANPA KODE IKLAN: Tempel skrip verifikasi situs Anda sendiri di sini nanti saat mendaftar monetisasi -->
 
   <b:skin><![CDATA[
     :root {
@@ -1532,7 +1530,6 @@
                       </div>
                     </b:if>
 
-                    <!-- ADSENSE AUTO ADS READY: Setelah Paduka Sambas disetujui AdSense, slot manual Post Top bisa ditambahkan di sini -->
 
                     <div class='cb-content' id='cb-post-body'>
                       <data:post.body/>
@@ -1583,7 +1580,6 @@
                         </div>
                       </div>
 
-                      <!-- ADSENSE AUTO ADS READY: Setelah Paduka Sambas disetujui AdSense, slot manual Post Bottom bisa ditambahkan di sini -->
 
                       <!-- NEWSARTICLE JSON-LD SCHEMA (GOOGLE NEWS & DISCOVER READY) -->
                       <script type='application/ld+json'>
@@ -1695,7 +1691,7 @@
   <script type='text/javascript'>
   //<![CDATA[
   (function() {
-    // LEVEL 1 ADSENSE-SAFE ANTI-CLONE SHIELD (DOMAIN LOCK + ANTI-IFRAME + SMART ATTRIBUTION)
+    // LEVEL 1 EDITORIAL ANTI-CLONE SHIELD (DOMAIN LOCK + ANTI-IFRAME + SMART ATTRIBUTION)
     var _h = (window.location.hostname || "").toLowerCase();
     var _okHost = !_h ||
       /^([a-z0-9-]+\.)*padukasambas\.blogspot\.[a-z.]+$/.test(_h) ||
@@ -2166,56 +2162,6 @@
         });
       }
     }
-
-    // ANTI-INVALID-CLICK & CLICK-BOMB SHIELD (ADSENSE POLICY SAFE)
-    // Protects ca-pub-8038293465743805 from repeated accidental clicks or click-bombing
-    (function initAntiInvalidClick() {
-      var GUARD_KEY = "ps_ads_click_guard_v1";
-      var MAX_CLICKS_24H = 3;
-      var DAY_MS = 24 * 60 * 60 * 1000;
-
-      function hideAdContainers() {
-        var ads = document.querySelectorAll(".cb-ad-wrap, ins.adsbygoogle");
-        for (var i = 0; i < ads.length; i++) {
-          ads[i].style.setProperty("display", "none", "important");
-        }
-      }
-
-      // 1. Auto-hide ads in Blogger preview mode so owner never triggers invalid clicks
-      if (window.location.pathname.indexOf("/b/post-preview") !== -1 ||
-          (document.referrer || "").indexOf("draft.blogger.com") !== -1) {
-        hideAdContainers();
-        return;
-      }
-
-      // 2. Enforce 24-hour click cap per visitor browser
-      var now = Date.now();
-      var state = { count: 0, since: now };
-      try {
-        var saved = JSON.parse(localStorage.getItem(GUARD_KEY) || "null");
-        if (saved && (now - saved.since) < DAY_MS) state = saved;
-      } catch (e) {}
-
-      if (state.count >= MAX_CLICKS_24H) {
-        hideAdContainers();
-        return;
-      }
-
-      // Detect ad-iframe click via window blur while activeElement is Google Ad iframe
-      window.addEventListener("blur", function() {
-        var el = document.activeElement;
-        if (el && el.tagName === "IFRAME") {
-          var src = (el.getAttribute("src") || "") + " " + (el.getAttribute("id") || "");
-          if (src.indexOf("google") !== -1 || src.indexOf("aswift") !== -1 || el.closest("ins.adsbygoogle")) {
-            state.count += 1;
-            try { localStorage.setItem(GUARD_KEY, JSON.stringify(state)); } catch (e) {}
-            if (state.count >= MAX_CLICKS_24H) {
-              setTimeout(hideAdContainers, 400);
-            }
-          }
-        }
-      });
-    })();
   })();
   //]]>
   </script>
