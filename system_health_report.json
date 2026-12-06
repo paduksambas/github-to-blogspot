@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-06 15:06:12 WIB",
+  "timestamp": "2026-12-06 15:15:36 WIB",
   "overall_system_status": "CRITICAL_ATTENTION_NEEDED",
   "is_immortal_ready": false,
   "diagnostics": {
@@ -7,13 +7,13 @@
       "status": "CRITICAL_EXPIRED",
       "message": "Token Facebook telah KEDALUWARSA. Perlu diperbarui di GitHub Secrets.",
       "is_permanent": false,
-      "latency_ms": 348,
+      "latency_ms": 206,
       "raw_error": "{\"error\":{\"message\":\"Invalid OAuth 2.0 Access Token\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":2069032,\"is_transient\":false,\"error_user_title\":\"Token Akses Pengguna Tidak Didukung\",\"error_use"
     },
     "gemini_ai": {
       "status": "HEALTHY",
       "message": "Gemini API siap dan aktif (50 model tersedia).",
-      "latency_ms": 81
+      "latency_ms": 127
     },
     "youtube_extractor": {
       "status": "EXPIRED",
@@ -33,22 +33,22 @@
       "sample_healthy_feeds": [
         {
           "name": "YouTube Kompas TV",
-          "latency_ms": 18
+          "latency_ms": 261
         },
         {
           "name": "YouTube Narasi Newsroom",
-          "latency_ms": 92
+          "latency_ms": 130
         },
         {
           "name": "YouTube Metro TV",
-          "latency_ms": 100
+          "latency_ms": 47
         }
       ],
       "message": "8/8 feed berita online dan responsif."
     },
     "github_cron_heartbeat": {
       "status": "HEALTHY",
-      "last_heartbeat": "2026-12-06 15:06:14 WIB",
+      "last_heartbeat": "2026-12-06 15:15:39 WIB",
       "protection_status": "IMMORTAL_ACTIVE",
       "message": "Denyut nadi (Heartbeat) otomatis aktif. GitHub tidak akan pernah menonaktifkan cron."
     },
