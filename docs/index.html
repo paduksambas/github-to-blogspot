@@ -2504,6 +2504,29 @@
 
     <!-- BLOGGER HISTORY TABLE -->
     <div id="subtab-section-blogger">
+      <!-- ADSENSE ELIGIBILITY LIVE CHECKER (padukasambas.blogspot.com) -->
+      <div class="section-title" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <span>💰 Kelayakan Pengajuan Google AdSense (padukasambas.blogspot.com)</span>
+        <span class="badge badge-amber" id="adsense-readiness-badge">⏳ Memindai blog live...</span>
+      </div>
+      <div style="background:rgba(15,23,42,0.68); border:1px solid rgba(148,163,184,0.2); border-radius:14px; padding:16px 18px; margin-bottom:22px;">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; margin-bottom:10px;">
+          <div>
+            <div style="font-size:0.78rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.04em; font-weight:700;">Skor Kesiapan AdSense (Audit Live Feed Blogger)</div>
+            <div style="font-size:1.55rem; font-weight:800; color:#f8fafc; margin-top:2px;" id="adsense-score-val">-- / 100</div>
+          </div>
+          <div style="font-size:0.8rem; color:#cbd5e1; max-width:520px; line-height:1.45;" id="adsense-verdict">
+            Memeriksa jumlah artikel, rata-rata kata, kelengkapan gambar, dan halaman legal wajib di padukasambas.blogspot.com...
+          </div>
+        </div>
+        <div style="width:100%; height:10px; background:rgba(30,41,59,0.9); border-radius:999px; overflow:hidden; margin-bottom:14px;">
+          <div id="adsense-score-bar" style="width:0%; height:100%; background:linear-gradient(90deg, #f59e0b, #10b981); transition:width 0.4s ease;"></div>
+        </div>
+        <div id="adsense-checklist" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:10px;">
+          <div style="color:var(--muted); font-size:0.82rem;">Memuat checklist kelayakan AdSense...</div>
+        </div>
+      </div>
+
       <div class="section-title">📝 Riwayat Artikel Blogger (padukasambas.blogspot.com)</div>
       
       <!-- Instant Search & Status Filter -->
@@ -6059,11 +6082,161 @@
       ttInitStudio();
     }
 
+    const adsenseAuditState = { postsLoaded: false, pagesLoaded: false, postsFeed: null, pagesFeed: null };
+
+    window.padukaAdsensePostsCb = function(json) {
+      adsenseAuditState.postsLoaded = true;
+      adsenseAuditState.postsFeed = (json && json.feed) ? json.feed : {};
+      renderAdsenseReadiness();
+    };
+
+    window.padukaAdsensePagesCb = function(json) {
+      adsenseAuditState.pagesLoaded = true;
+      adsenseAuditState.pagesFeed = (json && json.feed) ? json.feed : {};
+      renderAdsenseReadiness();
+    };
+
+    function loadAdsenseReadinessLive() {
+      const ts = Date.now();
+      ["adsense-jsonp-posts", "adsense-jsonp-pages"].forEach(id => {
+        const old = document.getElementById(id);
+        if (old) old.remove();
+      });
+      const sp = document.createElement("script");
+      sp.id = "adsense-jsonp-posts";
+      sp.src = `https://padukasambas.blogspot.com/feeds/posts/default?alt=json-in-script&max-results=35&callback=padukaAdsensePostsCb&t=${ts}`;
+      document.body.appendChild(sp);
+
+      const sg = document.createElement("script");
+      sg.id = "adsense-jsonp-pages";
+      sg.src = `https://padukasambas.blogspot.com/feeds/pages/summary?alt=json-in-script&max-results=30&callback=padukaAdsensePagesCb&t=${ts}`;
+      document.body.appendChild(sg);
+    }
+
+    function renderAdsenseReadiness() {
+      if (!adsenseAuditState.postsLoaded || !adsenseAuditState.pagesLoaded) return;
+      const pFeed = adsenseAuditState.postsFeed || {};
+      const gFeed = adsenseAuditState.pagesFeed || {};
+      const entries = pFeed.entry || [];
+      const pages = gFeed.entry || [];
+
+      const totalPosts = parseInt((pFeed["openSearch$totalResults"] && pFeed["openSearch$totalResults"].$t) || entries.length, 10) || 0;
+      const wordCounts = entries.map(e => {
+        const html = (e.content && e.content.$t) ? e.content.$t : "";
+        const txt = html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+        return txt ? txt.split(" ").length : 0;
+      });
+      const avgWords = wordCounts.length ? Math.round(wordCounts.reduce((a, b) => a + b, 0) / wordCounts.length) : 0;
+      const withImg = entries.filter(e => /<img\b/i.test((e.content && e.content.$t) || "")).length;
+      const imgPct = entries.length ? Math.round((withImg / entries.length) * 100) : 0;
+
+      const dates = entries
+        .map(e => (e.published && e.published.$t) ? new Date(e.published.$t).getTime() : 0)
+        .filter(Boolean);
+      const spanDays = dates.length >= 2 ? Math.round((Math.max(...dates) - Math.min(...dates)) / 86400000) : 0;
+
+      const pageTitles = pages.map(e => ((e.title && e.title.$t) || "").trim());
+      const pageBlob = pageTitles.join(" | ").toLowerCase();
+      const legalChecks = [
+        { label: "Privacy Policy", ok: /privacy|privasi/.test(pageBlob) },
+        { label: "Disclaimer", ok: /disclaimer|sanggahan/.test(pageBlob) },
+        { label: "Contact", ok: /contact|kontak|hubungi/.test(pageBlob) },
+        { label: "Terms", ok: /terms|syarat|ketentuan/.test(pageBlob) },
+        { label: "About / Redaksi", ok: /about|tentang|redaksi/.test(pageBlob) },
+      ];
+      const legalPassed = legalChecks.filter(x => x.ok).length;
+      const missingLegal = legalChecks.filter(x => !x.ok).map(x => x.label);
+
+      const checks = [
+        {
+          title: "Jumlah Artikel Live (≥ 30)",
+          ok: totalPosts >= 30,
+          pts: totalPosts >= 30 ? 25 : Math.round((totalPosts / 30) * 25),
+          detail: `${totalPosts} artikel terbit di padukasambas.blogspot.com`,
+        },
+        {
+          title: "Kedalaman Konten (≥ 600 kata)",
+          ok: avgWords >= 600,
+          pts: avgWords >= 600 ? 20 : Math.round((Math.min(avgWords, 600) / 600) * 20),
+          detail: `Rata-rata ${avgWords} kata (sampel ${entries.length} artikel terbaru)`,
+        },
+        {
+          title: "Kelengkapan Gambar (≥ 90%)",
+          ok: imgPct >= 90,
+          pts: imgPct >= 90 ? 15 : Math.round((imgPct / 90) * 15),
+          detail: `${withImg}/${entries.length} artikel (${imgPct}%) memiliki gambar`,
+        },
+        {
+          title: "Halaman Legal & E-E-A-T (5 wajib)",
+          ok: legalPassed === 5,
+          pts: Math.round((legalPassed / 5) * 25),
+          detail: missingLegal.length
+            ? `Ada ${legalPassed}/5 — Kurang: ${missingLegal.join(", ")}`
+            : `Lengkap 5/5 (${pageTitles.slice(0, 5).join(", ")})`,
+        },
+        {
+          title: "Umur & Konsistensi Blog (≥ 30 hari)",
+          ok: spanDays >= 30,
+          pts: spanDays >= 30 ? 15 : Math.round((Math.min(spanDays, 30) / 30) * 15),
+          detail: `Rentang terbit aktif ${spanDays} hari (sampel terbaru)`,
+        },
+        {
+          title: "Jalur Pendaftaran Blogspot",
+          ok: true,
+          pts: 0,
+          detail: "Daftar via Blogger → Penghasilan (lebih cepat lolos bila pakai domain .com/.id + Search Console)",
+        },
+      ];
+
+      const totalScore = Math.min(100, checks.reduce((s, c) => s + c.pts, 0));
+      const badge = document.getElementById("adsense-readiness-badge");
+      const valEl = document.getElementById("adsense-score-val");
+      const barEl = document.getElementById("adsense-score-bar");
+      const verdEl = document.getElementById("adsense-verdict");
+      const listEl = document.getElementById("adsense-checklist");
+
+      if (valEl) valEl.textContent = `${totalScore} / 100`;
+      if (barEl) barEl.style.width = `${totalScore}%`;
+      if (badge) {
+        if (totalScore >= 85 && missingLegal.length === 0) {
+          badge.className = "badge badge-green";
+          badge.textContent = "✅ SIAP DIAJUKAN ADSENSE";
+        } else if (totalScore >= 70) {
+          badge.className = "badge badge-amber";
+          badge.textContent = "🟡 HAMPIR SIAP — LENGKAPI 1-2 POIN";
+        } else {
+          badge.className = "badge badge-red";
+          badge.textContent = "🔴 BELUM SIAP DIAJUKAN";
+        }
+      }
+      if (verdEl) {
+        if (missingLegal.length) {
+          verdEl.innerHTML = `Blog sudah kuat (${totalPosts} artikel), namun lengkapi halaman <strong>${missingLegal.join(", ")}</strong>${avgWords < 600 ? ` dan naikkan rata-rata panjang artikel dari ${avgWords} ke ≥600 kata` : ""} sebelum klik ajukan AdSense agar lolos review pertama.`;
+        } else if (avgWords < 600) {
+          verdEl.innerHTML = `Halaman legal sudah lengkap 5/5! Tingkatkan rata-rata panjang artikel dari <strong>${avgWords} kata</strong> menjadi <strong>≥600 kata</strong> agar makin aman dari penolakan <em>Konten Bernilai Rendah</em>.`;
+        } else {
+          verdEl.innerHTML = `Semua syarat teknis & editorial dasar terpenuhi! Anda dapat mengajukan lewat menu <strong>Blogger → Penghasilan</strong> (pastikan juga sudah terdaftar di Google Search Console).`;
+        }
+      }
+      if (listEl) {
+        listEl.innerHTML = checks.map(c => {
+          const icon = c.ok ? "✅" : "⚠️";
+          const border = c.ok ? "rgba(16,185,129,0.35)" : "rgba(245,158,11,0.45)";
+          const bg = c.ok ? "rgba(16,185,129,0.08)" : "rgba(245,158,11,0.08)";
+          return `<div style="background:${bg}; border:1px solid ${border}; border-radius:10px; padding:10px 12px;">
+            <div style="font-size:0.82rem; font-weight:700; color:#f8fafc;">${icon} ${c.title}</div>
+            <div style="font-size:0.75rem; color:#cbd5e1; margin-top:3px; line-height:1.4;">${c.detail}</div>
+          </div>`;
+        }).join("");
+      }
+    }
+
     setInterval(updateClock, 1000);
     setInterval(loadAllData, 60000);
     document.addEventListener("visibilitychange", () => { if (!document.hidden) loadAllData(); });
     window.addEventListener("pageshow", () => { loadAllData(); });
     updateClock();
+    loadAdsenseReadinessLive();
     loadAllData();
     switchBureau('news_card');
   </script>
