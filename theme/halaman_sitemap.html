@@ -1,0 +1,90 @@
+<div style="line-height: 1.75; color: #1e293b;">
+  <p>Daftar lengkap seluruh halaman dan artikel berita terbaru yang dipublikasikan di <strong>Paduka Sambas</strong> (<code>padukasambas.blogspot.com</code>). Gunakan kolom filter di bawah untuk menemukan artikel dengan cepat.</p>
+
+  <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px 16px; margin: 16px 0 20px;">
+    <div style="font-size: 0.82rem; font-weight: 800; color: #0b192c; text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 8px;">Halaman Utama &amp; Informasi</div>
+    <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+      <a href="/" style="background: #ffffff; border: 1px solid #cbd5e1; padding: 5px 12px; border-radius: 6px; font-size: 0.84rem; font-weight: 700; color: #0b192c; text-decoration: none;">Beranda</a>
+      <a href="/p/tentang-kami.html" style="background: #ffffff; border: 1px solid #cbd5e1; padding: 5px 12px; border-radius: 6px; font-size: 0.84rem; font-weight: 700; color: #0b192c; text-decoration: none;">Tentang Kami</a>
+      <a href="/p/contact-me.html" style="background: #ffffff; border: 1px solid #cbd5e1; padding: 5px 12px; border-radius: 6px; font-size: 0.84rem; font-weight: 700; color: #0b192c; text-decoration: none;">Kontak Redaksi</a>
+      <a href="/p/privacy-policy.html" style="background: #ffffff; border: 1px solid #cbd5e1; padding: 5px 12px; border-radius: 6px; font-size: 0.84rem; font-weight: 700; color: #0b192c; text-decoration: none;">Privacy Policy</a>
+      <a href="/p/disclaimer.html" style="background: #ffffff; border: 1px solid #cbd5e1; padding: 5px 12px; border-radius: 6px; font-size: 0.84rem; font-weight: 700; color: #0b192c; text-decoration: none;">Disclaimer</a>
+      <a href="/p/terms-and-conditions.html" style="background: #ffffff; border: 1px solid #cbd5e1; padding: 5px 12px; border-radius: 6px; font-size: 0.84rem; font-weight: 700; color: #0b192c; text-decoration: none;">Terms &amp; Conditions</a>
+    </div>
+  </div>
+
+  <div style="margin-bottom: 16px;">
+    <input id="ps-sm-filter" placeholder="Ketik kata kunci untuk menyaring daftar artikel..." style="width: 100%; padding: 11px 14px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 0.94rem; background: #ffffff;" type="search"/>
+  </div>
+
+  <div id="ps-sm-count" style="font-size: 0.84rem; font-weight: 700; color: #64748b; margin-bottom: 12px;">Memuat daftar artikel terbaru...</div>
+  <div id="ps-sm-list"></div>
+
+  <script>
+  (function() {
+    var allItems = [];
+    var ID_MON = ["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"];
+    function fmtDate(iso) {
+      if (!iso) return "";
+      var d = new Date(iso);
+      if (isNaN(d.getTime())) return "";
+      return d.getDate() + " " + ID_MON[d.getMonth()] + " " + d.getFullYear();
+    }
+    function renderList(q) {
+      var listEl = document.getElementById("ps-sm-list");
+      var cntEl = document.getElementById("ps-sm-count");
+      if (!listEl) return;
+      var kw = (q || "").trim().toLowerCase();
+      var filtered = allItems.filter(function(it) {
+        return !kw || it.title.toLowerCase().indexOf(kw) !== -1 || it.cat.toLowerCase().indexOf(kw) !== -1;
+      });
+      if (cntEl) cntEl.textContent = "Menampilkan " + filtered.length + " dari " + allItems.length + " artikel";
+      if (!filtered.length) {
+        listEl.innerHTML = "<p style='color:#64748b;font-size:0.9rem;'>Tidak ada artikel yang cocok dengan kata kunci tersebut.</p>";
+        return;
+      }
+      var html = "<ol style='padding-left: 20px; margin: 0;'>";
+      for (var i = 0; i < filtered.length; i++) {
+        var it = filtered[i];
+        html +=
+          "<li style='margin-bottom: 10px; padding-bottom: 10px; border-bottom: 1px solid #e2e8f0;'>" +
+            "<a href='" + it.url + "' style='font-weight: 700; color: #0b192c; text-decoration: none;'>" + it.title + "</a>" +
+            "<div style='font-size: 0.78rem; color: #64748b; margin-top: 3px;'>" +
+              "<span style='background:#fffbeb;color:#b45309;padding:2px 7px;border-radius:4px;font-weight:700;margin-right:6px;'>" + it.cat + "</span>" +
+              "<span>" + it.date + "</span>" +
+            "</div>" +
+          "</li>";
+      }
+      html += "</ol>";
+      listEl.innerHTML = html;
+    }
+
+    window.psSitemapCallback = function(json) {
+      var entries = (json && json.feed && json.feed.entry) ? json.feed.entry : [];
+      allItems = [];
+      for (var i = 0; i < entries.length; i++) {
+        var e = entries[i];
+        var t = (e.title && e.title.$t) ? e.title.$t.trim() : "";
+        var u = "";
+        var links = e.link || [];
+        for (var j = 0; j < links.length; j++) {
+          if (links[j].rel === "alternate") { u = links[j].href; break; }
+        }
+        var cat = (e.category && e.category[0] && e.category[0].term) ? e.category[0].term : "Berita";
+        if (t && u) {
+          allItems.push({ title: t, url: u, cat: cat, date: fmtDate(e.published && e.published.$t) });
+        }
+      }
+      renderList("");
+    };
+
+    var inp = document.getElementById("ps-sm-filter");
+    if (inp) {
+      inp.addEventListener("input", function() { renderList(this.value); });
+    }
+    var sc = document.createElement("script");
+    sc.src = "/feeds/posts/default?alt=json-in-script&max-results=150&callback=psSitemapCallback";
+    document.body.appendChild(sc);
+  })();
+  </script>
+</div>

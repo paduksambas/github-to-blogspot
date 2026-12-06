@@ -1,0 +1,72 @@
+<div style="line-height: 1.8; color: #1e293b;">
+  <p>Terima kasih telah mengunjungi <strong>Paduka Sambas</strong> (<code>padukasambas.blogspot.com</code>). Kami membuka ruang komunikasi seluas-luasnya bagi pembaca, narasumber, instansi, maupun mitra untuk menyampaikan masukan, klarifikasi, hak jawab, rilis berita, atau kerja sama media.</p>
+
+  <h2>Informasi Kontak Redaksi</h2>
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 18px 0 24px;">
+    <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid #d97706; border-radius: 10px; padding: 14px 16px;">
+      <div style="font-size: 0.78rem; font-weight: 800; color: #b45309; text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 4px;">Domisili Redaksi</div>
+      <div style="font-size: 0.95rem; font-weight: 700; color: #0b192c;">Kabupaten Sambas</div>
+      <div style="font-size: 0.84rem; color: #64748b;">Provinsi Kalimantan Barat, Indonesia</div>
+    </div>
+    <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid #0b192c; border-radius: 10px; padding: 14px 16px;">
+      <div style="font-size: 0.78rem; font-weight: 800; color: #0b192c; text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 4px;">Media Sosial Resmi</div>
+      <div style="font-size: 0.95rem; font-weight: 700; color: #0b192c;"><a href="https://www.instagram.com/paduka_sambas/" rel="noopener noreferrer" target="_blank">@paduka_sambas</a></div>
+      <div style="font-size: 0.84rem; color: #64748b;">Instagram &amp; Facebook Paduka Sambas</div>
+    </div>
+    <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid #d97706; border-radius: 10px; padding: 14px 16px;">
+      <div style="font-size: 0.78rem; font-weight: 800; color: #b45309; text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 4px;">Jam Layanan Redaksi</div>
+      <div style="font-size: 0.95rem; font-weight: 700; color: #0b192c;">Senin &ndash; Minggu</div>
+      <div style="font-size: 0.84rem; color: #64748b;">08.00 &ndash; 21.00 WIB</div>
+    </div>
+  </div>
+
+  <h2>Kirim Pesan atau Koreksi Berita</h2>
+  <p>Untuk permintaan koreksi data, hak jawab, atau pengiriman rilis resmi, silakan isi formulir di bawah ini (atau kirim langsung melalui DM Instagram resmi <a href="https://www.instagram.com/paduka_sambas/" rel="noopener noreferrer" target="_blank">@paduka_sambas</a>):</p>
+
+  <form id="ps-contact-form" style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; margin: 16px 0 24px;">
+    <div style="margin-bottom: 14px;">
+      <label for="ps-name" style="display: block; font-size: 0.85rem; font-weight: 700; color: #0b192c; margin-bottom: 6px;">Nama Lengkap</label>
+      <input id="ps-name" required="required" placeholder="Masukkan nama Anda..." style="width: 100%; padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.95rem; background: #ffffff;" type="text"/>
+    </div>
+    <div style="margin-bottom: 14px;">
+      <label for="ps-topic" style="display: block; font-size: 0.85rem; font-weight: 700; color: #0b192c; margin-bottom: 6px;">Keperluan</label>
+      <select id="ps-topic" style="width: 100%; padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.95rem; background: #ffffff;">
+        <option value="Koreksi / Hak Jawab Berita">Koreksi / Hak Jawab Berita</option>
+        <option value="Pengiriman Rilis / Info Daerah">Pengiriman Rilis / Info Daerah Sambas</option>
+        <option value="Kerja Sama &amp; Media Partner">Kerja Sama &amp; Media Partner</option>
+        <option value="Pertanyaan Umum">Pertanyaan Umum</option>
+      </select>
+    </div>
+    <div style="margin-bottom: 14px;">
+      <label for="ps-msg" style="display: block; font-size: 0.85rem; font-weight: 700; color: #0b192c; margin-bottom: 6px;">Isi Pesan</label>
+      <textarea id="ps-msg" required="required" rows="4" placeholder="Tuliskan pesan, tautan artikel terkait (jika ada), dan kontak yang bisa dihubungi..." style="width: 100%; padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.95rem; background: #ffffff; resize: vertical;"></textarea>
+    </div>
+    <button id="ps-submit-btn" style="background: #d97706; color: #ffffff; border: none; padding: 11px 22px; border-radius: 8px; font-weight: 800; font-size: 0.92rem; cursor: pointer;" type="submit">Kirim Pesan ke Redaksi</button>
+    <div id="ps-form-status" style="margin-top: 12px; font-size: 0.88rem; font-weight: 600; color: #047857; display: none;"></div>
+  </form>
+
+  <script>
+  (function() {
+    var f = document.getElementById("ps-contact-form");
+    var st = document.getElementById("ps-form-status");
+    if (!f) return;
+    f.addEventListener("submit", function(e) {
+      e.preventDefault();
+      var nama = (document.getElementById("ps-name").value || "").trim();
+      var topik = (document.getElementById("ps-topic").value || "").trim();
+      var pesan = (document.getElementById("ps-msg").value || "").trim();
+      if (!nama || !pesan) return;
+      var ringkas = "[" + topik + "] Dari: " + nama + "\n\n" + pesan;
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(ringkas).catch(function(){});
+      }
+      st.style.display = "block";
+      st.innerHTML = "Terima kasih, <strong>" + nama.replace(/</g, "&lt;") + "</strong>! Pesan Anda telah dicatat &amp; disalin otomatis. Untuk respons tercepat, Anda juga bisa langsung kirimkan pesan tersebut via DM Instagram <a href='https://www.instagram.com/paduka_sambas/' target='_blank' rel='noopener noreferrer'>@paduka_sambas</a>.";
+      f.reset();
+    });
+  })();
+  </script>
+
+  <h2>Kebijakan Privasi &amp; Ketentuan</h2>
+  <p>Seluruh informasi yang Anda sampaikan dijaga kerahasiaannya sesuai <a href="/p/privacy-policy.html">Kebijakan Privasi</a> dan <a href="/p/disclaimer.html">Disclaimer</a> Paduka Sambas.</p>
+</div>
