@@ -2,8 +2,9 @@
 title: "🔴LIVE - Potret Literasi Generasi Digital, Benarkah Anak Indonesia Malas Membaca? | BERKAS KOMPAS"
 labels: ['Kebijakan', 'Nasional & Breaking', 'Berita']
 description: "Analisis mendalam mengenai 🔴LIVE - Potret Literasi Generasi Digital, Benarkah Anak Indonesia Malas Membaca? | BERKAS KOMPAS. Menelaah regulasi resmi, fakta"
-status: "draft"
-date: "2026-12-02"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/live-potret-literasi-generasi-digital.html"
+date: "2026-12-06"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-02-live-potret-literasi-generasi-digital-benarkah-anak-indonesia-mal.jpg"
 ---
 
