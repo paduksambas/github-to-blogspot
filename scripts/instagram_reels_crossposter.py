@@ -23,6 +23,7 @@ from typing import Any, Dict, Optional
 import requests
 
 GRAPH_BASE = "https://graph.facebook.com/v19.0"
+IG_GRAPH_BASE = "https://graph.instagram.com/v21.0"
 
 
 def discover_instagram_account(page_id: str, page_token: str) -> Optional[Dict[str, Any]]:
@@ -99,47 +100,62 @@ def crosspost_reel_to_instagram(
     page_id: Optional[str] = None,
     page_token: Optional[str] = None,
 ) -> Optional[str]:
-    """Publish a 9:16 MP4 Reel to the linked Instagram Business Account via Graph API."""
+    """
+    Publish a 9:16 MP4 Reel to Instagram Professional:
+    - Mode 1 (Meta 2025/2026 Instagram Login API): jika IG_ACCESS_TOKEN diset,
+      langsung pakai https://graph.instagram.com/v21.0/me/media & /me/media_publish.
+    - Mode 2 (Legacy Facebook Page Linked IG): pakai FB_PAGE_ACCESS_TOKEN + IG_USER_ID.
+    """
+    ig_token = os.environ.get("IG_ACCESS_TOKEN", "").strip().strip('"\'')
     pid = (page_id or os.environ.get("FB_PAGE_ID", "")).strip().strip('"\'')
     tok = (page_token or os.environ.get("FB_PAGE_ACCESS_TOKEN", "")).strip().strip('"\'')
-    if not (pid and tok):
-        return None
 
-    ig = discover_instagram_account(pid, tok)
-    if not ig or not ig.get("id"):
-        print("[IG-CROSSPOST] Lewati: Belum ada akun Instagram Professional yang terhubung ke Facebook Page.")
-        return None
+    if ig_token:
+        api_base = IG_GRAPH_BASE
+        auth_tok = ig_token
+        ig_target = "me"
+        ig_label = "@paduka_sambas (Instagram Login API)"
+    else:
+        if not (pid and tok):
+            return None
+        ig = discover_instagram_account(pid, tok)
+        if not ig or not ig.get("id"):
+            print("[IG-CROSSPOST] Lewati: Belum ada IG_ACCESS_TOKEN atau akun Instagram Professional tertaut.")
+            return None
+        api_base = GRAPH_BASE
+        auth_tok = tok
+        ig_target = ig["id"]
+        ig_label = f"@{ig.get('username') or ig_target}"
 
     video_url = upload_video_to_cloudinary(video_path)
     if not video_url:
         print("[IG-CROSSPOST] Lewati: Set secret CLOUDINARY_URL agar Instagram Graph API dapat menarik MP4 Reels.")
         return None
 
-    ig_user_id = ig["id"]
-    print(f"[IG-CROSSPOST] Membuat container Instagram Reels (@{ig.get('username') or ig_user_id})...")
+    print(f"[IG-CROSSPOST] Membuat container Instagram Reels ({ig_label})...")
     c_resp = requests.post(
-        f"{GRAPH_BASE}/{ig_user_id}/media",
+        f"{api_base}/{ig_target}/media",
         data={
             "media_type": "REELS",
             "video_url": video_url,
             "caption": caption[:2100],
             "share_to_feed": "true",
-            "access_token": tok,
+            "access_token": auth_tok,
         },
         timeout=30,
     )
     c_data = c_resp.json() if c_resp.headers.get("content-type", "").startswith("application/json") else {}
     creation_id = c_data.get("id")
     if c_resp.status_code != 200 or not creation_id:
-        print(f"[IG-CROSSPOST] Gagal membuat container IG (cek izin instagram_content_publish): {c_resp.text[:200]}")
+        print(f"[IG-CROSSPOST] Gagal membuat container IG: {c_resp.text[:220]}")
         return None
 
     # Poll container status until FINISHED (max 90s)
     for _ in range(18):
         time.sleep(5)
         st_resp = requests.get(
-            f"{GRAPH_BASE}/{creation_id}",
-            params={"fields": "status_code,status", "access_token": tok},
+            f"{api_base}/{creation_id}",
+            params={"fields": "status_code,status", "access_token": auth_tok},
             timeout=15,
         )
         st = (st_resp.json() or {}).get("status_code", "")
@@ -150,8 +166,8 @@ def crosspost_reel_to_instagram(
             return None
 
     p_resp = requests.post(
-        f"{GRAPH_BASE}/{ig_user_id}/media_publish",
-        data={"creation_id": creation_id, "access_token": tok},
+        f"{api_base}/{ig_target}/media_publish",
+        data={"creation_id": creation_id, "access_token": auth_tok},
         timeout=30,
     )
     p_data = p_resp.json() if p_resp.headers.get("content-type", "").startswith("application/json") else {}
