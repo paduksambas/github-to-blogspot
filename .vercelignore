@@ -1,0 +1,11 @@
+requirements.txt
+scripts/
+posts/
+assets/
+data/
+.github/
+/*.json
+/*.py
+/*.bat
+/*.txt
+!vercel.json
