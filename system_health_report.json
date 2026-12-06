@@ -1,19 +1,19 @@
 {
-  "timestamp": "2026-12-06 14:57:12 WIB",
-  "overall_system_status": "100_PERCENT_IMMORTAL_HEALTHY",
-  "is_immortal_ready": true,
+  "timestamp": "2026-12-06 15:00:23 WIB",
+  "overall_system_status": "CRITICAL_ATTENTION_NEEDED",
+  "is_immortal_ready": false,
   "diagnostics": {
     "facebook_token": {
-      "status": "HEALTHY",
-      "message": "Token Page aktif untuk 'Paduka Sambas' (ID: 128057603730117).",
-      "page_name": "Paduka Sambas",
-      "is_permanent": true,
-      "latency_ms": 261
+      "status": "CRITICAL_EXPIRED",
+      "message": "Token Facebook telah KEDALUWARSA. Perlu diperbarui di GitHub Secrets.",
+      "is_permanent": false,
+      "latency_ms": 182,
+      "raw_error": "{\"error\":{\"message\":\"Invalid OAuth 2.0 Access Token\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":2069032,\"is_transient\":false,\"error_user_title\":\"Token Akses Pengguna Tidak Didukung\",\"error_use"
     },
     "gemini_ai": {
       "status": "HEALTHY",
       "message": "Gemini API siap dan aktif (50 model tersedia).",
-      "latency_ms": 270
+      "latency_ms": 86
     },
     "youtube_extractor": {
       "status": "EXPIRED",
@@ -33,22 +33,22 @@
       "sample_healthy_feeds": [
         {
           "name": "YouTube Kompas TV",
-          "latency_ms": 179
+          "latency_ms": 133
         },
         {
           "name": "YouTube Narasi Newsroom",
-          "latency_ms": 354
+          "latency_ms": 101
         },
         {
           "name": "YouTube Metro TV",
-          "latency_ms": 364
+          "latency_ms": 106
         }
       ],
       "message": "8/8 feed berita online dan responsif."
     },
     "github_cron_heartbeat": {
       "status": "HEALTHY",
-      "last_heartbeat": "2026-12-06 14:57:16 WIB",
+      "last_heartbeat": "2026-12-06 15:00:25 WIB",
       "protection_status": "IMMORTAL_ACTIVE",
       "message": "Denyut nadi (Heartbeat) otomatis aktif. GitHub tidak akan pernah menonaktifkan cron."
     },
