@@ -77,7 +77,7 @@
             &quot;@type&quot;: &quot;ImageObject&quot;,
             &quot;url&quot;: &quot;https://padukasambas.blogspot.com/favicon.ico&quot;
           },
-          &quot;publishingPrinciples&quot;: &quot;https://padukasambas.blogspot.com/p/disclaimer.html&quot;,
+          &quot;publishingPrinciples&quot;: &quot;https://padukasambas.blogspot.com/p/tentang-kami.html&quot;,
           &quot;correctionsPolicy&quot;: &quot;https://padukasambas.blogspot.com/p/contact-me.html&quot;,
           &quot;contactPoint&quot;: {
             &quot;@type&quot;: &quot;ContactPoint&quot;,
@@ -1298,6 +1298,7 @@
     <div class='cb-topbar-inner'>
       <span class='cb-topbar-badge'><span class='cb-dot'/> PORTAL BERITA SAMBAS &amp; NASIONAL</span>
       <div class='cb-topbar-links'>
+        <a href='/p/tentang-kami.html'>Tentang Kami</a>
         <a href='/p/contact-me.html'>Kontak Redaksi</a>
         <a href='/p/privacy-policy.html'>Kebijakan Privasi</a>
         <a href='/p/disclaimer.html'>Disclaimer</a>
@@ -1573,7 +1574,7 @@
                           </svg>
                         </div>
                         <div>
-                          <div class='cb-eeat-title'><a href='/p/contact-me.html'>Ditulis oleh Tim Redaksi <data:blog.title/></a></div>
+                          <div class='cb-eeat-title'><a href='/p/tentang-kami.html'>Ditulis oleh Tim Redaksi <data:blog.title/></a></div>
                           <p class='cb-eeat-desc'>
                             Redaksi media independen yang menyajikan informasi terpercaya seputar Kabupaten Sambas, Kalimantan Barat, kebijakan publik, ekonomi, bisnis, teknologi, dan sorotan nasional dengan verifikasi fakta berlapis. <a href='/p/contact-me.html' style='color:#b45309;font-weight:700;'>Laporkan koreksi</a>.
                           </p>
@@ -1674,6 +1675,7 @@
     <div class='cb-footer-inner'>
       <div class='cb-footer-links'>
         <a expr:href='data:blog.homepageUrl'>Beranda</a>
+        <a href='/p/tentang-kami.html'>Tentang Kami</a>
         <a href='/p/contact-me.html'>Kontak Redaksi</a>
         <a href='/p/privacy-policy.html'>Privacy Policy</a>
         <a href='/p/disclaimer.html'>Disclaimer</a>
