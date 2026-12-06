@@ -2504,26 +2504,80 @@
 
     <!-- BLOGGER HISTORY TABLE -->
     <div id="subtab-section-blogger">
-      <!-- ADSENSE ELIGIBILITY LIVE CHECKER (padukasambas.blogspot.com) -->
+      <!-- ADSENSE ELIGIBILITY & ARTICLE STRENGTH LIVE MONITOR (padukasambas.blogspot.com) -->
       <div class="section-title" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-        <span>💰 Kelayakan Pengajuan Google AdSense (padukasambas.blogspot.com)</span>
-        <span class="badge badge-amber" id="adsense-readiness-badge">⏳ Memindai blog live...</span>
+        <span>💰 Monitor Kelayakan AdSense &amp; Kekuatan Artikel (padukasambas.blogspot.com)</span>
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <span class="badge badge-amber" id="adsense-readiness-badge">⏳ Memindai 100% blog live...</span>
+          <button type="button" onclick="loadAdsenseReadinessLive()" style="background:rgba(30,41,59,0.9); color:#e2e8f0; border:1px solid rgba(148,163,184,0.3); border-radius:8px; padding:4px 10px; font-size:0.75rem; font-weight:700; cursor:pointer;">🔄 Pindai Ulang</button>
+        </div>
       </div>
-      <div style="background:rgba(15,23,42,0.68); border:1px solid rgba(148,163,184,0.2); border-radius:14px; padding:16px 18px; margin-bottom:22px;">
+      <div style="background:rgba(15,23,42,0.72); border:1px solid rgba(148,163,184,0.22); border-radius:14px; padding:16px 18px; margin-bottom:22px;">
+        <!-- Score + Honest GO/HOLD Verdict -->
         <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; margin-bottom:10px;">
           <div>
-            <div style="font-size:0.78rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.04em; font-weight:700;">Skor Kesiapan AdSense (Audit Live Feed Blogger)</div>
-            <div style="font-size:1.55rem; font-weight:800; color:#f8fafc; margin-top:2px;" id="adsense-score-val">-- / 100</div>
+            <div style="font-size:0.76rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.04em; font-weight:700;">Skor Kesiapan &amp; Kekuatan Blog (Scan 100% Live Feed)</div>
+            <div style="display:flex; align-items:baseline; gap:10px; margin-top:2px;">
+              <div style="font-size:1.65rem; font-weight:800; color:#f8fafc;" id="adsense-score-val">-- / 100</div>
+              <span id="adsense-go-gate" style="font-size:0.75rem; font-weight:800; padding:3px 9px; border-radius:999px; background:rgba(245,158,11,0.18); color:#fcd34d; border:1px solid rgba(245,158,11,0.4);">HOLD</span>
+            </div>
           </div>
-          <div style="font-size:0.8rem; color:#cbd5e1; max-width:520px; line-height:1.45;" id="adsense-verdict">
-            Memeriksa jumlah artikel, rata-rata kata, kelengkapan gambar, dan halaman legal wajib di padukasambas.blogspot.com...
+          <div style="font-size:0.81rem; color:#cbd5e1; max-width:560px; line-height:1.5;" id="adsense-verdict">
+            Memindai seluruh artikel, kekuatan kata &amp; subjudul, risiko kebijakan AdSense, serta isi nyata 6 halaman legal di padukasambas.blogspot.com...
           </div>
         </div>
         <div style="width:100%; height:10px; background:rgba(30,41,59,0.9); border-radius:999px; overflow:hidden; margin-bottom:14px;">
           <div id="adsense-score-bar" style="width:0%; height:100%; background:linear-gradient(90deg, #f59e0b, #10b981); transition:width 0.4s ease;"></div>
         </div>
-        <div id="adsense-checklist" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:10px;">
+
+        <!-- MODUL 1: RADAR KEKUATAN ARTIKEL -->
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:10px; margin-bottom:14px;" id="adsense-strength-grid">
+          <div style="background:rgba(16,185,129,0.09); border:1px solid rgba(16,185,129,0.3); border-radius:10px; padding:10px 12px;">
+            <div style="font-size:0.72rem; color:#6ee7b7; font-weight:700;">🟢 ARTIKEL KUAT (≥500w)</div>
+            <div style="font-size:1.3rem; font-weight:800; color:#f8fafc; margin-top:2px;" id="as-strong-cnt">--</div>
+            <div style="font-size:0.71rem; color:#94a3b8;" id="as-strong-sub">Gambar + H2/H3 rapi</div>
+          </div>
+          <div style="background:rgba(245,158,11,0.09); border:1px solid rgba(245,158,11,0.3); border-radius:10px; padding:10px 12px;">
+            <div style="font-size:0.72rem; color:#fcd34d; font-weight:700;">🟡 ARTIKEL SEDANG</div>
+            <div style="font-size:1.3rem; font-weight:800; color:#f8fafc; margin-top:2px;" id="as-med-cnt">--</div>
+            <div style="font-size:0.71rem; color:#94a3b8;" id="as-med-sub">300–499 kata / struktur minim</div>
+          </div>
+          <div style="background:rgba(239,68,68,0.09); border:1px solid rgba(239,68,68,0.32); border-radius:10px; padding:10px 12px;">
+            <div style="font-size:0.72rem; color:#fca5a5; font-weight:700;">🔴 THIN / BERISIKO</div>
+            <div style="font-size:1.3rem; font-weight:800; color:#f8fafc; margin-top:2px;" id="as-weak-cnt">--</div>
+            <div style="font-size:0.71rem; color:#94a3b8;" id="as-weak-sub">&lt;300 kata / tanpa gambar / flag</div>
+          </div>
+          <div style="background:rgba(56,189,248,0.09); border:1px solid rgba(56,189,248,0.3); border-radius:10px; padding:10px 12px;">
+            <div style="font-size:0.72rem; color:#7dd3fc; font-weight:700;">📐 RATA-RATA KATA</div>
+            <div style="font-size:1.3rem; font-weight:800; color:#f8fafc; margin-top:2px;" id="as-avg-words">--</div>
+            <div style="font-size:0.71rem; color:#94a3b8;" id="as-heading-pct">Target ideal ≥ 500 kata</div>
+          </div>
+        </div>
+
+        <!-- MODUL 2: CHECKLIST 6 METRIK + ISI HALAMAN LEGAL -->
+        <div id="adsense-checklist" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(250px, 1fr)); gap:10px; margin-bottom:14px;">
           <div style="color:var(--muted); font-size:0.82rem;">Memuat checklist kelayakan AdSense...</div>
+        </div>
+
+        <!-- MODUL 3: RADAR ARTIKEL LEMAH & RISIKO KEBIJAKAN ADSENSE -->
+        <div id="adsense-risk-box" style="background:rgba(30,41,59,0.65); border:1px solid rgba(148,163,184,0.22); border-radius:10px; padding:12px 14px; margin-bottom:14px;">
+          <div style="font-size:0.8rem; font-weight:800; color:#f8fafc; margin-bottom:6px;">🛡️ Radar Artikel Lemah &amp; Pemicu Tolak AdSense (Policy Guard)</div>
+          <div id="adsense-risk-list" style="font-size:0.78rem; color:#cbd5e1;">Memindai isi artikel &amp; halaman legal...</div>
+        </div>
+
+        <!-- MODUL 4: TOMBOL CEK LANGSUNG KE TOOLS RESMI GOOGLE & ADSENSE -->
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; padding-top:10px; border-top:1px solid rgba(148,163,184,0.18);">
+          <div style="font-size:0.76rem; color:#94a3b8;">
+            🗓️ <strong style="color:#e2e8f0;">Target Ajukan Ideal:</strong> 17–21 Des 2026 <span style="opacity:0.85;">(setelah 0 artikel lemah &amp; indeks Google stabil)</span>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:7px;">
+            <a href="https://www.google.com/search?q=site%3Apadukasambas.blogspot.com" target="_blank" rel="noopener noreferrer" style="background:rgba(59,130,246,0.16); color:#93c5fd; border:1px solid rgba(59,130,246,0.35); border-radius:8px; padding:5px 10px; font-size:0.74rem; font-weight:700; text-decoration:none;">🔍 Cek Indeks Google</a>
+            <a href="https://pagespeed.web.dev/analysis?url=https%3A%2F%2Fpadukasambas.blogspot.com%2F" target="_blank" rel="noopener noreferrer" style="background:rgba(16,185,129,0.16); color:#6ee7b7; border:1px solid rgba(16,185,129,0.35); border-radius:8px; padding:5px 10px; font-size:0.74rem; font-weight:700; text-decoration:none;">⚡ PageSpeed Insights</a>
+            <a href="https://search.google.com/test/rich-results?url=https%3A%2F%2Fpadukasambas.blogspot.com%2F" target="_blank" rel="noopener noreferrer" style="background:rgba(168,85,247,0.16); color:#d8b4fe; border:1px solid rgba(168,85,247,0.35); border-radius:8px; padding:5px 10px; font-size:0.74rem; font-weight:700; text-decoration:none;">🧩 Rich Results Test</a>
+            <a href="https://padukasambas.blogspot.com/ads.txt" target="_blank" rel="noopener noreferrer" style="background:rgba(245,158,11,0.16); color:#fcd34d; border:1px solid rgba(245,158,11,0.35); border-radius:8px; padding:5px 10px; font-size:0.74rem; font-weight:700; text-decoration:none;">📄 Cek ads.txt</a>
+            <a href="https://search.google.com/search-console" target="_blank" rel="noopener noreferrer" style="background:rgba(148,163,184,0.16); color:#e2e8f0; border:1px solid rgba(148,163,184,0.35); border-radius:8px; padding:5px 10px; font-size:0.74rem; font-weight:700; text-decoration:none;">📈 Search Console</a>
+            <a href="https://adsense.google.com/" target="_blank" rel="noopener noreferrer" style="background:rgba(217,119,6,0.28); color:#fde68a; border:1px solid rgba(251,191,36,0.45); border-radius:8px; padding:5px 10px; font-size:0.74rem; font-weight:800; text-decoration:none;">💰 Google AdSense</a>
+          </div>
         </div>
       </div>
 
@@ -6097,19 +6151,27 @@
     };
 
     function loadAdsenseReadinessLive() {
+      adsenseAuditState.postsLoaded = false;
+      adsenseAuditState.pagesLoaded = false;
+      const badge = document.getElementById("adsense-readiness-badge");
+      if (badge) {
+        badge.className = "badge badge-amber";
+        badge.textContent = "⏳ Memindai 100% blog live...";
+      }
       const ts = Date.now();
       ["adsense-jsonp-posts", "adsense-jsonp-pages"].forEach(id => {
         const old = document.getElementById(id);
         if (old) old.remove();
       });
+      // Scan up to 150 posts (100% blog coverage) + full page content (not just summary)
       const sp = document.createElement("script");
       sp.id = "adsense-jsonp-posts";
-      sp.src = `https://padukasambas.blogspot.com/feeds/posts/default?alt=json-in-script&max-results=35&callback=padukaAdsensePostsCb&t=${ts}`;
+      sp.src = `https://padukasambas.blogspot.com/feeds/posts/default?alt=json-in-script&max-results=150&callback=padukaAdsensePostsCb&t=${ts}`;
       document.body.appendChild(sp);
 
       const sg = document.createElement("script");
       sg.id = "adsense-jsonp-pages";
-      sg.src = `https://padukasambas.blogspot.com/feeds/pages/summary?alt=json-in-script&max-results=30&callback=padukaAdsensePagesCb&t=${ts}`;
+      sg.src = `https://padukasambas.blogspot.com/feeds/pages/default?alt=json-in-script&max-results=30&callback=padukaAdsensePagesCb&t=${ts}`;
       document.body.appendChild(sg);
     }
 
@@ -6120,102 +6182,183 @@
       const entries = pFeed.entry || [];
       const pages = gFeed.entry || [];
 
+      const getAltUrl = (e) => {
+        const links = e.link || [];
+        const alt = links.find(l => l.rel === "alternate");
+        return alt ? alt.href : "https://padukasambas.blogspot.com/";
+      };
+      const stripHtml = (html) => (html || "").replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<[^>]+>/gi, " ").replace(/\s+/g, " ").trim();
+      const escHtml = (s) => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
       const totalPosts = parseInt((pFeed["openSearch$totalResults"] && pFeed["openSearch$totalResults"].$t) || entries.length, 10) || 0;
-      const wordCounts = entries.map(e => {
+      const POLICY_RISK_RE = /\b(blog otomatis|otomatis github|auto\s?post|test\s?post|uji\s?coba|lorem ipsum|judi\s?online|slot\s?gacor|togel|bokep|pornografi)\b/i;
+
+      let strongCnt = 0, medCnt = 0, weakCnt = 0, withImg = 0, withHeadings = 0, totalWords = 0;
+      const flaggedPosts = [];
+
+      entries.forEach(e => {
+        const title = ((e.title && e.title.$t) || "(Tanpa Judul)").trim();
+        const url = getAltUrl(e);
         const html = (e.content && e.content.$t) ? e.content.$t : "";
-        const txt = html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
-        return txt ? txt.split(" ").length : 0;
+        const plain = stripHtml(html);
+        const words = plain ? plain.split(" ").length : 0;
+        const hasImg = /<img\b/i.test(html) || !!(e["media$thumbnail"] && e["media$thumbnail"].url);
+        const hasHeading = /<h[23]\b/i.test(html);
+        const policyMatch = title.match(POLICY_RISK_RE) || plain.slice(0, 600).match(POLICY_RISK_RE);
+
+        totalWords += words;
+        if (hasImg) withImg++;
+        if (hasHeading) withHeadings++;
+
+        const reasons = [];
+        if (words < 300) reasons.push(`Thin content (${words} kata)`);
+        if (!hasImg) reasons.push("Tanpa gambar");
+        if (policyMatch) reasons.push(`Kata berisiko: "${policyMatch[0]}"`);
+
+        if (reasons.length > 0) {
+          weakCnt++;
+          flaggedPosts.push({ title, url, words, reasons });
+        } else if (words >= 500 && hasHeading) {
+          strongCnt++;
+        } else {
+          medCnt++;
+        }
       });
-      const avgWords = wordCounts.length ? Math.round(wordCounts.reduce((a, b) => a + b, 0) / wordCounts.length) : 0;
-      const withImg = entries.filter(e => /<img\b/i.test((e.content && e.content.$t) || "")).length;
+
+      const avgWords = entries.length ? Math.round(totalWords / entries.length) : 0;
       const imgPct = entries.length ? Math.round((withImg / entries.length) * 100) : 0;
+      const headingPct = entries.length ? Math.round((withHeadings / entries.length) * 100) : 0;
 
       const dates = entries
         .map(e => (e.published && e.published.$t) ? new Date(e.published.$t).getTime() : 0)
         .filter(Boolean);
       const spanDays = dates.length >= 2 ? Math.round((Math.max(...dates) - Math.min(...dates)) / 86400000) : 0;
 
-      const pageTitles = pages.map(e => ((e.title && e.title.$t) || "").trim());
-      const pageBlob = pageTitles.join(" | ").toLowerCase();
+      // Inspect ACTUAL content of all 6 legal pages (not just title!)
+      const pageRecords = pages.map(e => {
+        const title = ((e.title && e.title.$t) || "").trim();
+        const url = getAltUrl(e);
+        const html = (e.content && e.content.$t) ? e.content.$t : "";
+        const plain = stripHtml(html);
+        const words = plain ? plain.split(" ").length : 0;
+        const isStuckLoading = /^loading\.{2,}$/i.test(plain) || (words <= 3 && /loading/i.test(plain));
+        const hasScriptSitemap = /feeds\/posts\/default/i.test(html);
+        return { title, url, words, isStuckLoading, hasScriptSitemap };
+      });
+
+      const checkLegal = (label, rx, allowDynamicSitemap) => {
+        const found = pageRecords.find(p => rx.test(p.title.toLowerCase()) || rx.test(p.url.toLowerCase()));
+        if (!found) return { label, status: "missing", detail: "Belum dibuat", url: "" };
+        if (allowDynamicSitemap && found.hasScriptSitemap) {
+          return { label, status: "ok", detail: "Aktif (Sitemap dinamis)", url: found.url };
+        }
+        if (found.isStuckLoading || found.words < 25) {
+          return { label, status: "empty", detail: found.isStuckLoading ? "Macet 'Loading....'" : `Isi terlalu pendek (${found.words} kata)`, url: found.url };
+        }
+        return { label, status: "ok", detail: `${found.words} kata`, url: found.url };
+      };
+
       const legalChecks = [
-        { label: "Privacy Policy", ok: /privacy|privasi/.test(pageBlob) },
-        { label: "Disclaimer", ok: /disclaimer|sanggahan/.test(pageBlob) },
-        { label: "Contact", ok: /contact|kontak|hubungi/.test(pageBlob) },
-        { label: "Terms", ok: /terms|syarat|ketentuan/.test(pageBlob) },
-        { label: "About / Redaksi", ok: /about|tentang|redaksi/.test(pageBlob) },
+        checkLegal("Tentang Kami", /about|tentang|redaksi/, false),
+        checkLegal("Kontak Redaksi", /contact|kontak|hubungi/, false),
+        checkLegal("Privacy Policy", /privacy|privasi/, false),
+        checkLegal("Disclaimer", /disclaimer|sanggahan/, false),
+        checkLegal("Terms & Conditions", /terms|syarat|ketentuan/, false),
+        checkLegal("Sitemap", /sitemap|peta/, true),
       ];
-      const legalPassed = legalChecks.filter(x => x.ok).length;
-      const missingLegal = legalChecks.filter(x => !x.ok).map(x => x.label);
+      const legalOk = legalChecks.filter(x => x.status === "ok").length;
+      const legalBroken = legalChecks.filter(x => x.status !== "ok");
+
+      // Scoring (100 pts total)
+      const ptsCount = totalPosts >= 30 ? 20 : Math.round((totalPosts / 30) * 20);
+      const ptsDepth = avgWords >= 500 ? 20 : Math.round((Math.min(avgWords, 500) / 500) * 20);
+      const ptsImg = imgPct >= 95 ? 10 : Math.round((imgPct / 95) * 10);
+      const ptsLegal = Math.round((legalOk / 6) * 25);
+      const ptsClean = weakCnt === 0 ? 15 : Math.max(0, 15 - weakCnt * 3);
+      const ptsAge = spanDays >= 30 ? 10 : Math.round((Math.min(spanDays, 30) / 30) * 10);
+      const totalScore = Math.min(100, ptsCount + ptsDepth + ptsImg + ptsLegal + ptsClean + ptsAge);
+
+      // Update Modul 1: Article Strength Cards
+      const elStrong = document.getElementById("as-strong-cnt");
+      const elMed = document.getElementById("as-med-cnt");
+      const elWeak = document.getElementById("as-weak-cnt");
+      const elAvg = document.getElementById("as-avg-words");
+      const elHead = document.getElementById("as-heading-pct");
+      if (elStrong) elStrong.textContent = `${strongCnt} artikel`;
+      if (elMed) elMed.textContent = `${medCnt} artikel`;
+      if (elWeak) elWeak.textContent = `${weakCnt} artikel`;
+      if (elAvg) elAvg.textContent = `${avgWords} kata`;
+      if (elHead) elHead.textContent = `${headingPct}% pakai H2/H3 • ${imgPct}% bergambar`;
 
       const checks = [
         {
-          title: "Jumlah Artikel Live (≥ 30)",
-          ok: totalPosts >= 30,
-          pts: totalPosts >= 30 ? 25 : Math.round((totalPosts / 30) * 25),
-          detail: `${totalPosts} artikel terbit di padukasambas.blogspot.com`,
+          title: "Jumlah & Umur Blog (≥ 30 post & ≥ 30 hari)",
+          ok: totalPosts >= 30 && spanDays >= 30,
+          detail: `${totalPosts} artikel live • Rentang aktif ${spanDays} hari`,
         },
         {
-          title: "Kedalaman Konten (≥ 600 kata)",
-          ok: avgWords >= 600,
-          pts: avgWords >= 600 ? 20 : Math.round((Math.min(avgWords, 600) / 600) * 20),
-          detail: `Rata-rata ${avgWords} kata (sampel ${entries.length} artikel terbaru)`,
+          title: "Kekuatan & Kedalaman Artikel (≥ 500 kata)",
+          ok: avgWords >= 500,
+          detail: `Rata-rata ${avgWords} kata (${strongCnt} kuat, ${medCnt} sedang, ${weakCnt} lemah)`,
         },
         {
-          title: "Kelengkapan Gambar (≥ 90%)",
-          ok: imgPct >= 90,
-          pts: imgPct >= 90 ? 15 : Math.round((imgPct / 90) * 15),
-          detail: `${withImg}/${entries.length} artikel (${imgPct}%) memiliki gambar`,
+          title: "Bebas Thin Content & Kata Berisiko (0 artikel)",
+          ok: weakCnt === 0,
+          detail: weakCnt === 0 ? "0 artikel lemah — sangat bersih!" : `Ada ${weakCnt} artikel perlu didraf/diperbaiki (lihat radar di bawah)`,
         },
         {
-          title: "Halaman Legal & E-E-A-T (5 wajib)",
-          ok: legalPassed === 5,
-          pts: Math.round((legalPassed / 5) * 25),
-          detail: missingLegal.length
-            ? `Ada ${legalPassed}/5 — Kurang: ${missingLegal.join(", ")}`
-            : `Lengkap 5/5 (${pageTitles.slice(0, 5).join(", ")})`,
-        },
-        {
-          title: "Umur & Konsistensi Blog (≥ 30 hari)",
-          ok: spanDays >= 30,
-          pts: spanDays >= 30 ? 15 : Math.round((Math.min(spanDays, 30) / 30) * 15),
-          detail: `Rentang terbit aktif ${spanDays} hari (sampel terbaru)`,
-        },
-        {
-          title: "Jalur Pendaftaran Blogspot",
-          ok: true,
-          pts: 0,
-          detail: "Daftar via Blogger → Penghasilan (lebih cepat lolos bila pakai domain .com/.id + Search Console)",
+          title: "6 Halaman Legal & Isi Nyata (6/6 aktif)",
+          ok: legalOk === 6,
+          detail: legalBroken.length
+            ? `Aktif ${legalOk}/6 — Perbaiki: ${legalBroken.map(x => `${x.label} (${x.detail})`).join(", ")}`
+            : `Lengkap 6/6 terisi penuh & aktif!`,
         },
       ];
 
-      const totalScore = Math.min(100, checks.reduce((s, c) => s + c.pts, 0));
+      const isGo = totalScore >= 85 && weakCnt === 0 && legalOk === 6;
       const badge = document.getElementById("adsense-readiness-badge");
+      const gateEl = document.getElementById("adsense-go-gate");
       const valEl = document.getElementById("adsense-score-val");
       const barEl = document.getElementById("adsense-score-bar");
       const verdEl = document.getElementById("adsense-verdict");
       const listEl = document.getElementById("adsense-checklist");
+      const riskEl = document.getElementById("adsense-risk-list");
 
       if (valEl) valEl.textContent = `${totalScore} / 100`;
       if (barEl) barEl.style.width = `${totalScore}%`;
+      if (gateEl) {
+        if (isGo) {
+          gateEl.textContent = "✅ GO — SIAP AJUKAN";
+          gateEl.style.background = "rgba(16,185,129,0.2)";
+          gateEl.style.color = "#6ee7b7";
+          gateEl.style.borderColor = "rgba(16,185,129,0.5)";
+        } else {
+          gateEl.textContent = "⏸️ HOLD — BERESKAN DULU";
+          gateEl.style.background = "rgba(245,158,11,0.2)";
+          gateEl.style.color = "#fcd34d";
+          gateEl.style.borderColor = "rgba(245,158,11,0.5)";
+        }
+      }
       if (badge) {
-        if (totalScore >= 85 && missingLegal.length === 0) {
+        if (isGo) {
           badge.className = "badge badge-green";
           badge.textContent = "✅ SIAP DIAJUKAN ADSENSE";
         } else if (totalScore >= 70) {
           badge.className = "badge badge-amber";
-          badge.textContent = "🟡 HAMPIR SIAP — LENGKAPI 1-2 POIN";
+          badge.textContent = `🟡 HAMPIR SIAP (${weakCnt} ARTIKEL / ${legalBroken.length} HALAMAN)`;
         } else {
           badge.className = "badge badge-red";
           badge.textContent = "🔴 BELUM SIAP DIAJUKAN";
         }
       }
       if (verdEl) {
-        if (missingLegal.length) {
-          verdEl.innerHTML = `Blog sudah kuat (${totalPosts} artikel), namun lengkapi halaman <strong>${missingLegal.join(", ")}</strong>${avgWords < 600 ? ` dan naikkan rata-rata panjang artikel dari ${avgWords} ke ≥600 kata` : ""} sebelum klik ajukan AdSense agar lolos review pertama.`;
-        } else if (avgWords < 600) {
-          verdEl.innerHTML = `Halaman legal sudah lengkap 5/5! Tingkatkan rata-rata panjang artikel dari <strong>${avgWords} kata</strong> menjadi <strong>≥600 kata</strong> agar makin aman dari penolakan <em>Konten Bernilai Rendah</em>.`;
+        const todo = [];
+        if (weakCnt > 0) todo.push(`draf/perbaiki <strong>${weakCnt} artikel lemah</strong>`);
+        if (legalBroken.length > 0) todo.push(`isi ulang halaman <strong>${legalBroken.map(x => x.label).join(", ")}</strong>`);
+        if (todo.length > 0) {
+          verdEl.innerHTML = `Sebelum klik ajukan AdSense, selesaikan: ${todo.join(" &amp; ")}. Jangan lupa pastikan <code>ads.txt</code> lama sudah dimatikan di Blogger.`;
         } else {
-          verdEl.innerHTML = `Semua syarat teknis & editorial dasar terpenuhi! Anda dapat mengajukan lewat menu <strong>Blogger → Penghasilan</strong> (pastikan juga sudah terdaftar di Google Search Console).`;
+          verdEl.innerHTML = `<strong>Semua indikator teknis, kekuatan artikel (${strongCnt} kuat), dan 6 halaman legal 100% bersih!</strong> Pastikan <code>ads.txt</code> lama bersih &amp; cek indeks Google sebelum klik Ajukan.`;
         }
       }
       if (listEl) {
@@ -6224,10 +6367,30 @@
           const border = c.ok ? "rgba(16,185,129,0.35)" : "rgba(245,158,11,0.45)";
           const bg = c.ok ? "rgba(16,185,129,0.08)" : "rgba(245,158,11,0.08)";
           return `<div style="background:${bg}; border:1px solid ${border}; border-radius:10px; padding:10px 12px;">
-            <div style="font-size:0.82rem; font-weight:700; color:#f8fafc;">${icon} ${c.title}</div>
-            <div style="font-size:0.75rem; color:#cbd5e1; margin-top:3px; line-height:1.4;">${c.detail}</div>
+            <div style="font-size:0.81rem; font-weight:700; color:#f8fafc;">${icon} ${c.title}</div>
+            <div style="font-size:0.74rem; color:#cbd5e1; margin-top:3px; line-height:1.4;">${c.detail}</div>
           </div>`;
         }).join("");
+      }
+      if (riskEl) {
+        const itemsHtml = [];
+        legalBroken.forEach(lb => {
+          itemsHtml.push(`<div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:6px 0; border-bottom:1px solid rgba(148,163,184,0.12);">
+            <span>📄 <strong>Halaman ${escHtml(lb.label)}</strong> — <span style="color:#fca5a5;">${escHtml(lb.detail)}</span></span>
+            ${lb.url ? `<a href="${lb.url}" target="_blank" rel="noopener noreferrer" style="color:#7dd3fc; font-weight:700; text-decoration:none; white-space:nowrap;">Buka ↗</a>` : ""}
+          </div>`);
+        });
+        flaggedPosts.slice(0, 12).forEach(fp => {
+          itemsHtml.push(`<div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:6px 0; border-bottom:1px solid rgba(148,163,184,0.12);">
+            <span>📝 <a href="${fp.url}" target="_blank" rel="noopener noreferrer" style="color:#f8fafc; font-weight:600; text-decoration:none;">${escHtml(fp.title)}</a> <span style="color:#fca5a5;">(${escHtml(fp.reasons.join(" • "))})</span></span>
+            <a href="${fp.url}" target="_blank" rel="noopener noreferrer" style="color:#fcd34d; font-weight:700; text-decoration:none; white-space:nowrap;">Cek ↗</a>
+          </div>`);
+        });
+        if (!itemsHtml.length) {
+          riskEl.innerHTML = `<div style="color:#6ee7b7; font-weight:700;">✅ 0 Artikel Lemah &amp; 0 Halaman Bermasalah — Seluruh ${entries.length} artikel &amp; 6 halaman legal lolos audit awal kebijakan AdSense!</div>`;
+        } else {
+          riskEl.innerHTML = itemsHtml.join("") + (flaggedPosts.length > 12 ? `<div style="color:#94a3b8; font-size:0.74rem; margin-top:6px;">+ ${flaggedPosts.length - 12} artikel lemah lainnya.</div>` : "");
+        }
       }
     }
 
