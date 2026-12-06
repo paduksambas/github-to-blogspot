@@ -45,5 +45,21 @@
     "publish_id": "v_inbox_file~v2.7716192587719280648",
     "api_status": "SEND_TO_USER_INBOX",
     "privacy_level": "INBOX_DRAFT"
+  },
+  {
+    "slot_mode": "fyp",
+    "tiktok_api_mode": "inbox",
+    "title": "Israeli strike kills Hamas military chief in Gaza",
+    "product_id": null,
+    "product_name": null,
+    "category": "World",
+    "url": "https://www.npr.org/2026/12/06/nx-s1-6067055/israeli-strike-kills-hamas-military-chief-in-gaza",
+    "duration_sec": 30.5,
+    "compliance_passed": true,
+    "compliance_adjustments": 0,
+    "published_at": "2026-12-07 04:33:12 WIB",
+    "publish_id": "v_inbox_file~v2.7716307004750350357",
+    "api_status": "SEND_TO_USER_INBOX",
+    "privacy_level": "INBOX_DRAFT"
   }
 ]
