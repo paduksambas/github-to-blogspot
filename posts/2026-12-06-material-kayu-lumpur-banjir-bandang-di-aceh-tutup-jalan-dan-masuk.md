@@ -2,8 +2,9 @@
 title: "Material Kayu-Lumpur Banjir Bandang di Aceh Tutup Jalan dan Masuk ke Rumah Warga | SAPA MALAM"
 labels: ['Nasional & Breaking', 'Kebijakan', 'Berita']
 description: "Analisis mendalam mengenai Material Kayu-Lumpur Banjir Bandang di Aceh Tutup Jalan dan Masuk ke Rumah Warga | SAPA MALAM. Menelaah regulasi resmi, fak"
-status: "draft"
-date: "2026-12-06"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/material-kayu-lumpur-banjir-bandang-di.html"
+date: "2026-12-07"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-06-material-kayu-lumpur-banjir-bandang-di-aceh-tutup-jalan-dan-masuk.jpg"
 ---
 
