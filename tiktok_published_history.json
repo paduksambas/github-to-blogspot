@@ -29,5 +29,21 @@
     "publish_id": "v_inbox_file~v2.7716116054585575442",
     "api_status": "SEND_TO_USER_INBOX",
     "privacy_level": "INBOX_DRAFT"
+  },
+  {
+    "slot_mode": "fyp",
+    "tiktok_api_mode": "inbox",
+    "title": "Demi Putin, Zelensky Mengaku Tak Diundang Trump ke KTT G20 Miami",
+    "product_id": null,
+    "product_name": null,
+    "category": "World",
+    "url": "https://www.cnnindonesia.com/internasional/20261206172613-134-1435608/demi-putin-zelensky-mengaku-tak-diundang-trump-ke-ktt-g20-miami",
+    "duration_sec": 32.2,
+    "compliance_passed": true,
+    "compliance_adjustments": 0,
+    "published_at": "2026-12-06 21:09:00 WIB",
+    "publish_id": "v_inbox_file~v2.7716192587719280648",
+    "api_status": "SEND_TO_USER_INBOX",
+    "privacy_level": "INBOX_DRAFT"
   }
 ]
