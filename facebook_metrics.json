@@ -4,7 +4,7 @@
   "fan_count": 947,
   "token_status": "ONLINE",
   "error_message": "",
-  "checked_at": "2026-12-06 14:00:33 WIB",
+  "checked_at": "2026-12-06 14:28:45 WIB",
   "history": [
     {
       "date": "2026-11-27",
@@ -56,5 +56,17 @@
       "followers_count": 947,
       "fan_count": 947
     }
-  ]
+  ],
+  "instagram": {
+    "connected": false,
+    "ig_user_id": "",
+    "username": "",
+    "followers_count": 0
+  },
+  "insights_28d": {
+    "available": false,
+    "period": "days_28",
+    "metrics": {},
+    "note": "read_insights belum aktif/tersedia: HTTP Error 400: Bad Request"
+  }
 }
