@@ -754,38 +754,40 @@ def agent_tt05_publish_and_record(
             poll=True,
         )
     except Exception as exc:
-        # Sandbox app TikTok hanya mengizinkan SELF_ONLY sampai lulus App Review Production
-        if "unaudited_client_can_only_post_to_private_accounts" in str(exc) and chosen_privacy != "SELF_ONLY":
-            print("[Agen TT-05] App TikTok masih mode Sandbox -> otomatis beralih privasi ke SELF_ONLY.")
-            chosen_privacy = "SELF_ONLY"
-            res = pub.upload_video_direct_post(
-                access_token=access_token,
-                video_path=video_path,
-                title=caption,
-                privacy_level=chosen_privacy,
-                disable_comment=bool(creator.get("comment_disabled", False)),
-                disable_duet=bool(creator.get("duet_disabled", False)),
-                disable_stitch=bool(creator.get("stitch_disabled", False)),
-                poll=True,
-            )
+        # App TikTok yang belum lulus Audit/Production ditolak Direct Post pada akun Publik -> fallback otomatis ke Inbox Draft!
+        if "unaudited_client_can_only_post_to_private_accounts" in str(exc):
+            print("[Agen TT-05] App TikTok belum lulus Audit/Production untuk Direct Post akun publik -> fallback aman ke Inbox Draft!")
+            tiktok_mode = "inbox"
+            record["tiktok_api_mode"] = "inbox"
+            res = pub.upload_video_inbox_draft(access_token, video_path, poll=True)
         else:
             raise
 
-    record["privacy_level"] = chosen_privacy
+    record["privacy_level"] = chosen_privacy if tiktok_mode == "direct" else "INBOX_DRAFT"
     record["publish_id"] = res.get("publish_id")
     record["api_status"] = res.get("status")
     save_tiktok_history(record)
-    print(f"[Agen TT-05] TikTok Mandiri SUKSES! Mode={tiktok_mode} Privacy={chosen_privacy} Status={record['api_status']} ID={record['publish_id']}")
+    print(f"[Agen TT-05] TikTok Mandiri SUKSES! Mode={tiktok_mode} Privacy={record['privacy_level']} Status={record['api_status']} ID={record['publish_id']}")
 
     if record["api_status"] != "FAILED":
         safe_title = re.sub(r"[*_`\[\]<>]", "", str(headline or ""))
-        _send_telegram_ping(
-            "TikTok Biro 6 Direct Post Sukses",
-            f"Mode: {mode.upper()} ({chosen_privacy})\n"
-            f"Judul: {safe_title}\n"
-            f"Status API: {record['api_status']}\n"
-            f"Publish ID: {record['publish_id']}",
-        )
+        safe_caption = re.sub(r"[*_`\[\]<>]", "", str(caption or ""))[:450]
+        if tiktok_mode == "direct":
+            _send_telegram_ping(
+                "TikTok Biro 6 Direct Post Sukses",
+                f"Mode: {mode.upper()} ({record['privacy_level']})\n"
+                f"Judul: {safe_title}\n"
+                f"Status API: {record['api_status']}\n"
+                f"Publish ID: {record['publish_id']}",
+            )
+        else:
+            _send_telegram_ping(
+                "TikTok Biro 6 Masuk Inbox Draft",
+                f"Mode: {mode.upper()} (Menunggu Audit Production untuk Direct Post)\n"
+                f"Judul: {safe_title}\n"
+                f"Status API: {record['api_status']}\n\n"
+                f"Caption siap salin:\n{safe_caption}",
+            )
 
     return record
 
