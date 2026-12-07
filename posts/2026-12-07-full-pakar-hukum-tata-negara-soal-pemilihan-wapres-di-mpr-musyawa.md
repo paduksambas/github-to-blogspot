@@ -2,8 +2,9 @@
 title: "[FULL] Pakar Hukum Tata Negara Soal Pemilihan Wapres di MPR, Musyawarah atau Lobi Politik?"
 labels: ['Nasional & Breaking', 'Berita', 'Kebijakan']
 description: "Analisis mendalam mengenai [FULL] Pakar Hukum Tata Negara Soal Pemilihan Wapres di MPR, Musyawarah atau Lobi Politik?. Menelaah regulasi resmi, fakta "
-status: "draft"
-date: "2026-12-07"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/full-pakar-hukum-tata-negara-soal.html"
+date: "2026-12-08"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-07-full-pakar-hukum-tata-negara-soal-pemilihan-wapres-di-mpr-musyawa.jpg"
 ---
 
