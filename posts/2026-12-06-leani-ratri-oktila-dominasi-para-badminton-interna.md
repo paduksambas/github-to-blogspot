@@ -2,8 +2,9 @@
 title: "Leani Ratri Oktila Dominasi Para Badminton International 2026, Sabet Tiga Emas Sekaligus"
 labels: ["Bola", "Berita", "Hot"]
 description: "Leani Ratri Oktila memborong tiga medali emas di ajang Para Badminton International 2026, bawa Indonesia amankan empat gelar juara bergengsi."
-status: "draft"
-date: "2026-12-06"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/leani-ratri-oktila-dominasi-para.html"
+date: "2026-12-07"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-06-leani-ratri-oktila-dominasi-para-badminton-interna.jpg"
 source: "Suara Pantura"
 ---
