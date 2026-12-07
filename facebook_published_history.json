@@ -1107,5 +1107,17 @@
     "published_at": "2026-12-07 14:32:36 WIB",
     "image_card": "/home/runner/work/github-to-blogspot/github-to-blogspot/posts/facebook_drafts/fb_viral_card_1796628750.png",
     "region": "BERITA NASIONAL"
+  },
+  {
+    "title": "BREAKING NEWS - Menteri Zulhas Ungkap Darurat TPA Overload di Hadapan Presiden Prabowo",
+    "url": "https://www.youtube.com/watch?v=BIP_6nPa1ec",
+    "source": "YouTube Metro TV",
+    "score": 180.0,
+    "quality_score": 91.1,
+    "quality_verdict": "PUBLISH_READY",
+    "theme": "breaking",
+    "published_at": "2026-12-07 16:31:52 WIB",
+    "image_card": "/home/runner/work/github-to-blogspot/github-to-blogspot/posts/facebook_drafts/fb_viral_card_1796635906.png",
+    "region": "BERITA GLOBAL"
   }
 ]
