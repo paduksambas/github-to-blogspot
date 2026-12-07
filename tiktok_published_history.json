@@ -77,5 +77,21 @@
     "publish_id": "v_inbox_file~v2.7716503346454104070",
     "api_status": "SEND_TO_USER_INBOX",
     "privacy_level": "INBOX_DRAFT"
+  },
+  {
+    "slot_mode": "fyp",
+    "tiktok_api_mode": "inbox",
+    "title": "Detik-detik Lengser, Netanyahu Mati",
+    "product_id": null,
+    "product_name": null,
+    "category": "World",
+    "url": "https://www.cnnindonesia.com/internasional/20261207200635-120-1436036/detik-detik-lengser-netanyahu-mati-matian-minta-kubu-eisenkot-pecah",
+    "duration_sec": 30.5,
+    "compliance_passed": true,
+    "compliance_adjustments": 0,
+    "published_at": "2026-12-07 23:51:32 WIB",
+    "publish_id": "v_inbox_file~v2.7716605614184876050",
+    "api_status": "SEND_TO_USER_INBOX",
+    "privacy_level": "INBOX_DRAFT"
   }
 ]
