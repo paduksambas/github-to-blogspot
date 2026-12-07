@@ -2,7 +2,8 @@
 title: "KEPALA BAKOM RI TINJAU PENGUNGSI KORBAN KERUSUHAN DI PAPUA #short"
 labels: ['Berita', 'Kebijakan', 'Nasional & Breaking']
 description: "Analisis mendalam mengenai KEPALA BAKOM RI TINJAU PENGUNGSI KORBAN KERUSUHAN DI PAPUA #short. Menelaah regulasi resmi, fakta lapangan, dan implikasiny"
-status: "draft"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/kepala-bakom-ri-tinjau-pengungsi-korban.html"
 date: "2026-12-07"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-07-kepala-bakom-ri-tinjau-pengungsi-korban-kerusuhan-di-papua-short.jpg"
 ---
