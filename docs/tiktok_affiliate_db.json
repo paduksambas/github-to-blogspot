@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-06 10:52:11 WIB",
+  "updated_at": "2026-12-07 11:11:04 WIB",
   "market": "Indonesia (TikTok Shop Affiliate)",
   "methodology": "Kurasi produk impulse-buying & high-conversion TikTok Shop Indonesia (Sweet Spot Rp30rb-Rp250rb, Komisi 8%-25%, Rating target >=4.8) + Sinkronisasi Radar Tren Berita/Pencarian Indonesia.",
   "golden_rules": [
@@ -10,24 +10,6 @@
     "Cek fitur 'Minta Sampel Gratis' di TikTok Affiliate Dashboard untuk produk bintang 4.8+."
   ],
   "products": [
-    {
-      "id": "skn-02",
-      "category": "Skincare & Personal Care",
-      "product_name": "Parfum Lokal Tahan Lama (EDP 30ml–50ml)",
-      "search_keywords_tiktok": "parfum lokal edp tahan lama pria wanita",
-      "sweet_spot_price_idr": "Rp45.000 - Rp135.000",
-      "avg_commission_pct": "15% - 25%",
-      "commission_num": 20,
-      "demand_score": 97,
-      "paduka_lara_fit_score": 90,
-      "pain_point": "Ingin tampil percaya diri dan wangi seharian tanpa harus keluar jutaan untuk parfum impor.",
-      "hook_paduka_lara": "PADUKA: Parfum lokal sekarang kualitasnya nggak kalah sama brand mewah, tapi harganya sepersepuluhnya! LARA: Ini tipe aroma segar-elegan yang aman dipakai kerja, kuliah, sampai acara malam.",
-      "compliance_note": "Komisi paling tebal (sering 15%–25%) & repeat order tinggi! Wajib BPOM.",
-      "recommended_post_time_wib": "19:00 & 21:00 WIB",
-      "live_trend_boost": 8,
-      "total_priority_score": 99.1,
-      "live_trend_hook": "Prakiraan Cuaca Indonesia Sepekan Periode 3 – 10 November 2026 Hujan Berpeluang Terjadi di Sejumlah Wilayah, Panas dan Kering Masih Bertahan di Wilayah Lain - BMKG"
-    },
     {
       "id": "rt-01",
       "category": "Rumah Tangga & Solutif",
@@ -44,25 +26,7 @@
       "recommended_post_time_wib": "11:30 & 19:00 WIB",
       "live_trend_boost": 8,
       "total_priority_score": 96.6,
-      "live_trend_hook": "Kemendag Perkuat Pengawasan EV Charger - Listrik Indonesia"
-    },
-    {
-      "id": "skn-01",
-      "category": "Skincare & Personal Care",
-      "product_name": "Sunscreen SPF 50 PA++++ No Whitecast (BPOM)",
-      "search_keywords_tiktok": "sunscreen spf 50 no whitecast bpom ringan",
-      "sweet_spot_price_idr": "Rp35.000 - Rp89.000",
-      "avg_commission_pct": "12% - 20%",
-      "commission_num": 16,
-      "demand_score": 98,
-      "paduka_lara_fit_score": 88,
-      "pain_point": "Kulit kusam dan belang kena sinar UV harian, tapi malas pakai sunscreen karena lengket/abu-abu.",
-      "hook_paduka_lara": "LARA: Indeks UV di Indonesia lagi tinggi-tingginya—bahkan cowok pun wajib lindungi kulit! PADUKA: Kuncinya cari sunscreen ringan tanpa whitecast yang nyaman dipakai aktivitas seharian.",
-      "compliance_note": "Kategori GMV terbesar #1 di TikTok Shop Indonesia. Wajib BPOM, hindari overclaim pemutihan instan.",
-      "recommended_post_time_wib": "12:00 & 19:30 WIB",
-      "live_trend_boost": 8,
-      "total_priority_score": 95.7,
-      "live_trend_hook": "Prakiraan Cuaca Indonesia Sepekan Periode 3 – 10 November 2026 Hujan Berpeluang Terjadi di Sejumlah Wilayah, Panas dan Kering Masih Bertahan di Wilayah Lain - BMKG"
+      "live_trend_hook": "mobil listrik"
     },
     {
       "id": "bku-01",
@@ -80,25 +44,7 @@
       "recommended_post_time_wib": "19:30 & 21:00 WIB",
       "live_trend_boost": 8,
       "total_priority_score": 95.6,
-      "live_trend_hook": "Penghasilan Tak Menentu, Ini Tips Atur Keuangan Buat Freelancer - CNBC Indonesia"
-    },
-    {
-      "id": "oto-02",
-      "category": "Otomotif & Harian",
-      "product_name": "Jas Hujan Setelan PVC Tebal Anti-Rembes",
-      "search_keywords_tiktok": "jas hujan tebal anti rembes press",
-      "sweet_spot_price_idr": "Rp65.000 - Rp145.000",
-      "avg_commission_pct": "10% - 18%",
-      "commission_num": 14,
-      "demand_score": 95,
-      "paduka_lara_fit_score": 96,
-      "pain_point": "Jas hujan murah gampang sobek dan rembes di bagian selangkangan/resleting saat hujan deras.",
-      "hook_paduka_lara": "LARA: Musim hujan gini, paling bikin emosi kalau udah pakai jas hujan tapi baju dalam tetap basah kuyup! PADUKA: Cek bedanya jahitan biasa sama sistem press anti-rembes.",
-      "compliance_note": "Aman. Sangat meledak saat musim hujan / cuaca ekstrem BMKG!",
-      "recommended_post_time_wib": "11:30 & 17:30 WIB",
-      "live_trend_boost": 8,
-      "total_priority_score": 95.5,
-      "live_trend_hook": "Prakiraan Cuaca Indonesia Sepekan Periode 3 – 10 November 2026 Hujan Berpeluang Terjadi di Sejumlah Wilayah, Panas dan Kering Masih Bertahan di Wilayah Lain - BMKG"
+      "live_trend_hook": "Prita Ghozie Bakal Berbagi Tips Kelola Keuangan di Indonesia Youth Summit 2026 - Kementerian Pemuda dan Olahraga"
     },
     {
       "id": "gdg-03",
@@ -116,43 +62,7 @@
       "recommended_post_time_wib": "19:00 WIB",
       "live_trend_boost": 8,
       "total_priority_score": 95.3,
-      "live_trend_hook": "Gadget, Kurang Tidur, atau Salah Metode? Membedah Pemicu Kesulitan Belajar Siswa - JurnalPost"
-    },
-    {
-      "id": "oto-04",
-      "category": "Otomotif & Harian",
-      "product_name": "Pengkilap Body Motor/Mobil Hydrophobic (Coating Spray)",
-      "search_keywords_tiktok": "pengkilap body motor mobil efek daun talas",
-      "sweet_spot_price_idr": "Rp35.000 - Rp95.000",
-      "avg_commission_pct": "12% - 22%",
-      "commission_num": 18,
-      "demand_score": 91,
-      "paduka_lara_fit_score": 90,
-      "pain_point": "Body kendaraan kusam kena matahari & hujan, tapi mahal kalau coating di salon mobil.",
-      "hook_paduka_lara": "LARA: Body motor kusam kena hujan terus padahal baru dicuci kemarin? PADUKA: Teknik spray efek daun talas ini bikin air nggak nempel dan kilapnya tahan berminggu-minggu!",
-      "compliance_note": "Aman. Komisi kategori perawatan kendaraan sangat tinggi (15–22%).",
-      "recommended_post_time_wib": "16:30 & 20:00 WIB",
-      "live_trend_boost": 8,
-      "total_priority_score": 94.9,
-      "live_trend_hook": "Prakiraan Cuaca Indonesia Sepekan Periode 3 – 10 November 2026 Hujan Berpeluang Terjadi di Sejumlah Wilayah, Panas dan Kering Masih Bertahan di Wilayah Lain - BMKG"
-    },
-    {
-      "id": "kes-02",
-      "category": "Kesehatan & Oral/Hair Care",
-      "product_name": "Hair Tonic / Serum Anti-Rontok & Penumbuh Rambut (BPOM)",
-      "search_keywords_tiktok": "hair tonic penumbuh rambut anti rontok bpom",
-      "sweet_spot_price_idr": "Rp45.000 - Rp125.000",
-      "avg_commission_pct": "12% - 22%",
-      "commission_num": 17,
-      "demand_score": 96,
-      "paduka_lara_fit_score": 86,
-      "pain_point": "Rambut rontok parah saat keramas atau menyisir, kulit kepala gampang lepek/ketombe.",
-      "hook_paduka_lara": "PADUKA: Banyak orang baru sadar saat garis rambut mulai menipis! LARA: Merawat akar rambut dari kulit kepala pakai hair tonic berizin BPOM jauh lebih efektif daripada cuma ganti-ganti sampo.",
-      "compliance_note": "Wajib BPOM. Gunakan bahasa edukatif ('membantu merawat kekuatan akar rambut'), hindari janji hasil instan.",
-      "recommended_post_time_wib": "19:30 WIB",
-      "live_trend_boost": 8,
-      "total_priority_score": 94.9,
-      "live_trend_hook": "Gadget, Kurang Tidur, atau Salah Metode? Membedah Pemicu Kesulitan Belajar Siswa - JurnalPost"
+      "live_trend_hook": "In This Economy, Vivo Indonesia Membidik Pasar Smartphone Premium - TradingView"
     },
     {
       "id": "gdg-01",
@@ -170,25 +80,7 @@
       "recommended_post_time_wib": "12:00 & 19:30 WIB",
       "live_trend_boost": 8,
       "total_priority_score": 94.7,
-      "live_trend_hook": "Gadget, Kurang Tidur, atau Salah Metode? Membedah Pemicu Kesulitan Belajar Siswa - JurnalPost"
-    },
-    {
-      "id": "kes-01",
-      "category": "Kesehatan & Oral/Hair Care",
-      "product_name": "Pasta Gigi Pemutih / Perawatan Karang Gigi (BPOM)",
-      "search_keywords_tiktok": "pasta gigi pemutih bpom anti plak kopi",
-      "sweet_spot_price_idr": "Rp35.000 - Rp89.000",
-      "avg_commission_pct": "12% - 20%",
-      "commission_num": 16,
-      "demand_score": 96,
-      "paduka_lara_fit_score": 87,
-      "pain_point": "Gigi menguning akibat sering minum kopi/teh dan kurang percaya diri saat berbicara.",
-      "hook_paduka_lara": "LARA: Pecinta kopi dan teh wajib tahu kenapa warna gigi gampang kusam! PADUKA: Selain rajin sikat gigi, memilih formula pembersih plak yang sudah terdaftar BPOM membantu menjaga kecerahan alami gigi.",
-      "compliance_note": "HATI-HATI: Wajib produk BPOM resmi. Gunakan kata 'membantu mencerahkan / membersihkan plak', JANGAN klaim 'langsung putih dalam 1 menit'.",
-      "recommended_post_time_wib": "19:00 WIB",
-      "live_trend_boost": 8,
-      "total_priority_score": 94.5,
-      "live_trend_hook": "Gadget, Kurang Tidur, atau Salah Metode? Membedah Pemicu Kesulitan Belajar Siswa - JurnalPost"
+      "live_trend_hook": "In This Economy, Vivo Indonesia Membidik Pasar Smartphone Premium - TradingView"
     },
     {
       "id": "bku-02",
@@ -206,25 +98,7 @@
       "recommended_post_time_wib": "12:30 & 20:00 WIB",
       "live_trend_boost": 8,
       "total_priority_score": 94.0,
-      "live_trend_hook": "Penghasilan Tak Menentu, Ini Tips Atur Keuangan Buat Freelancer - CNBC Indonesia"
-    },
-    {
-      "id": "kes-03",
-      "category": "Kesehatan & Oral/Hair Care",
-      "product_name": "Madu Murni / Suplemen Vitamin Daya Tahan Tubuh (BPOM)",
-      "search_keywords_tiktok": "madu murni hutan asli bpom daya tahan tubuh",
-      "sweet_spot_price_idr": "Rp49.000 - Rp135.000",
-      "avg_commission_pct": "12% - 20%",
-      "commission_num": 16,
-      "demand_score": 92,
-      "paduka_lara_fit_score": 91,
-      "pain_point": "Badan gampang drop, flu, dan kelelahan saat cuaca pancaroba dan jadwal kerja padat.",
-      "hook_paduka_lara": "PADUKA: Cuaca pancaroba bikin banyak orang gampang meriang dan badan drop! LARA: Selain cukup tidur, rutin konsumsi asupan alami yang jelas izin edarnya bantu jaga stamina harian.",
-      "compliance_note": "Wajib BPOM / P-IRT resmi. Jangan klaim menyembuhkan penyakit kronis.",
-      "recommended_post_time_wib": "08:00 & 19:00 WIB",
-      "live_trend_boost": 8,
-      "total_priority_score": 94.0,
-      "live_trend_hook": "Gadget, Kurang Tidur, atau Salah Metode? Membedah Pemicu Kesulitan Belajar Siswa - JurnalPost"
+      "live_trend_hook": "Prita Ghozie Bakal Berbagi Tips Kelola Keuangan di Indonesia Youth Summit 2026 - Kementerian Pemuda dan Olahraga"
     },
     {
       "id": "rt-05",
@@ -242,7 +116,7 @@
       "recommended_post_time_wib": "12:00 & 15:00 WIB",
       "live_trend_boost": 8,
       "total_priority_score": 93.7,
-      "live_trend_hook": "Kemendag Perkuat Pengawasan EV Charger - Listrik Indonesia"
+      "live_trend_hook": "mobil listrik"
     },
     {
       "id": "rt-02",
@@ -260,7 +134,7 @@
       "recommended_post_time_wib": "12:00 & 19:30 WIB",
       "live_trend_boost": 8,
       "total_priority_score": 93.6,
-      "live_trend_hook": "Kemendag Perkuat Pengawasan EV Charger - Listrik Indonesia"
+      "live_trend_hook": "mobil listrik"
     },
     {
       "id": "gdg-02",
@@ -278,25 +152,7 @@
       "recommended_post_time_wib": "12:00 & 20:00 WIB",
       "live_trend_boost": 8,
       "total_priority_score": 93.5,
-      "live_trend_hook": "Gadget, Kurang Tidur, atau Salah Metode? Membedah Pemicu Kesulitan Belajar Siswa - JurnalPost"
-    },
-    {
-      "id": "oto-01",
-      "category": "Otomotif & Harian",
-      "product_name": "Pompa Ban Elektrik Portable Wireless (Motor & Mobil)",
-      "search_keywords_tiktok": "pompa ban elektrik portable wireless mobil motor",
-      "sweet_spot_price_idr": "Rp120.000 - Rp260.000",
-      "avg_commission_pct": "8% - 15%",
-      "commission_num": 12,
-      "demand_score": 93,
-      "paduka_lara_fit_score": 97,
-      "pain_point": "Ban kempes mendadak di jalan sepi malam hari atau antre lama di tukang tambal ban.",
-      "hook_paduka_lara": "PADUKA: Bayangkan ban motor atau mobil kempes di jalan sepi malam-malam! LARA: Alat kecil seukuran powerbank ini bisa mompa ban otomatis dan berhenti sendiri pas tekanan pas.",
-      "compliance_note": "Aman. Audiens pria/pemotor & pengendara mobil sangat responsif terhadap alat darurat.",
-      "recommended_post_time_wib": "12:00 & 19:00 WIB",
-      "live_trend_boost": 8,
-      "total_priority_score": 93.4,
-      "live_trend_hook": "Prakiraan Cuaca Indonesia Sepekan Periode 3 – 10 November 2026 Hujan Berpeluang Terjadi di Sejumlah Wilayah, Panas dan Kering Masih Bertahan di Wilayah Lain - BMKG"
+      "live_trend_hook": "In This Economy, Vivo Indonesia Membidik Pasar Smartphone Premium - TradingView"
     },
     {
       "id": "gdg-04",
@@ -314,7 +170,7 @@
       "recommended_post_time_wib": "12:30 & 20:00 WIB",
       "live_trend_boost": 8,
       "total_priority_score": 92.8,
-      "live_trend_hook": "Gadget, Kurang Tidur, atau Salah Metode? Membedah Pemicu Kesulitan Belajar Siswa - JurnalPost"
+      "live_trend_hook": "In This Economy, Vivo Indonesia Membidik Pasar Smartphone Premium - TradingView"
     },
     {
       "id": "rt-03",
@@ -332,7 +188,7 @@
       "recommended_post_time_wib": "12:00 & 17:30 WIB",
       "live_trend_boost": 8,
       "total_priority_score": 92.7,
-      "live_trend_hook": "Kemendag Perkuat Pengawasan EV Charger - Listrik Indonesia"
+      "live_trend_hook": "mobil listrik"
     },
     {
       "id": "gdg-06",
@@ -350,7 +206,7 @@
       "recommended_post_time_wib": "19:30 WIB",
       "live_trend_boost": 8,
       "total_priority_score": 92.2,
-      "live_trend_hook": "Gadget, Kurang Tidur, atau Salah Metode? Membedah Pemicu Kesulitan Belajar Siswa - JurnalPost"
+      "live_trend_hook": "In This Economy, Vivo Indonesia Membidik Pasar Smartphone Premium - TradingView"
     },
     {
       "id": "rt-04",
@@ -368,7 +224,25 @@
       "recommended_post_time_wib": "19:00 WIB",
       "live_trend_boost": 8,
       "total_priority_score": 92.2,
-      "live_trend_hook": "Kemendag Perkuat Pengawasan EV Charger - Listrik Indonesia"
+      "live_trend_hook": "mobil listrik"
+    },
+    {
+      "id": "oto-02",
+      "category": "Otomotif & Harian",
+      "product_name": "Jas Hujan Setelan PVC Tebal Anti-Rembes",
+      "search_keywords_tiktok": "jas hujan tebal anti rembes press",
+      "sweet_spot_price_idr": "Rp65.000 - Rp145.000",
+      "avg_commission_pct": "10% - 18%",
+      "commission_num": 14,
+      "demand_score": 95,
+      "paduka_lara_fit_score": 96,
+      "pain_point": "Jas hujan murah gampang sobek dan rembes di bagian selangkangan/resleting saat hujan deras.",
+      "hook_paduka_lara": "LARA: Musim hujan gini, paling bikin emosi kalau udah pakai jas hujan tapi baju dalam tetap basah kuyup! PADUKA: Cek bedanya jahitan biasa sama sistem press anti-rembes.",
+      "compliance_note": "Aman. Sangat meledak saat musim hujan / cuaca ekstrem BMKG!",
+      "recommended_post_time_wib": "11:30 & 17:30 WIB",
+      "live_trend_boost": 4,
+      "total_priority_score": 91.5,
+      "live_trend_hook": "mobil listrik"
     },
     {
       "id": "gdg-05",
@@ -386,7 +260,133 @@
       "recommended_post_time_wib": "18:30 WIB",
       "live_trend_boost": 8,
       "total_priority_score": 91.5,
+      "live_trend_hook": "In This Economy, Vivo Indonesia Membidik Pasar Smartphone Premium - TradingView"
+    },
+    {
+      "id": "skn-02",
+      "category": "Skincare & Personal Care",
+      "product_name": "Parfum Lokal Tahan Lama (EDP 30ml–50ml)",
+      "search_keywords_tiktok": "parfum lokal edp tahan lama pria wanita",
+      "sweet_spot_price_idr": "Rp45.000 - Rp135.000",
+      "avg_commission_pct": "15% - 25%",
+      "commission_num": 20,
+      "demand_score": 97,
+      "paduka_lara_fit_score": 90,
+      "pain_point": "Ingin tampil percaya diri dan wangi seharian tanpa harus keluar jutaan untuk parfum impor.",
+      "hook_paduka_lara": "PADUKA: Parfum lokal sekarang kualitasnya nggak kalah sama brand mewah, tapi harganya sepersepuluhnya! LARA: Ini tipe aroma segar-elegan yang aman dipakai kerja, kuliah, sampai acara malam.",
+      "compliance_note": "Komisi paling tebal (sering 15%–25%) & repeat order tinggi! Wajib BPOM.",
+      "recommended_post_time_wib": "19:00 & 21:00 WIB",
+      "live_trend_boost": 0,
+      "total_priority_score": 91.1,
+      "live_trend_hook": "Evergreen High-Demand Indonesia"
+    },
+    {
+      "id": "oto-04",
+      "category": "Otomotif & Harian",
+      "product_name": "Pengkilap Body Motor/Mobil Hydrophobic (Coating Spray)",
+      "search_keywords_tiktok": "pengkilap body motor mobil efek daun talas",
+      "sweet_spot_price_idr": "Rp35.000 - Rp95.000",
+      "avg_commission_pct": "12% - 22%",
+      "commission_num": 18,
+      "demand_score": 91,
+      "paduka_lara_fit_score": 90,
+      "pain_point": "Body kendaraan kusam kena matahari & hujan, tapi mahal kalau coating di salon mobil.",
+      "hook_paduka_lara": "LARA: Body motor kusam kena hujan terus padahal baru dicuci kemarin? PADUKA: Teknik spray efek daun talas ini bikin air nggak nempel dan kilapnya tahan berminggu-minggu!",
+      "compliance_note": "Aman. Komisi kategori perawatan kendaraan sangat tinggi (15–22%).",
+      "recommended_post_time_wib": "16:30 & 20:00 WIB",
+      "live_trend_boost": 4,
+      "total_priority_score": 90.9,
+      "live_trend_hook": "mobil listrik"
+    },
+    {
+      "id": "kes-02",
+      "category": "Kesehatan & Oral/Hair Care",
+      "product_name": "Hair Tonic / Serum Anti-Rontok & Penumbuh Rambut (BPOM)",
+      "search_keywords_tiktok": "hair tonic penumbuh rambut anti rontok bpom",
+      "sweet_spot_price_idr": "Rp45.000 - Rp125.000",
+      "avg_commission_pct": "12% - 22%",
+      "commission_num": 17,
+      "demand_score": 96,
+      "paduka_lara_fit_score": 86,
+      "pain_point": "Rambut rontok parah saat keramas atau menyisir, kulit kepala gampang lepek/ketombe.",
+      "hook_paduka_lara": "PADUKA: Banyak orang baru sadar saat garis rambut mulai menipis! LARA: Merawat akar rambut dari kulit kepala pakai hair tonic berizin BPOM jauh lebih efektif daripada cuma ganti-ganti sampo.",
+      "compliance_note": "Wajib BPOM. Gunakan bahasa edukatif ('membantu merawat kekuatan akar rambut'), hindari janji hasil instan.",
+      "recommended_post_time_wib": "19:30 WIB",
+      "live_trend_boost": 4,
+      "total_priority_score": 90.9,
       "live_trend_hook": "Gadget, Kurang Tidur, atau Salah Metode? Membedah Pemicu Kesulitan Belajar Siswa - JurnalPost"
+    },
+    {
+      "id": "kes-01",
+      "category": "Kesehatan & Oral/Hair Care",
+      "product_name": "Pasta Gigi Pemutih / Perawatan Karang Gigi (BPOM)",
+      "search_keywords_tiktok": "pasta gigi pemutih bpom anti plak kopi",
+      "sweet_spot_price_idr": "Rp35.000 - Rp89.000",
+      "avg_commission_pct": "12% - 20%",
+      "commission_num": 16,
+      "demand_score": 96,
+      "paduka_lara_fit_score": 87,
+      "pain_point": "Gigi menguning akibat sering minum kopi/teh dan kurang percaya diri saat berbicara.",
+      "hook_paduka_lara": "LARA: Pecinta kopi dan teh wajib tahu kenapa warna gigi gampang kusam! PADUKA: Selain rajin sikat gigi, memilih formula pembersih plak yang sudah terdaftar BPOM membantu menjaga kecerahan alami gigi.",
+      "compliance_note": "HATI-HATI: Wajib produk BPOM resmi. Gunakan kata 'membantu mencerahkan / membersihkan plak', JANGAN klaim 'langsung putih dalam 1 menit'.",
+      "recommended_post_time_wib": "19:00 WIB",
+      "live_trend_boost": 4,
+      "total_priority_score": 90.5,
+      "live_trend_hook": "Gadget, Kurang Tidur, atau Salah Metode? Membedah Pemicu Kesulitan Belajar Siswa - JurnalPost"
+    },
+    {
+      "id": "kes-03",
+      "category": "Kesehatan & Oral/Hair Care",
+      "product_name": "Madu Murni / Suplemen Vitamin Daya Tahan Tubuh (BPOM)",
+      "search_keywords_tiktok": "madu murni hutan asli bpom daya tahan tubuh",
+      "sweet_spot_price_idr": "Rp49.000 - Rp135.000",
+      "avg_commission_pct": "12% - 20%",
+      "commission_num": 16,
+      "demand_score": 92,
+      "paduka_lara_fit_score": 91,
+      "pain_point": "Badan gampang drop, flu, dan kelelahan saat cuaca pancaroba dan jadwal kerja padat.",
+      "hook_paduka_lara": "PADUKA: Cuaca pancaroba bikin banyak orang gampang meriang dan badan drop! LARA: Selain cukup tidur, rutin konsumsi asupan alami yang jelas izin edarnya bantu jaga stamina harian.",
+      "compliance_note": "Wajib BPOM / P-IRT resmi. Jangan klaim menyembuhkan penyakit kronis.",
+      "recommended_post_time_wib": "08:00 & 19:00 WIB",
+      "live_trend_boost": 4,
+      "total_priority_score": 90.0,
+      "live_trend_hook": "Gadget, Kurang Tidur, atau Salah Metode? Membedah Pemicu Kesulitan Belajar Siswa - JurnalPost"
+    },
+    {
+      "id": "oto-01",
+      "category": "Otomotif & Harian",
+      "product_name": "Pompa Ban Elektrik Portable Wireless (Motor & Mobil)",
+      "search_keywords_tiktok": "pompa ban elektrik portable wireless mobil motor",
+      "sweet_spot_price_idr": "Rp120.000 - Rp260.000",
+      "avg_commission_pct": "8% - 15%",
+      "commission_num": 12,
+      "demand_score": 93,
+      "paduka_lara_fit_score": 97,
+      "pain_point": "Ban kempes mendadak di jalan sepi malam hari atau antre lama di tukang tambal ban.",
+      "hook_paduka_lara": "PADUKA: Bayangkan ban motor atau mobil kempes di jalan sepi malam-malam! LARA: Alat kecil seukuran powerbank ini bisa mompa ban otomatis dan berhenti sendiri pas tekanan pas.",
+      "compliance_note": "Aman. Audiens pria/pemotor & pengendara mobil sangat responsif terhadap alat darurat.",
+      "recommended_post_time_wib": "12:00 & 19:00 WIB",
+      "live_trend_boost": 4,
+      "total_priority_score": 89.4,
+      "live_trend_hook": "mobil listrik"
+    },
+    {
+      "id": "skn-01",
+      "category": "Skincare & Personal Care",
+      "product_name": "Sunscreen SPF 50 PA++++ No Whitecast (BPOM)",
+      "search_keywords_tiktok": "sunscreen spf 50 no whitecast bpom ringan",
+      "sweet_spot_price_idr": "Rp35.000 - Rp89.000",
+      "avg_commission_pct": "12% - 20%",
+      "commission_num": 16,
+      "demand_score": 98,
+      "paduka_lara_fit_score": 88,
+      "pain_point": "Kulit kusam dan belang kena sinar UV harian, tapi malas pakai sunscreen karena lengket/abu-abu.",
+      "hook_paduka_lara": "LARA: Indeks UV di Indonesia lagi tinggi-tingginya—bahkan cowok pun wajib lindungi kulit! PADUKA: Kuncinya cari sunscreen ringan tanpa whitecast yang nyaman dipakai aktivitas seharian.",
+      "compliance_note": "Kategori GMV terbesar #1 di TikTok Shop Indonesia. Wajib BPOM, hindari overclaim pemutihan instan.",
+      "recommended_post_time_wib": "12:00 & 19:30 WIB",
+      "live_trend_boost": 0,
+      "total_priority_score": 87.7,
+      "live_trend_hook": "Evergreen High-Demand Indonesia"
     },
     {
       "id": "oto-03",
@@ -402,10 +402,10 @@
       "hook_paduka_lara": "PADUKA: Tahu nggak kalau getaran motor bisa bikin stabilisator kamera HP rusak? LARA: Makanya pilih holder motor yang punya peredam getar dan kunci otomatis biar aman di jalan!",
       "compliance_note": "Aman. Cocok untuk driver ojol, komuter, dan pemudik.",
       "recommended_post_time_wib": "12:00 & 18:30 WIB",
-      "live_trend_boost": 8,
-      "total_priority_score": 91.4,
-      "live_trend_hook": "Prakiraan Cuaca Indonesia Sepekan Periode 3 – 10 November 2026 Hujan Berpeluang Terjadi di Sejumlah Wilayah, Panas dan Kering Masih Bertahan di Wilayah Lain - BMKG"
+      "live_trend_boost": 4,
+      "total_priority_score": 87.4,
+      "live_trend_hook": "mobil listrik"
     }
   ],
-  "live_signals_scanned": 55
+  "live_signals_scanned": 40
 }
