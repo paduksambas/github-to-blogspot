@@ -61,5 +61,21 @@
     "publish_id": "v_inbox_file~v2.7716307004750350357",
     "api_status": "SEND_TO_USER_INBOX",
     "privacy_level": "INBOX_DRAFT"
+  },
+  {
+    "slot_mode": "affiliate",
+    "tiktok_api_mode": "inbox",
+    "title": "Buku The Psychology of Money / Atomic Habits (Original)",
+    "product_id": "bku-01",
+    "product_name": "Buku The Psychology of Money / Atomic Habits (Original)",
+    "category": "Buku & Finansial",
+    "url": null,
+    "duration_sec": 31.0,
+    "compliance_passed": true,
+    "compliance_adjustments": 0,
+    "published_at": "2026-12-07 17:15:11 WIB",
+    "publish_id": "v_inbox_file~v2.7716503346454104070",
+    "api_status": "SEND_TO_USER_INBOX",
+    "privacy_level": "INBOX_DRAFT"
   }
 ]
