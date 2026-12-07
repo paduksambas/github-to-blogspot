@@ -2,7 +2,8 @@
 title: "Prabowo Terkejut Pangling! Lihat dan Sapa Spesial Ceu Popong dari Podium Wisuda UKRI"
 labels: ['Nasional & Breaking', 'Kebijakan', 'Berita']
 description: "Analisis mendalam mengenai Prabowo Terkejut Pangling! Lihat dan Sapa Spesial Ceu Popong dari Podium Wisuda UKRI. Menelaah regulasi resmi, fakta lapang"
-status: "draft"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/prabowo-terkejut-pangling-lihat-dan.html"
 date: "2026-12-07"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-07-prabowo-terkejut-pangling-lihat-dan-sapa-spesial-ceu-popong-dari-.jpg"
 ---
