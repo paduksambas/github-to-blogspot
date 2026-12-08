@@ -2,7 +2,8 @@
 title: "Bareskrim Ungkap Serangan Digital dan Operasi Intelijen untuk Intai Presiden oleh Listyo Sigit CS"
 labels: ['Kebijakan', 'Berita', 'Nasional & Breaking']
 description: "Analisis mendalam mengenai Bareskrim Ungkap Serangan Digital dan Operasi Intelijen untuk Intai Presiden oleh Listyo Sigit CS. Menelaah regulasi resmi,"
-status: "draft"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/bareskrim-ungkap-serangan-digital-dan.html"
 date: "2026-12-08"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-08-bareskrim-ungkap-serangan-digital-dan-operasi-intelijen-untuk-int.jpg"
 ---
