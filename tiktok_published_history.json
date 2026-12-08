@@ -109,5 +109,21 @@
     "publish_id": "v_inbox_file~v2.7716765546183968775",
     "api_status": "SEND_TO_USER_INBOX",
     "privacy_level": "INBOX_DRAFT"
+  },
+  {
+    "slot_mode": "affiliate",
+    "tiktok_api_mode": "inbox",
+    "title": "Sunscreen SPF 50 PA++++ No Whitecast (BPOM)",
+    "product_id": "skn-01",
+    "product_name": "Sunscreen SPF 50 PA++++ No Whitecast (BPOM)",
+    "category": "Skincare & Personal Care",
+    "url": null,
+    "duration_sec": 32.1,
+    "compliance_passed": true,
+    "compliance_adjustments": 0,
+    "published_at": "2026-12-08 19:07:00 WIB",
+    "publish_id": "v_inbox_file~v2.7716903327968249863",
+    "api_status": "SEND_TO_USER_INBOX",
+    "privacy_level": "INBOX_DRAFT"
   }
 ]
