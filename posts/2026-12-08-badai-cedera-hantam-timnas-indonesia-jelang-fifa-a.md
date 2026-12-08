@@ -2,7 +2,8 @@
 title: "Badai Cedera Hantam Timnas Indonesia Jelang FIFA ASEAN Cup 2026, Shin Tae-yong Putar Otak"
 labels: ["Bola", "Berita", "Hot"]
 description: "Timnas Indonesia dihantam badai cedera jelang FIFA ASEAN Cup 2026. Delapan pemain kunci tumbang, memaksa pelatih merombak strategi total."
-status: "draft"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/badai-cedera-hantam-timnas-indonesia.html"
 date: "2026-12-08"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-08-badai-cedera-hantam-timnas-indonesia-jelang-fifa-a.jpg"
 source: "Media Nasional"
