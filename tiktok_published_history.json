@@ -125,5 +125,21 @@
     "publish_id": "v_inbox_file~v2.7716903327968249863",
     "api_status": "SEND_TO_USER_INBOX",
     "privacy_level": "INBOX_DRAFT"
+  },
+  {
+    "slot_mode": "fyp",
+    "tiktok_api_mode": "inbox",
+    "title": "KPK respons pernyataan Yaqut soal arahan Jokowi terkait kuota haji",
+    "product_id": null,
+    "product_name": null,
+    "category": "Indonesia",
+    "url": "https://www.antaranews.com/video/5908203/kpk-respons-pernyataan-yaqut-soal-arahan-jokowi-terkait-kuota-haji",
+    "duration_sec": 31.7,
+    "compliance_passed": true,
+    "compliance_adjustments": 0,
+    "published_at": "2026-12-08 23:47:27 WIB",
+    "publish_id": "v_inbox_file~v2.7716975407384234002",
+    "api_status": "SEND_TO_USER_INBOX",
+    "privacy_level": "INBOX_DRAFT"
   }
 ]
