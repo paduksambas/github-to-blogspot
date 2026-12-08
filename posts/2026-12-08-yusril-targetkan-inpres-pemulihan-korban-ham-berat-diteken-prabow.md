@@ -2,7 +2,8 @@
 title: "Yusril Targetkan Inpres Pemulihan Korban HAM Berat Diteken Prabowo Tahun Depan"
 labels: ['Nasional & Breaking', 'Berita', 'Kebijakan']
 description: "Analisis mendalam mengenai Yusril Targetkan Inpres Pemulihan Korban HAM Berat Diteken Prabowo Tahun Depan. Menelaah regulasi resmi, fakta lapangan, da"
-status: "draft"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/yusril-targetkan-inpres-pemulihan.html"
 date: "2026-12-08"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-08-yusril-targetkan-inpres-pemulihan-korban-ham-berat-diteken-prabow.jpg"
 ---
