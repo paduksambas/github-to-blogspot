@@ -51,9 +51,9 @@
           "error": "HTTP Error 503: Service Unavailable"
         },
         {
-          "name": "YouTube BPS RI Official",
-          "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCn4IaaxHaaP-mAjZzrAtixA",
-          "error": "HTTP Error 503: Service Unavailable"
+          "name": "Kumparan News",
+          "url": "https://news.google.com/rss/search?q=site:kumparan.com+when:2d&hl=id&gl=ID&ceid=ID:id",
+          "error": "HTTP Error 429: Too Many Requests"
         }
       ],
       "sample_healthy_feeds": [
