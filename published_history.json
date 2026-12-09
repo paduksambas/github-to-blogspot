@@ -599,7 +599,8 @@
     "https://images.unsplash.com/photo-1522778119026-d647f0596c20?w=1200&q=80",
     "https://upload.wikimedia.org/wikipedia/commons/e/e9/Indonesia-Bahrain_25_March_2025_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
     "https://img.antaranews.com/cache/800x533/2026/09/17/Nova.jpg",
-    "https://upload.wikimedia.org/wikipedia/commons/f/f7/Hand-smartphone-technology-calling.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    "https://upload.wikimedia.org/wikipedia/commons/f/f7/Hand-smartphone-technology-calling.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "https://upload.wikimedia.org/wikipedia/commons/3/3a/Cologne_Germany_Electric-Car-Charging-Point-at-TUV-Rheinland-01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
   ],
   "https://www.youtube.com/watch?v=dFDHs55jg_I": {
     "title": "Razia Gabungan di Rutan Kelas I Depok, Polisi Temukan 6 Tahanan Positif Narkoba | BORGOL",
@@ -793,5 +794,17 @@
       "Berita",
       "Hot"
     ]
+  },
+  "adb naikkan proyeksi ekonomi indonesia jadi 5,4% pada 2026 dan 2027": {
+    "title": "Asian Development Bank Koreksi Positif Proyeksi Ekonomi Indonesia, Tumbuh 5,4 Persen pada 2026-2027",
+    "published_title": "Asian Development Bank Koreksi Positif Proyeksi Ekonomi Indonesia, Tumbuh 5,4 Persen pada 2026-2027",
+    "file": "posts/2026-12-09-asian-development-bank-koreksi-positif-proyeksi-ek.md",
+    "md_path": "posts/2026-12-09-asian-development-bank-koreksi-positif-proyeksi-ek.md",
+    "thumbnail": "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-09-asian-development-bank-koreksi-positif-proyeksi-ek.jpg",
+    "bg_image": "https://upload.wikimedia.org/wikipedia/commons/3/3a/Cologne_Germany_Electric-Car-Charging-Point-at-TUV-Rheinland-01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "original_url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b18c5456bb043a28cfc18f5ec08515e&url=https%3a%2f%2fwww.msn.com%2fid-id%2fberita%2fnasional%2fadb-naikkan-proyeksi-ekonomi-indonesia-jadi-54-pada-2026-dan-2027%2far-AA2j9GZo&c=17561388947873141091&mkt=en-us",
+    "created_at": "2026-12-09 03:06:10 WIB",
+    "published_at": null,
+    "status": "draft_ready"
   }
 }
