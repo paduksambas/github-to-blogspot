@@ -2,8 +2,9 @@
 title: "Prabowo Bakal Alokasikan Anggaran Beasiswa Tambahan Bagi Dokter hingga Tenaga Medis #short"
 labels: ['Berita', 'Kebijakan', 'Nasional & Breaking']
 description: "Analisis mendalam mengenai Prabowo Bakal Alokasikan Anggaran Beasiswa Tambahan Bagi Dokter hingga Tenaga Medis #short. Menelaah regulasi resmi, fakta "
-status: "draft"
-date: "2026-12-07"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/prabowo-bakal-alokasikan-anggaran.html"
+date: "2026-12-09"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-07-prabowo-bakal-alokasikan-anggaran-beasiswa-tambahan-bagi-dokter-h.jpg"
 ---
 
