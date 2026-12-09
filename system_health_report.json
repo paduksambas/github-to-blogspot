@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-09 18:56:19 WIB",
+  "timestamp": "2026-12-09 19:00:54 WIB",
   "overall_system_status": "100_PERCENT_IMMORTAL_HEALTHY",
   "is_immortal_ready": true,
   "diagnostics": {
@@ -13,7 +13,7 @@
     "gemini_ai": {
       "status": "HEALTHY",
       "message": "Gemini API siap dan aktif (50 model tersedia).",
-      "latency_ms": 97
+      "latency_ms": 95
     },
     "youtube_extractor": {
       "status": "HEALTHY",
@@ -33,22 +33,22 @@
       "sample_healthy_feeds": [
         {
           "name": "YouTube Kompas TV",
-          "latency_ms": 29
+          "latency_ms": 125
         },
         {
           "name": "YouTube Narasi Newsroom",
-          "latency_ms": 117
+          "latency_ms": 123
         },
         {
           "name": "YouTube Metro TV",
-          "latency_ms": 159
+          "latency_ms": 197
         }
       ],
       "message": "8/8 feed berita online dan responsif."
     },
     "github_cron_heartbeat": {
       "status": "HEALTHY",
-      "last_heartbeat": "2026-12-09 18:56:21 WIB",
+      "last_heartbeat": "2026-12-09 19:00:56 WIB",
       "protection_status": "IMMORTAL_ACTIVE",
       "message": "Denyut nadi (Heartbeat) otomatis aktif. GitHub tidak akan pernah menonaktifkan cron."
     },
