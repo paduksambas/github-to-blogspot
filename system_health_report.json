@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-09 13:00:46 WIB",
+  "timestamp": "2026-12-09 13:15:40 WIB",
   "overall_system_status": "OPERATIONAL_WITH_FALLBACKS",
   "is_immortal_ready": true,
   "diagnostics": {
@@ -8,12 +8,12 @@
       "message": "Token Page aktif untuk 'Paduka Sambas' (ID: 128057603730117).",
       "page_name": "Paduka Sambas",
       "is_permanent": true,
-      "latency_ms": 506
+      "latency_ms": 294
     },
     "gemini_ai": {
       "status": "HEALTHY",
       "message": "Gemini API siap dan aktif (50 model tersedia).",
-      "latency_ms": 157
+      "latency_ms": 107
     },
     "youtube_extractor": {
       "status": "HEALTHY",
@@ -27,54 +27,34 @@
     "news_feeds": {
       "status": "WARNING",
       "total_tested": 8,
-      "healthy_count": 3,
-      "dead_count": 5,
+      "healthy_count": 7,
+      "dead_count": 1,
       "dead_feeds": [
-        {
-          "name": "YouTube Kompas TV",
-          "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC5BMIWZe9isJXLZZWPWvBlg",
-          "error": "HTTP Error 503: Service Unavailable"
-        },
         {
           "name": "YouTube Narasi Newsroom",
           "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCnOf30K0d0e8M7mc4FUzR0A",
           "error": "HTTP Error 503: Service Unavailable"
-        },
-        {
-          "name": "YouTube Metro TV",
-          "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCzl0OrB3-ehunyotIQvK77A",
-          "error": "HTTP Error 503: Service Unavailable"
-        },
-        {
-          "name": "YouTube tvOne News",
-          "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCER4rvDnRBPr_ncYW4UCZjg",
-          "error": "HTTP Error 503: Service Unavailable"
-        },
-        {
-          "name": "Kumparan News",
-          "url": "https://news.google.com/rss/search?q=site:kumparan.com+when:2d&hl=id&gl=ID&ceid=ID:id",
-          "error": "HTTP Error 429: Too Many Requests"
         }
       ],
       "sample_healthy_feeds": [
         {
-          "name": "Google Trends Indonesia",
-          "latency_ms": 331
+          "name": "YouTube Kompas TV",
+          "latency_ms": 44
         },
         {
-          "name": "Kumparan News",
-          "latency_ms": 498
+          "name": "YouTube Metro TV",
+          "latency_ms": 27
         },
         {
-          "name": "MSN / Microsoft News Indonesia",
-          "latency_ms": 100
+          "name": "YouTube tvOne News",
+          "latency_ms": 26
         }
       ],
-      "message": "3/8 feed berita online dan responsif."
+      "message": "7/8 feed berita online dan responsif."
     },
     "github_cron_heartbeat": {
       "status": "HEALTHY",
-      "last_heartbeat": "2026-12-09 13:00:48 WIB",
+      "last_heartbeat": "2026-12-09 13:15:42 WIB",
       "protection_status": "IMMORTAL_ACTIVE",
       "message": "Denyut nadi (Heartbeat) otomatis aktif. GitHub tidak akan pernah menonaktifkan cron."
     },
