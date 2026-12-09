@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-09 10:00:53 WIB",
+  "timestamp": "2026-12-09 10:06:49 WIB",
   "overall_system_status": "100_PERCENT_IMMORTAL_HEALTHY",
   "is_immortal_ready": true,
   "diagnostics": {
@@ -8,12 +8,12 @@
       "message": "Token Page aktif untuk 'Paduka Sambas' (ID: 128057603730117).",
       "page_name": "Paduka Sambas",
       "is_permanent": true,
-      "latency_ms": 212
+      "latency_ms": 238
     },
     "gemini_ai": {
       "status": "HEALTHY",
       "message": "Gemini API siap dan aktif (50 model tersedia).",
-      "latency_ms": 165
+      "latency_ms": 133
     },
     "youtube_extractor": {
       "status": "HEALTHY",
@@ -33,28 +33,28 @@
       "sample_healthy_feeds": [
         {
           "name": "YouTube Kompas TV",
-          "latency_ms": 261
+          "latency_ms": 121
         },
         {
           "name": "YouTube Narasi Newsroom",
-          "latency_ms": 242
+          "latency_ms": 172
         },
         {
           "name": "YouTube Metro TV",
-          "latency_ms": 152
+          "latency_ms": 40
         }
       ],
       "message": "8/8 feed berita online dan responsif."
     },
     "github_cron_heartbeat": {
       "status": "HEALTHY",
-      "last_heartbeat": "2026-12-09 10:00:56 WIB",
+      "last_heartbeat": "2026-12-09 10:06:52 WIB",
       "protection_status": "IMMORTAL_ACTIVE",
       "message": "Denyut nadi (Heartbeat) otomatis aktif. GitHub tidak akan pernah menonaktifkan cron."
     },
     "storage_integrity": {
       "status": "HEALTHY",
-      "total_published_history_records": 324,
+      "total_published_history_records": 325,
       "valid_files": [
         {
           "file": "facebook_published_history.json",
@@ -74,11 +74,11 @@
         },
         {
           "file": "published_history.json",
-          "count": 60
+          "count": 61
         }
       ],
       "corrupted_files": [],
-      "message": "Integritas data 100% aman (324 riwayat publikasi tersimpan rapi)."
+      "message": "Integritas data 100% aman (325 riwayat publikasi tersimpan rapi)."
     }
   }
 }
