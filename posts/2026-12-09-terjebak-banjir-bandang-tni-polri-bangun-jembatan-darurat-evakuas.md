@@ -2,7 +2,8 @@
 title: "Terjebak Banjir Bandang, TNI-Polri Bangun Jembatan Darurat Evakuasi 12 Warga di Bener Meriah"
 labels: ['Kebijakan', 'Berita', 'Nasional & Breaking']
 description: "Analisis mendalam mengenai Terjebak Banjir Bandang, TNI-Polri Bangun Jembatan Darurat Evakuasi 12 Warga di Bener Meriah. Menelaah regulasi resmi, fakt"
-status: "draft"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/terjebak-banjir-bandang-tni-polri.html"
 date: "2026-12-09"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-09-terjebak-banjir-bandang-tni-polri-bangun-jembatan-darurat-evakuas.jpg"
 ---
