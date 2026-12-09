@@ -2,8 +2,9 @@
 title: "Capaian Gemilang 2026: Kontingen Indonesia Koleksi 112 Medali di Ajang Asian Games dan Asian Para Games Aichi-Nagoya"
 labels: ["Berita", "Hot"]
 description: "Indonesia sukses amankan 112 medali di Asian Games dan Asian Para Games Aichi-Nagoya 2026, catat sejarah baru prestasi olahraga nasional."
-status: "draft"
-date: "2026-12-08"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/capaian-gemilang-2026-kontingen.html"
+date: "2026-12-09"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-08-capaian-gemilang-2026-kontingen-indonesia-koleksi.jpg"
 source: "Kementerian Pemuda dan Olahraga"
 ---
