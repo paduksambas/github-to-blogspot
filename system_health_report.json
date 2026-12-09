@@ -8,7 +8,7 @@
       "message": "Token Page aktif untuk 'Paduka Sambas' (ID: 128057603730117).",
       "page_name": "Paduka Sambas",
       "is_permanent": true,
-      "latency_ms": 194
+      "latency_ms": 486
     },
     "gemini_ai": {
       "status": "HEALTHY",
