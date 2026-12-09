@@ -141,5 +141,21 @@
     "publish_id": "v_inbox_file~v2.7716975407384234002",
     "api_status": "SEND_TO_USER_INBOX",
     "privacy_level": "INBOX_DRAFT"
+  },
+  {
+    "slot_mode": "fyp",
+    "tiktok_api_mode": "inbox",
+    "title": "Perang 2 Negara Muslim Memanas Lagi, Saling Rudal",
+    "product_id": null,
+    "product_name": null,
+    "category": "Economy",
+    "url": "https://www.cnbcindonesia.com/news/20261209053109-4-792215/perang-2-negara-muslim-memanas-lagi-saling-rudal-ratusan-tewas",
+    "duration_sec": 31.9,
+    "compliance_passed": true,
+    "compliance_adjustments": 0,
+    "published_at": "2026-12-09 07:23:10 WIB",
+    "publish_id": "v_inbox_file~v2.7717092952749492242",
+    "api_status": "SEND_TO_USER_INBOX",
+    "privacy_level": "INBOX_DRAFT"
   }
 ]
