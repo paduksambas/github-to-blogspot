@@ -2,7 +2,8 @@
 title: "Asian Development Bank Koreksi Positif Proyeksi Ekonomi Indonesia, Tumbuh 5,4 Persen pada 2026-2027"
 labels: ["Bisnis", "Berita"]
 description: "ADB menaikkan proyeksi pertumbuhan ekonomi Indonesia menjadi 5,4% pada 2026-2027. Simak analisis ketahanan fiskal di tengah dinamika global."
-status: "draft"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/asian-development-bank-koreksi-positif.html"
 date: "2026-12-09"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-09-asian-development-bank-koreksi-positif-proyeksi-ek.jpg"
 source: "Media Nasional"
