@@ -74,6 +74,12 @@ def check_and_collect_metrics():
         print("[!] Secrets Facebook belum disetel.")
         return False
 
+    try:
+        from scripts.fb_token_helper import resolve_page_access_token
+    except ImportError:
+        from fb_token_helper import resolve_page_access_token
+    page_token = resolve_page_access_token(page_id, page_token)
+
     url = (
         f"https://graph.facebook.com/v19.0/{page_id}"
         f"?fields=name,followers_count,fan_count,instagram_business_account{{id,username,followers_count}}"

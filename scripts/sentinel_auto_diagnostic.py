@@ -64,7 +64,13 @@ def check_facebook_token_health() -> Dict[str, Any]:
             "latency_ms": 0
         }
 
-    url = f"https://graph.facebook.com/v19.0/{page_id}?fields=name,id,is_published,roles&access_token={urllib.parse.quote(token)}"
+    try:
+        from scripts.fb_token_helper import resolve_page_access_token
+    except ImportError:
+        from fb_token_helper import resolve_page_access_token
+    page_token = resolve_page_access_token(page_id, token)
+
+    url = f"https://graph.facebook.com/v19.0/{page_id}?fields=name,id,is_published&access_token={urllib.parse.quote(page_token)}"
     start = time.time()
     try:
         req = urllib.request.Request(url, method="GET")
