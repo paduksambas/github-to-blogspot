@@ -2428,7 +2428,7 @@
       <div class="metric-card">
         <div class="metric-label">🖼️ Kartu Berita (4:5)</div>
         <div class="metric-val" id="m-photo">0</div>
-        <div class="metric-sub">06:17–22:17 WIB (Tiap 2 Jam)</div>
+        <div class="metric-sub">07:17, 11:17, 15:17, 19:17 & 21:17 WIB (5×/Hari)</div>
       </div>
       <div class="metric-card">
         <div class="metric-label">📱 Facebook Story</div>
@@ -3814,18 +3814,14 @@
         title: "Master News Card (4:5)",
         workflowName: "Hourly Facebook Viral News Publisher",
         workflowFile: "facebook_hourly.yml",
-        scheduleText: "06:17–22:17 WIB (Tiap 2 Jam)",
+        scheduleText: "5× Sehari (07:17, 11:17, 15:17, 19:17 & 21:17 WIB)",
         historyFile: "facebook_published_history.json",
         minIntervalMinutes: 100, // Minimal 100 menit jeda aman
         slots: [
-          {h: 6, m: 17}, {h: 8, m: 17}, {h: 10, m: 17},
-          {h: 12, m: 17}, {h: 14, m: 17}, {h: 16, m: 17},
-          {h: 18, m: 17}, {h: 20, m: 17}, {h: 22, m: 17}
+          {h: 7, m: 17}, {h: 11, m: 17}, {h: 15, m: 17}, {h: 19, m: 17}, {h: 21, m: 17}
         ],
         nextTimesWIB: () => getNextDailyTime([
-          {h: 6, m: 17}, {h: 8, m: 17}, {h: 10, m: 17},
-          {h: 12, m: 17}, {h: 14, m: 17}, {h: 16, m: 17},
-          {h: 18, m: 17}, {h: 20, m: 17}, {h: 22, m: 17}
+          {h: 7, m: 17}, {h: 11, m: 17}, {h: 15, m: 17}, {h: 19, m: 17}, {h: 21, m: 17}
         ])
       },
       {
@@ -5103,7 +5099,7 @@
         lead: "Spesialis Infografis Berita Visual Padat untuk Feed Facebook & Instagram",
         aspectRatio: "4:5 (1080 x 1350 px)",
         targetAudience: "Pengguna mobile yang menyukai ringkasan berita visual cepat dan berbobot",
-        slots: "06:17–22:17 WIB (9 Slot Tiap 2 Jam)",
+        slots: "07:17, 11:17, 15:17, 19:17 & 21:17 WIB (5 Slot Prime-Time)",
         status: "🟢 Otonom & Aktif",
         accentColor: "#38bdf8",
         agents: [
@@ -5113,7 +5109,7 @@
           { no: "03", name: "Social Copywriter", role: "Copywriting ringkas kartu feed (headline tegas + 1 paragraf inti)" },
           { no: "06", name: "Interviewer", role: "Perumusan 1 pertanyaan pemantik komentar santun di akhir caption" },
           { no: "04", name: "Visual Designer", role: "Rendering kanvas 4:5 (1080x1350 px), kontras tinggi, margin safe-zone" },
-          { no: "07", name: "Daily Planner", role: "Penjadwalan 9 slot rilis 06:17–22:17 WIB (anti-spam spacing)" },
+          { no: "07", name: "Daily Planner", role: "Penjadwalan 5 slot prime-time 07:17–21:17 WIB (anti-spam spacing)" },
           { no: "08", name: "Business Planner", role: "Audit keterbacaan teks mobile & rasio CTR feed (target skor ≥ 80%)" },
           { no: "09", name: "Operations Sentinel", role: "Watchdog otomatisasi eksekusi runner & verifikasi unggah feed FB" }
         ]

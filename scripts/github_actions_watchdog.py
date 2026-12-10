@@ -46,8 +46,7 @@ PILLARS_ROSTER = [
         "history_file": "facebook_published_history.json",
         "is_blogger": False,
         "slots": [
-            (6, 17), (8, 17), (10, 17), (12, 17), (14, 17),
-            (16, 17), (18, 17), (20, 17), (22, 17)
+            (7, 17), (11, 17), (15, 17), (19, 17), (21, 17)
         ]
     },
     {
