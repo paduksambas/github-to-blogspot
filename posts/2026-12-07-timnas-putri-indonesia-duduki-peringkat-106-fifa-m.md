@@ -2,8 +2,9 @@
 title: "Timnas Putri Indonesia Duduki Peringkat 106 FIFA, Momentum Kebangkitan Garuda Pertiwi"
 labels: ["Bola", "Berita", "Hot"]
 description: "Timnas Putri Indonesia resmi menempati peringkat 106 FIFA edisi Desember 2026. Simak analisis performa, peta persaingan, dan masa depan Garuda Pertiwi."
-status: "draft"
-date: "2026-12-07"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/timnas-putri-indonesia-duduki-peringkat.html"
+date: "2026-12-10"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-07-timnas-putri-indonesia-duduki-peringkat-106-fifa-m.jpg"
 source: "ANTARA News"
 ---
