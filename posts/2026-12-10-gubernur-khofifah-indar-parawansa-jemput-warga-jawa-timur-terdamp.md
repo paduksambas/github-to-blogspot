@@ -2,8 +2,9 @@
 title: "Gubernur Khofifah Indar Parawansa Jemput Warga Jawa Timur Terdampak Kerusuhan di Wamena #short"
 labels: ['Nasional & Breaking', 'Kebijakan', 'Berita']
 description: "Analisis mendalam mengenai Gubernur Khofifah Indar Parawansa Jemput Warga Jawa Timur Terdampak Kerusuhan di Wamena #short. Menelaah regulasi resmi, fa"
-status: "draft"
-date: "2026-12-10"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/gubernur-khofifah-indar-parawansa.html"
+date: "2026-12-11"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-10-gubernur-khofifah-indar-parawansa-jemput-warga-jawa-timur-terdamp.jpg"
 ---
 
