@@ -2,8 +2,9 @@
 title: "PEMILIHAN WAKIL PRESIDEN BARU, GIMANA SKENARIONYA? #short"
 labels: ['Berita', 'Nasional & Breaking', 'Kebijakan']
 description: "Analisis mendalam mengenai PEMILIHAN WAKIL PRESIDEN BARU, GIMANA SKENARIONYA? #short. Menelaah regulasi resmi, fakta lapangan, dan implikasinya terhad"
-status: "draft"
-date: "2026-12-10"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/pemilihan-wakil-presiden-baru-gimana.html"
+date: "2026-12-11"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-10-pemilihan-wakil-presiden-baru-gimana-skenarionya-short.jpg"
 ---
 
