@@ -4,7 +4,7 @@
   "fan_count": 946,
   "token_status": "ONLINE",
   "error_message": "",
-  "checked_at": "2026-12-10 12:00:35 WIB",
+  "checked_at": "2026-12-10 12:36:36 WIB",
   "history": [
     {
       "date": "2026-11-27",
@@ -78,10 +78,10 @@
     }
   ],
   "instagram": {
-    "connected": false,
-    "ig_user_id": "",
-    "username": "",
-    "followers_count": 0
+    "connected": true,
+    "ig_user_id": "17841464452171102",
+    "username": "paduka_sambas",
+    "followers_count": 40
   },
   "insights_28d": {
     "available": false,
