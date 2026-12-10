@@ -2,8 +2,9 @@
 title: "Hakim Tegur Roy Suryo usai Sebut Kesaksian Kuasa Hukum Jokowi Sampah"
 labels: ['Kebijakan', 'Berita', 'Nasional & Breaking']
 description: "Analisis mendalam mengenai Hakim Tegur Roy Suryo usai Sebut Kesaksian Kuasa Hukum Jokowi Sampah. Menelaah regulasi resmi, fakta lapangan, dan implikas"
-status: "draft"
-date: "2026-12-09"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/hakim-tegur-roy-suryo-usai-sebut.html"
+date: "2026-12-10"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-09-hakim-tegur-roy-suryo-usai-sebut-kesaksian-kuasa-hukum-jokowi-sam.jpg"
 ---
 
