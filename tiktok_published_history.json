@@ -189,5 +189,21 @@
     "publish_id": "v_inbox_file~v2.7717375992616028180",
     "api_status": "SEND_TO_USER_INBOX",
     "privacy_level": "INBOX_DRAFT"
+  },
+  {
+    "slot_mode": "affiliate",
+    "tiktok_api_mode": "inbox",
+    "title": "Jas Hujan Setelan PVC Tebal Anti-Rembes",
+    "product_id": "oto-02",
+    "product_name": "Jas Hujan Setelan PVC Tebal Anti-Rembes",
+    "category": "Otomotif & Harian",
+    "url": null,
+    "duration_sec": 31.2,
+    "compliance_passed": true,
+    "compliance_adjustments": 0,
+    "published_at": "2026-12-10 11:39:44 WIB",
+    "publish_id": "v_inbox_file~v2.7717529592780834836",
+    "api_status": "SEND_TO_USER_INBOX",
+    "privacy_level": "INBOX_DRAFT"
   }
 ]
