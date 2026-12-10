@@ -269,6 +269,12 @@ def publish_story_to_facebook(image_path, page_id=None, page_token=None):
         print("[!] Gagal: FB_PAGE_ID atau FB_PAGE_ACCESS_TOKEN belum disetel.")
         return False
 
+    try:
+        from scripts.fb_token_helper import resolve_page_access_token
+    except ImportError:
+        from fb_token_helper import resolve_page_access_token
+    page_token = resolve_page_access_token(page_id, page_token)
+
     # Tahap 1: Upload Foto Unpublished
     upload_url = f"https://graph.facebook.com/v19.0/{page_id}/photos"
     boundary = "----WebKitFormBoundaryStoryPaduka"

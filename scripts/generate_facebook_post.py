@@ -613,6 +613,12 @@ def publish_to_facebook(image_path, caption, page_id=None, page_token=None, firs
         print("[!] Gagal: FB_PAGE_ID atau FB_PAGE_ACCESS_TOKEN belum disetel di environment.")
         return False
 
+    try:
+        from scripts.fb_token_helper import resolve_page_access_token
+    except ImportError:
+        from fb_token_helper import resolve_page_access_token
+    page_token = resolve_page_access_token(page_id, page_token)
+
     url = f"https://graph.facebook.com/v19.0/{page_id}/photos"
     print(f"[*] Mengirim postingan otomatis ke Halaman Facebook ID: {page_id}...")
 

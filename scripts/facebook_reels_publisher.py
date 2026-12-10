@@ -692,6 +692,12 @@ def publish_reels_to_facebook(video_path, caption, page_id=None, page_token=None
         print("[!] Gagal: FB_PAGE_ID atau FB_PAGE_ACCESS_TOKEN belum disetel.")
         return False
 
+    try:
+        from scripts.fb_token_helper import resolve_page_access_token
+    except ImportError:
+        from fb_token_helper import resolve_page_access_token
+    page_token = resolve_page_access_token(page_id, page_token)
+
     file_size = os.path.getsize(video_path)
 
     # Fase 1: Inisialisasi Session Reels
@@ -916,6 +922,11 @@ def run_reels_publisher(dry_run=False, force=False, mode="podcast"):
         # First Comment Engagement Booster (100% Relevan dengan Topik Video Reels)
         fb_page_token = os.environ.get("FB_PAGE_ACCESS_TOKEN", "")
         if fb_page_token:
+            try:
+                from scripts.fb_token_helper import resolve_page_access_token
+            except ImportError:
+                from fb_token_helper import resolve_page_access_token
+            fb_page_token = resolve_page_access_token(os.environ.get("FB_PAGE_ID", ""), fb_page_token)
             try:
                 try:
                     from first_comment_booster import generate_contextual_first_comment, post_first_comment_to_facebook

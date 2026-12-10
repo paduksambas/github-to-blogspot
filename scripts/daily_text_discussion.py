@@ -166,6 +166,12 @@ def publish_text_post_to_facebook(message, page_id=None, page_token=None):
         print("[!] Gagal: FB_PAGE_ID atau FB_PAGE_ACCESS_TOKEN belum disetel.")
         return False
 
+    try:
+        from scripts.fb_token_helper import resolve_page_access_token
+    except ImportError:
+        from fb_token_helper import resolve_page_access_token
+    page_token = resolve_page_access_token(page_id, page_token)
+
     url = f"https://graph.facebook.com/v19.0/{page_id}/feed"
     payload = urllib.parse.urlencode({
         "message": message,

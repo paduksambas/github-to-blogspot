@@ -69,6 +69,11 @@ def get_recent_posts_to_monitor(page_id: str, page_token: str, limit: int = 8) -
 
     # 1. Coba dari Meta Graph API langsung
     if page_id and page_token:
+        try:
+            from scripts.fb_token_helper import resolve_page_access_token
+        except ImportError:
+            from fb_token_helper import resolve_page_access_token
+        page_token = resolve_page_access_token(page_id, page_token)
         url = f"https://graph.facebook.com/v19.0/{page_id}/published_posts?fields=id,message,created_time&limit={limit}&access_token={urllib.parse.quote(page_token)}"
         try:
             req = urllib.request.Request(url, method="GET")
