@@ -1,19 +1,19 @@
 {
-  "timestamp": "2026-12-10 12:21:42 WIB",
-  "overall_system_status": "100_PERCENT_IMMORTAL_HEALTHY",
-  "is_immortal_ready": true,
+  "timestamp": "2026-12-10 12:30:50 WIB",
+  "overall_system_status": "CRITICAL_ATTENTION_NEEDED",
+  "is_immortal_ready": false,
   "diagnostics": {
     "facebook_token": {
-      "status": "HEALTHY",
-      "message": "Token Page aktif untuk 'Paduka Sambas' (ID: 128057603730117).",
-      "page_name": "Paduka Sambas",
-      "is_permanent": true,
-      "latency_ms": 287
+      "status": "CRITICAL_EXPIRED",
+      "message": "Token Facebook telah KEDALUWARSA. Perlu diperbarui di GitHub Secrets.",
+      "is_permanent": false,
+      "latency_ms": 215,
+      "raw_error": "{\"error\":{\"message\":\"Invalid OAuth 2.0 Access Token\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":2069032,\"is_transient\":false,\"error_user_title\":\"Token Akses Pengguna Tidak Didukung\",\"error_use"
     },
     "gemini_ai": {
       "status": "HEALTHY",
       "message": "Gemini API siap dan aktif (50 model tersedia).",
-      "latency_ms": 92
+      "latency_ms": 99
     },
     "youtube_extractor": {
       "status": "HEALTHY",
@@ -33,28 +33,28 @@
       "sample_healthy_feeds": [
         {
           "name": "YouTube Kompas TV",
-          "latency_ms": 51
+          "latency_ms": 422
         },
         {
           "name": "YouTube Narasi Newsroom",
-          "latency_ms": 152
+          "latency_ms": 282
         },
         {
           "name": "YouTube Metro TV",
-          "latency_ms": 465
+          "latency_ms": 353
         }
       ],
       "message": "8/8 feed berita online dan responsif."
     },
     "github_cron_heartbeat": {
       "status": "HEALTHY",
-      "last_heartbeat": "2026-12-10 12:21:45 WIB",
+      "last_heartbeat": "2026-12-10 12:30:53 WIB",
       "protection_status": "IMMORTAL_ACTIVE",
       "message": "Denyut nadi (Heartbeat) otomatis aktif. GitHub tidak akan pernah menonaktifkan cron."
     },
     "storage_integrity": {
       "status": "HEALTHY",
-      "total_published_history_records": 350,
+      "total_published_history_records": 352,
       "valid_files": [
         {
           "file": "facebook_published_history.json",
@@ -62,7 +62,7 @@
         },
         {
           "file": "facebook_story_history.json",
-          "count": 56
+          "count": 57
         },
         {
           "file": "facebook_text_history.json",
@@ -78,7 +78,7 @@
         }
       ],
       "corrupted_files": [],
-      "message": "Integritas data 100% aman (350 riwayat publikasi tersimpan rapi)."
+      "message": "Integritas data 100% aman (352 riwayat publikasi tersimpan rapi)."
     }
   }
 }
