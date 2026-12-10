@@ -205,5 +205,21 @@
     "publish_id": "v_inbox_file~v2.7717529592780834836",
     "api_status": "SEND_TO_USER_INBOX",
     "privacy_level": "INBOX_DRAFT"
+  },
+  {
+    "slot_mode": "fyp",
+    "tiktok_api_mode": "inbox",
+    "title": "Tim Nasional Sepak Bola Indonesia Ukir Sejarah di Guinness World Records Sebagai Juara Pertama FIFA ASEAN Cup 2026 \n\nGuinness World Records mempersembahkan piagam resmi kepada tim nasional sepak bola Indonesia yang penerimaannya diwakili oleh Ketua Umum Persatuan Sepak Bola Seluruh Indonesia (PSSI), Erick Thohir, serta Kepala Pelatih Timnas Indonesia, John Herdman, di acara konferensi pers pada Kamis, 10 Desember 2026 di Hotel Mulia Senayan, Jakarta.\n\n📲 Selengkapnya di PSSI.org\n\n‣ #PSSI",
+    "product_id": null,
+    "product_name": null,
+    "category": "Olahraga",
+    "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNbEw5NHREMFV2SWFFS21OTHhEcDdhZm9SM3BjaTF3UThUcnFWVEZ0SW0zSnhLUWw3cmFzUnM2Q0hfMEFpMGQ5Qlp2OW5Lbl9VRUFnY3dIYk1yY0x5ZlJuNFd0eFUwU1NuSmFmY2lNMG5KcTFOT3hJSU1lcWx2Y09WOTRhOXRwM01TYk4tclBZUTUtWWRua2ppU2FoZ21FSUZNM1pLUHNsQnEyQWJkNENJb0pCMGU5TXJSMG5lMjVOcC1wSmk0TF9ndk1aekZEcW8?oc=5",
+    "duration_sec": 63.0,
+    "compliance_passed": true,
+    "compliance_adjustments": 0,
+    "published_at": "2026-12-10 22:45:40 WIB",
+    "publish_id": "v_inbox_file~v2.7717701974272034822",
+    "api_status": "SEND_TO_USER_INBOX",
+    "privacy_level": "INBOX_DRAFT"
   }
 ]
