@@ -2,9 +2,9 @@
   "page_name": "Paduka Sambas",
   "followers_count": 946,
   "fan_count": 946,
-  "token_status": "EXPIRED",
-  "error_message": "{\"error\":{\"message\":\"Any of the pages_read_engagement, pages_manage_metadata,\\n        pages_read_user_content, pages_manage_ads, pages_show_list or\\n        pages_messaging permission(s) must be granted before impersonating a\\n        user",
-  "checked_at": "2026-12-10 11:00:36 WIB",
+  "token_status": "ONLINE",
+  "error_message": "",
+  "checked_at": "2026-12-10 12:00:35 WIB",
   "history": [
     {
       "date": "2026-11-27",
@@ -68,6 +68,11 @@
     },
     {
       "date": "2026-12-09",
+      "followers_count": 946,
+      "fan_count": 946
+    },
+    {
+      "date": "2026-12-10",
       "followers_count": 946,
       "fan_count": 946
     }
