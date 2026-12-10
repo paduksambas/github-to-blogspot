@@ -2,8 +2,9 @@
 title: "HABIBUROKHMAN SEBUT HILAL TERPILIHNYA SUGIONO SEBAGAI WAPRES MAKIN TERLIHAT #short"
 labels: ['Berita', 'Kebijakan', 'Nasional & Breaking']
 description: "Analisis mendalam mengenai HABIBUROKHMAN SEBUT HILAL TERPILIHNYA SUGIONO SEBAGAI WAPRES MAKIN TERLIHAT #short. Menelaah regulasi resmi, fakta lapangan"
-status: "draft"
-date: "2026-12-10"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/habiburokhman-sebut-hilal-terpilihnya.html"
+date: "2026-12-11"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-10-habiburokhman-sebut-hilal-terpilihnya-sugiono-sebagai-wapres-maki.jpg"
 ---
 
