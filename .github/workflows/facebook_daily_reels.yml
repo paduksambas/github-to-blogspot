@@ -125,9 +125,15 @@ jobs:
             echo "[*] Tidak ada pembaruan riwayat Reels yang perlu di-commit."
           else
             git commit -m "chore(facebook): sync daily reels history [skip ci]"
-            git pull --rebase origin main || true
-            git push origin main
-            echo "[+] Berhasil memperbarui riwayat Reels Facebook ke repository."
+            for i in 1 2 3; do
+              git fetch origin main
+              git rebase --autostash -X ours origin/main || (git rebase --abort || true; git merge origin/main -X ours -m "merge remote [skip ci]")
+              if git push origin main; then
+                echo "[+] Berhasil memperbarui riwayat Reels Facebook ke repository."
+                break
+              fi
+              sleep 2
+            done
           fi
 
       - name: Notify Telegram on Failure
