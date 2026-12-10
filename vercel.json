@@ -2,6 +2,7 @@
   "version": 2,
   "framework": null,
   "outputDirectory": "docs",
+  "ignoreCommand": "git rev-parse --verify HEAD^ >/dev/null 2>&1 && git diff --quiet HEAD^ HEAD -- docs/ api/ vercel.json",
   "functions": {
     "api/tiktok/[action].js": {
       "maxDuration": 60
