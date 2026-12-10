@@ -1573,5 +1573,40 @@
         "code": 200
       }
     }
+  },
+  "padukasambas.blogspot.com/2026/12/tragedi-siswi-sma-di-malang-tewas.html": {
+    "title": "Tragedi Siswi SMA di Malang Tewas Dianiaya | PARASOT: Analisis Kebijakan, Realitas Lapangan, dan Dampaknya Bagi Masyarakat",
+    "url": "https://padukasambas.blogspot.com/2026/12/tragedi-siswi-sma-di-malang-tewas.html",
+    "pushed_at": "2026-12-10 11:41:34 WIB",
+    "google_websub": {
+      "https://pubsubhubbub.appspot.com/": {
+        "status": "success",
+        "code": 204,
+        "msg": "Publish signal accepted by hub"
+      },
+      "https://pubsubhubbub.superfeedr.com/": {
+        "status": "success",
+        "code": 204,
+        "msg": "Publish signal accepted by hub"
+      }
+    },
+    "indexnow": {
+      "https://api.indexnow.org/indexnow": {
+        "status": "success",
+        "code": 202,
+        "urls_count": 1
+      },
+      "https://www.bing.com/indexnow": {
+        "status": "success",
+        "code": 202,
+        "urls_count": 1
+      }
+    },
+    "aggregators": {
+      "pingomatic": {
+        "status": "success",
+        "code": 200
+      }
+    }
   }
 }

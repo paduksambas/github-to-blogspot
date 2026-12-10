@@ -2,8 +2,9 @@
 title: "Tragedi Siswi SMA di Malang Tewas Dianiaya | PARASOT: Analisis Kebijakan, Realitas Lapangan, dan Dampaknya Bagi Masyarakat"
 labels: ['Berita', 'Nasional & Breaking', 'Kebijakan']
 description: "Analisis mendalam mengenai Tragedi Siswi SMA di Malang Tewas Dianiaya | PARASOT. Menelaah regulasi resmi, fakta lapangan, dan implikasinya terhadap stabili"
-status: "draft"
-date: "2026-12-02"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/tragedi-siswi-sma-di-malang-tewas.html"
+date: "2026-12-10"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-02-tragedi-siswi-sma-di-malang-tewas-dianiaya-parasot.jpg"
 ---
 
