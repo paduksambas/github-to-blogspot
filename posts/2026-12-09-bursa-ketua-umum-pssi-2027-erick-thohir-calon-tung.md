@@ -2,8 +2,9 @@
 title: "Bursa Ketua Umum PSSI 2027: Erick Thohir Calon Tunggal, Arah Baru Sepak Bola Nasional Jadi Sorotan"
 labels: ["Bola", "Berita", "Hot"]
 description: "Bursa Ketum PSSI periode 2027 mengerucut pada Erick Thohir sebagai calon tunggal. Menilik kelanjutan program naturalisasi dan masa depan sepak bola Indonesia."
-status: "draft"
-date: "2026-12-09"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/bursa-ketua-umum-pssi-2027-erick-thohir.html"
+date: "2026-12-10"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-09-bursa-ketua-umum-pssi-2027-erick-thohir-calon-tung.jpg"
 source: "Instagram"
 ---
