@@ -2,9 +2,9 @@ name: Facebook Health & Follower Metrics Monitor
 
 on:
   schedule:
-    # Berjalan setiap 30 menit pada menit :28 & :58 (offset 15 menit dari Agen 09 :13 & :43)
-    # Berfungsi ganda sebagai Backup Alarm Anti-Tidur untuk membangunkan Agen 09
-    - cron: '28,58 * * * *'
+    # Berjalan 1x sehari pukul 06:28 WIB (23:28 UTC) sebelum slot posting pertama 07:17 WIB
+    # Hemat kuota GitHub Actions & sangat aman dari rate-limit Meta Graph API
+    - cron: '28 23 * * *'
 
   workflow_dispatch:
 
