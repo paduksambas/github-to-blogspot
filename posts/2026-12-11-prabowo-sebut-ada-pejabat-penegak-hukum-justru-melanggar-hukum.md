@@ -2,7 +2,8 @@
 title: "Prabowo Sebut Ada Pejabat Penegak Hukum Justru Melanggar Hukum"
 labels: ['Kebijakan', 'Nasional & Breaking', 'Berita']
 description: "Analisis mendalam mengenai Prabowo Sebut Ada Pejabat Penegak Hukum Justru Melanggar Hukum. Menelaah regulasi resmi, fakta lapangan, dan implikasinya t"
-status: "draft"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/prabowo-sebut-ada-pejabat-penegak-hukum.html"
 date: "2026-12-11"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-11-prabowo-sebut-ada-pejabat-penegak-hukum-justru-melanggar-hukum.jpg"
 ---
