@@ -481,10 +481,15 @@
         box.innerHTML = recent.map(h => {
           const isAff = h.slot_mode === "affiliate";
           const stOk = String(h.api_status || "").includes("SEND") || String(h.api_status || "").includes("PUBLISH");
+          const kwText = h.search_keywords || h.product_name || "";
+          const kwBtn = (isAff && kwText)
+            ? `<button class="btn btn-ghost" style="padding:3px 9px; font-size:0.7rem;" onclick="navigator.clipboard&&navigator.clipboard.writeText(${JSON.stringify(kwText)});this.textContent='✅ Tersalin';">📋 Salin Kata Kunci Shop</button>`
+            : "";
           return `<div class="run-row">
             <div style="max-width:74%;">
               <div style="color:#fff; font-weight:700;">${isAff ? "🛒" : "🔥"} ${String(h.title || "Video TikTok").split(/\r?\n/)[0].slice(0, 62)}</div>
               <div style="font-size:0.72rem; color:#94a3b8;">${h.published_at || ""} • ${h.category || "FYP"} • ${h.duration_sec || "--"}s • ${h.tiktok_api_mode === "direct" ? "Direct" : "Inbox"}</div>
+              ${kwText ? `<div style="margin-top:4px; display:flex; gap:8px; align-items:center; flex-wrap:wrap;"><code style="font-size:0.7rem; color:#fde047;">Shop: ${kwText}</code>${kwBtn}</div>` : ""}
             </div>
             <span class="badge ${stOk ? (isAff ? 'b-cyan' : 'b-green') : 'b-amber'}">${h.privacy_level || h.api_status || "OK"}</span>
           </div>`;

@@ -1130,6 +1130,8 @@ def agent_tt05_publish_and_record(
         "title": headline,
         "product_id": item.get("id") if mode == "affiliate" else None,
         "product_name": item.get("product_name") if mode == "affiliate" else None,
+        "search_keywords": item.get("search_keywords_tiktok") if mode == "affiliate" else None,
+        "price_range": item.get("sweet_spot_price_idr") if mode == "affiliate" else None,
         "category": item.get("category", "FYP"),
         "url": item.get("url") if mode == "fyp" else None,
         "duration_sec": round(duration_sec, 1),
@@ -1159,26 +1161,36 @@ def agent_tt05_publish_and_record(
     allowed = creator.get("privacy_level_options", ["SELF_ONLY"])
     desired = os.environ.get("TIKTOK_PRIVACY_LEVEL", "PUBLIC_TO_EVERYONE").strip() or "PUBLIC_TO_EVERYONE"
     chosen_privacy = desired if desired in allowed else allowed[0]
-    try:
-        res = pub.upload_video_direct_post(
-            access_token=access_token,
-            video_path=video_path,
-            title=caption,
-            privacy_level=chosen_privacy,
-            disable_comment=bool(creator.get("comment_disabled", False)),
-            disable_duet=bool(creator.get("duet_disabled", False)),
-            disable_stitch=bool(creator.get("stitch_disabled", False)),
-            poll=True,
-        )
-    except Exception as exc:
-        # App TikTok yang belum lulus Audit/Production ditolak Direct Post pada akun Publik -> fallback otomatis ke Inbox Draft!
-        if "unaudited_client_can_only_post_to_private_accounts" in str(exc):
-            print("[Agen TT-05] App TikTok belum lulus Audit/Production untuk Direct Post akun publik -> fallback aman ke Inbox Draft!")
-            tiktok_mode = "inbox"
-            record["tiktok_api_mode"] = "inbox"
-            res = pub.upload_video_inbox_draft(access_token, video_path, poll=True)
-        else:
-            raise
+
+    # Produk Affiliate wajib masuk Inbox Draft agar Admin bisa menempel Keranjang Kuning di aplikasi TikTok
+    # sebelum video tayang ke publik (API TikTok tidak menyediakan auto-attach Keranjang Kuning).
+    force_aff_inbox = (mode == "affiliate" and os.environ.get("TIKTOK_AFFILIATE_INBOX_ONLY", "true").lower() != "false")
+    if force_aff_inbox:
+        print("[Agen TT-05] Mode Affiliate: mengirim ke Inbox Draft agar siap ditautkan Keranjang Kuning di HP!")
+        tiktok_mode = "inbox"
+        record["tiktok_api_mode"] = "inbox"
+        res = pub.upload_video_inbox_draft(access_token, video_path, poll=True)
+    else:
+        try:
+            res = pub.upload_video_direct_post(
+                access_token=access_token,
+                video_path=video_path,
+                title=caption,
+                privacy_level=chosen_privacy,
+                disable_comment=bool(creator.get("comment_disabled", False)),
+                disable_duet=bool(creator.get("duet_disabled", False)),
+                disable_stitch=bool(creator.get("stitch_disabled", False)),
+                poll=True,
+            )
+        except Exception as exc:
+            # App TikTok yang belum lulus Audit/Production ditolak Direct Post pada akun Publik -> fallback otomatis ke Inbox Draft!
+            if "unaudited_client_can_only_post_to_private_accounts" in str(exc):
+                print("[Agen TT-05] App TikTok belum lulus Audit/Production untuk Direct Post akun publik -> fallback aman ke Inbox Draft!")
+                tiktok_mode = "inbox"
+                record["tiktok_api_mode"] = "inbox"
+                res = pub.upload_video_inbox_draft(access_token, video_path, poll=True)
+            else:
+                raise
 
     record["privacy_level"] = chosen_privacy if tiktok_mode == "direct" else "INBOX_DRAFT"
     record["publish_id"] = res.get("publish_id")
@@ -1197,13 +1209,27 @@ def agent_tt05_publish_and_record(
                 f"Status API: {record['api_status']}\n"
                 f"Publish ID: {record['publish_id']}",
             )
+        elif mode == "affiliate":
+            kw_shop = str(item.get("search_keywords_tiktok") or safe_title)
+            price_shop = str(item.get("sweet_spot_price_idr") or "Terjangkau")
+            _send_telegram_ping(
+                "TikTok Affiliate Siap Pasang Keranjang Kuning",
+                f"Produk: *{safe_title}*\n"
+                f"Kisaran Harga: {price_shop}\n"
+                f"🔎 Kata Kunci TikTok Shop: `{kw_shop}`\n\n"
+                f"*Cara Pasang 15 Detik di HP:*\n"
+                f"1. Pastikan produk '{kw_shop}' (Rating >= 4.8) sudah masuk Showcase/Etalase.\n"
+                f"2. Buka TikTok -> Kotak Masuk -> Notifikasi Sistem -> buka Draft ini.\n"
+                f"3. Klik Berikutnya -> + Tambah tautan -> Produk -> pilih produk di atas -> tempel caption -> Posting!\n\n"
+                f"*Caption Siap Salin:*\n{safe_caption}",
+            )
         else:
             _send_telegram_ping(
                 "TikTok Biro 6 Masuk Inbox Draft",
                 f"Mode: {mode.upper()} (Menunggu Audit Production untuk Direct Post)\n"
                 f"Judul: {safe_title}\n"
                 f"Status API: {record['api_status']}\n\n"
-                f"Caption siap salin:\n{safe_caption}",
+                f"*Caption siap salin:*\n{safe_caption}",
             )
 
     return record
