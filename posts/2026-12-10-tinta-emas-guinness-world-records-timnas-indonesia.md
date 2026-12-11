@@ -2,8 +2,9 @@
 title: "Tinta Emas Guinness World Records: Timnas Indonesia Sah Jadi Penguasa Perdana FIFA ASEAN Cup 2026"
 labels: ["Bola", "Berita"]
 description: "Timnas Indonesia resmi masuk Guinness World Records usai menjuarai FIFA ASEAN Cup 2026. Simak analisis kemenangan bersejarah di bawah asuhan John Herdman."
-status: "draft"
-date: "2026-12-10"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/tinta-emas-guinness-world-records.html"
+date: "2026-12-11"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-10-tinta-emas-guinness-world-records-timnas-indonesia.jpg"
 source: "Facebook"
 ---
