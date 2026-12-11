@@ -13,3 +13,7 @@ venv/
 !docs/*.mp3
 posts/facebook_drafts/*.mp4
 posts/facebook_drafts/*.mp3
+remotion-tiktok/node_modules/
+remotion-tiktok/out/
+remotion-tiktok/public/audio/vo_*.wav
+remotion-tiktok/public/product/current*

@@ -463,6 +463,282 @@ def _draw_centered_text(
     draw.text((tx, ty), text, font=font, fill=fill)
 
 
+def _fetch_affiliate_product_image(item: Dict[str, Any], dest_path: Path) -> Path:
+    """
+    Mengambil foto produk resolusi tinggi untuk Remotion Showcase:
+      1. Foto asli manual di assets/products/<product_id>.{jpg,png,webp} (prioritas utama!)
+      2. URL khusus item['product_image_url']
+      3. Pencarian foto produk otomatis Pixabay / Pexels berdasar kategori & kata kunci produk
+      4. Fallback foto kategori resolusi tinggi
+    """
+    import urllib.parse
+
+    dest_path.parent.mkdir(parents=True, exist_ok=True)
+    pid = str(item.get("id") or "").strip()
+    products_dir = ASSETS_DIR / "products"
+    if pid and products_dir.exists():
+        for ext in ("jpg", "jpeg", "png", "webp"):
+            cand = products_dir / f"{pid}.{ext}"
+            if cand.exists():
+                im = ImageOps.fit(Image.open(cand).convert("RGB"), (960, 720), method=Image.Resampling.LANCZOS)
+                im.save(dest_path, "JPEG", quality=92)
+                print(f"[Agen TT-03 Remotion] Memakai foto produk asli lokal: {cand.name}")
+                return dest_path
+
+    candidate_urls: List[str] = []
+    if str(item.get("product_image_url") or "").startswith("http"):
+        candidate_urls.append(str(item["product_image_url"]))
+
+    # Map kata kunci Bahasa Indonesia -> query foto studio Inggris yang bersih
+    pname = str(item.get("product_name") or "").lower()
+    pcat = str(item.get("category") or "").lower()
+    kw_map = [
+        (("parfum", "edp", "wangi"), "luxury perfume bottle studio product"),
+        (("sunscreen", "serum", "skincare", "moisturizer", "wajah", "toner"), "skincare bottle cosmetic studio product"),
+        (("jas hujan", "hujan", "motor"), "raincoat waterproof motorcycle jacket"),
+        (("charger", "kabel", "gan", "powerbank", "tws", "earbuds", "fan", "pendingin", "holder"), "modern electronics gadget desk product"),
+        (("kopi", "matcha", "minuman", "botol", "tumbler"), "stainless tumbler bottle studio"),
+        (("buku", "money", "habits", "finansial"), "minimalist hardcover book desk flatlay"),
+        (("noda", "pembersih", "sabun", "deterjen", "sepatu"), "clean white sneakers laundry cleaning"),
+        (("tripod", "ring light", "mic", "konten"), "creator studio tripod microphone"),
+        (("kesehatan", "pasta gigi", "hair", "rambut", "vitamin"), "bathroom hair care shampoo bottle studio"),
+    ]
+    img_query = "modern lifestyle product studio photography"
+    for keys, q_en in kw_map:
+        if any(k in pname or k in pcat for k in keys):
+            img_query = q_en
+            break
+
+    px_key = os.environ.get("PIXABAY_API_KEY", "").strip()
+    if px_key:
+        try:
+            q_url = f"https://pixabay.com/api/?key={urllib.parse.quote(px_key)}&q={urllib.parse.quote(img_query)}&image_type=photo&safesearch=true&per_page=8"
+            req = urllib.request.Request(q_url, headers={"User-Agent": "PadukaSambas-Remotion/2.0"})
+            with urllib.request.urlopen(req, timeout=12, context=SSL_CONTEXT) as resp:
+                hits = json.loads(resp.read().decode("utf-8")).get("hits") or []
+                for h in hits:
+                    u = h.get("largeImageURL") or h.get("webformatURL")
+                    if u:
+                        candidate_urls.append(u)
+                        break
+        except Exception as e:
+            print(f"[Agen TT-03 Remotion] Info foto Pixabay dilewati: {e}")
+
+    pe_key = os.environ.get("PEXELS_API_KEY", "").strip()
+    if pe_key and len(candidate_urls) < 2:
+        try:
+            p_url = f"https://api.pexels.com/v1/search?query={urllib.parse.quote(img_query)}&per_page=5&orientation=landscape"
+            req = urllib.request.Request(p_url, headers={"Authorization": pe_key, "User-Agent": "PadukaSambas-Remotion/2.0"})
+            with urllib.request.urlopen(req, timeout=12, context=SSL_CONTEXT) as resp:
+                photos = json.loads(resp.read().decode("utf-8")).get("photos") or []
+                for ph in photos:
+                    u = (ph.get("src") or {}).get("large")
+                    if u:
+                        candidate_urls.append(u)
+                        break
+        except Exception as e:
+            print(f"[Agen TT-03 Remotion] Info foto Pexels dilewati: {e}")
+
+    if item.get("category") in CATEGORY_BG_IMAGES:
+        candidate_urls.append(CATEGORY_BG_IMAGES[item["category"]])
+    # Curated topic-exact fallback photos (bebas merek/logo) agar selalu sesuai topik produk
+    topic_fallbacks = [
+        (("parfum", "edp", "wangi"), "https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?w=1080&q=85"),
+        (("sunscreen", "serum", "skincare"), "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=1080&q=85"),
+        (("charger", "kabel", "gan", "powerbank", "tws"), "https://images.unsplash.com/photo-1583863788434-e58a36330cf0?w=1080&q=85"),
+        (("jas hujan", "hujan", "motor"), "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=1080&q=85"),
+        (("buku", "money", "habits"), "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=1080&q=85"),
+        (("noda", "pembersih", "sepatu"), "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=1080&q=85"),
+    ]
+    for keys, u_exact in topic_fallbacks:
+        if any(k in pname for k in keys):
+            # Prioritize exact topic photo ahead of generic category fallback
+            candidate_urls.insert(0 if not px_key else 1, u_exact)
+            break
+    candidate_urls.append(CATEGORY_BG_IMAGES["FYP"])
+
+    for u in candidate_urls:
+        try:
+            req = urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"})
+            with urllib.request.urlopen(req, timeout=12, context=SSL_CONTEXT) as resp:
+                im = ImageOps.fit(Image.open(io.BytesIO(resp.read())).convert("RGB"), (960, 720), method=Image.Resampling.LANCZOS)
+                im.save(dest_path, "JPEG", quality=92)
+                print(f"[Agen TT-03 Remotion] Foto produk siap ({im.size}): {dest_path.name}")
+                return dest_path
+        except Exception:
+            continue
+
+    fallback = _load_bg_image("affiliate", item)
+    im = ImageOps.fit(fallback.convert("RGB"), (960, 720), method=Image.Resampling.LANCZOS)
+    im.save(dest_path, "JPEG", quality=90)
+    return dest_path
+
+
+def _build_affiliate_bullets(item: Dict[str, Any], dialogue: List[Dict[str, str]]) -> List[str]:
+    """Menyusun 3 poin keunggulan konsumen yang bersih, singkat & bebas catatan internal komisi/overclaim."""
+    explicit = item.get("bullets") or item.get("highlights")
+    if isinstance(explicit, list) and len(explicit) >= 3:
+        return [_sanitize_headline(str(x), max_chars=56).rstrip(" &-") for x in explicit[:3]]
+
+    pname = str(item.get("product_name") or "").lower()
+    pcat = str(item.get("category") or "").lower()
+    price = str(item.get("sweet_spot_price_idr") or "Terjangkau").strip()
+
+    # Poin 1 & 2 khusus sudut pandang pembeli (bukan catatan internal affiliate!)
+    benefit_presets = [
+        (("parfum", "edp", "wangi"), ("Aroma elegan & segar untuk aktivitas kerja maupun santai", "Praktis dibawa harian dalam ukuran compact 30ml–50ml")),
+        (("sunscreen", "spf", "skincare"), ("Tekstur ringan nyaman dipakai tanpa kesan abu-abu (whitecast)", "Mendukung perlindungan kulit harian dengan formulasi BPOM")),
+        (("charger", "kabel", "gan", "powerbank", "tws"), ("Pengisian cepat & stabil untuk perangkat harian Anda", "Material kokoh tahan tekuk untuk pemakaian jangka panjang")),
+        (("jas hujan", "hujan", "motor"), ("Bahan tebal & jahitan rapat bantu cegah rembes saat hujan", "Model setelan praktis nyaman dipakai berkendara motor")),
+        (("buku", "money", "habits"), ("Bahasa ringan mudah dipahami untuk upgrade mindset finansial", "Cetakan original rapi cocok untuk koleksi maupun hadiah")),
+        (("noda", "pembersih", "oksigen"), ("Bantu angkat noda membandel tanpa merusak serat kain", "Cara pakai praktis cukup direndam air hangat di rumah")),
+    ]
+    b1, b2 = ("Praktis & nyaman digunakan mendukung kebutuhan harian", "Kualitas terkurasi dengan ribuan ulasan positif pembeli")
+    for keys, (p1, p2) in benefit_presets:
+        if any(k in pname or k in pcat for k in keys):
+            b1, b2 = p1, p2
+            break
+
+    return [
+        b1,
+        b2,
+        f"Harga bersahabat di {price} • Rating toko ≥ 4.8",
+    ]
+
+
+def agent_tt03_render_affiliate_remotion(
+    item: Dict[str, Any],
+    headline: str,
+    dialogue: List[Dict[str, str]],
+    output_mp4: Path,
+    preview_jpg: Optional[Path] = None,
+) -> Tuple[Path, float]:
+    """
+    Merender video TikTok Affiliate bergaya Motion Graphics Remotion (mirip DDWFLY Tools Studio)
+    lengkap dengan Intro Paduka Sambas, Showcase Foto Produk, 3 Poin Keunggulan sinkron suara 2-host,
+    Trust Verdict Paduka & Lara, serta CTA Keranjang Kuning Safe-Zone 2026.
+    Fallback otomatis ke Studio V2 Pillow bila Remotion/Node belum terpasang.
+    """
+    remotion_dir = REPO_ROOT / "remotion-tiktok"
+    if not (remotion_dir / "node_modules" / ".bin").exists():
+        print("[Agen TT-03 Remotion] node_modules Remotion belum terpasang -> fallback aman ke Studio V2.")
+        return agent_tt03_render_tiktok_30fps("affiliate", item, headline, dialogue, output_mp4, preview_jpg=preview_jpg)
+
+    ff = find_ffmpeg_exe()
+    output_mp4.parent.mkdir(parents=True, exist_ok=True)
+    fps = 30
+    vo_delay = 6
+    ts = int(datetime.now().timestamp())
+    vo_name = f"vo_aff_{ts}.wav"
+    vo_path = remotion_dir / "public" / "audio" / vo_name
+    prod_img_path = remotion_dir / "public" / "product" / f"current-prod-{ts}.jpg"
+    props_path = remotion_dir / "out" / f"props-{ts}.json"
+    (remotion_dir / "out").mkdir(parents=True, exist_ok=True)
+
+    print("[Agen TT-03 Remotion] Merakit audio 2-Suara bersih (mix_bgm=False) & WordBoundary...")
+    cues, exact_dur = asyncio.run(
+        create_dual_host_podcast_audio_and_cues(dialogue, str(vo_path), ff, mix_bgm=False)
+    )
+    _fetch_affiliate_product_image(item, prod_img_path)
+
+    # Hitung batas scene eksak dari pergantian giliran bicara Paduka & Lara
+    turn_starts: Dict[int, float] = {}
+    for c in cues:
+        ti = int(c.get("turn_idx", 0))
+        if ti not in turn_starts:
+            turn_starts[ti] = float(c.get("start", 0.0))
+
+    to_f = lambda s: vo_delay + int(round(s * fps))
+    total_main_frames = max(270, vo_delay + int(round((exact_dur + 1.2) * fps)))
+    s2 = max(48, to_f(turn_starts.get(1, exact_dur * 0.20)) - 4)
+    b1 = max(s2 + 4, to_f(turn_starts.get(1, exact_dur * 0.22)))
+    b2 = max(b1 + 24, to_f(turn_starts.get(2, exact_dur * 0.42)))
+    b3 = max(b2 + 24, to_f(turn_starts.get(3, exact_dur * 0.58)))
+    last_turn_s = turn_starts.get(max(turn_starts.keys(), default=4), exact_dur * 0.76)
+    s3 = max(b3 + 28, to_f(last_turn_s) - 18)
+    s4 = max(s3 + 34, min(total_main_frames - 42, to_f(last_turn_s) + 18))
+
+    captions = [
+        {
+            "startFrame": vo_delay + int(round(float(c["start"]) * fps)),
+            "endFrame": vo_delay + int(round((float(c["end"]) + 0.14) * fps)),
+            "text": str(c.get("text") or "").strip(),
+            "speaker": "PADUKA" if str(c.get("speaker", "")).upper().startswith("P") else "LARA",
+        }
+        for c in cues
+        if str(c.get("text") or "").strip()
+    ]
+
+    palettes = {
+        "Gadget & Elektronik": ("#22d3ee", "#facc15"),
+        "Otomotif & Harian": ("#38bdf8", "#f97316"),
+        "Rumah Tangga & Solutif": ("#10b981", "#facc15"),
+        "Buku & Finansial": ("#facc15", "#38bdf8"),
+        "Kesehatan & Oral/Hair Care": ("#34d399", "#22d3ee"),
+        "Skincare & Personal Care": ("#f472b6", "#facc15"),
+    }
+    acc_a, acc_b = palettes.get(str(item.get("category") or ""), ("#22d3ee", "#facc15"))
+    hook_txt = _sanitize_headline((dialogue[0]["text"] if dialogue else headline), max_chars=56)
+
+    props = {
+        "category": str(item.get("category") or "Pilihan"),
+        "hook": hook_txt,
+        "productName": _sanitize_headline(item.get("product_name") or headline, max_chars=52),
+        "priceRange": str(item.get("sweet_spot_price_idr") or "Harga Terjangkau"),
+        "ratingLabel": "Toko ≥ 4.8 • Terkurasi",
+        "bullets": _build_affiliate_bullets(item, dialogue),
+        "productImage": f"product/{prod_img_path.name}",
+        "accentA": acc_a,
+        "accentB": acc_b,
+        "voiceoverFile": vo_name,
+        "introVariant": ["CREST", "PADUKA", "AFFILIATE"][ts % 3],
+        "timing": {
+            "durationInFrames": total_main_frames,
+            "s2Start": s2,
+            "b1Start": b1,
+            "b2Start": b2,
+            "b3Start": b3,
+            "s3Start": s3,
+            "s4Start": s4,
+            "captions": captions,
+        },
+    }
+    props_path.write_text(json.dumps(props, indent=2, ensure_ascii=False), encoding="utf-8")
+
+    try:
+        out_abs = output_mp4.resolve()
+        render_cmd = [
+            "npx", "remotion", "render", "src/index.ts", "AffiliateReel",
+            str(out_abs), f"--props={props_path.resolve()}",
+            "--codec=h264", "--pixel-format=yuv420p", "--audio-codec=aac",
+        ]
+        if os.name == "nt":
+            render_cmd = ["cmd", "/c"] + render_cmd
+
+        print(f"[Agen TT-03 Remotion] Rendering Remotion AffiliateReel ({exact_dur:.1f}s + intro) ke {out_abs.name}...")
+        subprocess.run(render_cmd, cwd=str(remotion_dir), check=True)
+
+        if preview_jpg and out_abs.exists():
+            # Ambil frame di Scene 2 setelah Bullet 2 mulai masuk agar showcase terlihat penuh & hidup
+            still_frame = 44 + min(total_main_frames - 25, max(s2 + 35, b2 + 12))
+            still_cmd = [
+                "npx", "remotion", "still", "src/index.ts", "AffiliateReel",
+                str(preview_jpg.resolve()), f"--props={props_path.resolve()}", f"--frame={still_frame}",
+            ]
+            if os.name == "nt":
+                still_cmd = ["cmd", "/c"] + still_cmd
+            subprocess.run(still_cmd, cwd=str(remotion_dir), check=False)
+
+        if not out_abs.exists() or out_abs.stat().st_size == 0:
+            raise RuntimeError("Remotion output MP4 kosong.")
+        print(f"[Agen TT-03 Remotion] ✅ SUKSES: {out_abs.name} ({out_abs.stat().st_size // 1024} KB)")
+        return out_abs, exact_dur + 1.47
+    finally:
+        vo_path.unlink(missing_ok=True)
+        prod_img_path.unlink(missing_ok=True)
+        props_path.unlink(missing_ok=True)
+
+
 def agent_tt03_render_tiktok_30fps(
     mode: str,
     item: Dict[str, Any],
@@ -954,7 +1230,10 @@ def main() -> int:
     out_mp4 = DRAFTS_DIR / f"tiktok_{mode}_{ts}.mp4"
     prev_jpg = Path(args.preview_jpg) if args.preview_jpg else None
 
-    video_path, dur = agent_tt03_render_tiktok_30fps(mode, item, headline, dialogue, out_mp4, preview_jpg=prev_jpg)
+    if mode == "affiliate":
+        video_path, dur = agent_tt03_render_affiliate_remotion(item, headline, dialogue, out_mp4, preview_jpg=prev_jpg)
+    else:
+        video_path, dur = agent_tt03_render_tiktok_30fps(mode, item, headline, dialogue, out_mp4, preview_jpg=prev_jpg)
     rec = agent_tt05_publish_and_record(mode, item, headline, caption, video_path, dur, notes, dry_run=args.dry_run)
 
     print("\n--- RINGKASAN EKSEKUSI DIVISI TIKTOK ---")

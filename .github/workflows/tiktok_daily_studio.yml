@@ -49,17 +49,25 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: Setup Node.js (Remotion Affiliate Studio)
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: 'remotion-tiktok/package-lock.json'
+
       - name: Setup Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
           cache: 'pip'
 
-      - name: Install dependencies (FFmpeg + Python libs)
+      - name: Install dependencies (FFmpeg + Python libs + Remotion Chromium)
         run: |
-          sudo apt-get update && sudo apt-get install -y ffmpeg
+          sudo apt-get update && sudo apt-get install -y ffmpeg libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2t64 || sudo apt-get install -y ffmpeg libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2
           python -m pip install --upgrade pip
           pip install -r requirements.txt
+          cd remotion-tiktok && npm ci
 
       - name: Run Independent TikTok Autonomous Studio (5 Agen TT-01..TT-05)
         env:

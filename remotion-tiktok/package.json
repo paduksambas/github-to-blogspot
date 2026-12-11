@@ -1,0 +1,21 @@
+{
+  "name": "paduka-tiktok-remotion",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Remotion 9:16 TikTok Affiliate Motion-Graphics Showcase Studio for Paduka Sambas",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render:sample": "remotion render src/index.ts AffiliateReel out/sample-affiliate.mp4",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.280",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.280"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "typescript": "^5.7.2"
+  }
+}

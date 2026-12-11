@@ -370,7 +370,8 @@ async def create_dual_host_podcast_audio_and_cues(
     dialogue: List[Dict[str, str]],
     output_audio_path: str,
     ffmpeg_exe: str,
-    pause_between_turns: float = 0.14
+    pause_between_turns: float = 0.14,
+    mix_bgm: bool = True,
 ) -> Tuple[List[Dict[str, Any]], float]:
     """
     ZERO-DRIFT AUDIO ENGINE:
@@ -427,11 +428,14 @@ async def create_dual_host_podcast_audio_and_cues(
                     turn_end_global=turn_end_global,
                     max_words_per_cue=5
                 )
+                for tc in turn_cues:
+                    tc["turn_idx"] = idx
                 cues.extend(turn_cues)
             else:
                 # Fallback jika WordBoundary kosong
                 cues.append({
                     "speaker": speaker,
+                    "turn_idx": idx,
                     "start": round(turn_start_global, 4),
                     "end": round(turn_end_global, 4),
                     "text": text,
@@ -460,10 +464,10 @@ async def create_dual_host_podcast_audio_and_cues(
 
         exact_total_dur = total_samples_written / float(SAMPLE_RATE)
 
-        # Campurkan BGM studio berita/podcast tipis (-23 dB, bebas klaim hak cipta, 0ms drift)
+        # Campurkan BGM studio berita/podcast tipis (-23 dB, bebas klaim hak cipta, 0ms drift) bila mix_bgm=True
         mixed_wav = os.path.join(tmp_audio_dir, "master_podcast_bgm.wav")
         source_wav = master_wav
-        if _mix_studio_news_bgm(master_wav, exact_total_dur, ffmpeg_exe, mixed_wav):
+        if mix_bgm and _mix_studio_news_bgm(master_wav, exact_total_dur, ffmpeg_exe, mixed_wav):
             source_wav = mixed_wav
             print("[🎵 STUDIO BGM AKTIF] Musik latar berita/podcast tipis (-23 dB) berhasil dicampur mulus!")
 
