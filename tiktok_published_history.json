@@ -237,5 +237,21 @@
     "publish_id": "v_inbox_file~v2.7717775581710043188",
     "api_status": "SEND_TO_USER_INBOX",
     "privacy_level": "INBOX_DRAFT"
+  },
+  {
+    "slot_mode": "affiliate",
+    "tiktok_api_mode": "inbox",
+    "title": "Parfum Lokal Tahan Lama (EDP 30ml–50ml)",
+    "product_id": "skn-02",
+    "product_name": "Parfum Lokal Tahan Lama (EDP 30ml–50ml)",
+    "category": "Skincare & Personal Care",
+    "url": null,
+    "duration_sec": 29.8,
+    "compliance_passed": true,
+    "compliance_adjustments": 0,
+    "published_at": "2026-12-11 13:50:53 WIB",
+    "publish_id": "v_inbox_file~v2.7717934670729594898",
+    "api_status": "SEND_TO_USER_INBOX",
+    "privacy_level": "INBOX_DRAFT"
   }
 ]
