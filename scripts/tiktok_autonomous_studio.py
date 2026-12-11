@@ -66,14 +66,18 @@ CATEGORY_BG_IMAGES = {
     "FYP": "https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=1200&q=80",
 }
 
-# Daftar frasa berisiko overclaim/pelanggaran TikTok Shop
+# Daftar frasa berisiko overclaim / ketidaksesuaian produk TikTok Shop E-Commerce
 TIKTOK_OVERCLAIM_PATTERNS = [
-    (r"\b100%\s*(ampuh|sembuh|putih|permanen|hilang|berhasil)\b", "terbukti membantu"),
+    (r"\b100%\s*(ampuh|sembuh|putih|permanen|hilang|berhasil)\b", "membantu merawat"),
     (r"\bpasti\s*(sembuh|putih|kurus|tumbuh|hilang)\b", "membantu merawat"),
-    (r"\bdijamin\s*(sembuh|putih|permanen|murah sedunia)\b", "kualitas terpercaya"),
-    (r"\blangsung\s+putih\s+dalam\s+\d+\s*(detik|menit|hari)\b", "membantu mencerahkan secara bertahap"),
+    (r"\bdijamin\s*(sembuh|putih|permanen|murah sedunia|tahan lama)\b", "kualitas terjaga"),
+    (r"\blangsung\s+putih\s+dalam\s+\d+\s*(detik|menit|hari)\b", "membantu merawat secara bertahap"),
     (r"\bobat\s+mujarab\b", "dukungan perawatan harian"),
-    (r"\btermurah\s+se-?indonesia\b", "harga ramah kantong"),
+    (r"\btermurah\s+se-?indonesia\b", "harga kompetitif"),
+    (r"\bwangi\s+seharian\b", "aroma segar untuk aktivitas"),
+    (r"\btahan\s+lama\s+seharian\b", "nyaman dipakai beraktivitas"),
+    (r"\b(terjual\s+ribuan|paling\s+laris\s+se-?indonesia)\b", "banyak diminati"),
+    (r"\b(link\s+(di\s+)?bio|di\s+showcase\s*/\s*link\s+bio)\b", "keranjang kuning di kiri bawah"),
 ]
 
 
@@ -194,13 +198,12 @@ def agent_tt01_select_content(
 def _fallback_affiliate_dialogue(prod: Dict[str, Any]) -> List[Dict[str, str]]:
     name = prod.get("product_name", "produk pilihan ini")
     pain = prod.get("pain_point", "masalah harian yang bikin repot")
-    price = prod.get("sweet_spot_price_idr", "harga terjangkau")
     return [
-        {"speaker": "LARA", "text": f"Jangan skip kalau kamu sering kesel gara-gara {pain.rstrip('.')}!"},
-        {"speaker": "PADUKA", "text": f"Nah, ini alasan {name} lagi ramai banget dicari di TikTok Shop bulan ini."},
-        {"speaker": "LARA", "text": "Emang bedanya apa sama barang biasa yang gampang rusak?"},
-        {"speaker": "PADUKA", "text": f"Selain lebih praktis dan awet dipakai harian, kisarannya juga ramah kantong di {price}."},
-        {"speaker": "LARA", "text": "Yang mau cek detail warna dan promo hari ini, langsung cek Showcase atau Link di Bio profil Paduka Sambas ya!"},
+        {"speaker": "LARA", "text": f"Jangan skip kalau kamu sering mengalami {pain.rstrip('.')}!"},
+        {"speaker": "PADUKA", "text": f"Nah, ini salah satu perlengkapan harian yang sedang banyak dicari seperti {name}."},
+        {"speaker": "LARA", "text": "Apa saja poin penting yang perlu dicek sebelum pilih produk ini?"},
+        {"speaker": "PADUKA", "text": "Pastikan cek varian, deskripsi bahan, dan ulasan pembeli asli supaya pas dengan kebutuhanmu."},
+        {"speaker": "LARA", "text": "Untuk detail varian, stok, dan harga resmi terbarunya, silakan cek keranjang kuning di kiri bawah ya!"},
     ]
 
 
@@ -244,9 +247,9 @@ def agent_tt02_write_tiktok_script(
         headline = _sanitize_headline(item.get("product_name", "Rekomendasi Produk"), max_chars=58)
         cat_tag = re.sub(r"[^a-zA-Z0-9]", "", item.get("category", "Rekomendasi"))
         caption = (
-            f"Solusi praktis buat kamu: {headline} ✨\n\n"
-            f"Cek detail produk, varian & promo lengkapnya di Showcase / Link Bio profil Paduka Sambas ya! 👇\n\n"
-            f"#PadukaSambas #RekomendasiTikTok #{cat_tag} #RacunTikTok #TipsHarian"
+            f"Referensi praktis: {headline} ✨\n\n"
+            f"Cek detail varian, stok, dan harga resmi langsung di keranjang kuning kiri bawah ya! 👇\n\n"
+            f"#PadukaSambas #RekomendasiProduk #{cat_tag} #TipsHarian"
         )
     else:
         clean_title = _sanitize_headline(item.get("title", "Kabar Viral Hari Ini"), max_chars=64)
@@ -273,11 +276,11 @@ Buat naskah dialog 5 giliran cepat (TOTAL 65-80 kata, durasi ~26-32 detik) berga
 - Kisaran Harga: {item.get('sweet_spot_price_idr')}
 - Catatan Keamanan TikTok Shop: {item.get('compliance_note')}
 
-ATURAN WAJIB:
-1. Giliran 1 (LARA): Hook 2 detik pertama yang menyebut masalah nyata penonton agar tidak scroll.
-2. Giliran 2-4 (PADUKA & LARA): Edukasi praktis & alasan kenapa produk ini solutif (natural, tidak kaku, tidak terdengar seperti robot iklan).
-3. Giliran 5 (LARA): Soft CTA ramah mengarahkan penonton cek Showcase atau Link di Bio profil Paduka Sambas.
-4. DILARANG KERAS overclaim medis ("100% sembuh", "langsung putih dalam 1 menit", "dijamin permanen").
+ATURAN WAJIB ANTI-PELANGGARAN TIKTOK SHOP E-COMMERCE:
+1. Giliran 1 (LARA): Hook 2 detik pertama menyebut masalah umum sehari-hari yang relevan.
+2. Giliran 2-4 (PADUKA & LARA): Jelaskan kegunaan umum secara wajar dan ingatkan penonton mengecek spesifikasi/varian resmi di etalase (JANGAN mengarang angka ukuran/harga/rating spesifik atau klaim mutlak!).
+3. Giliran 5 (LARA): CTA ramah mengarahkan penonton melihat detail harga & stok di keranjang kuning kiri bawah (DILARANG menyebut 'link bio' atau 'promo besar'!).
+4. DILARANG KERAS overclaim atau ketidaksesuaian produk ("100% ampuh", "wangi seharian", "tahan lama 24 jam", "dijamin termurah", "terjual ribuan").
 5. Jawab HANYA JSON array murni format:
 [{{"speaker": "LARA", "text": "..."}}, {{"speaker": "PADUKA", "text": "..."}}]"""
     else:
@@ -574,26 +577,34 @@ def _fetch_affiliate_product_image(item: Dict[str, Any], dest_path: Path) -> Pat
     return dest_path
 
 
+def _has_verified_product_photo(item: Dict[str, Any]) -> bool:
+    pid = str(item.get("id") or "").strip()
+    products_dir = ASSETS_DIR / "products"
+    if pid and products_dir.exists():
+        for ext in ("jpg", "jpeg", "png", "webp"):
+            if (products_dir / f"{pid}.{ext}").exists():
+                return True
+    return str(item.get("product_image_url") or "").startswith("http") and bool(item.get("verified_shop_match"))
+
+
 def _build_affiliate_bullets(item: Dict[str, Any], dialogue: List[Dict[str, str]]) -> List[str]:
-    """Menyusun 3 poin keunggulan konsumen yang bersih, singkat & bebas catatan internal komisi/overclaim."""
+    """Menyusun 3 poin edukasi aman bagi konsumen (tanpa klaim harga/rating/durasi mengikat yang memicu mismatch)."""
     explicit = item.get("bullets") or item.get("highlights")
     if isinstance(explicit, list) and len(explicit) >= 3:
         return [_sanitize_headline(str(x), max_chars=56).rstrip(" &-") for x in explicit[:3]]
 
     pname = str(item.get("product_name") or "").lower()
     pcat = str(item.get("category") or "").lower()
-    price = str(item.get("sweet_spot_price_idr") or "Terjangkau").strip()
 
-    # Poin 1 & 2 khusus sudut pandang pembeli (bukan catatan internal affiliate!)
     benefit_presets = [
-        (("parfum", "edp", "wangi"), ("Aroma elegan & segar untuk aktivitas kerja maupun santai", "Praktis dibawa harian dalam ukuran compact 30ml–50ml")),
-        (("sunscreen", "spf", "skincare"), ("Tekstur ringan nyaman dipakai tanpa kesan abu-abu (whitecast)", "Mendukung perlindungan kulit harian dengan formulasi BPOM")),
-        (("charger", "kabel", "gan", "powerbank", "tws"), ("Pengisian cepat & stabil untuk perangkat harian Anda", "Material kokoh tahan tekuk untuk pemakaian jangka panjang")),
-        (("jas hujan", "hujan", "motor"), ("Bahan tebal & jahitan rapat bantu cegah rembes saat hujan", "Model setelan praktis nyaman dipakai berkendara motor")),
-        (("buku", "money", "habits"), ("Bahasa ringan mudah dipahami untuk upgrade mindset finansial", "Cetakan original rapi cocok untuk koleksi maupun hadiah")),
-        (("noda", "pembersih", "oksigen"), ("Bantu angkat noda membandel tanpa merusak serat kain", "Cara pakai praktis cukup direndam air hangat di rumah")),
+        (("parfum", "edp", "wangi"), ("Referensi aroma untuk aktivitas kerja maupun santai", "Cek deskripsi aroma & isi kemasan pada detail toko")),
+        (("sunscreen", "spf", "skincare"), ("Pertimbangkan tekstur ringan untuk kenyamanan harian", "Periksa izin edar & kecocokan jenis kulit di etalase")),
+        (("charger", "kabel", "gan", "powerbank", "tws"), ("Pastikan dukungan daya sesuai tipe perangkat Anda", "Periksa kelengkapan port & garansi resmi di deskripsi")),
+        (("jas hujan", "hujan", "motor"), ("Perhatikan ketebalan bahan & tabel ukuran sebelum pesan", "Cek varian warna dan model setelan di keranjang kuning")),
+        (("buku", "money", "habits"), ("Bacaan pengembangan diri untuk wawasan pengelolaan harian", "Pastikan memilih edisi & penjual terpercaya di etalase")),
+        (("noda", "pembersih", "oksigen"), ("Ikuti takaran pakai yang tertera pada kemasan produk", "Sesuaikan penggunaan dengan jenis bahan kain Anda")),
     ]
-    b1, b2 = ("Praktis & nyaman digunakan mendukung kebutuhan harian", "Kualitas terkurasi dengan ribuan ulasan positif pembeli")
+    b1, b2 = ("Solusi praktis untuk menunjang kebutuhan aktivitas harian", "Periksa spesifikasi & deskripsi resmi di halaman produk")
     for keys, (p1, p2) in benefit_presets:
         if any(k in pname or k in pcat for k in keys):
             b1, b2 = p1, p2
@@ -602,7 +613,7 @@ def _build_affiliate_bullets(item: Dict[str, Any], dialogue: List[Dict[str, str]
     return [
         b1,
         b2,
-        f"Harga bersahabat di {price} • Rating toko ≥ 4.8",
+        "Cek harga resmi, stok & ulasan langsung di keranjang kuning",
     ]
 
 
@@ -680,12 +691,14 @@ def agent_tt03_render_affiliate_remotion(
     acc_a, acc_b = palettes.get(str(item.get("category") or ""), ("#22d3ee", "#facc15"))
     hook_txt = _sanitize_headline((dialogue[0]["text"] if dialogue else headline), max_chars=56)
 
+    exact_price = str(item.get("exact_price_idr") or "").strip()
+    verified_match = _has_verified_product_photo(item)
     props = {
         "category": str(item.get("category") or "Pilihan"),
         "hook": hook_txt,
         "productName": _sanitize_headline(item.get("product_name") or headline, max_chars=52),
-        "priceRange": str(item.get("sweet_spot_price_idr") or "Harga Terjangkau"),
-        "ratingLabel": "Toko ≥ 4.8 • Terkurasi",
+        "priceRange": exact_price if (exact_price and verified_match) else "CEK KERANJANG KUNING",
+        "ratingLabel": "PILIHAN TERKURASI",
         "bullets": _build_affiliate_bullets(item, dialogue),
         "productImage": f"product/{prod_img_path.name}",
         "accentA": acc_a,
@@ -1211,16 +1224,21 @@ def agent_tt05_publish_and_record(
             )
         elif mode == "affiliate":
             kw_shop = str(item.get("search_keywords_tiktok") or safe_title)
-            price_shop = str(item.get("sweet_spot_price_idr") or "Terjangkau")
+            has_real = _has_verified_product_photo(item)
+            match_warn = (
+                "✅ Foto produk asli terpasang."
+                if has_real
+                else f"⚠️ PENTING ANTI-VIOLATION: Video memakai foto ilustrasi umum. Jangan asal tempel barang bermerek berbeda! Taruh foto asli toko ke assets/products/{item.get('id', 'produk')}.jpg atau pilih produk yg bentuk & jenisnya benar-benar sesuai."
+            )
             _send_telegram_ping(
                 "TikTok Affiliate Siap Pasang Keranjang Kuning",
                 f"Produk: *{safe_title}*\n"
-                f"Kisaran Harga: {price_shop}\n"
-                f"🔎 Kata Kunci TikTok Shop: `{kw_shop}`\n\n"
-                f"*Cara Pasang 15 Detik di HP:*\n"
-                f"1. Pastikan produk '{kw_shop}' (Rating >= 4.8) sudah masuk Showcase/Etalase.\n"
+                f"🔎 Kata Kunci TikTok Shop: `{kw_shop}`\n"
+                f"{match_warn}\n\n"
+                f"*Cara Pasang Aman di HP:*\n"
+                f"1. Pastikan produk yang ditautkan 100% sesuai nama & jenis pada video.\n"
                 f"2. Buka TikTok -> Kotak Masuk -> Notifikasi Sistem -> buka Draft ini.\n"
-                f"3. Klik Berikutnya -> + Tambah tautan -> Produk -> pilih produk di atas -> tempel caption -> Posting!\n\n"
+                f"3. Klik Berikutnya -> + Tambah tautan -> Produk -> pilih produk yg cocok -> tempel caption -> Posting!\n\n"
                 f"*Caption Siap Salin:*\n{safe_caption}",
             )
         else:

@@ -413,12 +413,12 @@ const MainAffiliateContent: React.FC<AffiliateReelProps> = ({
                 borderRadius: 999,
                 background: "#facc15",
                 color: "#070d19",
-                fontSize: 22,
+                fontSize: 20,
                 fontWeight: 900,
                 boxShadow: "0 8px 20px rgba(0,0,0,0.45)",
               }}
             >
-              💎 {priceRange}
+              {priceRange || "CEK KERANJANG KUNING"}
             </div>
             <div
               style={{
@@ -696,9 +696,9 @@ const MainAffiliateContent: React.FC<AffiliateReelProps> = ({
           </div>
 
           {[
-            { icon: "⭐", t: "TOKO RATING ≥ 4.8 & LARIS", sub: "Lolos seleksi reputasi & ribuan ulasan pembeli" },
-            { icon: "🛡️", t: "ULASAN JUJUR TANPA OVERCLAIM", sub: "Manfaat nyata & sesuai aturan resmi TikTok Shop" },
-            { icon: "💸", t: "HARGA SWEET-SPOT HARIAN", sub: `${priceRange} • Hemat & bernilai tinggi` },
+            { icon: "🔎", t: "KENALI FUNGSI & KEGUNAAN", sub: "Review singkat agar sesuai dengan kebutuhan harian Anda" },
+            { icon: "🛡️", t: "TANPA KLAIM BERLEBIHAN", sub: "Informasi wajar, aman & sesuai detail produk etalase" },
+            { icon: "🛒", t: "CEK KERANJANG KIRI BAWAH", sub: "Lihat harga resmi, stok & varian terbaru langsung di toko" },
           ].map((it, idx) => {
             const pSp = spring({
               frame: Math.max(0, s3Frame - idx * 7),
@@ -773,12 +773,12 @@ const MainAffiliateContent: React.FC<AffiliateReelProps> = ({
             <div style={{ fontSize: 38, fontWeight: 900, marginTop: 32, textAlign: "center", lineHeight: 1.2 }}>
               {productName}
             </div>
-            <div style={{ fontSize: 28, color: "#fde047", fontWeight: 800, marginTop: 8 }}>
-              {priceRange}
+            <div style={{ fontSize: 25, color: "#fde047", fontWeight: 800, marginTop: 8 }}>
+              {priceRange || "Detail lengkap di Keranjang Kuning"}
             </div>
 
-            <div style={{ fontSize: 29, color: "#cbd5e1", marginTop: 18, display: "flex", alignItems: "center", gap: 10 }}>
-              <span>Cek Promo &amp; Variannya Sekarang</span>
+            <div style={{ fontSize: 27, color: "#cbd5e1", marginTop: 18, display: "flex", alignItems: "center", gap: 10 }}>
+              <span>Lihat Varian &amp; Stok Resmi di Sini</span>
               <span style={{ display: "inline-block", transform: `translateY(${arrowBounceY}px)` }}>👇</span>
             </div>
 
@@ -795,19 +795,19 @@ const MainAffiliateContent: React.FC<AffiliateReelProps> = ({
               />
               <div
                 style={{
-                  padding: "20px 40px",
+                  padding: "20px 38px",
                   borderRadius: 999,
                   background: "linear-gradient(135deg, #facc15, #f97316)",
                   border: "3px solid #fef08a",
                   color: "#070d19",
-                  fontSize: 27,
+                  fontSize: 26,
                   fontWeight: 900,
                   whiteSpace: "nowrap",
                   boxShadow: "0 16px 46px rgba(249, 115, 22, 0.55)",
                   transform: `scale(${ctaPulse})`,
                 }}
               >
-                🛒 Showcase / Link Bio @paduka.sambas
+                Ketuk Keranjang Kuning (Kiri Bawah)
               </div>
             </div>
           </AbsoluteFill>
