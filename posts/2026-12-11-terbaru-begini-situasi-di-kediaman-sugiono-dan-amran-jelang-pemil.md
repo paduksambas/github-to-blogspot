@@ -2,7 +2,8 @@
 title: "Terbaru! Begini Situasi di Kediaman Sugiono dan Amran Jelang Pemilihan Wapres"
 labels: ['Kebijakan', 'Berita', 'Nasional & Breaking']
 description: "Analisis mendalam mengenai Terbaru! Begini Situasi di Kediaman Sugiono dan Amran Jelang Pemilihan Wapres. Menelaah regulasi resmi, fakta lapangan, dan"
-status: "draft"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/terbaru-begini-situasi-di-kediaman.html"
 date: "2026-12-11"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-11-terbaru-begini-situasi-di-kediaman-sugiono-dan-amran-jelang-pemil.jpg"
 ---
