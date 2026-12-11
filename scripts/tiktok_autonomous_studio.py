@@ -217,6 +217,20 @@ def _fallback_fyp_dialogue(art: Dict[str, Any]) -> List[Dict[str, str]]:
     ]
 
 
+def _sanitize_headline(raw_title: str, max_chars: int = 64) -> str:
+    """Membersihkan judul RSS/produk dari baris baru, hashtag, URL, dan ekor media agar muat 2 baris tajam."""
+    first_line = re.split(r"[\r\n]+", str(raw_title or "").strip())[0]
+    cleaned = re.sub(r"https?://\S+", "", first_line)
+    cleaned = re.sub(r"#[A-Za-z0-9_]+", "", cleaned)
+    cleaned = re.sub(r"(?:Selengkapnya|Baca juga|Simak)\s+di\s+\S+.*$", "", cleaned, flags=re.IGNORECASE)
+    cleaned = re.sub(r"\s*[-|]\s*[^-|]{2,35}$", "", cleaned).strip(" .,:;-|")
+    if len(cleaned) <= max_chars:
+        return cleaned or "Update Pilihan Paduka Sambas"
+    cut = cleaned[:max_chars].rsplit(" ", 1)[0]
+    cut = re.sub(r"\b(dan|yang|di|ke|dari|untuk|dengan|pada|sebagai|atau)\s*$", "", cut, flags=re.IGNORECASE).strip(" ,;:-")
+    return cut or cleaned[:max_chars]
+
+
 def agent_tt02_write_tiktok_script(
     mode: str,
     item: Dict[str, Any],
@@ -227,7 +241,7 @@ def agent_tt02_write_tiktok_script(
     """
     if mode == "affiliate":
         fallback = _fallback_affiliate_dialogue(item)
-        headline = item.get("product_name", "Rekomendasi Produk")
+        headline = _sanitize_headline(item.get("product_name", "Rekomendasi Produk"), max_chars=58)
         cat_tag = re.sub(r"[^a-zA-Z0-9]", "", item.get("category", "Rekomendasi"))
         caption = (
             f"Solusi praktis buat kamu: {headline} ✨\n\n"
@@ -235,8 +249,10 @@ def agent_tt02_write_tiktok_script(
             f"#PadukaSambas #RekomendasiTikTok #{cat_tag} #RacunTikTok #TipsHarian"
         )
     else:
-        fallback = _fallback_fyp_dialogue(item)
-        headline = re.sub(r"\s*[-|]\s*[^-|]+$", "", str(item.get("title", "Kabar Viral Hari Ini"))).strip()
+        clean_title = _sanitize_headline(item.get("title", "Kabar Viral Hari Ini"), max_chars=64)
+        item_clean = {**item, "title": clean_title}
+        fallback = _fallback_fyp_dialogue(item_clean)
+        headline = clean_title
         caption = (
             f"📌 {headline}\n\n"
             f"Menurut kalian gimana kabar ini? Tulis pendapatmu di komentar! 👇\n\n"
@@ -393,6 +409,60 @@ def _make_rounded_image(img: Image.Image, radius: int = 34) -> Image.Image:
     return rgba
 
 
+def _load_brand_crest(size: int = 56) -> Optional[Image.Image]:
+    """Memuat emblem Paduka Sambas berbentuk lingkaran rapi dengan ring emas."""
+    for fname in ("logo_paduka_sambas_512x512.png", "logo_paduka_sambas_1024x1024.png"):
+        p = ASSETS_DIR / fname
+        if p.exists():
+            im = ImageOps.fit(Image.open(p).convert("RGBA"), (size, size), method=Image.Resampling.LANCZOS)
+            mask = Image.new("L", (size, size), 0)
+            ImageDraw.Draw(mask).ellipse([0, 0, size - 1, size - 1], fill=255)
+            im.putalpha(mask)
+            return im
+    return None
+
+
+def _build_vignette_overlay(W: int, H: int) -> Image.Image:
+    """Membuat gradasi sinematik mulus atas & bawah (panggung tengah 340..885 dibiarkan bening total!)."""
+    overlay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(overlay)
+    # Top gradient fade: y=0..355 (235 -> 0 alpha)
+    for y in range(0, 355):
+        if y < 220:
+            a = 232 - int((y / 220.0) * 38)
+        else:
+            t = (y - 220) / 135.0
+            a = int(194 * (1.0 - t) ** 1.4)
+        draw.line([(0, y), (W, y)], fill=(7, 11, 22, a))
+    # Bottom gradient fade: y=840..1920 (0 -> 240 alpha)
+    for y in range(840, H):
+        if y < 1040:
+            t = (y - 840) / 200.0
+            a = int(220 * (t ** 1.25))
+        else:
+            a = 220 + min(26, int(((y - 1040) / 500.0) * 26))
+        draw.line([(0, y), (W, y)], fill=(7, 11, 22, a))
+    return overlay
+
+
+def _draw_centered_text(
+    draw: ImageDraw.ImageDraw,
+    box_x1: int,
+    box_x2: int,
+    box_y1: int,
+    box_y2: int,
+    text: str,
+    font: Any,
+    fill: Tuple[int, ...],
+) -> None:
+    tb = font.getbbox(text)
+    tw = tb[2] - tb[0]
+    th = tb[3] - tb[1]
+    tx = box_x1 + ((box_x2 - box_x1) - tw) // 2 - tb[0]
+    ty = box_y1 + ((box_y2 - box_y1) - th) // 2 - tb[1]
+    draw.text((tx, ty), text, font=font, fill=fill)
+
+
 def agent_tt03_render_tiktok_30fps(
     mode: str,
     item: Dict[str, Any],
@@ -402,14 +472,16 @@ def agent_tt03_render_tiktok_30fps(
     preview_jpg: Optional[Path] = None,
 ) -> Tuple[Path, float]:
     """
-    Merender video vertikal 1080x1920 @ 30 FPS native dengan TikTok Safe-Zone UI:
-      - Top Safe-Zone: y >= 130px (aman dari tab Mengikuti / Untuk Anda)
-      - Right Safe-Zone: x <= 910px (aman dari tombol Like, Komentar, Simpan, Share)
-      - Bottom Safe-Zone: y <= 1500px (aman dari caption & badge Keranjang Kuning)
+    Merender video vertikal 1080x1920 @ 30 FPS Studio V2 (Cinema B-Roll + Kinetic CapCut Words + Dual Pods)
+    dengan kepatuhan penuh TikTok Safe-Zone UI 2026:
+      - Top Safe-Zone   : y >= 118px (aman dari notch & tab Mengikuti/Untuk Anda)
+      - Right Safe-Zone : x <= 900px (180px margin aman dari tombol Like, Komentar, Simpan, Share)
+      - Bottom Safe-Zone: y <= 1465px (aman dari caption & badge Keranjang Kuning)
     """
     ff = find_ffmpeg_exe()
     output_mp4.parent.mkdir(parents=True, exist_ok=True)
     wav_path = output_mp4.with_suffix(".wav")
+    clean_headline = _sanitize_headline(headline, max_chars=64)
 
     print("[Agen TT-03] Merakit audio 2-Suara Zero-Drift (PADUKA + LARA) & WordBoundary...")
     cues, exact_dur = asyncio.run(create_dual_host_podcast_audio_and_cues(dialogue, str(wav_path), ff))
@@ -417,12 +489,12 @@ def agent_tt03_render_tiktok_30fps(
     fps = 30
     total_frames = max(int(math.ceil(exact_dur * fps)), 90)
     W, H = 1080, 1920
-    SAFE_RIGHT = 915  # 165px margin kanan aman dari tombol TikTok
+    SAFE_LEFT = 54
+    SAFE_RIGHT = 898  # 182px margin kanan aman penuh dari tombol TikTok
 
     bg_raw = _load_bg_image(mode, item)
     bg_fitted = ImageOps.fit(bg_raw, (int(W * 1.12), int(H * 1.12)), method=Image.Resampling.LANCZOS)
-    bg_fitted = bg_fitted.filter(ImageFilter.GaussianBlur(radius=2))
-    bg_fitted = ImageEnhance.Brightness(bg_fitted).enhance(0.45)
+    bg_fitted = ImageEnhance.Brightness(bg_fitted).enhance(0.84)
 
     # Video Bergerak HD Pixabay/Pexels Sinkron Adegan Dialog + Fallback Multi-Scene
     tmp_broll_dir = tempfile.mkdtemp(prefix="tiktok_broll_")
@@ -430,13 +502,13 @@ def agent_tt03_render_tiktok_30fps(
     broll_source = "photo"
     theme_hint = str(item.get("category") or mode or "breaking").lower()
     scene_queries = extract_scene_visual_queries(
-        headline, dialogue, theme_hint, gemini_api_key=os.environ.get("GEMINI_API_KEY", "")
+        clean_headline, dialogue, theme_hint, gemini_api_key=os.environ.get("GEMINI_API_KEY", "")
     )
     broll_fps = 15
 
     if os.environ.get("PIXABAY_API_KEY", "").strip():
         px_frames, _ = fetch_pixabay_broll_frames(
-            headline, theme_hint, tmp_broll_dir, ff,
+            clean_headline, theme_hint, tmp_broll_dir, ff,
             fps=broll_fps, target_duration=int(exact_dur) + 2, scene_queries=scene_queries
         )
         if px_frames:
@@ -445,7 +517,7 @@ def agent_tt03_render_tiktok_30fps(
 
     if not broll_frames and os.environ.get("PEXELS_API_KEY", "").strip():
         pe_frames, _ = fetch_pexels_broll_frames(
-            headline, theme_hint, tmp_broll_dir, ff,
+            clean_headline, theme_hint, tmp_broll_dir, ff,
             fps=broll_fps, target_duration=int(exact_dur) + 2, scene_queries=scene_queries
         )
         if pe_frames:
@@ -455,59 +527,123 @@ def agent_tt03_render_tiktok_30fps(
     scene_images: List[Image.Image] = [bg_fitted]
     if not broll_frames:
         fetched_scenes = fetch_dialogue_synced_scene_images(
-            article={"url": item.get("url", ""), "title": headline},
+            article={"url": item.get("url", ""), "title": clean_headline},
             scene_queries=scene_queries,
             target_size=(int(W * 1.12), int(H * 1.12)),
             primary_img=bg_fitted,
         )
         if fetched_scenes:
-            scene_images = [
-                ImageEnhance.Brightness(im.filter(ImageFilter.GaussianBlur(radius=1))).enhance(0.50)
-                for im in fetched_scenes
-            ]
+            scene_images = [ImageEnhance.Brightness(im).enhance(0.88) for im in fetched_scenes]
             if len(scene_images) > 1:
                 broll_source = "multi_scene_photo"
 
     if broll_frames:
-        print(f"[Agen TT-03] 🎬 VIDEO BERGERAK AKTIF ({broll_source.upper()}): {len(broll_frames)} frame @ {broll_fps}fps (diputar mulus pada kanvas 30 FPS)!")
+        print(f"[Agen TT-03] 🎬 VIDEO BERGERAK HD AKTIF ({broll_source.upper()}): {len(broll_frames)} frame @ {broll_fps}fps (panggung terang Cinema V2)!")
     else:
-        print(f"[Agen TT-03] 🎥 MULTI-SCENE MOTION AKTIF: {len(scene_images)} adegan berbeda mengikuti percakapan!")
+        print(f"[Agen TT-03] 🎥 MULTI-SCENE MOTION AKTIF: {len(scene_images)} adegan cerah mengikuti percakapan!")
 
     avatars_raw = _load_host_avatars()
-    av_size = 370
-    avatars = {k: _make_rounded_image(v.resize((av_size, av_size), Image.Resampling.LANCZOS), 32) for k, v in avatars_raw.items()}
+    pod_base = 186
+    pod_active = 198
+    avatars_pod = {
+        k: _make_rounded_image(v.resize((pod_active, pod_active), Image.Resampling.LANCZOS), 32)
+        for k, v in avatars_raw.items()
+    }
     avatars_dim = {
         k: _make_rounded_image(
-            ImageEnhance.Brightness(v.resize((av_size, av_size), Image.Resampling.LANCZOS)).enhance(0.55), 32
+            ImageEnhance.Brightness(v.resize((pod_base, pod_base), Image.Resampling.LANCZOS)).enhance(0.62), 30
         )
         for k, v in avatars_raw.items()
     }
+    crest_img = _load_brand_crest(54)
 
-    accent = (37, 244, 238) if mode == "affiliate" else (254, 44, 85)
+    # Palet Khas TikTok Studio V2: Electric Teal/Gold (Affiliate) vs Crimson/Gold (FYP)
+    accent = (34, 211, 238) if mode == "affiliate" else (244, 63, 94)
     accent_gold = (250, 204, 21)
 
-    font_badge = get_system_font("bold", 26)
-    font_head = get_system_font("impact", 52)
-    font_name = get_system_font("bold", 28)
-    font_sub = get_system_font("impact", 56)
-    font_info = get_system_font("bold", 28)
-    font_small = get_system_font("bold", 23)
+    font_badge = get_system_font("bold", 23)
+    font_head = get_system_font("impact", 48)
+    font_stage_tag = get_system_font("bold", 23)
+    font_name = get_system_font("bold", 23)
+    font_spk = get_system_font("bold", 22)
+    font_sub = get_system_font("impact", 58)
+    font_info = get_system_font("bold", 25)
+    font_small = get_system_font("bold", 20)
 
     badge_text = (
-        f"REKOMENDASI PRODUK  •  {str(item.get('category', 'PILIHAN')).upper()}"
+        f"REKOMENDASI  •  {str(item.get('category', 'PILIHAN')).upper()}"
         if mode == "affiliate"
-        else "PADUKA SAMBAS  •  FYP KILAT"
+        else f"PADUKA SAMBAS  •  {str(item.get('category', 'FYP KILAT')).upper()}"
     )
-    head_lines = textwrap.wrap(headline.upper(), width=26)[:2]
+    head_lines = textwrap.wrap(clean_headline.upper(), width=29)[:2]
 
-    # Bangun segmen teks per giliran agar subtitle aktif-word tampil bersih
+    # Pre-render overlay statis sekali sebelum loop agar render 30 FPS super cepat & bersih
+    static_hud = _build_vignette_overlay(W, H)
+    sdraw = ImageDraw.Draw(static_hud, "RGBA")
+
+    # 1. Track Progress Bar tipis di y=118
+    sdraw.rounded_rectangle([SAFE_LEFT, 118, SAFE_RIGHT, 125], radius=4, fill=(255, 255, 255, 52))
+
+    # 2. Brand Lockup + Badge (y=142..196)
+    badge_x = SAFE_LEFT
+    if crest_img is not None:
+        sdraw.ellipse([SAFE_LEFT - 2, 140, SAFE_LEFT + 56, 198], outline=accent_gold + (235,), width=3)
+        static_hud.alpha_composite(crest_img, (SAFE_LEFT, 142))
+        badge_x = SAFE_LEFT + 70
+
+    badge_disp = badge_text[:36]
+    bb = font_badge.getbbox(badge_disp)
+    bw = (bb[2] - bb[0]) + 36
+    b_x2 = min(SAFE_RIGHT, badge_x + bw)
+    sdraw.rounded_rectangle([badge_x, 147, b_x2, 191], radius=22, fill=accent + (242,))
+    badge_fg = (7, 13, 25) if mode == "affiliate" else (255, 255, 255)
+    _draw_centered_text(sdraw, badge_x, b_x2, 147, 191, badge_disp, font_badge, badge_fg)
+
+    # 3. Hook Headline dengan Garis Aksen Emas (y=212..326)
+    line_count = max(1, len(head_lines))
+    bar_h = line_count * 56 - 2
+    sdraw.rounded_rectangle([SAFE_LEFT, 214, SAFE_LEFT + 8, 214 + bar_h], radius=4, fill=accent_gold + (255,))
+    hy = 208
+    for hl in head_lines:
+        sdraw.text((SAFE_LEFT + 22, hy), hl, font=font_head, fill=(255, 255, 255), stroke_width=4, stroke_fill=(6, 10, 20))
+        hy += 56
+
+    # 4. Corner Glass Pill di Panggung Cinema Tengah (y=356, tidak menutup adegan utama!)
+    if mode == "affiliate":
+        stage_pill = f"HARGA: {item.get('sweet_spot_price_idr', 'TERJANGKAU')}"
+        sb = font_stage_tag.getbbox(stage_pill)
+        sw = min(SAFE_RIGHT - SAFE_LEFT, (sb[2] - sb[0]) + 34)
+        sdraw.rounded_rectangle([SAFE_LEFT, 356, SAFE_LEFT + sw, 398], radius=14, fill=(10, 17, 32, 208), outline=accent_gold + (225,), width=2)
+        _draw_centered_text(sdraw, SAFE_LEFT, SAFE_LEFT + sw, 356, 398, stage_pill, font_stage_tag, accent_gold)
+    else:
+        stage_pill = "BREAKING & SOROTAN WARGANET"
+        sb = font_stage_tag.getbbox(stage_pill)
+        sw = min(SAFE_RIGHT - SAFE_LEFT, (sb[2] - sb[0]) + 34)
+        sdraw.rounded_rectangle([SAFE_LEFT, 356, SAFE_LEFT + sw, 398], radius=14, fill=(10, 17, 32, 198), outline=(255, 255, 255, 115), width=2)
+        _draw_centered_text(sdraw, SAFE_LEFT, SAFE_LEFT + sw, 356, 398, stage_pill, font_stage_tag, (226, 232, 240))
+
+    # 5. Bottom Safe-Zone Glass CTA Bar (y=1392..1464 — aman di atas caption & Keranjang Kuning!)
+    sdraw.rounded_rectangle([SAFE_LEFT, 1392, SAFE_RIGHT, 1464], radius=18, fill=(12, 20, 38, 228), outline=accent + (195,), width=2)
+    sdraw.rounded_rectangle([SAFE_LEFT + 12, 1406, SAFE_LEFT + 18, 1450], radius=3, fill=accent_gold + (255,))
+    if mode == "affiliate":
+        cta_main = "Cek detail & promo di Showcase / Keranjang Kuning"
+        cta_sub = "PADUKA SAMBAS  •  REKOMENDASI PILIHAN HARIAN"
+    else:
+        cta_main = "Setuju atau punya pendapat lain? Tulis di komentar!"
+        cta_sub = "PADUKA SAMBAS  •  INFORMASI TERVERIFIKASI"
+    sdraw.text((SAFE_LEFT + 32, 1402), cta_main, font=font_info, fill=(255, 255, 255))
+    sdraw.text((SAFE_LEFT + 32, 1434), cta_sub, font=font_small, fill=accent_gold)
+
     def get_active_cue(t_sec: float) -> Optional[Dict[str, Any]]:
         for c in cues:
             if c["start"] <= t_sec <= c["end"] + 0.12:
                 return c
         return cues[-1] if cues else None
 
-    print(f"[Agen TT-03] Merender {total_frames} frame @ {fps} FPS (Durasi: {exact_dur:.2f}s) ke {output_mp4.name}...")
+    stage_cx = (SAFE_LEFT + SAFE_RIGHT) // 2  # 476
+    pad_cx, lar_cx, pod_cy = 180, 772, 1234
+
+    print(f"[Agen TT-03] Merender {total_frames} frame Cinema V2 @ {fps} FPS (Durasi: {exact_dur:.2f}s) ke {output_mp4.name}...")
     ffmpeg_cmd = [
         ff, "-y",
         "-f", "rawvideo",
@@ -538,14 +674,14 @@ def agent_tt03_render_tiktok_30fps(
             t = f_idx / fps
             progress = f_idx / max(1, total_frames - 1)
 
-            # Background Video Bergerak HD (Pixabay/Pexels) atau Multi-Scene Ken Burns sinkron dialog
+            # Background Video Bergerak HD (Pixabay/Pexels) atau Multi-Scene Ken Burns cerah (0.86-0.88!)
             if broll_frames:
                 bf_path = broll_frames[(f_idx // 2) % len(broll_frames)]
                 try:
                     bf_img = Image.open(bf_path).convert("RGB")
                     if bf_img.size != (W, H):
                         bf_img = ImageOps.fit(bf_img, (W, H), method=Image.Resampling.BILINEAR)
-                    frame = ImageEnhance.Brightness(bf_img).enhance(0.55)
+                    frame = ImageEnhance.Brightness(bf_img).enhance(0.86)
                 except Exception:
                     frame = bg_fitted.crop((0, 0, W, H)).copy()
             else:
@@ -556,68 +692,32 @@ def agent_tt03_render_tiktok_30fps(
                 cx = int(max_dx * (0.5 + 0.45 * math.sin(progress * math.pi)))
                 cy = int(max_dy * progress)
                 frame = cur_bg.crop((cx, cy, cx + W, cy + H)).copy()
-            draw = ImageDraw.Draw(frame, "RGBA")
 
-            # Overlay gradient gelap tipis di atas & bawah agar teks ultra-tajam
-            draw.rectangle([0, 0, W, 390], fill=(8, 12, 24, 175))
-            draw.rectangle([0, 960, W, H], fill=(8, 12, 24, 190))
+            # Tempel gradasi sinematik & elemen HUD statis dalam 1 operasi cepat
+            frame_rgba = frame.convert("RGBA")
+            frame_rgba.alpha_composite(static_hud)
+            draw = ImageDraw.Draw(frame_rgba, "RGBA")
 
-            # Progress bar tipis di atas safe-zone (y=118)
-            draw.rectangle([55, 118, SAFE_RIGHT, 126], fill=(255, 255, 255, 55))
-            draw.rectangle([55, 118, 55 + int((SAFE_RIGHT - 55) * progress), 126], fill=accent + (255,))
+            # Progress bar fill animasi
+            fill_x = SAFE_LEFT + max(12, int((SAFE_RIGHT - SAFE_LEFT) * progress))
+            draw.rounded_rectangle([SAFE_LEFT, 118, fill_x, 125], radius=4, fill=accent + (255,))
 
-            # 1. TOP SAFE-ZONE HEADER (y=142..360, x=55..SAFE_RIGHT)
-            bw = font_badge.getbbox(badge_text)[2] - font_badge.getbbox(badge_text)[0] + 36
-            draw.rounded_rectangle([55, 145, min(SAFE_RIGHT, 55 + bw), 193], radius=12, fill=accent + (235,))
-            badge_fg = (10, 15, 28) if mode == "affiliate" else (255, 255, 255)
-            draw.text((73, 155), badge_text[:44], font=font_badge, fill=badge_fg)
-
-            hy = 212
-            for hl in head_lines:
-                draw.text((55, hy), hl, font=font_head, fill=(255, 255, 255), stroke_width=4, stroke_fill=(0, 0, 0))
-                hy += 64
-
-            # 2. DUAL-HOST STUDIO AVATARS (y=415..835, x=55..900 — 100% aman dari kanan!)
+            # 1. KINETIC CAPCUT-STYLE FLOATING SUBTITLE (y=885..1110, TANPA kotak besar!)
             cue = get_active_cue(t)
             active_spk = cue["speaker"] if cue else "LARA"
             mouth_open = bool(cue) and ((f_idx // 3) % 2 == 0)
 
-            pad_key = "paduka_speaking" if (active_spk == "PADUKA" and mouth_open) else "paduka_closed"
-            lar_key = "lara_speaking" if (active_spk == "LARA" and mouth_open) else "lara_closed"
-
-            pad_img = avatars[pad_key] if active_spk == "PADUKA" else avatars_dim["paduka_closed"]
-            lar_img = avatars[lar_key] if active_spk == "LARA" else avatars_dim["lara_closed"]
-
-            pad_x, lar_x, av_y = 65, 505, 425
-            # Highlight border pada pembicara aktif
-            pad_border = accent_gold if active_spk == "PADUKA" else (71, 85, 105)
-            lar_border = accent if active_spk == "LARA" else (71, 85, 105)
-
-            draw.rounded_rectangle([pad_x - 6, av_y - 6, pad_x + av_size + 6, av_y + av_size + 6], radius=36, outline=pad_border + (255,), width=7)
-            draw.rounded_rectangle([lar_x - 6, av_y - 6, lar_x + av_size + 6, av_y + av_size + 6], radius=36, outline=lar_border + (255,), width=7)
-
-            frame.paste(pad_img, (pad_x, av_y), pad_img)
-            frame.paste(lar_img, (lar_x, av_y), lar_img)
-
-            # Label nama host
-            draw.rounded_rectangle([pad_x + 70, av_y + av_size + 14, pad_x + av_size - 70, av_y + av_size + 60], radius=14, fill=(15, 23, 42, 230), outline=pad_border + (255,), width=2)
-            draw.text((pad_x + 125, av_y + av_size + 21), "PADUKA", font=font_name, fill=accent_gold if active_spk == "PADUKA" else (180, 190, 205))
-
-            draw.rounded_rectangle([lar_x + 85, av_y + av_size + 14, lar_x + av_size - 85, av_y + av_size + 60], radius=14, fill=(15, 23, 42, 230), outline=lar_border + (255,), width=2)
-            draw.text((lar_x + 148, av_y + av_size + 21), "LARA", font=font_name, fill=accent if active_spk == "LARA" else (180, 190, 205))
-
-            # Equalizer 9-bar aktif di tengah antara 2 host (y=885)
-            eq_cx = 475
-            for b in range(-4, 5):
-                bh = int(12 + 26 * abs(math.sin(t * 11 + b * 0.85))) if cue else 8
-                bx = eq_cx + b * 18
-                draw.rounded_rectangle([bx, 918 - bh, bx + 10, 918 + bh // 2], radius=4, fill=(accent_gold if active_spk == "PADUKA" else accent) + (235,))
-
-            # 3. CAPCUT-STYLE ACTIVE WORD SUBTITLE (y=985..1245, x=55..SAFE_RIGHT)
-            draw.rounded_rectangle([55, 985, SAFE_RIGHT, 1255], radius=24, fill=(10, 15, 28, 225), outline=(255, 255, 255, 45), width=2)
             if cue:
+                # Floating speaker pill centered above subtitles
+                spk_label = "PADUKA BERBICARA" if active_spk == "PADUKA" else "LARA BERBICARA"
+                spk_col = accent_gold if active_spk == "PADUKA" else accent
+                sp_tb = font_spk.getbbox(spk_label)
+                sp_w = (sp_tb[2] - sp_tb[0]) + 34
+                sp_x1 = stage_cx - sp_w // 2
+                draw.rounded_rectangle([sp_x1, 886, sp_x1 + sp_w, 922], radius=18, fill=(10, 16, 30, 225), outline=spk_col + (235,), width=2)
+                _draw_centered_text(draw, sp_x1, sp_x1 + sp_w, 886, 922, spk_label, font_spk, spk_col)
+
                 words_in_chunk = cue.get("words") or [{"text": w, "start": cue["start"], "end": cue["end"]} for w in cue.get("text", "").split()]
-                # Ambil jendela 6 kata di sekitar kata aktif
                 active_wi = 0
                 for wi, wd in enumerate(words_in_chunk):
                     if wd["start"] <= t <= wd["end"] + 0.15:
@@ -625,47 +725,88 @@ def agent_tt03_render_tiktok_30fps(
                         break
                     if t > wd["end"]:
                         active_wi = wi
-                win_start = (active_wi // 6) * 6
-                visible_words = words_in_chunk[win_start : win_start + 6]
+                win_start = (active_wi // 5) * 5
+                visible_words = words_in_chunk[win_start : win_start + 5]
 
-                # Render 2 baris (3 kata per baris) dengan kata aktif disorot kuning/cyan
-                spk_pill = "<< PADUKA" if active_spk == "PADUKA" else "LARA >>"
-                draw.text((85, 1005), spk_pill, font=font_small, fill=accent_gold if active_spk == "PADUKA" else accent)
-
-                rows = [visible_words[:3], visible_words[3:6]]
-                ry = 1052
-                for row_words in rows:
+                rows = [visible_words[:3], visible_words[3:5]]
+                ry = 942
+                for row_idx, row_words in enumerate(rows):
                     if not row_words:
                         continue
                     tokens = [str(w.get("text") or w.get("word", "")).upper() for w in row_words]
-                    widths = [font_sub.getbbox(tok)[2] - font_sub.getbbox(tok)[0] for tok in tokens]
-                    gap = 18
+                    bboxes = [font_sub.getbbox(tok) for tok in tokens]
+                    widths = [bb[2] - bb[0] for bb in bboxes]
+                    gap = 24
                     total_rw = sum(widths) + gap * max(0, len(tokens) - 1)
-                    rx = 55 + max(20, ((SAFE_RIGHT - 55) - total_rw) // 2)
-                    for idx_r, wd in enumerate(row_words):
-                        tok = tokens[idx_r]
-                        is_now = (win_start + (0 if row_words is rows[0] else 3) + idx_r) == active_wi
-                        col = accent_gold if is_now else (255, 255, 255)
-                        draw.text((rx, ry), tok, font=font_sub, fill=col, stroke_width=4, stroke_fill=(0, 0, 0))
+                    rx = stage_cx - total_rw // 2
+                    row_offset = 0 if row_idx == 0 else 3
+                    for idx_r, tok in enumerate(tokens):
+                        bb = bboxes[idx_r]
+                        is_now = (win_start + row_offset + idx_r) == active_wi
+                        if is_now:
+                            pill_col = accent_gold if active_spk == "PADUKA" else accent
+                            pill_fg = (255, 255, 255) if (active_spk == "LARA" and mode == "fyp") else (8, 13, 25)
+                            draw.rounded_rectangle(
+                                [rx - 14, ry + bb[1] - 9, rx + widths[idx_r] + 14, ry + bb[3] + 10],
+                                radius=15,
+                                fill=pill_col + (248,),
+                            )
+                            draw.text((rx - bb[0], ry), tok, font=font_sub, fill=pill_fg)
+                        else:
+                            draw.text((rx - bb[0], ry), tok, font=font_sub, fill=(255, 255, 255), stroke_width=5, stroke_fill=(5, 8, 16))
                         rx += widths[idx_r] + gap
-                    ry += 78
+                    ry += 82
 
-            # 4. BOTTOM SAFE-ZONE CARD (y=1295..1470 — DI ATAS area caption & Keranjang Kuning!)
-            if mode == "affiliate":
-                draw.rounded_rectangle([55, 1295, SAFE_RIGHT, 1465], radius=20, fill=(13, 25, 42, 235), outline=accent + (210,), width=3)
-                price_txt = f"Kisaran Harga: {item.get('sweet_spot_price_idr', 'Terjangkau')}"
-                draw.text((85, 1320), price_txt, font=font_info, fill=accent_gold)
-                draw.text((85, 1365), "Cek detail produk & promo di Showcase / Link Bio Paduka Sambas", font=font_small, fill=(226, 232, 240))
-                draw.text((85, 1408), "PADUKA SAMBAS  •  EDUKASI & REKOMENDASI PILIHAN", font=font_small, fill=accent)
-            else:
-                draw.rounded_rectangle([55, 1315, SAFE_RIGHT, 1440], radius=20, fill=(20, 14, 28, 225), outline=accent + (190,), width=2)
-                draw.text((85, 1340), "Bagaimana pendapatmu soal kabar ini? Tulis di komentar!", font=font_info, fill=(255, 255, 255))
-                draw.text((85, 1385), "PADUKA SAMBAS  •  INFORMASI TERVERIFIKASI", font=font_small, fill=accent_gold)
+            # 2. DUAL STUDIO PODS (186..198px) + WAVE EQUALIZER DI TENGAH (y=1135..1376)
+            pad_key = "paduka_speaking" if (active_spk == "PADUKA" and mouth_open) else "paduka_closed"
+            lar_key = "lara_speaking" if (active_spk == "LARA" and mouth_open) else "lara_closed"
 
+            pad_img = avatars_pod[pad_key] if active_spk == "PADUKA" else avatars_dim["paduka_closed"]
+            lar_img = avatars_pod[lar_key] if active_spk == "LARA" else avatars_dim["lara_closed"]
+
+            pad_border = accent_gold if active_spk == "PADUKA" else (71, 85, 105)
+            lar_border = accent if active_spk == "LARA" else (71, 85, 105)
+
+            for cx_pod, im_pod, b_col, spk_name, is_act in (
+                (pad_cx, pad_img, pad_border, "PADUKA", active_spk == "PADUKA"),
+                (lar_cx, lar_img, lar_border, "LARA", active_spk == "LARA"),
+            ):
+                pw = im_pod.width
+                px1 = cx_pod - pw // 2
+                py1 = pod_cy - pw // 2
+                draw.rounded_rectangle(
+                    [px1 - 5, py1 - 5, px1 + pw + 5, py1 + pw + 5],
+                    radius=35,
+                    outline=b_col + (255 if is_act else 165,),
+                    width=6 if is_act else 3,
+                )
+                frame_rgba.alpha_composite(im_pod, (px1, py1))
+                # Centered speaker badge below pod
+                pill_y1, pill_y2 = pod_cy + 106, pod_cy + 140
+                draw.rounded_rectangle(
+                    [cx_pod - 74, pill_y1, cx_pod + 74, pill_y2],
+                    radius=17,
+                    fill=(12, 20, 38, 240),
+                    outline=b_col + (245 if is_act else 150,),
+                    width=2,
+                )
+                _draw_centered_text(
+                    draw, cx_pod - 74, cx_pod + 74, pill_y1, pill_y2, spk_name, font_name,
+                    b_col if is_act else (180, 192, 208),
+                )
+
+            # Live 11-bar Wave Equalizer elegan di tengah antara Paduka & Lara (cx=476, cy=1234)
+            eq_col = (accent_gold if active_spk == "PADUKA" else accent) + (240,)
+            for b in range(-5, 6):
+                bh = int(10 + 44 * abs(math.sin(t * 12 + b * 0.78))) if cue else 8
+                bx = stage_cx + b * 20 - 4
+                draw.rounded_rectangle([bx, pod_cy - bh, bx + 9, pod_cy + bh], radius=4, fill=eq_col)
+
+            frame_rgb = frame_rgba.convert("RGB")
             if preview_jpg and f_idx == preview_frame_idx:
-                frame.save(preview_jpg, "JPEG", quality=90)
+                frame_rgb.save(preview_jpg, "JPEG", quality=92)
 
-            proc.stdin.write(frame.tobytes())
+            proc.stdin.write(frame_rgb.tobytes())
     finally:
         proc.stdin.close()
         proc.wait()
@@ -676,7 +817,7 @@ def agent_tt03_render_tiktok_30fps(
     if proc.returncode != 0 or not output_mp4.exists():
         raise RuntimeError(f"FFmpeg gagal merender video TikTok (exit={proc.returncode})")
 
-    print(f"[Agen TT-03] Video TikTok 30 FPS selesai: {output_mp4} ({output_mp4.stat().st_size // 1024} KB)")
+    print(f"[Agen TT-03] Video TikTok Studio V2 30 FPS selesai: {output_mp4} ({output_mp4.stat().st_size // 1024} KB)")
     return output_mp4, exact_dur
 
 

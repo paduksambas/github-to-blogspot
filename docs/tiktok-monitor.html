@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>PADUKA SAMBAS — Monitor TikTok Mandiri (Biro 6 Studio V2)</title>
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="TikTok Paduka" />
+  <meta name="theme-color" content="#070d19" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icon-tiktok-180.png" />
+  <link rel="icon" type="image/png" sizes="180x180" href="./icon-tiktok-180.png" />
+  <style>
+    :root {
+      --bg: #070d19;
+      --card: #0e1729;
+      --card-2: #0a1220;
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --cyan: #22d3ee;
+      --crimson: #f43f5e;
+      --gold: #facc15;
+      --green: #10b981;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 18px;
+      line-height: 1.5;
+    }
+    .wrap { max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; }
+
+    /* TOP ECOSYSTEM SWITCHER (PADUKA SAMBAS ONLY) */
+    .switcher {
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+      background: rgba(10, 18, 32, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 12px; padding: 6px;
+    }
+    .sw-tab {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 8px 14px; border-radius: 9px; font-size: 0.8rem; font-weight: 700;
+      text-decoration: none; color: var(--muted); border: 1px solid transparent;
+      transition: all 0.18s;
+    }
+    .sw-tab:hover { color: #fff; background: rgba(255, 255, 255, 0.06); }
+    .sw-tab.active {
+      background: linear-gradient(135deg, rgba(34, 211, 238, 0.2), rgba(244, 63, 94, 0.2));
+      color: #fff; border-color: rgba(34, 211, 238, 0.45);
+    }
+
+    .header {
+      background: linear-gradient(135deg, #101f36, #140f24);
+      border: 1px solid rgba(34, 211, 238, 0.3);
+      border-top: 3px solid var(--cyan);
+      border-radius: 16px;
+      padding: 18px 22px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px;
+    }
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .brand-icon {
+      width: 52px; height: 52px; border-radius: 14px; object-fit: cover;
+      border: 2px solid rgba(250, 204, 21, 0.6);
+      box-shadow: 0 4px 16px rgba(34, 211, 238, 0.22);
+      flex-shrink: 0;
+    }
+    .brand h1 { font-size: 1.18rem; color: #fff; letter-spacing: -0.2px; }
+    .brand h1 .c1 { color: var(--cyan); }
+    .brand h1 .c2 { color: var(--crimson); }
+    .brand p { font-size: 0.79rem; color: var(--muted); margin-top: 2px; }
+    .header-actions { display: flex; flex-wrap: wrap; gap: 9px; align-items: center; }
+
+    .clock-box {
+      background: rgba(7, 13, 25, 0.88);
+      border: 1px solid var(--border);
+      border-radius: 10px; padding: 7px 14px; text-align: right;
+    }
+    .clock-time { font-size: 1.04rem; font-weight: 800; color: var(--gold); font-variant-numeric: tabular-nums; }
+    .clock-sub { font-size: 0.72rem; color: var(--muted); }
+
+    .btn {
+      border: none; border-radius: 10px; padding: 9px 15px;
+      font-weight: 700; font-size: 0.82rem; cursor: pointer; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 6px; transition: opacity 0.2s, transform 0.15s;
+    }
+    .btn:hover { opacity: 0.92; transform: translateY(-1px); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+    .btn-tt { background: linear-gradient(135deg, #22d3ee, #f43f5e); color: #070d19; }
+    .btn-teal { background: linear-gradient(135deg, #06b6d4, #0e7490); color: #fff; }
+    .btn-gold { background: linear-gradient(135deg, #facc15, #d97706); color: #070d19; }
+    .btn-blue { background: #0284c7; color: #fff; }
+    .btn-ghost { background: #162238; color: #e2e8f0; border: 1px solid #2b3f5e; }
+
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 18px;
+    }
+    .card h2 {
+      font-size: 0.96rem; color: #fff; margin-bottom: 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    }
+    .metric-label { font-size: 0.71rem; text-transform: uppercase; color: var(--muted); font-weight: 700; letter-spacing: 0.3px; }
+    .metric-val { font-size: 1.42rem; font-weight: 800; color: #fff; margin-top: 4px; }
+    .metric-sub { font-size: 0.76rem; color: var(--cyan); margin-top: 4px; }
+
+    .badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 0.72rem; font-weight: 800; }
+    .b-green { background: rgba(16,185,129,0.16); color: #34d399; border: 1px solid rgba(16,185,129,0.4); }
+    .b-cyan  { background: rgba(34,211,238,0.16); color: #67e8f9; border: 1px solid rgba(34,211,238,0.4); }
+    .b-amber { background: rgba(250,204,21,0.16); color: #fde047; border: 1px solid rgba(250,204,21,0.4); }
+    .b-red   { background: rgba(244,63,94,0.16); color: #fda4af; border: 1px solid rgba(244,63,94,0.4); }
+
+    .agents-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 10px; }
+    .agent-tile { background: var(--card-2); border: 1px solid var(--border); border-radius: 11px; padding: 11px 13px; }
+    .agent-id { font-size: 0.72rem; font-weight: 900; color: var(--cyan); letter-spacing: 0.4px; }
+    .agent-role { font-size: 0.83rem; font-weight: 800; color: #fff; margin: 2px 0; }
+    .agent-desc { font-size: 0.72rem; color: var(--muted); line-height: 1.42; }
+
+    .slots-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
+    @media (max-width: 820px) { .slots-row { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 480px) { .slots-row { grid-template-columns: 1fr; } }
+    .slot-box {
+      background: var(--card-2); border: 1px solid var(--border); border-radius: 10px;
+      padding: 12px 13px; display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    }
+
+    .ctrl-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    select {
+      background: var(--card-2); color: #fff; border: 1px solid #2b3f5e;
+      border-radius: 10px; padding: 9px 12px; font-size: 0.84rem; max-width: 100%;
+    }
+    .status-msg { margin-top: 12px; padding: 10px 14px; border-radius: 10px; font-size: 0.83rem; display: none; }
+    .status-msg.ok   { display: block; background: rgba(16,185,129,0.14); border: 1px solid rgba(16,185,129,0.4); color: #6ee7b7; }
+    .status-msg.err  { display: block; background: rgba(244,63,94,0.14); border: 1px solid rgba(244,63,94,0.4); color: #fda4af; }
+    .status-msg.info { display: block; background: rgba(34,211,238,0.14); border: 1px solid rgba(34,211,238,0.4); color: #a5f3fc; }
+
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 860px) { .two-col { grid-template-columns: 1fr; } }
+
+    .runs-list { display: flex; flex-direction: column; gap: 8px; }
+    .run-row {
+      background: var(--card-2); border: 1px solid var(--border); border-radius: 10px;
+      padding: 10px 13px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+      font-size: 0.81rem;
+    }
+
+    .preview-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+    .preview-card {
+      background: var(--card-2); border: 1px solid var(--border); border-radius: 14px;
+      padding: 12px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .preview-card img {
+      width: 100%; max-height: 460px; object-fit: contain; border-radius: 10px; background: #040711;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- ECOSYSTEM A SWITCHER -->
+    <div class="switcher">
+      <a class="sw-tab" href="./index.html">🏛️ Dashboard Utama (FB + Blogger)</a>
+      <a class="sw-tab active" href="./tiktok-monitor.html">🎵 Monitor TikTok Mandiri (Biro 6)</a>
+      <a class="sw-tab" href="./index.html#tiktok">🎛️ Studio OAuth &amp; Upload Manual</a>
+    </div>
+
+    <!-- HEADER -->
+    <div class="header">
+      <div class="brand">
+        <img class="brand-icon" src="./icon-tiktok-180.png" alt="Paduka Sambas Crest" />
+        <div>
+          <h1>PADUKA SAMBAS — <span class="c1">TikTok</span> <span class="c2">Biro 6</span> Studio V2</h1>
+          <p>Video 9:16 30 FPS Cinema Stage • Kinetic CapCut Highlight • Strategi 80/20 (FYP + Affiliate Keranjang Kuning)</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-ghost" id="btn-token" onclick="setGithubToken()">🔑 Token: Memeriksa...</button>
+        <div class="clock-box">
+          <div class="clock-time" id="wib-clock">--:--:-- WIB</div>
+          <div class="clock-sub" id="next-slot">Menghitung jadwal...</div>
+        </div>
+        <button class="btn btn-blue" onclick="refreshAll()">🔄 Segarkan</button>
+      </div>
+    </div>
+
+    <!-- TOP 4 KPI METRICS -->
+    <div class="grid-4">
+      <div class="card">
+        <div class="metric-label">Total Video Terkirim (Biro 6)</div>
+        <div class="metric-val" id="m-total-videos">--</div>
+        <div class="metric-sub" id="m-ratio">Memuat rasio FYP vs Affiliate...</div>
+      </div>
+      <div class="card">
+        <div class="metric-label">Akun &amp; Mode API Aktif</div>
+        <div class="metric-val" id="m-api-mode" style="font-size:1.18rem; margin-top:6px;">@paduka.sambas</div>
+        <div class="metric-sub" id="m-api-sub">Inbox Draft / Direct Post Ready</div>
+      </div>
+      <div class="card">
+        <div class="metric-label">Jadwal Otonom Harian</div>
+        <div class="metric-val">4 Slot / Hari</div>
+        <div class="metric-sub" style="color:var(--gold);">08:30 &amp; 20:45 FYP • 12:00 &amp; 19:00 Affiliate</div>
+      </div>
+      <div class="card">
+        <div class="metric-label">Status Cloud Actions Terakhir</div>
+        <div class="metric-val" id="m-last-run" style="font-size:1.12rem; margin-top:8px;">Memeriksa...</div>
+        <div class="metric-sub" id="m-last-time">Menunggu GitHub API</div>
+      </div>
+    </div>
+
+    <!-- 5-AGENT TIKTOK ROSTER -->
+    <div class="card">
+      <h2>
+        <span>🤖 5 Agen Otonom TikTok Mandiri (Terpisah Total dari Facebook Reels)</span>
+        <span class="badge b-cyan">Studio Render V2 • Telegram HTML Fix</span>
+      </h2>
+      <div class="agents-grid">
+        <div class="agent-tile">
+          <div class="agent-id">AGEN TT-01 • RADAR</div>
+          <div class="agent-role">Selektor Tren &amp; Produk</div>
+          <div class="agent-desc">Rotasi cerdas berita FYP vs 22+ produk winning TikTok Shop (anti-duplikat 14 slot).</div>
+        </div>
+        <div class="agent-tile">
+          <div class="agent-id">AGEN TT-02 • NASKAH</div>
+          <div class="agent-role">Hook 2 Detik &amp; Sanitizer</div>
+          <div class="agent-desc">Dialog Paduka &amp; Lara 25–32 detik + pembersih judul RSS/hashtag otomatis.</div>
+        </div>
+        <div class="agent-tile">
+          <div class="agent-id">AGEN TT-03 • STUDIO V2</div>
+          <div class="agent-role">Cinema Stage 30 FPS</div>
+          <div class="agent-desc">Panggung B-Roll HD terang + CapCut highlight mengambang + Crest Paduka Sambas.</div>
+        </div>
+        <div class="agent-tile">
+          <div class="agent-id">AGEN TT-04 • KURATOR</div>
+          <div class="agent-role">Anti-Overclaim Guard</div>
+          <div class="agent-desc">Menyaring klaim medis berlebihan &amp; menjaga batas tegas konten FYP vs Affiliate.</div>
+        </div>
+        <div class="agent-tile">
+          <div class="agent-id">AGEN TT-05 • EKSEKUTOR</div>
+          <div class="agent-role">Upload &amp; Telegram Alert</div>
+          <div class="agent-desc">Auto Direct Post / fallback aman Inbox Draft + notifikasi Telegram siap salin caption.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 1-KLIK CONTROL PANEL -->
+    <div class="card">
+      <h2>
+        <span>🎛️ Kontrol 1-Klik TikTok Biro 6 (GitHub Actions Cloud)</span>
+        <span class="badge b-amber">Safe-Zone 2026: Atas 118px • Kanan 182px • Bawah 455px</span>
+      </h2>
+      <div class="slots-row">
+        <div class="slot-box">
+          <div><strong style="color:#fff;">Slot 1 — Pagi</strong><div style="font-size:0.75rem;color:#94a3b8;">08:30 WIB (FYP)</div></div>
+          <span class="badge b-amber" id="slot-08">Terjadwal</span>
+        </div>
+        <div class="slot-box">
+          <div><strong style="color:#fff;">Slot 2 — Siang</strong><div style="font-size:0.75rem;color:#94a3b8;">12:00 WIB (Affiliate)</div></div>
+          <span class="badge b-amber" id="slot-12">Terjadwal</span>
+        </div>
+        <div class="slot-box">
+          <div><strong style="color:#fff;">Slot 3 — Malam 1</strong><div style="font-size:0.75rem;color:#94a3b8;">19:00 WIB (Affiliate)</div></div>
+          <span class="badge b-amber" id="slot-19">Terjadwal</span>
+        </div>
+        <div class="slot-box">
+          <div><strong style="color:#fff;">Slot 4 — Malam 2</strong><div style="font-size:0.75rem;color:#94a3b8;">20:45 WIB (FYP)</div></div>
+          <span class="badge b-amber" id="slot-20">Terjadwal</span>
+        </div>
+      </div>
+
+      <div class="ctrl-bar">
+        <select id="mode-select">
+          <option value="auto">🤖 Otomatis Sesuai Jam WIB</option>
+          <option value="fyp">🔥 FYP Kilat (Berita Viral — Tanpa Keranjang)</option>
+          <option value="affiliate">🛒 Affiliate Cuan (Rekomendasi Produk Pilihan)</option>
+        </select>
+        <select id="prod-select">
+          <option value="">🎲 Produk Terbaik Otomatis (Skor Tertinggi)</option>
+        </select>
+        <button class="btn btn-tt" id="btn-run-now" onclick="triggerTikTok(false)">🚀 Render &amp; Kirim ke TikTok Sekarang</button>
+        <button class="btn btn-ghost" id="btn-dry-run" onclick="triggerTikTok(true)">🧪 Tes Dry-Run 30 FPS</button>
+        <button class="btn btn-teal" id="btn-research" onclick="triggerResearch()">🔎 Update Riset Produk</button>
+        <a class="btn btn-ghost" href="https://github.com/paduksambas/github-to-blogspot/actions/workflows/tiktok_daily_studio.yml" target="_blank">⚙️ Log Cloud</a>
+      </div>
+      <div class="status-msg" id="ctrl-status"></div>
+    </div>
+
+    <!-- PREVIEW DESAIN VIDEO STUDIO V2 -->
+    <div class="card">
+      <h2>
+        <span>🎨 Preview Desain Video TikTok 9:16 Studio V2 (Terbaru)</span>
+        <span class="badge b-green">B-Roll Cerah Tanpa Kotak • Highlight Kata Aktif • Crest Resmi</span>
+      </h2>
+      <div class="preview-grid">
+        <div class="preview-card">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong style="color:#22d3ee; font-size:0.86rem;">🛒 Mode Affiliate (Keranjang Kuning)</strong>
+            <span class="badge b-cyan">Electric Cyan + Gold</span>
+          </div>
+          <img src="./preview_tiktok_v2_affiliate.jpg" alt="Preview TikTok V2 Affiliate" loading="lazy" />
+        </div>
+        <div class="preview-card">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong style="color:#fb7185; font-size:0.86rem;">🔥 Mode FYP Berita Viral</strong>
+            <span class="badge b-red">Crimson + Gold</span>
+          </div>
+          <img src="./preview_tiktok_v2_fyp.jpg" alt="Preview TikTok V2 FYP" loading="lazy" />
+        </div>
+      </div>
+    </div>
+
+    <!-- TWO COLUMNS: CLOUD RUNS + TIKTOK HISTORY -->
+    <div class="two-col">
+      <div class="card">
+        <h2>
+          <span>📡 Riwayat Eksekusi Biro 6 (GitHub Actions)</span>
+          <span style="font-size:0.74rem; color:#94a3b8;">Auto-refresh 60d</span>
+        </h2>
+        <div class="runs-list" id="runs-list">
+          <div style="color:#94a3b8; font-size:0.82rem;">Memuat riwayat GitHub Actions...</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>
+          <span>🎬 Riwayat Tayang / Inbox Draft Terbaru</span>
+          <span style="font-size:0.74rem; color:#22d3ee;">tiktok_published_history.json</span>
+        </h2>
+        <div class="runs-list" id="history-list">
+          <div style="color:#94a3b8; font-size:0.82rem;">Memuat riwayat tayang Biro 6...</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const REPO = "paduksambas/github-to-blogspot";
+    const WF_STUDIO = "tiktok_daily_studio.yml";
+    const WF_RESEARCH = "tiktok_product_research.yml";
+    const TOKEN_KEY = "ps_gh_token";
+
+    function getToken() { return localStorage.getItem(TOKEN_KEY) || ""; }
+
+    function updateTokenBtn() {
+      const btn = document.getElementById("btn-token");
+      const has = !!getToken();
+      btn.textContent = has ? "🔑 Token: Aktif (Ganti)" : "🔑 Atur Token 1-Klik";
+      btn.style.borderColor = has ? "#10b981" : "#facc15";
+      btn.style.color = has ? "#34d399" : "#fde047";
+    }
+
+    function setGithubToken() {
+      const val = prompt("Masukkan GitHub Token (ghp_... / github_pat_...) untuk kontrol 1-Klik Paduka Sambas.\n(Tersinkron otomatis dengan Dashboard Utama):", getToken());
+      if (val === null) return;
+      const clean = val.trim().replace(/^(Bearer|token)\s+/i, "").trim();
+      if (!clean) localStorage.removeItem(TOKEN_KEY);
+      else localStorage.setItem(TOKEN_KEY, clean);
+      updateTokenBtn();
+      refreshAll();
+    }
+
+    function showStatus(type, msg) {
+      const el = document.getElementById("ctrl-status");
+      el.className = "status-msg " + type;
+      el.innerHTML = msg;
+    }
+
+    function fmtWib(iso) {
+      const d = new Date(iso);
+      const w = new Date(d.getTime() + (d.getTimezoneOffset() + 420) * 60000);
+      return `${w.getFullYear()}-${String(w.getMonth()+1).padStart(2,"0")}-${String(w.getDate()).padStart(2,"0")} ${String(w.getHours()).padStart(2,"0")}:${String(w.getMinutes()).padStart(2,"0")} WIB`;
+    }
+
+    function updateClock() {
+      const now = new Date();
+      const wib = new Date(now.getTime() + (now.getTimezoneOffset() + 420) * 60000);
+      document.getElementById("wib-clock").textContent =
+        `${String(wib.getHours()).padStart(2,"0")}:${String(wib.getMinutes()).padStart(2,"0")}:${String(wib.getSeconds()).padStart(2,"0")} WIB`;
+
+      const slots = [
+        { min: 8*60+30, label: "08:30 WIB (FYP)" },
+        { min: 12*60, label: "12:00 WIB (Affiliate)" },
+        { min: 19*60, label: "19:00 WIB (Affiliate)" },
+        { min: 20*60+45, label: "20:45 WIB (FYP)" },
+      ];
+      const curMin = wib.getHours() * 60 + wib.getMinutes();
+      let nxt = slots.find(s => s.min > curMin);
+      let diff = nxt ? (nxt.min - curMin) : (24 * 60 - curMin + slots[0].min);
+      const nextLabel = nxt ? nxt.label : "08:30 WIB (Besok)";
+      document.getElementById("next-slot").textContent = `Slot berikut: ${nextLabel} (${Math.floor(diff/60)}j ${diff%60}m)`;
+    }
+
+    async function triggerTikTok(dryRun) {
+      const tok = getToken();
+      if (!tok) { showStatus("err", "⚠️ Atur GitHub Token dulu lewat tombol <strong>🔑 Token</strong>."); setGithubToken(); return; }
+      const slot_mode = document.getElementById("mode-select").value;
+      const product_id = document.getElementById("prod-select").value;
+      const btn = document.getElementById(dryRun ? "btn-dry-run" : "btn-run-now");
+      btn.disabled = true;
+      showStatus("info", `⏳ Memicu Biro 6 Studio V2 (${slot_mode}${dryRun ? " • DRY-RUN" : ""})...`);
+      try {
+        const res = await fetch(`https://api.github.com/repos/${REPO}/actions/workflows/${WF_STUDIO}/dispatches`, {
+          method: "POST",
+          headers: { "Authorization": `Bearer ${tok}`, "Accept": "application/vnd.github+json", "Content-Type": "application/json" },
+          body: JSON.stringify({ ref: "main", inputs: { slot_mode, product_id, dry_run: dryRun } }),
+        });
+        if (res.status === 204) {
+          showStatus("ok", "✅ <strong>Perintah terkirim (HTTP 204)!</strong> Agen TT-01 s/d TT-05 sedang memproduksi video Studio V2 @ 30 FPS & mengirim ke TikTok + Telegram (~2 menit).");
+          setTimeout(refreshAll, 15000);
+        } else {
+          showStatus("err", `❌ Gagal memicu workflow (HTTP ${res.status}): ${(await res.text()).slice(0, 180)}`);
+        }
+      } catch (e) {
+        showStatus("err", `❌ Error jaringan: ${e.message}`);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function triggerResearch() {
+      const tok = getToken();
+      if (!tok) { showStatus("err", "⚠️ Atur GitHub Token dulu lewat tombol <strong>🔑 Token</strong>."); setGithubToken(); return; }
+      const btn = document.getElementById("btn-research");
+      btn.disabled = true;
+      showStatus("info", "⏳ Memicu Agen TT-01 Riset Produk Affiliate Indonesia...");
+      try {
+        const res = await fetch(`https://api.github.com/repos/${REPO}/actions/workflows/${WF_RESEARCH}/dispatches`, {
+          method: "POST",
+          headers: { "Authorization": `Bearer ${tok}`, "Accept": "application/vnd.github+json", "Content-Type": "application/json" },
+          body: JSON.stringify({ ref: "main" }),
+        });
+        if (res.status === 204) showStatus("ok", "✅ <strong>Riset Produk berjalan (HTTP 204)!</strong> Database TikTok Shop Indonesia segera diperbarui.");
+        else showStatus("err", `❌ Gagal memicu riset (HTTP ${res.status}).`);
+      } catch (e) {
+        showStatus("err", `❌ Error jaringan: ${e.message}`);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function loadProducts() {
+      try {
+        const res = await fetch(`./tiktok_affiliate_db.json?t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) return;
+        const db = await res.json();
+        const sel = document.getElementById("prod-select");
+        const cur = sel.value;
+        sel.innerHTML = `<option value="">🎲 Produk Terbaik Otomatis (Skor Tertinggi)</option>`;
+        (db.products || []).slice().sort((a,b) => (b.total_priority_score||0)-(a.total_priority_score||0)).forEach(p => {
+          const opt = document.createElement("option");
+          opt.value = p.id;
+          opt.textContent = `[${p.total_priority_score || "-"}] ${p.product_name} (${p.sweet_spot_price_idr || ""})`;
+          sel.appendChild(opt);
+        });
+        if (cur) sel.value = cur;
+      } catch (_) {}
+    }
+
+    async function loadHistory() {
+      const box = document.getElementById("history-list");
+      try {
+        const res = await fetch(`https://raw.githubusercontent.com/${REPO}/main/tiktok_published_history.json?t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const hist = await res.json();
+        if (!Array.isArray(hist)) return;
+        document.getElementById("m-total-videos").textContent = `${hist.length} Video`;
+        const fypCnt = hist.filter(h => h.slot_mode === "fyp").length;
+        const affCnt = hist.filter(h => h.slot_mode === "affiliate").length;
+        document.getElementById("m-ratio").textContent = `${fypCnt} FYP Berita • ${affCnt} Affiliate Cuan`;
+
+        const latest = hist[hist.length - 1];
+        if (latest) {
+          document.getElementById("m-api-mode").textContent = latest.tiktok_api_mode === "direct" ? "Direct Post Publik" : "Inbox Draft (@paduka.sambas)";
+          document.getElementById("m-api-sub").textContent = `Terakhir: ${latest.api_status || "OK"} (${latest.duration_sec || "--"}s)`;
+        }
+
+        const recent = hist.slice(-8).reverse();
+        box.innerHTML = recent.map(h => {
+          const isAff = h.slot_mode === "affiliate";
+          const stOk = String(h.api_status || "").includes("SEND") || String(h.api_status || "").includes("PUBLISH");
+          return `<div class="run-row">
+            <div style="max-width:74%;">
+              <div style="color:#fff; font-weight:700;">${isAff ? "🛒" : "🔥"} ${String(h.title || "Video TikTok").split(/\r?\n/)[0].slice(0, 62)}</div>
+              <div style="font-size:0.72rem; color:#94a3b8;">${h.published_at || ""} • ${h.category || "FYP"} • ${h.duration_sec || "--"}s • ${h.tiktok_api_mode === "direct" ? "Direct" : "Inbox"}</div>
+            </div>
+            <span class="badge ${stOk ? (isAff ? 'b-cyan' : 'b-green') : 'b-amber'}">${h.privacy_level || h.api_status || "OK"}</span>
+          </div>`;
+        }).join("") || `<div style="color:#94a3b8;">Belum ada riwayat tayang.</div>`;
+      } catch (e) {
+        box.innerHTML = `<div style="color:#94a3b8;">Menunggu data riwayat: ${e.message}</div>`;
+      }
+    }
+
+    async function loadRuns() {
+      const tok = getToken();
+      const box = document.getElementById("runs-list");
+      const headers = { "Accept": "application/vnd.github+json" };
+      if (tok) headers["Authorization"] = `Bearer ${tok}`;
+      try {
+        const res = await fetch(`https://api.github.com/repos/${REPO}/actions/workflows/${WF_STUDIO}/runs?per_page=8&t=${Date.now()}`, {
+          cache: "no-store", headers
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const runs = (await res.json()).workflow_runs || [];
+        if (runs.length) {
+          const latest = runs[0];
+          const stEl = document.getElementById("m-last-run");
+          stEl.innerHTML = latest.status !== "completed"
+            ? `<span class="badge b-amber">⏳ Sedang Berjalan</span>`
+            : (latest.conclusion === "success" ? `<span class="badge b-green">✅ Sukses Hijau</span>` : `<span class="badge b-red">❌ ${latest.conclusion}</span>`);
+          document.getElementById("m-last-time").textContent = fmtWib(latest.created_at);
+
+          const now = new Date();
+          const wNow = new Date(now.getTime() + (now.getTimezoneOffset() + 420) * 60000);
+          const todayStr = `${wNow.getFullYear()}-${String(wNow.getMonth()+1).padStart(2,"0")}-${String(wNow.getDate()).padStart(2,"0")}`;
+          const todayOkHours = runs
+            .filter(r => r.conclusion === "success" && fmtWib(r.created_at).startsWith(todayStr))
+            .map(r => parseInt(fmtWib(r.created_at).slice(11, 13), 10));
+
+          const markSlot = (id, targetH) => {
+            const el = document.getElementById(id);
+            if (!el) return;
+            if (todayOkHours.some(h => Math.abs(h - targetH) <= 2)) {
+              el.className = "badge b-green"; el.textContent = "✅ Selesai";
+            } else if (wNow.getHours() > targetH) {
+              el.className = "badge b-amber"; el.textContent = "⏳ Menunggu";
+            } else {
+              el.className = "badge b-amber"; el.textContent = "🕒 Terjadwal";
+            }
+          };
+          markSlot("slot-08", 8);
+          markSlot("slot-12", 12);
+          markSlot("slot-19", 19);
+          markSlot("slot-20", 20);
+
+          box.innerHTML = runs.map(r => {
+            const b = r.status !== "completed"
+              ? `<span class="badge b-amber">⏳ Running</span>`
+              : (r.conclusion === "success" ? `<span class="badge b-green">✅ Success</span>` : `<span class="badge b-red">❌ ${r.conclusion}</span>`);
+            return `<div class="run-row">
+              <div><strong style="color:#fff;">🎵 Biro 6 Studio</strong> <span style="color:#94a3b8;">#${r.run_number} (${r.event})</span></div>
+              <div style="display:flex;align-items:center;gap:8px;">
+                <span style="color:#94a3b8;">${fmtWib(r.created_at)}</span>
+                ${b}
+                <a href="${r.html_url}" target="_blank" style="color:#22d3ee;font-weight:700;text-decoration:none;">Log →</a>
+              </div>
+            </div>`;
+          }).join("");
+        }
+      } catch (e) {
+        box.innerHTML = `<div style="color:#fca5a5;">❌ Gagal memuat Actions (${e.message}). Klik 🔑 Atur Token bila rate-limit.</div>`;
+      }
+    }
+
+    function refreshAll() {
+      loadProducts();
+      loadHistory();
+      loadRuns();
+    }
+
+    updateTokenBtn();
+    updateClock();
+    setInterval(updateClock, 1000);
+    setInterval(refreshAll, 60000);
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) refreshAll(); });
+    window.addEventListener("pageshow", refreshAll);
+    refreshAll();
+  </script>
+</body>
+</html>
