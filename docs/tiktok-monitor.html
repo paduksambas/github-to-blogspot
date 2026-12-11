@@ -452,7 +452,8 @@
         (db.products || []).slice().sort((a,b) => (b.total_priority_score||0)-(a.total_priority_score||0)).forEach(p => {
           const opt = document.createElement("option");
           opt.value = p.id;
-          opt.textContent = `[${p.total_priority_score || "-"}] ${p.product_name} (${p.sweet_spot_price_idr || ""})`;
+          const prefix = p.enabled === false ? "[PARKIR] " : "";
+          opt.textContent = `${prefix}[${p.total_priority_score || "-"}] ${p.product_name} (${p.sweet_spot_price_idr || ""})`;
           sel.appendChild(opt);
         });
         if (cur) sel.value = cur;

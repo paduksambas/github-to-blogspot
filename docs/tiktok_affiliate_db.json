@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-11 18:59:19 WIB",
+  "updated_at": "2026-12-11 22:57:22 WIB",
   "market": "Indonesia (TikTok Shop Affiliate)",
   "methodology": "Kurasi produk impulse-buying & high-conversion TikTok Shop Indonesia (Sweet Spot Rp30rb-Rp250rb, Komisi 8%-25%, Rating target >=4.8) + Sinkronisasi Radar Tren Berita/Pencarian Indonesia.",
   "golden_rules": [
@@ -26,7 +26,9 @@
       "recommended_post_time_wib": "19:00 & 21:00 WIB",
       "live_trend_boost": 8,
       "total_priority_score": 99.1,
-      "live_trend_hook": "Prakiraan Cuaca Indonesia Sepekan Periode 20–26 Oktober 2026: Cuaca Panas dan Kering Masih Berlangsung, Peluang Hujan Tetap Ada di Sejumlah Wilayah - BMKG"
+      "live_trend_hook": "Sudah Masuk Musim Hujan, Kenapa Malam Hari Masih Terasa Panas-Gerah? Ini Kata BMKG - detikHealth",
+      "enabled": false,
+      "park_reason": "Diparkir sementara: kategori ketat BPOM/klaim hingga foto produk resmi tersedia di Showcase."
     },
     {
       "id": "rt-01",
@@ -44,7 +46,8 @@
       "recommended_post_time_wib": "11:30 & 19:00 WIB",
       "live_trend_boost": 8,
       "total_priority_score": 96.6,
-      "live_trend_hook": "Kemendag Perkuat Pengawasan EV Charger - Listrik Indonesia"
+      "live_trend_hook": "Kemendag Perkuat Pengawasan EV Charger - Listrik Indonesia",
+      "enabled": true
     },
     {
       "id": "skn-01",
@@ -62,7 +65,9 @@
       "recommended_post_time_wib": "12:00 & 19:30 WIB",
       "live_trend_boost": 8,
       "total_priority_score": 95.7,
-      "live_trend_hook": "Prakiraan Cuaca Indonesia Sepekan Periode 20–26 Oktober 2026: Cuaca Panas dan Kering Masih Berlangsung, Peluang Hujan Tetap Ada di Sejumlah Wilayah - BMKG"
+      "live_trend_hook": "Sudah Masuk Musim Hujan, Kenapa Malam Hari Masih Terasa Panas-Gerah? Ini Kata BMKG - detikHealth",
+      "enabled": false,
+      "park_reason": "Diparkir sementara: kategori ketat BPOM/klaim hingga foto produk resmi tersedia di Showcase."
     },
     {
       "id": "bku-01",
@@ -80,7 +85,8 @@
       "recommended_post_time_wib": "19:30 & 21:00 WIB",
       "live_trend_boost": 8,
       "total_priority_score": 95.6,
-      "live_trend_hook": "Bisnis Indonesia Festival Literasi 2026: 3 Tips Bijak Kelola Keuangan ala LPS - Bisnis.com"
+      "live_trend_hook": "Bisnis Indonesia Festival Literasi 2026: 3 Tips Bijak Kelola Keuangan ala LPS - Bisnis.com",
+      "enabled": true
     },
     {
       "id": "oto-02",
@@ -98,7 +104,8 @@
       "recommended_post_time_wib": "11:30 & 17:30 WIB",
       "live_trend_boost": 8,
       "total_priority_score": 95.5,
-      "live_trend_hook": "Harga Mobil Listrik Toyota di Indonesia Desember 2026 - Auto2000"
+      "live_trend_hook": "Harga Mobil Listrik Toyota di Indonesia Desember 2026 - Auto2000",
+      "enabled": true
     },
     {
       "id": "gdg-03",
@@ -116,7 +123,8 @@
       "recommended_post_time_wib": "19:00 WIB",
       "live_trend_boost": 8,
       "total_priority_score": 95.3,
-      "live_trend_hook": "In This Economy, Vivo Indonesia Membidik Pasar Smartphone Premium - TradingView"
+      "live_trend_hook": "In This Economy, Vivo Indonesia Membidik Pasar Smartphone Premium - TradingView",
+      "enabled": true
     },
     {
       "id": "oto-04",
@@ -134,7 +142,8 @@
       "recommended_post_time_wib": "16:30 & 20:00 WIB",
       "live_trend_boost": 8,
       "total_priority_score": 94.9,
-      "live_trend_hook": "Harga Mobil Listrik Toyota di Indonesia Desember 2026 - Auto2000"
+      "live_trend_hook": "Harga Mobil Listrik Toyota di Indonesia Desember 2026 - Auto2000",
+      "enabled": true
     },
     {
       "id": "kes-02",
@@ -152,7 +161,9 @@
       "recommended_post_time_wib": "19:30 WIB",
       "live_trend_boost": 8,
       "total_priority_score": 94.9,
-      "live_trend_hook": "Xiaomi Bawa 6 Gadget Baru ke RI, dari Smart TV hingga Mesin Kopi - detikInet"
+      "live_trend_hook": "Xiaomi Bawa 6 Gadget Baru ke RI, dari Smart TV hingga Mesin Kopi - detikInet",
+      "enabled": false,
+      "park_reason": "Diparkir sementara: kategori ketat BPOM/klaim hingga foto produk resmi tersedia di Showcase."
     },
     {
       "id": "gdg-01",
@@ -170,7 +181,8 @@
       "recommended_post_time_wib": "12:00 & 19:30 WIB",
       "live_trend_boost": 8,
       "total_priority_score": 94.7,
-      "live_trend_hook": "In This Economy, Vivo Indonesia Membidik Pasar Smartphone Premium - TradingView"
+      "live_trend_hook": "In This Economy, Vivo Indonesia Membidik Pasar Smartphone Premium - TradingView",
+      "enabled": true
     },
     {
       "id": "kes-01",
@@ -188,7 +200,9 @@
       "recommended_post_time_wib": "19:00 WIB",
       "live_trend_boost": 8,
       "total_priority_score": 94.5,
-      "live_trend_hook": "Xiaomi Bawa 6 Gadget Baru ke RI, dari Smart TV hingga Mesin Kopi - detikInet"
+      "live_trend_hook": "Xiaomi Bawa 6 Gadget Baru ke RI, dari Smart TV hingga Mesin Kopi - detikInet",
+      "enabled": false,
+      "park_reason": "Diparkir sementara: kategori ketat BPOM/klaim hingga foto produk resmi tersedia di Showcase."
     },
     {
       "id": "bku-02",
@@ -206,7 +220,8 @@
       "recommended_post_time_wib": "12:30 & 20:00 WIB",
       "live_trend_boost": 8,
       "total_priority_score": 94.0,
-      "live_trend_hook": "Bisnis Indonesia Festival Literasi 2026: 3 Tips Bijak Kelola Keuangan ala LPS - Bisnis.com"
+      "live_trend_hook": "Bisnis Indonesia Festival Literasi 2026: 3 Tips Bijak Kelola Keuangan ala LPS - Bisnis.com",
+      "enabled": true
     },
     {
       "id": "kes-03",
@@ -224,7 +239,9 @@
       "recommended_post_time_wib": "08:00 & 19:00 WIB",
       "live_trend_boost": 8,
       "total_priority_score": 94.0,
-      "live_trend_hook": "Xiaomi Bawa 6 Gadget Baru ke RI, dari Smart TV hingga Mesin Kopi - detikInet"
+      "live_trend_hook": "Xiaomi Bawa 6 Gadget Baru ke RI, dari Smart TV hingga Mesin Kopi - detikInet",
+      "enabled": false,
+      "park_reason": "Diparkir sementara: kategori ketat BPOM/klaim hingga foto produk resmi tersedia di Showcase."
     },
     {
       "id": "rt-05",
@@ -242,7 +259,8 @@
       "recommended_post_time_wib": "12:00 & 15:00 WIB",
       "live_trend_boost": 8,
       "total_priority_score": 93.7,
-      "live_trend_hook": "Kemendag Perkuat Pengawasan EV Charger - Listrik Indonesia"
+      "live_trend_hook": "Kemendag Perkuat Pengawasan EV Charger - Listrik Indonesia",
+      "enabled": true
     },
     {
       "id": "rt-02",
@@ -260,7 +278,8 @@
       "recommended_post_time_wib": "12:00 & 19:30 WIB",
       "live_trend_boost": 8,
       "total_priority_score": 93.6,
-      "live_trend_hook": "Kemendag Perkuat Pengawasan EV Charger - Listrik Indonesia"
+      "live_trend_hook": "Kemendag Perkuat Pengawasan EV Charger - Listrik Indonesia",
+      "enabled": true
     },
     {
       "id": "gdg-02",
@@ -278,7 +297,8 @@
       "recommended_post_time_wib": "12:00 & 20:00 WIB",
       "live_trend_boost": 8,
       "total_priority_score": 93.5,
-      "live_trend_hook": "In This Economy, Vivo Indonesia Membidik Pasar Smartphone Premium - TradingView"
+      "live_trend_hook": "In This Economy, Vivo Indonesia Membidik Pasar Smartphone Premium - TradingView",
+      "enabled": true
     },
     {
       "id": "oto-01",
@@ -296,7 +316,8 @@
       "recommended_post_time_wib": "12:00 & 19:00 WIB",
       "live_trend_boost": 8,
       "total_priority_score": 93.4,
-      "live_trend_hook": "Harga Mobil Listrik Toyota di Indonesia Desember 2026 - Auto2000"
+      "live_trend_hook": "Harga Mobil Listrik Toyota di Indonesia Desember 2026 - Auto2000",
+      "enabled": true
     },
     {
       "id": "gdg-04",
@@ -314,7 +335,8 @@
       "recommended_post_time_wib": "12:30 & 20:00 WIB",
       "live_trend_boost": 8,
       "total_priority_score": 92.8,
-      "live_trend_hook": "In This Economy, Vivo Indonesia Membidik Pasar Smartphone Premium - TradingView"
+      "live_trend_hook": "In This Economy, Vivo Indonesia Membidik Pasar Smartphone Premium - TradingView",
+      "enabled": true
     },
     {
       "id": "rt-03",
@@ -332,7 +354,8 @@
       "recommended_post_time_wib": "12:00 & 17:30 WIB",
       "live_trend_boost": 8,
       "total_priority_score": 92.7,
-      "live_trend_hook": "Kemendag Perkuat Pengawasan EV Charger - Listrik Indonesia"
+      "live_trend_hook": "Kemendag Perkuat Pengawasan EV Charger - Listrik Indonesia",
+      "enabled": true
     },
     {
       "id": "gdg-06",
@@ -350,7 +373,8 @@
       "recommended_post_time_wib": "19:30 WIB",
       "live_trend_boost": 8,
       "total_priority_score": 92.2,
-      "live_trend_hook": "In This Economy, Vivo Indonesia Membidik Pasar Smartphone Premium - TradingView"
+      "live_trend_hook": "In This Economy, Vivo Indonesia Membidik Pasar Smartphone Premium - TradingView",
+      "enabled": true
     },
     {
       "id": "rt-04",
@@ -368,7 +392,8 @@
       "recommended_post_time_wib": "19:00 WIB",
       "live_trend_boost": 8,
       "total_priority_score": 92.2,
-      "live_trend_hook": "Kemendag Perkuat Pengawasan EV Charger - Listrik Indonesia"
+      "live_trend_hook": "Kemendag Perkuat Pengawasan EV Charger - Listrik Indonesia",
+      "enabled": true
     },
     {
       "id": "gdg-05",
@@ -386,7 +411,8 @@
       "recommended_post_time_wib": "18:30 WIB",
       "live_trend_boost": 8,
       "total_priority_score": 91.5,
-      "live_trend_hook": "In This Economy, Vivo Indonesia Membidik Pasar Smartphone Premium - TradingView"
+      "live_trend_hook": "In This Economy, Vivo Indonesia Membidik Pasar Smartphone Premium - TradingView",
+      "enabled": true
     },
     {
       "id": "oto-03",
@@ -404,7 +430,8 @@
       "recommended_post_time_wib": "12:00 & 18:30 WIB",
       "live_trend_boost": 8,
       "total_priority_score": 91.4,
-      "live_trend_hook": "Harga Mobil Listrik Toyota di Indonesia Desember 2026 - Auto2000"
+      "live_trend_hook": "Harga Mobil Listrik Toyota di Indonesia Desember 2026 - Auto2000",
+      "enabled": true
     }
   ],
   "live_signals_scanned": 55

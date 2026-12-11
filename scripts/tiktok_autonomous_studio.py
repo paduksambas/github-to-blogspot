@@ -136,15 +136,19 @@ def agent_tt01_select_content(
             raise FileNotFoundError(f"Database riset tidak ditemukan: {RESEARCH_DB_FILE}")
         db = json.loads(RESEARCH_DB_FILE.read_text(encoding="utf-8"))
         products = db.get("products", [])
+        active_products = [p for p in products if p.get("enabled", True)]
         chosen = None
         if product_id:
             for p in products:
                 if p.get("id") == product_id:
                     chosen = p
+                    if not p.get("enabled", True):
+                        print(f"[Agen TT-01] Catatan: Produk {product_id} sedang diparkir, dijalankan via override manual.")
                     break
         if not chosen:
-            fresh = [p for p in products if p.get("id") not in recent_product_ids]
-            pool = fresh if fresh else products
+            candidate_pool = active_products if active_products else products
+            fresh = [p for p in candidate_pool if p.get("id") not in recent_product_ids]
+            pool = fresh if fresh else candidate_pool
             pool.sort(key=lambda x: x.get("total_priority_score", 0), reverse=True)
             chosen = pool[0]
 
