@@ -959,5 +959,13 @@
     "created_at": "2026-12-11 05:00:43 WIB",
     "published_at": null,
     "status": "draft_ready"
+  },
+  "https://www.youtube.com/watch?v=5Y_Jh9gKEDc": {
+    "title": "Prabowo Sebut Ada Pejabat Penegak Hukum Justru Melanggar Hukum",
+    "md_path": "posts/2026-12-11-prabowo-sebut-ada-pejabat-penegak-hukum-justru-melanggar-hukum.md",
+    "banner_path": "posts/images/2026-12-11-prabowo-sebut-ada-pejabat-penegak-hukum-justru-melanggar-hukum.jpg",
+    "created_at": "2026-12-11 19:57:44 WIB",
+    "published_at": null,
+    "status": "draft_ready"
   }
 }
