@@ -2,7 +2,8 @@
 title: "Sidang MPR Pemilihan Wapres Pengganti Gibran Dimulai: Adu Visi dan Rekam Jejak Amran-Sugiono"
 labels: ["Berita", "Hot"]
 description: "Sidang MPR pemilihan wakil presiden pengganti Gibran resmi dimulai. Amran Sulaiman dan Sugiono paparkan visi serta keberhasilan kerja."
-status: "draft"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/sidang-mpr-pemilihan-wapres-pengganti.html"
 date: "2026-12-11"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-11-sidang-mpr-pemilihan-wapres-pengganti-gibran-dimul.jpg"
 source: "Media Nasional"
