@@ -1,6 +1,6 @@
 {
-  "timestamp": "2026-12-11 14:45:41 WIB",
-  "overall_system_status": "OPERATIONAL_WITH_FALLBACKS",
+  "timestamp": "2026-12-11 15:00:51 WIB",
+  "overall_system_status": "100_PERCENT_IMMORTAL_HEALTHY",
   "is_immortal_ready": true,
   "diagnostics": {
     "facebook_token": {
@@ -8,12 +8,12 @@
       "message": "Token Page aktif untuk 'Paduka Sambas' (ID: 128057603730117).",
       "page_name": "Paduka Sambas",
       "is_permanent": true,
-      "latency_ms": 245
+      "latency_ms": 208
     },
     "gemini_ai": {
       "status": "HEALTHY",
       "message": "Gemini API siap dan aktif (50 model tersedia).",
-      "latency_ms": 99
+      "latency_ms": 104
     },
     "youtube_extractor": {
       "status": "HEALTHY",
@@ -25,56 +25,30 @@
       "message": "yt-dlp v2026.12.06 siap. Status Cookies: Aktif (Pixabay HD Anti-Expired)."
     },
     "news_feeds": {
-      "status": "WARNING",
+      "status": "HEALTHY",
       "total_tested": 8,
-      "healthy_count": 3,
-      "dead_count": 5,
-      "dead_feeds": [
+      "healthy_count": 8,
+      "dead_count": 0,
+      "dead_feeds": [],
+      "sample_healthy_feeds": [
         {
           "name": "YouTube Kompas TV",
-          "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC5BMIWZe9isJXLZZWPWvBlg",
-          "error": "HTTP Error 503: Service Unavailable"
+          "latency_ms": 112
         },
         {
           "name": "YouTube Narasi Newsroom",
-          "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCnOf30K0d0e8M7mc4FUzR0A",
-          "error": "HTTP Error 503: Service Unavailable"
+          "latency_ms": 106
         },
         {
           "name": "YouTube Metro TV",
-          "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCzl0OrB3-ehunyotIQvK77A",
-          "error": "HTTP Error 503: Service Unavailable"
-        },
-        {
-          "name": "YouTube tvOne News",
-          "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCER4rvDnRBPr_ncYW4UCZjg",
-          "error": "HTTP Error 503: Service Unavailable"
-        },
-        {
-          "name": "YouTube BPS RI Official",
-          "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCn4IaaxHaaP-mAjZzrAtixA",
-          "error": "HTTP Error 503: Service Unavailable"
+          "latency_ms": 132
         }
       ],
-      "sample_healthy_feeds": [
-        {
-          "name": "Google Trends Indonesia",
-          "latency_ms": 275
-        },
-        {
-          "name": "Kumparan News",
-          "latency_ms": 493
-        },
-        {
-          "name": "MSN / Microsoft News Indonesia",
-          "latency_ms": 503
-        }
-      ],
-      "message": "3/8 feed berita online dan responsif."
+      "message": "8/8 feed berita online dan responsif."
     },
     "github_cron_heartbeat": {
       "status": "HEALTHY",
-      "last_heartbeat": "2026-12-11 14:45:44 WIB",
+      "last_heartbeat": "2026-12-11 15:00:54 WIB",
       "protection_status": "IMMORTAL_ACTIVE",
       "message": "Denyut nadi (Heartbeat) otomatis aktif. GitHub tidak akan pernah menonaktifkan cron."
     },
