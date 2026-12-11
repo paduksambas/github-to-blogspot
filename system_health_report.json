@@ -54,7 +54,7 @@
     },
     "storage_integrity": {
       "status": "HEALTHY",
-      "total_published_history_records": 371,
+      "total_published_history_records": 372,
       "valid_files": [
         {
           "file": "facebook_published_history.json",
@@ -74,11 +74,11 @@
         },
         {
           "file": "published_history.json",
-          "count": 69
+          "count": 70
         }
       ],
       "corrupted_files": [],
-      "message": "Integritas data 100% aman (371 riwayat publikasi tersimpan rapi)."
+      "message": "Integritas data 100% aman (372 riwayat publikasi tersimpan rapi)."
     }
   }
 }
