@@ -253,5 +253,23 @@
     "publish_id": "v_inbox_file~v2.7717934670729594898",
     "api_status": "SEND_TO_USER_INBOX",
     "privacy_level": "INBOX_DRAFT"
+  },
+  {
+    "slot_mode": "fyp",
+    "tiktok_api_mode": "inbox",
+    "title": "Xiaomi Watch 6 Dirilis, Usung Baterai 1.200 mAh!",
+    "product_id": null,
+    "product_name": null,
+    "search_keywords": null,
+    "price_range": null,
+    "category": "Gadget",
+    "url": "https://gadget.jagatreview.com/2026/12/xiaomi-watch-6-dirilis/",
+    "duration_sec": 32.3,
+    "compliance_passed": true,
+    "compliance_adjustments": 0,
+    "published_at": "2026-12-11 23:54:24 WIB",
+    "publish_id": "v_inbox_file~v2.7718090697353545746",
+    "api_status": "SEND_TO_USER_INBOX",
+    "privacy_level": "INBOX_DRAFT"
   }
 ]
