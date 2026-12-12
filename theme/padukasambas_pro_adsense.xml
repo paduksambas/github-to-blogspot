@@ -42,10 +42,11 @@
     <b:if cond='data:blog.metaDescription'>
       <meta expr:content='snippet(data:blog.metaDescription, {length: 155, links: false, linebreaks: false, ellipsis: true})' name='description'/>
     <b:else/>
-      <meta expr:content='snippet(data:blog.pageName + &quot; — Informasi terverifikasi, fakta lapangan, dan analisis terkini di Paduka Sambas.&quot;, {length: 155, links: false, linebreaks: false, ellipsis: true})' name='description'/>
+      <meta expr:content='snippet(data:blog.pageName, {length: 118, links: false, linebreaks: false, ellipsis: true}) + &quot; — Info &amp; analisis Paduka Sambas.&quot;' name='description'/>
     </b:if>
   <b:else/>
     <title><b:eval expr='snippet(data:blog.pageTitle, {length: 66, links: false, linebreaks: false, ellipsis: true})'/></title>
+    <meta content='Kumpulan berita, analisis kebijakan, ekonomi, dan sorotan daerah Kabupaten Sambas terkini di portal Paduka Sambas.' name='description'/>
   </b:if>
 
   <b:include data='blog' name='all-head-content'/>
