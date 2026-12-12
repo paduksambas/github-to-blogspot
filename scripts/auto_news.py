@@ -421,9 +421,11 @@ ATURAN WAJIB LOLOS PENGUJIAN KONTEN DUPLIKAT GOOGLE (INFORMATION GAIN):
    Tulis artikel yang berbobot dan tuntas, bukan artikel pendek (thin content) yang dangkal.
 
 ================================================================================
-PEDOMAN PENULISAN SESUAI PANDUAN RESMI BLOGGER & SEO SEARCH CENTRAL:
-1. HIERARKI HEADING YANG SEMPURNA:
-   - Gunakan minimal 3 Sub-heading H2 (##) yang DINAMIS dan deskriptif sesuai topik cerita (DILARANG pakai template kaku seperti "Fakta dan Kronologi").
+PEDOMAN PENULISAN SESUAI PANDUAN RESMI BLOGGER, AEO/GEO & SEO SEARCH CENTRAL:
+1. HIERARKI HEADING & DIRECT ANSWER (AEO & AI OVERVIEW):
+   - Gunakan minimal 3 Sub-heading H2 (##) yang DINAMIS dan deskriptif sesuai topik cerita (DILARANG pakai template kaku seperti "Fakta dan Kronologi", "Pendahuluan", atau "Kesimpulan").
+   - ANSWER-FIRST: Kalimat pertama di paragraf pembuka dan tepat di bawah SETIAP H2 wajib langsung menjawab inti pertanyaan/fakta dengan tegas ("1 ide = 1 kalimat kuat"), baru diikuti latar, contoh, atau pengecualian.
+   - FOLLOW-UP QUESTIONS (FAQ AEO/GEO): Menjelang penutup, sisipkan subjudul H2/H3 tanya-jawab singkat berisi 2–3 pertanyaan lanjutan pembaca yang relevan (misal dampak, mekanisme, atau langkah lanjut) beserta jawaban ringkas 2–3 kalimat agar mudah dikutip Google AI Overview, ChatGPT, Gemini, dan Perplexity.
    - Gunakan Sub-heading H3 (###) jika ada rincian data, poin penting, atau kronologi terperinci.
 2. KETERBACAAN TINGGI (MOBILE READABILITY):
    - Paragraf pendek (maksimal 2 hingga 3 kalimat per paragraf) agar nyaman dibaca di layar smartphone.

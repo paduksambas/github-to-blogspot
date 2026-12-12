@@ -267,18 +267,23 @@ def call_gemini_text(
 
 
 def build_adsense_editorial_guidelines() -> str:
-    """Pedoman wajib kualitas Google AdSense & Helpful Content untuk seluruh prompt penulisan."""
-    return """ATURAN MUTLAK LOLOS GOOGLE ADSENSE & HELPFUL CONTENT:
+    """Pedoman wajib kualitas Google AdSense, Helpful Content, serta AEO & GEO."""
+    return """ATURAN MUTLAK LOLOS GOOGLE ADSENSE, HELPFUL CONTENT, AEO & GEO:
 1. H2 WAJIB UNIK & SPESIFIK TOPIK:
    - Buat 3 sampai 4 subjudul `##` (H2) yang BETUL-BETUL MENCERMINKAN nama tokoh, lembaga, peristiwa, atau solusi khusus dari artikel ini.
    - DILARANG KERAS memakai subjudul template umum seperti: "Pendahuluan", "Latar Belakang", "Kesimpulan", "Penutup", "Fakta dan Kronologi", "Menakar Fakta di Balik Kebijakan", "Sorotan Statistik dan Dampak Riil", atau "Rekomendasi Konstruktif".
-2. NILAI TAMBAH ORISINAL (INFORMATION GAIN):
-   - Jelaskan konteks penyebab, dampak riil ke masyarakat/ekonomi/tata kelola, serta prospek atau langkah mitigasi ke depan.
+2. AEO DIRECT ANSWER & ANSWER-FIRST (UNTUK AI OVERVIEW & FEATURED SNIPPET):
+   - Paragraf pembuka: kalimat pertama WAJIB langsung menjawab inti peristiwa/pertanyaan (5W+1H) secara lugas tanpa basa-basi.
+   - Kalimat pertama tepat di bawah SETIAP subjudul `##` (H2) WAJIB langsung memberi inti jawaban/kesimpulan bagian tersebut (*Answer-First*, formula "1 ide = 1 kalimat kuat"), baru diikuti kalimat alasan, konteks, atau pengecualian.
+3. FOLLOW-UP QUESTIONS / MINI FAQ (KUNCI CHATGPT, PERPLEXITY, GEMINI & AI OVERVIEW):
+   - Menjelang penutup, sisipkan 1 subjudul `##` tanya-jawab spesifik topik (atau `### Pertanyaan yang Sering Muncul Seputar ...`) berisi **2 sampai 3 pertanyaan lanjutan pembaca yang paling wajar muncul** (misal mekanisme, dampak nyata, atau langkah antisipasi) beserta jawaban langsung 2–3 kalimat per poin.
+4. NILAI TAMBAH ORISINAL (INFORMATION GAIN & CITATION-WORTHY):
+   - Jelaskan konteks penyebab, dampak riil ke masyarakat/ekonomi/tata kelola, serta prospek ke depan dengan bahasa tegas dan data terverifikasi.
    - DILARANG mengarang angka statistik fiktif, kutipan wawancara fiktif, atau nama pejabat fiktif yang tidak ada pada fakta sumber.
-3. KEDALAMAN & STRUKTUR NYAMAN DIBACA:
+5. KEDALAMAN & STRUKTUR NYAMAN DIBACA:
    - Panjang naskah WAJIB 650 sampai 850 kata bersih.
    - Paragraf ringkas (2–4 kalimat per paragraf), beri **bold** secara wajar pada entitas/poin penting, gunakan daftar poin `-` atau `###` bila merinci beberapa poin, serta 1 blok kutipan (`> ...`) berisi intisari analisis netral.
-4. BAHASA JURNALISTIK BERSIH:
+6. BAHASA JURNALISTIK BERSIH:
    - Netral, objektif, santun, dan bebas sensasionalisme/clickbait berlebihan.
    - DILARANG menulis kata klise AI ("Di era digital...", "Dalam artikel ini...", "Kesimpulannya...", "Mari kita telaah...") serta frasa terlarang ("uji coba", "blog otomatis", "test post", "auto post", "lorem ipsum")."""
 
