@@ -307,5 +307,23 @@
     "publish_id": "v_inbox_file~v2.7718305644499159058",
     "api_status": "SEND_TO_USER_INBOX",
     "privacy_level": "INBOX_DRAFT"
+  },
+  {
+    "slot_mode": "fyp",
+    "tiktok_api_mode": "inbox",
+    "title": "Speaker Bluetooth Xiaomi Akhirnya Masuk Indonesia, Xiaomi Sound",
+    "product_id": null,
+    "product_name": null,
+    "search_keywords": null,
+    "price_range": null,
+    "category": "Gadget",
+    "url": "https://gadget.jagatreview.com/2026/12/xiaomi-sound-play-resmi-indonesia/",
+    "duration_sec": 31.2,
+    "compliance_passed": true,
+    "compliance_adjustments": 0,
+    "published_at": "2026-12-12 22:55:07 WIB",
+    "publish_id": "v_inbox_file~v2.7718446130938218497",
+    "api_status": "SEND_TO_USER_INBOX",
+    "privacy_level": "INBOX_DRAFT"
   }
 ]
