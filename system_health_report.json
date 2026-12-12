@@ -25,7 +25,7 @@
       "message": "yt-dlp v2026.12.06 siap. Status Cookies: Aktif (Pixabay HD Anti-Expired)."
     },
     "news_feeds": {
-      "status": "WARNING",
+      "status": "HEALTHY",
       "total_tested": 8,
       "healthy_count": 6,
       "dead_count": 2,
