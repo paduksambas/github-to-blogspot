@@ -2,7 +2,8 @@
 title: "Ray Rangkuti Pertanyakan Parpol Pindah Haluan Dukung Cawapres"
 labels: ['Nasional & Breaking', 'Kebijakan', 'Berita']
 description: "Analisis mendalam mengenai Ray Rangkuti Pertanyakan Parpol Pindah Haluan Dukung Cawapres. Menelaah regulasi resmi, fakta lapangan, dan implikasinya te"
-status: "draft"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/ray-rangkuti-pertanyakan-parpol-pindah.html"
 date: "2026-12-12"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-12-ray-rangkuti-pertanyakan-parpol-pindah-haluan-dukung-cawapres.jpg"
 ---
