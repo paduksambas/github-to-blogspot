@@ -254,6 +254,10 @@ def render_markdown_to_html(md_text: str) -> str:
     # Jangan sisipkan gambar baru/duplikat atau H1 judul di dalam isi body
     cleaned = re.sub(r"!\[[^\]]*\]\([^)]+\)", "", cleaned)
     cleaned = re.sub(r"^#\s+.+$", "", cleaned, flags=re.MULTILINE).strip()
+    # Pastikan ada baris kosong sebelum ## agar Python-Markdown selalu merender <h2>
+    if len(re.findall(r"^##\s+", cleaned, flags=re.MULTILINE)) < 2:
+        cleaned = re.sub(r"^###\s+", "## ", cleaned, flags=re.MULTILINE)
+    cleaned = re.sub(r"([^\n])\n(##\s+)", r"\1\n\n\2", cleaned)
 
     if md_lib:
         return md_lib.markdown(cleaned, extensions=["extra", "toc", "nl2br", "sane_lists"])

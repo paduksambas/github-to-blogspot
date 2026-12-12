@@ -30,7 +30,7 @@ POLICY_RISK_RE = re.compile(
 
 ADSENSE_SENSITIVE_LIVE_RE = re.compile(
     r"\b(pemerkosaan|pencabulan|kekerasan seksual|asusila|kerangka manusia|"
-    r"mayat membusuk|mutilasi|bunuh diri|tewas dianiaya|dibunuh sadis)\b",
+    r"mayat membusuk|mutilasi|bunuh diri|tewas dianiaya|dibunuh sadis|judol|judi\s?online|narkoba)\b",
     re.IGNORECASE,
 )
 
