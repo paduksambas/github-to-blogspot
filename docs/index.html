@@ -2512,6 +2512,7 @@
         <span>💰 Monitor Kelayakan AdSense &amp; Kekuatan Artikel (padukasambas.blogspot.com)</span>
         <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
           <span class="badge badge-amber" id="adsense-readiness-badge">⏳ Memindai 100% blog live...</span>
+          <button type="button" id="btn-adsense-healer" onclick="triggerAdsenseHealer()" style="background:linear-gradient(135deg,#059669,#0d9488); color:#fff; border:1px solid rgba(52,211,153,0.45); border-radius:8px; padding:4px 11px; font-size:0.75rem; font-weight:700; cursor:pointer;">🧹 Perbaiki Otomatis</button>
           <button type="button" onclick="loadAdsenseReadinessLive()" style="background:rgba(30,41,59,0.9); color:#e2e8f0; border:1px solid rgba(148,163,184,0.3); border-radius:8px; padding:4px 10px; font-size:0.75rem; font-weight:700; cursor:pointer;">🔄 Pindai Ulang</button>
         </div>
       </div>
@@ -6391,6 +6392,49 @@
         } else {
           riskEl.innerHTML = itemsHtml.join("") + (flaggedPosts.length > 12 ? `<div style="color:#94a3b8; font-size:0.74rem; margin-top:6px;">+ ${flaggedPosts.length - 12} artikel lemah lainnya.</div>` : "");
         }
+      }
+    }
+
+    async function triggerAdsenseHealer() {
+      const btn = document.getElementById("btn-adsense-healer");
+      let token = localStorage.getItem('ps_gh_token');
+      if (!token) {
+        token = prompt("Masukkan GitHub Personal Access Token (PAT) Anda untuk menjalankan AdSense Auto-Healer 1-Klik:\n\n- Izin: 'repo' atau 'actions:write'\n- Token tersimpan aman hanya di browser ini.");
+        if (!token || !token.trim()) {
+          window.open(`https://github.com/${REPO}/actions/workflows/adsense_healer.yml`, '_blank');
+          return;
+        }
+        localStorage.setItem('ps_gh_token', token.trim());
+        updateGhTokenBadge();
+      }
+      if (!confirm("Jalankan AdSense Auto-Healer sekarang?\n\nSistem akan:\n1. Memindahkan artikel test/kriminal sensitif ke Draft\n2. Memperkaya artikel tipis & sedang dengan Gemini AI (gambar asli tetap sama)\n3. Menyiapkan blog agar lolos review AdSense")) return;
+
+      const origText = btn ? btn.textContent : "";
+      if (btn) { btn.disabled = true; btn.textContent = "⏳ Memicu Auto-Healer..."; }
+      try {
+        const res = await fetch(`https://api.github.com/repos/${REPO}/actions/workflows/adsense_healer.yml/dispatches`, {
+          method: "POST",
+          headers: {
+            "Authorization": `token ${token.trim()}`,
+            "Accept": "application/vnd.github.v3+json",
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            ref: "main",
+            inputs: { dry_run: "false", include_medium: "true", max_repairs: "40" }
+          })
+        });
+        if (res.status === 204 || res.ok) {
+          if (btn) btn.textContent = "✅ Dipicu! Tunggu ±2-3 menit lalu Pindai Ulang";
+          setTimeout(() => { if (btn) { btn.disabled = false; btn.textContent = origText; } }, 15000);
+        } else {
+          const errTxt = await res.text();
+          alert(`Gagal memicu workflow (HTTP ${res.status}): ${errTxt.slice(0, 180)}`);
+          if (btn) { btn.disabled = false; btn.textContent = origText; }
+        }
+      } catch (e) {
+        alert(`Error jaringan: ${e.message}`);
+        if (btn) { btn.disabled = false; btn.textContent = origText; }
       }
     }
 
