@@ -2,7 +2,8 @@
 title: "[LIVE NTMC] SITUASI LALIN WEEKEND HARI INI. RENCANA MAU KEMANA? [12/12/2026]"
 labels: ['Berita', 'Kebijakan', 'Nasional & Politik']
 description: "Analisis mendalam mengenai [LIVE NTMC] SITUASI LALIN WEEKEND HARI INI. RENCANA MAU KEMANA? [12/12/2026]. Menelaah regulasi resmi, fakta lapangan, dan "
-status: "draft"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/live-ntmc-situasi-lalin-weekend-hari.html"
 date: "2026-12-12"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-12-live-ntmc-situasi-lalin-weekend-hari-ini-rencana-mau-kemana-12122.jpg"
 ---
