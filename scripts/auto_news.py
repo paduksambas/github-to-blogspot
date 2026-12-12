@@ -454,9 +454,9 @@ PEDOMAN PENULISAN SESUAI PANDUAN RESMI BLOGGER, AEO/GEO & SEO SEARCH CENTRAL:
 
 FORMAT OUTPUT WAJIB HANYA JSON MURNI TANPA BACKTICKS (```json ... ```):
 {{
-  "title": "Judul Baru yang Kuat, Padat, dan Ramah SEO",
+  "title": "Judul Baru yang Kuat, Padat (MAKSIMAL 50-62 KARAKTER agar lolos audit panjang title Google/Bing)",
   "labels": ["Kategori1", "Kategori2"],
-  "description": "Deskripsi penelusuran SEO 130-150 karakter...",
+  "description": "Deskripsi penelusuran SEO PAS 125-150 karakter (jangan di bawah 100 atau di atas 155 karakter)...",
   "image_prompt": "English prompt for realistic news photo...",
   "content": "Isi artikel lengkap dalam format Markdown sesuai seluruh pedoman di atas..."
 }}

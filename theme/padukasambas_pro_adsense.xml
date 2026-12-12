@@ -31,17 +31,21 @@
   </b:if>
 
   <b:if cond='data:view.isHomepage'>
-    <title><data:blog.title/> — Portal Berita Sambas, Kebijakan, Ekonomi &amp; Nasional</title>
+    <title><data:blog.title/> — Berita Sambas, Ekonomi &amp; Nasional Terkini</title>
     <meta content='Portal berita daerah Kabupaten Sambas, Kalimantan Barat, kebijakan publik, ekonomi, bisnis, teknologi, olahraga, dan sorotan nasional terpercaya.' name='description'/>
   <b:elseif cond='data:view.isSingleItem'/>
-    <title><data:blog.pageName/> | <data:blog.title/></title>
-    <b:if cond='data:blog.metaDescription'>
-      <meta expr:content='data:blog.metaDescription' name='description'/>
+    <b:if cond='data:blog.pageName.size &lt; 48'>
+      <title><data:blog.pageName/> | <data:blog.title/></title>
     <b:else/>
-      <meta expr:content='data:blog.pageName + &quot; — Liputan lengkap, data terverifikasi, dan sorotan terkini di Paduka Sambas.&quot;' name='description'/>
+      <title><b:eval expr='snippet(data:blog.pageName, {length: 66, links: false, linebreaks: false, ellipsis: true})'/></title>
+    </b:if>
+    <b:if cond='data:blog.metaDescription'>
+      <meta expr:content='snippet(data:blog.metaDescription, {length: 155, links: false, linebreaks: false, ellipsis: true})' name='description'/>
+    <b:else/>
+      <meta expr:content='snippet(data:blog.pageName + &quot; — Informasi terverifikasi, fakta lapangan, dan analisis terkini di Paduka Sambas.&quot;, {length: 155, links: false, linebreaks: false, ellipsis: true})' name='description'/>
     </b:if>
   <b:else/>
-    <title><data:blog.pageTitle/></title>
+    <title><b:eval expr='snippet(data:blog.pageTitle, {length: 66, links: false, linebreaks: false, ellipsis: true})'/></title>
   </b:if>
 
   <b:include data='blog' name='all-head-content'/>

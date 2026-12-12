@@ -283,8 +283,9 @@ def build_adsense_editorial_guidelines() -> str:
 5. KEDALAMAN & STRUKTUR NYAMAN DIBACA:
    - Panjang naskah WAJIB 650 sampai 850 kata bersih.
    - Paragraf ringkas (2–4 kalimat per paragraf), beri **bold** secara wajar pada entitas/poin penting, gunakan daftar poin `-` atau `###` bila merinci beberapa poin, serta 1 blok kutipan (`> ...`) berisi intisari analisis netral.
-6. BAHASA JURNALISTIK BERSIH:
+6. BAHASA JURNALISTIK BERSIH & META SEO:
    - Netral, objektif, santun, dan bebas sensasionalisme/clickbait berlebihan.
+   - Pastikan judul artikel padat maksimal 50–64 karakter agar tidak terpotong atau memicu "Title too long" di Bing/Google.
    - DILARANG menulis kata klise AI ("Di era digital...", "Dalam artikel ini...", "Kesimpulannya...", "Mari kita telaah...") serta frasa terlarang ("uji coba", "blog otomatis", "test post", "auto post", "lorem ipsum")."""
 
 
