@@ -2569,6 +2569,31 @@
           <div id="adsense-risk-list" style="font-size:0.78rem; color:#cbd5e1;">Memindai isi artikel &amp; halaman legal...</div>
         </div>
 
+        <!-- MODUL 3B: ASISTEN PENGINDEKSAN GOOGLE SEARCH CONSOLE (10 URL/HARI) -->
+        <div id="gsc-assistant-box" style="background:rgba(15,23,42,0.68); border:1px solid rgba(56,189,248,0.28); border-radius:10px; padding:12px 14px; margin-bottom:14px;">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+            <div>
+              <div style="font-size:0.8rem; font-weight:800; color:#e0f2fe;">🔎 Asisten Pengindeksan Google (Copy Cepat 10 URL/Hari)</div>
+              <div style="font-size:0.72rem; color:#94a3b8; margin-top:2px;">Klik <strong style="color:#cbd5e1;">Salin</strong> → tempel ke kotak Inspeksi URL di Search Console → klik <strong style="color:#cbd5e1;">Minta Pengindeksan</strong>.</div>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
+              <span id="gsc-progress-badge" style="font-size:0.72rem; font-weight:700; padding:3px 8px; border-radius:999px; background:rgba(56,189,248,0.14); color:#7dd3fc; border:1px solid rgba(56,189,248,0.3);">0 / 0 ditandai</span>
+              <select id="gsc-batch-select" onchange="renderGscQueue()" style="background:rgba(30,41,59,0.95); color:#e2e8f0; border:1px solid rgba(148,163,184,0.3); border-radius:7px; padding:4px 8px; font-size:0.73rem; font-weight:700;"></select>
+              <button type="button" id="btn-websub-ping" onclick="pingGoogleWebSub()" style="background:rgba(16,185,129,0.18); color:#6ee7b7; border:1px solid rgba(16,185,129,0.4); border-radius:7px; padding:4px 9px; font-size:0.73rem; font-weight:700; cursor:pointer;">📡 Ping WebSub</button>
+              <a href="https://search.google.com/search-console/sitemaps?resource_id=https%3A%2F%2Fpadukasambas.blogspot.com%2F" target="_blank" rel="noopener noreferrer" style="background:rgba(59,130,246,0.18); color:#93c5fd; border:1px solid rgba(59,130,246,0.35); border-radius:7px; padding:4px 9px; font-size:0.73rem; font-weight:700; text-decoration:none;">🗺️ Peta Situs GSC ↗</a>
+            </div>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-bottom:8px; font-size:0.72rem; color:#94a3b8;">
+            <span>Salin nama sitemap untuk GSC:</span>
+            <button type="button" onclick="copyTextQuick('sitemap.xml', this)" style="background:rgba(30,41,59,0.85); color:#cbd5e1; border:1px solid rgba(148,163,184,0.28); border-radius:6px; padding:2px 8px; font-size:0.71rem; cursor:pointer;">📋 sitemap.xml</button>
+            <button type="button" onclick="copyTextQuick('sitemap-pages.xml', this)" style="background:rgba(30,41,59,0.85); color:#cbd5e1; border:1px solid rgba(148,163,184,0.28); border-radius:6px; padding:2px 8px; font-size:0.71rem; cursor:pointer;">📋 sitemap-pages.xml</button>
+            <span id="websub-ping-status" style="color:#6ee7b7; font-weight:600;"></span>
+          </div>
+          <div id="gsc-queue-list" style="display:flex; flex-direction:column; gap:5px;">
+            <div style="font-size:0.76rem; color:var(--muted);">Menyiapkan antrean URL prioritas...</div>
+          </div>
+        </div>
+
         <!-- MODUL 4: TOMBOL CEK LANGSUNG KE TOOLS RESMI GOOGLE & ADSENSE -->
         <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; padding-top:10px; border-top:1px solid rgba(148,163,184,0.18);">
           <div style="font-size:0.76rem; color:#94a3b8;">
@@ -6392,6 +6417,148 @@
         } else {
           riskEl.innerHTML = itemsHtml.join("") + (flaggedPosts.length > 12 ? `<div style="color:#94a3b8; font-size:0.74rem; margin-top:6px;">+ ${flaggedPosts.length - 12} artikel lemah lainnya.</div>` : "");
         }
+      }
+
+      // Bangun antrean Asisten Pengindeksan Google (Beranda + Halaman Legal + Artikel Live)
+      const qList = [{ kind: "BERANDA", title: "Beranda Utama Paduka Sambas", url: "https://padukasambas.blogspot.com/" }];
+      pageRecords.forEach(pg => {
+        if (pg.url && !qList.some(x => x.url === pg.url)) {
+          qList.push({ kind: "LEGAL", title: pg.title || "Halaman Legal", url: pg.url });
+        }
+      });
+      entries.forEach(e => {
+        const u = getAltUrl(e);
+        const t = ((e.title && e.title.$t) || "(Tanpa Judul)").trim();
+        if (u && !qList.some(x => x.url === u)) {
+          qList.push({ kind: "ARTIKEL", title: t, url: u });
+        }
+      });
+      window.__gscQueueUrls = qList;
+      initGscBatchOptions();
+      renderGscQueue();
+    }
+
+    function getGscDoneSet() {
+      try {
+        return new Set(JSON.parse(localStorage.getItem("ps_gsc_done_urls") || "[]"));
+      } catch (_) {
+        return new Set();
+      }
+    }
+
+    function saveGscDoneSet(setObj) {
+      localStorage.setItem("ps_gsc_done_urls", JSON.stringify([...setObj]));
+    }
+
+    function initGscBatchOptions() {
+      const sel = document.getElementById("gsc-batch-select");
+      const list = window.__gscQueueUrls || [];
+      if (!sel) return;
+      const prev = sel.value || "0";
+      const totalBatches = Math.max(1, Math.ceil(list.length / 10));
+      let opts = "";
+      for (let i = 0; i < totalBatches; i++) {
+        const start = i * 10 + 1;
+        const end = Math.min((i + 1) * 10, list.length);
+        opts += `<option value="${i}">Batch ${i + 1} (${start}–${end})</option>`;
+      }
+      sel.innerHTML = opts;
+      if (parseInt(prev, 10) < totalBatches) sel.value = prev;
+    }
+
+    function toggleGscDone(url, forceState) {
+      const done = getGscDoneSet();
+      const next = typeof forceState === "boolean" ? forceState : !done.has(url);
+      if (next) done.add(url); else done.delete(url);
+      saveGscDoneSet(done);
+      renderGscQueue();
+    }
+
+    async function copyGscUrl(url, btnEl) {
+      try {
+        await navigator.clipboard.writeText(url);
+      } catch (_) {
+        const ta = document.createElement("textarea");
+        ta.value = url;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+      }
+      toggleGscDone(url, true);
+      if (btnEl) {
+        const orig = btnEl.textContent;
+        btnEl.textContent = "✅ Tersalin";
+        setTimeout(() => { btnEl.textContent = orig; }, 1600);
+      }
+    }
+
+    async function copyTextQuick(txt, btnEl) {
+      try { await navigator.clipboard.writeText(txt); } catch (_) {}
+      if (btnEl) {
+        const orig = btnEl.textContent;
+        btnEl.textContent = "✅ " + txt;
+        setTimeout(() => { btnEl.textContent = orig; }, 1600);
+      }
+    }
+
+    function renderGscQueue() {
+      const listEl = document.getElementById("gsc-queue-list");
+      const badgeEl = document.getElementById("gsc-progress-badge");
+      const sel = document.getElementById("gsc-batch-select");
+      const list = window.__gscQueueUrls || [];
+      if (!listEl || !list.length) return;
+
+      const done = getGscDoneSet();
+      const doneCnt = list.filter(x => done.has(x.url)).length;
+      if (badgeEl) badgeEl.textContent = `${doneCnt} / ${list.length} ditandai`;
+
+      const batchIdx = parseInt((sel && sel.value) || "0", 10) || 0;
+      const slice = list.slice(batchIdx * 10, batchIdx * 10 + 10);
+      const escHtml = (s) => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      const gscInspectBase = "https://search.google.com/search-console/inspect?resource_id=https%3A%2F%2Fpadukasambas.blogspot.com%2F";
+
+      listEl.innerHTML = slice.map((item, idx) => {
+        const isDone = done.has(item.url);
+        const badgeColor = item.kind === "BERANDA" ? "#f59e0b" : (item.kind === "LEGAL" ? "#a855f7" : "#38bdf8");
+        const safeUrlJs = item.url.replace(/'/g, "\\'");
+        return `<div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; padding:6px 8px; border-radius:8px; background:${isDone ? 'rgba(16,185,129,0.08)' : 'rgba(30,41,59,0.55)'}; border:1px solid ${isDone ? 'rgba(16,185,129,0.32)' : 'rgba(148,163,184,0.16)'};">
+          <div style="display:flex; align-items:center; gap:8px; min-width:220px; flex:1;">
+            <input type="checkbox" ${isDone ? "checked" : ""} onchange="toggleGscDone('${safeUrlJs}', this.checked)" style="cursor:pointer;" title="Tandai sudah diminta indeks" />
+            <span style="font-size:0.65rem; font-weight:800; color:${badgeColor}; border:1px solid ${badgeColor}55; padding:1px 6px; border-radius:6px; white-space:nowrap;">${batchIdx * 10 + idx + 1}. ${item.kind}</span>
+            <div style="overflow:hidden;">
+              <div style="font-size:0.75rem; font-weight:700; color:#f8fafc; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escHtml(item.title)}</div>
+              <div style="font-size:0.69rem; color:#94a3b8; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escHtml(item.url)}</div>
+            </div>
+          </div>
+          <div style="display:flex; align-items:center; gap:5px; flex-shrink:0;">
+            <button type="button" onclick="copyGscUrl('${safeUrlJs}', this)" style="background:rgba(56,189,248,0.16); color:#7dd3fc; border:1px solid rgba(56,189,248,0.35); border-radius:6px; padding:3px 8px; font-size:0.71rem; font-weight:700; cursor:pointer;">📋 Salin</button>
+            <a href="${gscInspectBase}" target="_blank" rel="noopener noreferrer" style="background:rgba(148,163,184,0.14); color:#e2e8f0; border:1px solid rgba(148,163,184,0.3); border-radius:6px; padding:3px 8px; font-size:0.71rem; font-weight:700; text-decoration:none;">🔎 GSC ↗</a>
+          </div>
+        </div>`;
+      }).join("");
+    }
+
+    async function pingGoogleWebSub() {
+      const btn = document.getElementById("btn-websub-ping");
+      const statusEl = document.getElementById("websub-ping-status");
+      if (btn) btn.disabled = true;
+      if (statusEl) statusEl.textContent = "⏳ Mengirim sinyal feed ke Google WebSub Hub...";
+      const feedUrl = "https://padukasambas.blogspot.com/feeds/posts/default";
+      const body = new URLSearchParams({ "hub.mode": "publish", "hub.url": feedUrl }).toString();
+      const hubs = ["https://pubsubhubbub.appspot.com/", "https://pubsubhubbub.superfeedr.com/"];
+      try {
+        await Promise.allSettled(hubs.map(h => fetch(h, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body
+        })));
+        if (statusEl) statusEl.textContent = "✅ Sinyal RSS WebSub terkirim ke Google & Superfeedr Hub!";
+      } catch (e) {
+        if (statusEl) statusEl.textContent = "⚠️ Gagal ping: " + e.message;
+      } finally {
+        if (btn) setTimeout(() => { btn.disabled = false; }, 3000);
       }
     }
 
