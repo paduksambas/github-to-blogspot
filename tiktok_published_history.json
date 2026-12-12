@@ -325,5 +325,23 @@
     "publish_id": "v_inbox_file~v2.7718446130938218497",
     "api_status": "SEND_TO_USER_INBOX",
     "privacy_level": "INBOX_DRAFT"
+  },
+  {
+    "slot_mode": "fyp",
+    "tiktok_api_mode": "inbox",
+    "title": "Nvidia Rombak Sistem Penjualan GPU AI: Tak Lagi Jual Putus",
+    "product_id": null,
+    "product_name": null,
+    "search_keywords": null,
+    "price_range": null,
+    "category": "Gadget",
+    "url": "https://inet.detik.com/business/d-8795419/nvidia-rombak-sistem-penjualan-gpu-ai-tak-lagi-jual-putus",
+    "duration_sec": 31.7,
+    "compliance_passed": true,
+    "compliance_adjustments": 0,
+    "published_at": "2026-12-13 03:21:35 WIB",
+    "publish_id": "v_inbox_file~v2.7718515010200356882",
+    "api_status": "SEND_TO_USER_INBOX",
+    "privacy_level": "INBOX_DRAFT"
   }
 ]
