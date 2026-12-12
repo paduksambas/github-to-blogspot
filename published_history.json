@@ -1019,5 +1019,13 @@
       "Kebijakan",
       "Berita"
     ]
+  },
+  "https://www.youtube.com/watch?v=Yi4eQXfpNbQ": {
+    "title": "[LIVE NTMC] SITUASI LALIN WEEKEND HARI INI. RENCANA MAU KEMANA? [12/12/2026]",
+    "md_path": "posts/2026-12-12-live-ntmc-situasi-lalin-weekend-hari-ini-rencana-mau-kemana-12122.md",
+    "banner_path": "posts/images/2026-12-12-live-ntmc-situasi-lalin-weekend-hari-ini-rencana-mau-kemana-12122.jpg",
+    "created_at": "2026-12-12 12:00:55 WIB",
+    "published_at": null,
+    "status": "draft_ready"
   }
 }
