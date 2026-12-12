@@ -2,7 +2,8 @@
 title: "Gerindra & Analis Politik Soal Janji Partai Koalisi Solid Dukung Wapres Amran | SAPA MALAM"
 labels: ['Nasional & Breaking', 'Kebijakan', 'Berita']
 description: "Analisis mendalam mengenai Gerindra & Analis Politik Soal Janji Partai Koalisi Solid Dukung Wapres Amran | SAPA MALAM. Menelaah regulasi resmi, fakta "
-status: "draft"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/gerindra-analis-politik-soal-janji.html"
 date: "2026-12-12"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-12-gerindra-analis-politik-soal-janji-partai-koalisi-solid-dukung-wa.jpg"
 ---

@@ -1958,5 +1958,40 @@
         "code": 200
       }
     }
+  },
+  "padukasambas.blogspot.com/2026/12/gerindra-analis-politik-soal-janji.html": {
+    "title": "Gerindra & Analis Politik Soal Janji Partai Koalisi Solid Dukung Wapres Amran | SAPA MALAM",
+    "url": "https://padukasambas.blogspot.com/2026/12/gerindra-analis-politik-soal-janji.html",
+    "pushed_at": "2026-12-12 20:45:52 WIB",
+    "google_websub": {
+      "https://pubsubhubbub.appspot.com/": {
+        "status": "success",
+        "code": 204,
+        "msg": "Publish signal accepted by hub"
+      },
+      "https://pubsubhubbub.superfeedr.com/": {
+        "status": "success",
+        "code": 204,
+        "msg": "Publish signal accepted by hub"
+      }
+    },
+    "indexnow": {
+      "https://api.indexnow.org/indexnow": {
+        "status": "success",
+        "code": 202,
+        "urls_count": 1
+      },
+      "https://www.bing.com/indexnow": {
+        "status": "success",
+        "code": 202,
+        "urls_count": 1
+      }
+    },
+    "aggregators": {
+      "pingomatic": {
+        "status": "success",
+        "code": 200
+      }
+    }
   }
 }
