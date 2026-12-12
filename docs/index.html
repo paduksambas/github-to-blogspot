@@ -2569,25 +2569,28 @@
           <div id="adsense-risk-list" style="font-size:0.78rem; color:#cbd5e1;">Memindai isi artikel &amp; halaman legal...</div>
         </div>
 
-        <!-- MODUL 3B: ASISTEN PENGINDEKSAN GOOGLE SEARCH CONSOLE (10 URL/HARI) -->
+        <!-- MODUL 3B: ASISTEN PENGINDEKSAN GOOGLE & BING WEBMASTER (10 URL/HARI) -->
         <div id="gsc-assistant-box" style="background:rgba(15,23,42,0.68); border:1px solid rgba(56,189,248,0.28); border-radius:10px; padding:12px 14px; margin-bottom:14px;">
           <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
             <div>
-              <div style="font-size:0.8rem; font-weight:800; color:#e0f2fe;">🔎 Asisten Pengindeksan Google (Copy Cepat 10 URL/Hari)</div>
-              <div style="font-size:0.72rem; color:#94a3b8; margin-top:2px;">Klik <strong style="color:#cbd5e1;">Salin</strong> → tempel ke kotak Inspeksi URL di Search Console → klik <strong style="color:#cbd5e1;">Minta Pengindeksan</strong>.</div>
+              <div style="font-size:0.8rem; font-weight:800; color:#e0f2fe;">🔎 Asisten Pengindeksan Google &amp; Bing (10 URL/Hari)</div>
+              <div style="font-size:0.72rem; color:#94a3b8; margin-top:2px;">Google (1 per 1): <strong style="color:#cbd5e1;">📋 Salin</strong> → <strong style="color:#cbd5e1;">🔎 GSC ↗</strong>. Bing (langsung 10 URL): <strong style="color:#cbd5e1;">📋 Salin 10 URL</strong> → tempel di <strong style="color:#cbd5e1;">🟦 Bing ↗</strong>.</div>
             </div>
             <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
               <span id="gsc-progress-badge" style="font-size:0.72rem; font-weight:700; padding:3px 8px; border-radius:999px; background:rgba(56,189,248,0.14); color:#7dd3fc; border:1px solid rgba(56,189,248,0.3);">0 / 0 ditandai</span>
               <select id="gsc-batch-select" onchange="renderGscQueue()" style="background:rgba(30,41,59,0.95); color:#e2e8f0; border:1px solid rgba(148,163,184,0.3); border-radius:7px; padding:4px 8px; font-size:0.73rem; font-weight:700;"></select>
+              <button type="button" onclick="copyCurrentBatchUrls(this)" style="background:rgba(14,165,233,0.22); color:#bae6fd; border:1px solid rgba(56,189,248,0.45); border-radius:7px; padding:4px 9px; font-size:0.73rem; font-weight:700; cursor:pointer;">📋 Salin 10 URL (Bing)</button>
               <button type="button" id="btn-websub-ping" onclick="pingGoogleWebSub()" style="background:rgba(16,185,129,0.18); color:#6ee7b7; border:1px solid rgba(16,185,129,0.4); border-radius:7px; padding:4px 9px; font-size:0.73rem; font-weight:700; cursor:pointer;">📡 Ping WebSub</button>
-              <a href="https://search.google.com/search-console/sitemaps?resource_id=https%3A%2F%2Fpadukasambas.blogspot.com%2F" target="_blank" rel="noopener noreferrer" style="background:rgba(59,130,246,0.18); color:#93c5fd; border:1px solid rgba(59,130,246,0.35); border-radius:7px; padding:4px 9px; font-size:0.73rem; font-weight:700; text-decoration:none;">🗺️ Peta Situs GSC ↗</a>
-              <a href="https://www.bing.com/webmasters" target="_blank" rel="noopener noreferrer" title="Impor properti dari Google Search Console agar artikel juga terbaca ChatGPT & Perplexity" style="background:rgba(14,165,233,0.18); color:#7dd3fc; border:1px solid rgba(14,165,233,0.35); border-radius:7px; padding:4px 9px; font-size:0.73rem; font-weight:700; text-decoration:none;">🟦 Bing Webmaster ↗</a>
+              <a href="https://search.google.com/search-console/sitemaps?resource_id=https%3A%2F%2Fpadukasambas.blogspot.com%2F" target="_blank" rel="noopener noreferrer" style="background:rgba(59,130,246,0.18); color:#93c5fd; border:1px solid rgba(59,130,246,0.35); border-radius:7px; padding:4px 9px; font-size:0.73rem; font-weight:700; text-decoration:none;">🗺️ Sitemap GSC ↗</a>
+              <a href="https://www.bing.com/webmasters/urlsubmission?siteUrl=https%3A%2F%2Fpadukasambas.blogspot.com%2F" target="_blank" rel="noopener noreferrer" title="Kirim URL langsung ke Bing agar juga terbaca ChatGPT & Perplexity" style="background:rgba(14,165,233,0.18); color:#7dd3fc; border:1px solid rgba(14,165,233,0.35); border-radius:7px; padding:4px 9px; font-size:0.73rem; font-weight:700; text-decoration:none;">🟦 Submit URL Bing ↗</a>
+              <a href="https://www.bing.com/webmasters/sitemaps?siteUrl=https%3A%2F%2Fpadukasambas.blogspot.com%2F" target="_blank" rel="noopener noreferrer" style="background:rgba(14,165,233,0.14); color:#7dd3fc; border:1px solid rgba(14,165,233,0.3); border-radius:7px; padding:4px 9px; font-size:0.73rem; font-weight:700; text-decoration:none;">🗺️ Sitemap Bing ↗</a>
             </div>
           </div>
           <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-bottom:8px; font-size:0.72rem; color:#94a3b8;">
-            <span>Salin nama sitemap untuk GSC:</span>
+            <span>Salin Sitemap (GSC / Bing):</span>
             <button type="button" onclick="copyTextQuick('sitemap.xml', this)" style="background:rgba(30,41,59,0.85); color:#cbd5e1; border:1px solid rgba(148,163,184,0.28); border-radius:6px; padding:2px 8px; font-size:0.71rem; cursor:pointer;">📋 sitemap.xml</button>
             <button type="button" onclick="copyTextQuick('sitemap-pages.xml', this)" style="background:rgba(30,41,59,0.85); color:#cbd5e1; border:1px solid rgba(148,163,184,0.28); border-radius:6px; padding:2px 8px; font-size:0.71rem; cursor:pointer;">📋 sitemap-pages.xml</button>
+            <button type="button" onclick="copyTextQuick('https://padukasambas.blogspot.com/sitemap.xml', this)" style="background:rgba(30,41,59,0.85); color:#7dd3fc; border:1px solid rgba(56,189,248,0.28); border-radius:6px; padding:2px 8px; font-size:0.71rem; cursor:pointer;">📋 URL Sitemap Bing</button>
             <span id="websub-ping-status" style="color:#6ee7b7; font-weight:600;"></span>
           </div>
           <div id="gsc-queue-list" style="display:flex; flex-direction:column; gap:5px;">
@@ -6518,6 +6521,7 @@
       const slice = list.slice(batchIdx * 10, batchIdx * 10 + 10);
       const escHtml = (s) => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
       const gscInspectBase = "https://search.google.com/search-console/inspect?resource_id=https%3A%2F%2Fpadukasambas.blogspot.com%2F";
+      const bingSubmitBase = "https://www.bing.com/webmasters/urlsubmission?siteUrl=https%3A%2F%2Fpadukasambas.blogspot.com%2F";
 
       listEl.innerHTML = slice.map((item, idx) => {
         const isDone = done.has(item.url);
@@ -6535,9 +6539,33 @@
           <div style="display:flex; align-items:center; gap:5px; flex-shrink:0;">
             <button type="button" onclick="copyGscUrl('${safeUrlJs}', this)" style="background:rgba(56,189,248,0.16); color:#7dd3fc; border:1px solid rgba(56,189,248,0.35); border-radius:6px; padding:3px 8px; font-size:0.71rem; font-weight:700; cursor:pointer;">📋 Salin</button>
             <a href="${gscInspectBase}" target="_blank" rel="noopener noreferrer" style="background:rgba(148,163,184,0.14); color:#e2e8f0; border:1px solid rgba(148,163,184,0.3); border-radius:6px; padding:3px 8px; font-size:0.71rem; font-weight:700; text-decoration:none;">🔎 GSC ↗</a>
+            <a href="${bingSubmitBase}" target="_blank" rel="noopener noreferrer" style="background:rgba(14,165,233,0.16); color:#7dd3fc; border:1px solid rgba(14,165,233,0.35); border-radius:6px; padding:3px 8px; font-size:0.71rem; font-weight:700; text-decoration:none;">🟦 Bing ↗</a>
           </div>
         </div>`;
       }).join("");
+    }
+
+    async function copyCurrentBatchUrls(btnEl) {
+      const sel = document.getElementById("gsc-batch-select");
+      const list = window.__gscQueueUrls || [];
+      const batchIdx = parseInt((sel && sel.value) || "0", 10) || 0;
+      const urls = list.slice(batchIdx * 10, batchIdx * 10 + 10).map(x => x.url).join("\n");
+      if (!urls) return;
+      try {
+        await navigator.clipboard.writeText(urls);
+      } catch (_) {
+        const ta = document.createElement("textarea");
+        ta.value = urls;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+      }
+      if (btnEl) {
+        const orig = btnEl.textContent;
+        btnEl.textContent = "✅ 10 URL Tersalin!";
+        setTimeout(() => { btnEl.textContent = orig; }, 1800);
+      }
     }
 
     async function pingGoogleWebSub() {
