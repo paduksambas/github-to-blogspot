@@ -2,7 +2,8 @@
 title: "Ujian Berat Amran: Papua Jadi Fokus Utama di Sidang MPR"
 labels: ["Berita", "Hot"]
 description: "Amran menghadapi tantangan besar dalam sidang MPR. Isu Papua menjadi ujian perdana bagi kepemimpinannya sebagai Wakil Presiden baru di tengah dinamika politik."
-status: "draft"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/ujian-berat-amran-papua-jadi-fokus.html"
 date: "2026-12-12"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-12-ujian-berat-amran-papua-jadi-fokus-utama-di-sidang.jpg"
 source: "[Primetime News]"
