@@ -2,7 +2,8 @@
 title: "hasil tinju anthony joshua vs tyson fury"
 labels: ['Viral & Trending', 'Berita', 'Kebijakan']
 description: "Analisis mendalam mengenai hasil tinju anthony joshua vs tyson fury. Menelaah regulasi resmi, fakta lapangan, dan implikasinya terhadap stabilitas mas"
-status: "draft"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/hasil-tinju-anthony-joshua-vs-tyson-fury.html"
 date: "2026-12-12"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-12-hasil-tinju-anthony-joshua-vs-tyson-fury.jpg"
 ---
