@@ -63,7 +63,17 @@ SENSITIVE_DRAFT_RE = re.compile(
     r"\b(pemerkosaan|pencabulan|kekerasan seksual|kerangka manusia|mayat membusuk|mutilasi|bunuh diri)\b",
     re.IGNORECASE,
 )
-GEMINI_MODELS = ["gemini-2.5-flash", "gemini-2.0-flash", "gemini-1.5-flash"]
+GEMINI_MODELS = [
+    "gemini-3.5-flash-lite",
+    "gemini-3.1-flash-lite",
+    "gemini-3-flash-preview",
+    "gemini-2.5-flash-lite",
+    "gemini-2.5-flash",
+    "gemini-2.0-flash",
+    "gemini-2.5-pro",
+]
+_DISCOVERED_MODELS_CACHE: Optional[List[str]] = None
+_DEAD_MODELS: set[str] = set()
 
 
 def strip_html_text(raw_html: str) -> str:
@@ -182,8 +192,49 @@ def fetch_all_live_posts(blog_id: str, access_token: str) -> List[Dict[str, Any]
     return posts
 
 
+def discover_gemini_models(api_key: str) -> List[str]:
+    """Menemukan model Gemini yang aktif mendukung generateContent secara dinamis."""
+    global _DISCOVERED_MODELS_CACHE
+    if _DISCOVERED_MODELS_CACHE is not None:
+        return [m for m in _DISCOVERED_MODELS_CACHE if m not in _DEAD_MODELS]
+
+    discovered: List[str] = []
+    try:
+        list_url = f"https://generativelanguage.googleapis.com/v1beta/models?key={urllib.parse.quote(api_key)}"
+        req = urllib.request.Request(list_url, method="GET")
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+        for m in data.get("models") or []:
+            methods = m.get("supportedGenerationMethods") or []
+            if "generateContent" not in methods:
+                continue
+            name = (m.get("name") or "").split("/")[-1]
+            low = name.lower()
+            if not name or any(bad in low for bad in ("embedding", "aqa", "imagen", "veo", "tts", "audio", "robotics", "computer-use")):
+                continue
+            if "gemini" in low:
+                discovered.append(name)
+        # Prioritaskan varian flash terlebih dahulu
+        discovered.sort(key=lambda n: (0 if "flash" in n.lower() else 1, 0 if "lite" not in n.lower() else 1, n), reverse=False)
+        if discovered:
+            print(f"[*] Gemini ListModels aktif ({len(discovered)} model): {', '.join(discovered[:8])}")
+    except Exception as exc:
+        print(f"[!] Gagal ListModels Gemini ({exc}); pakai daftar cadangan.")
+
+    merged: List[str] = []
+    for m in [*GEMINI_MODELS, *discovered]:
+        if m not in merged:
+            merged.append(m)
+    # Jika ListModels berhasil, dahulukan model yang memang ada di server
+    if discovered:
+        disc_set = set(discovered)
+        merged = [m for m in GEMINI_MODELS if m in disc_set] + [m for m in discovered if m not in GEMINI_MODELS]
+    _DISCOVERED_MODELS_CACHE = merged
+    return [m for m in merged if m not in _DEAD_MODELS]
+
+
 def call_gemini_with_backoff(prompt: str, api_key: str) -> str:
-    """Memanggil Gemini Generative AI dengan retry backoff jika terkena HTTP 429."""
+    """Memanggil Gemini Generative AI dengan discovery model aktif & retry backoff."""
     url_base = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={key}"
     payload = {
         "contents": [{"parts": [{"text": prompt}]}],
@@ -193,8 +244,11 @@ def call_gemini_with_backoff(prompt: str, api_key: str) -> str:
         },
     }
     data_bytes = json.dumps(payload).encode("utf-8")
+    models_to_try = discover_gemini_models(api_key)
 
-    for model in GEMINI_MODELS:
+    for model in models_to_try:
+        if model in _DEAD_MODELS:
+            continue
         for attempt in range(2):
             try:
                 target_url = url_base.format(model=model, key=api_key)
@@ -211,11 +265,14 @@ def call_gemini_with_backoff(prompt: str, api_key: str) -> str:
                         if parts and parts[0].get("text"):
                             return parts[0]["text"].strip()
             except urllib.error.HTTPError as exc:
+                err_body = exc.read().decode("utf-8", errors="replace")
                 if exc.code == 429 and attempt == 0:
                     print(f"[!] {model} rate-limit (429), jeda 12 detik sebelum retry...")
                     time.sleep(12)
                     continue
-                print(f"[!] Model {model} HTTP {exc.code}: {exc.read().decode('utf-8', errors='replace')[:180]}")
+                if exc.code == 404:
+                    _DEAD_MODELS.add(model)
+                print(f"[!] Model {model} HTTP {exc.code}: {err_body[:240]}")
                 break
             except Exception as exc:
                 print(f"[!] Model {model} error: {exc}")
