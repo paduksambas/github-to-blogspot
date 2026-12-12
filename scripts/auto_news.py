@@ -309,6 +309,14 @@ def calculate_virality_score(article, all_candidates):
     return score
 
 
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+try:
+    from adsense_policy_guard import clean_editorial_title, is_adsense_safe_topic
+except ImportError:
+    clean_editorial_title = lambda t: (t or "").strip()
+    is_adsense_safe_topic = lambda t, s="": (True, "")
+
 def get_fresh_article(history):
     """
     Mengumpulkan kandidat berita dari seluruh feed (Nasional & Global),
@@ -320,11 +328,16 @@ def get_fresh_article(history):
         items = fetch_news_from_rss(feed)
         all_raw_articles.extend(items)
 
-    # Filter kandidat yang belum pernah diposting
+    # Filter kandidat yang belum pernah diposting & aman kebijakan AdSense
     unique_candidates = []
     for it in all_raw_articles:
-        if not is_duplicate_event(it["title"], it["link"], history):
-            unique_candidates.append(it)
+        if is_duplicate_event(it["title"], it["link"], history):
+            continue
+        safe_ok, safe_reason = is_adsense_safe_topic(it["title"], it.get("description", ""), strict_candidate=True)
+        if not safe_ok:
+            print(f"    [!] Skip topik berisiko AdSense ({safe_reason}): {it['title'][:55]}")
+            continue
+        unique_candidates.append(it)
 
     if not unique_candidates:
         print("[!] Tidak ada artikel baru yang belum pernah dipublikasikan.")
@@ -488,7 +501,10 @@ FORMAT OUTPUT WAJIB HANYA JSON MURNI TANPA BACKTICKS (```json ... ```):
                         cleaned = cleaned[:-3]
                     cleaned = cleaned.strip()
 
-                    return json.loads(cleaned)
+                    parsed = json.loads(cleaned)
+                    if isinstance(parsed, dict) and parsed.get("title"):
+                        parsed["title"] = clean_editorial_title(parsed["title"])
+                    return parsed
             except Exception as e:
                 last_error = e
                 err_str = str(e)

@@ -43,6 +43,17 @@ REPO_ROOT = SCRIPT_DIR.parent
 if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
+from adsense_policy_guard import (  # noqa: E402
+    ADSENSE_SENSITIVE_LIVE_RE,
+    POLICY_RISK_RE,
+    build_adsense_editorial_guidelines,
+    call_gemini_text,
+    clean_editorial_title,
+    count_words,
+    has_boilerplate_template,
+    strip_html_text,
+    validate_adsense_quality,
+)
 from cleanup_blogger_duplicates import get_blogger_token  # noqa: E402
 from seo_internal_link_builder import enrich_article_with_seo_links  # noqa: E402
 
@@ -51,45 +62,10 @@ try:
 except Exception:
     send_telegram_alert = None
 
-POLICY_RISK_RE = re.compile(
-    r"\b(blog otomatis|otomatis github|auto\s?post|test\s?post|uji\s?coba|lorem ipsum|judi\s?online|slot\s?gacor|togel|bokep|pornografi)\b",
-    re.IGNORECASE,
-)
 SPAM_DRAFT_RE = re.compile(
     r"\b(blog otomatis|otomatis github|auto\s?post|test\s?post|lorem ipsum|judi\s?online|slot\s?gacor|togel|bokep|pornografi)\b",
     re.IGNORECASE,
 )
-SENSITIVE_DRAFT_RE = re.compile(
-    r"\b(pemerkosaan|pencabulan|kekerasan seksual|kerangka manusia|mayat membusuk|mutilasi|bunuh diri)\b",
-    re.IGNORECASE,
-)
-GEMINI_MODELS = [
-    "gemini-3.5-flash-lite",
-    "gemini-3.1-flash-lite",
-    "gemini-3-flash-preview",
-    "gemini-2.5-flash-lite",
-    "gemini-2.5-flash",
-    "gemini-2.0-flash",
-    "gemini-2.5-pro",
-]
-_DISCOVERED_MODELS_CACHE: Optional[List[str]] = None
-_DEAD_MODELS: set[str] = set()
-
-
-def strip_html_text(raw_html: str) -> str:
-    """Membersihkan tag HTML, script, dan style menjadi teks polos."""
-    cleaned = re.sub(
-        r"<script[\s\S]*?</script>|<style[\s\S]*?</style>|<[^>]+>",
-        " ",
-        raw_html or "",
-        flags=re.IGNORECASE,
-    )
-    cleaned = html_lib.unescape(cleaned)
-    return re.sub(r"\s+", " ", cleaned).strip()
-
-
-def count_words(text: str) -> int:
-    return len(text.split()) if text else 0
 
 
 def strip_legacy_wrappers_and_footer(raw_html: str) -> str:
@@ -99,7 +75,19 @@ def strip_legacy_wrappers_and_footer(raw_html: str) -> str:
     text = re.sub(r"<style\b[^>]*>[\s\S]*?</style>", " ", text, flags=re.IGNORECASE)
     text = re.sub(r"<head\b[^>]*>[\s\S]*?</head>", " ", text, flags=re.IGNORECASE)
     text = re.sub(r"</?(?:html|body|meta|title)\b[^>]*>", " ", text, flags=re.IGNORECASE)
-    # Hapus widget Baca Juga lama agar tidak terduplikasi saat injeksi ulang
+    # Hapus widget SEO / Baca Juga lama agar tidak terduplikasi atau memicu false-positive link
+    text = re.sub(
+        r"<!--\s*PADUKA SAMBAS SEO INTERNAL LINK BUILDER[\s\S]*?<!--\s*/PADUKA SAMBAS SEO INTERNAL LINK BUILDER\s*-->",
+        " ",
+        text,
+        flags=re.IGNORECASE,
+    )
+    text = re.sub(
+        r'<div\b[^>]*class=["\'][^"\']*paduka-seo-related-box[^"\']*["\'][^>]*>[\s\S]*?</ul>\s*</div>',
+        " ",
+        text,
+        flags=re.IGNORECASE,
+    )
     text = re.sub(
         r"<div[^>]*>\s*(?:<strong>|<h3>|<p>)?\s*Baca Juga[\s\S]*$",
         " ",
@@ -192,93 +180,9 @@ def fetch_all_live_posts(blog_id: str, access_token: str) -> List[Dict[str, Any]
     return posts
 
 
-def discover_gemini_models(api_key: str) -> List[str]:
-    """Menemukan model Gemini yang aktif mendukung generateContent secara dinamis."""
-    global _DISCOVERED_MODELS_CACHE
-    if _DISCOVERED_MODELS_CACHE is not None:
-        return [m for m in _DISCOVERED_MODELS_CACHE if m not in _DEAD_MODELS]
-
-    discovered: List[str] = []
-    try:
-        list_url = f"https://generativelanguage.googleapis.com/v1beta/models?key={urllib.parse.quote(api_key)}"
-        req = urllib.request.Request(list_url, method="GET")
-        with urllib.request.urlopen(req, timeout=20) as resp:
-            data = json.loads(resp.read().decode("utf-8"))
-        for m in data.get("models") or []:
-            methods = m.get("supportedGenerationMethods") or []
-            if "generateContent" not in methods:
-                continue
-            name = (m.get("name") or "").split("/")[-1]
-            low = name.lower()
-            if not name or any(bad in low for bad in ("embedding", "aqa", "imagen", "veo", "tts", "audio", "robotics", "computer-use")):
-                continue
-            if "gemini" in low:
-                discovered.append(name)
-        # Prioritaskan varian flash terlebih dahulu
-        discovered.sort(key=lambda n: (0 if "flash" in n.lower() else 1, 0 if "lite" not in n.lower() else 1, n), reverse=False)
-        if discovered:
-            print(f"[*] Gemini ListModels aktif ({len(discovered)} model): {', '.join(discovered[:8])}")
-    except Exception as exc:
-        print(f"[!] Gagal ListModels Gemini ({exc}); pakai daftar cadangan.")
-
-    merged: List[str] = []
-    for m in [*GEMINI_MODELS, *discovered]:
-        if m not in merged:
-            merged.append(m)
-    # Jika ListModels berhasil, dahulukan model yang memang ada di server
-    if discovered:
-        disc_set = set(discovered)
-        merged = [m for m in GEMINI_MODELS if m in disc_set] + [m for m in discovered if m not in GEMINI_MODELS]
-    _DISCOVERED_MODELS_CACHE = merged
-    return [m for m in merged if m not in _DEAD_MODELS]
-
-
 def call_gemini_with_backoff(prompt: str, api_key: str) -> str:
-    """Memanggil Gemini Generative AI dengan discovery model aktif & retry backoff."""
-    url_base = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={key}"
-    payload = {
-        "contents": [{"parts": [{"text": prompt}]}],
-        "generationConfig": {
-            "temperature": 0.35,
-            "maxOutputTokens": 3200,
-        },
-    }
-    data_bytes = json.dumps(payload).encode("utf-8")
-    models_to_try = discover_gemini_models(api_key)
-
-    for model in models_to_try:
-        if model in _DEAD_MODELS:
-            continue
-        for attempt in range(2):
-            try:
-                target_url = url_base.format(model=model, key=api_key)
-                req = urllib.request.Request(
-                    target_url,
-                    data=data_bytes,
-                    headers={"Content-Type": "application/json"},
-                )
-                with urllib.request.urlopen(req, timeout=45) as resp:
-                    res_json = json.loads(resp.read().decode("utf-8"))
-                    candidates = res_json.get("candidates") or []
-                    if candidates:
-                        parts = candidates[0].get("content", {}).get("parts") or []
-                        if parts and parts[0].get("text"):
-                            return parts[0]["text"].strip()
-            except urllib.error.HTTPError as exc:
-                err_body = exc.read().decode("utf-8", errors="replace")
-                if exc.code == 429 and attempt == 0:
-                    print(f"[!] {model} rate-limit (429), jeda 12 detik sebelum retry...")
-                    time.sleep(12)
-                    continue
-                if exc.code == 404:
-                    _DEAD_MODELS.add(model)
-                print(f"[!] Model {model} HTTP {exc.code}: {err_body[:240]}")
-                break
-            except Exception as exc:
-                print(f"[!] Model {model} error: {exc}")
-                break
-
-    raise RuntimeError("Seluruh model Gemini gagal merespons.")
+    """Memanggil Gemini Generative AI memakai discovery model dinamis dari adsense_policy_guard."""
+    return call_gemini_text(prompt, api_key=api_key, temperature=0.45, max_output_tokens=3400)
 
 
 def build_expansion_prompt(
@@ -309,33 +213,35 @@ def build_expansion_prompt(
             "serta perspektif konstruktif yang relevan. DILARANG mengarang kutipan wawancara fiktif atau statistik palsu."
         )
 
-    excerpt = existing_plain[:2400] if existing_plain else "(Hanya dokumentasi foto dengan judul di atas)"
+    adsense_rules = build_adsense_editorial_guidelines()
+    is_tpl = has_boilerplate_template(existing_plain)
+    if is_tpl:
+        special_note = (
+            "PENTING: Artikel asli saat ini memakai teks/H2 template statis lama (boilerplate). "
+            "Tulis ULANG 100% artikel baru yang segar, mendalam, dan spesifik membahas topik judul tersebut "
+            "dengan subjudul H2 unik yang langsung menyebut tokoh/lembaga/peristiwa di judul. "
+            "JANGAN menyalin paragraf atau subjudul template lama."
+        )
+    excerpt = existing_plain[:1800] if (existing_plain and not is_tpl) else f"(Topik utama dari judul: {title})"
     return f"""Anda adalah Editor Senior Jurnalisme Berkualitas untuk portal 'Paduka Sambas' (padukasambas.blogspot.com).
 
 TUGAS:
-Perkaya dan rapikan artikel berikut agar layak dan kuat memenuhi standar kualitas konten Google AdSense.
+Susun/perbarui artikel berikut agar lolos standar ketat Google AdSense & Helpful Content (bebas template seragam).
 
-DATA ARTIKEL ASLI:
-- Judul: {title}
+DATA ARTIKEL:
+- Judul Bersih: {clean_editorial_title(title)}
 - Kategori/Label: {cats}
 - Tanggal Terbit Asli: {published_iso[:10] if published_iso else '-'}
-- Teks Asli Saat Ini:
+- Konteks Teks Asli:
 \"\"\"{excerpt}\"\"\"
 
 ARAHAN KHUSUS:
 {special_note}
 
-SYARAT WAJIB HASIL:
-1. Panjang tulisan: WAJIB antara 680 sampai 850 kata (minimal 650 kata isi bersih; JANGAN di bawah 600 kata).
-2. Format Markdown murni (tanpa YAML frontmatter, tanpa menyisipkan URL gambar karena gambar asli akan dipasang kembali otomatis oleh sistem).
-3. Struktur wajib:
-   - 2 paragraf pembuka (Lead) yang kuat dan langsung ke inti informasi (masing-masing 4-5 kalimat).
-   - Minimal 4 subjudul `##` (H2) yang deskriptif dan rapi; isi setiap subjudul dengan 2 paragraf analitis yang mendalam.
-   - Sertakan 1 blok kutipan (`> ...`) berisi rangkuman analisis atau prinsip regulasi/teknis yang relevan (jangan menisbatkan kutipan ke narasumber fiktif).
-   - 1 paragraf penutup yang konstruktif.
-4. Kepatuhan Kebijakan AdSense:
-   - Gunakan bahasa Indonesia jurnalistik yang netral, informatif, dan santun.
-   - DILARANG menggunakan frasa: "uji coba", "blog otomatis", "otomatis github", "auto post", "test post", "lorem ipsum", atau topik perjudian/pornografi.
+{adsense_rules}
+
+CATATAN OUTPUT:
+- Output HANYA Markdown murni tanpa frontmatter YAML, tanpa H1 (`#`), dan tanpa URL gambar (gambar asli terpasang otomatis).
 
 Mulai tulis langsung dari paragraf pembuka:"""
 
@@ -387,12 +293,15 @@ def classify_posts(
         head_sample = f"{title} {plain[:600]}"
 
         spam_match = SPAM_DRAFT_RE.search(head_sample)
-        sens_match = SENSITIVE_DRAFT_RE.search(head_sample)
+        sens_match = ADSENSE_SENSITIVE_LIVE_RE.search(head_sample)
         risk_match = POLICY_RISK_RE.search(head_sample)
+        is_boilerplate = has_boilerplate_template(f"{title} {plain}")
+        cleaned_title = clean_editorial_title(title)
 
         info = {
             "id": pid,
             "title": title,
+            "cleaned_title": cleaned_title,
             "url": url,
             "labels": labels,
             "published": published,
@@ -401,6 +310,7 @@ def classify_posts(
             "words": words,
             "has_img": has_img,
             "has_heading": has_heading,
+            "is_boilerplate": is_boilerplate,
             "reason": [],
         }
 
@@ -412,7 +322,7 @@ def classify_posts(
             to_draft.append(info)
             continue
 
-        needs_expand = (words < 300) or (not has_heading) or (include_medium and words < min_words)
+        needs_expand = (words < 300) or (not has_heading) or is_boilerplate or (include_medium and words < min_words)
         if needs_expand:
             if words < 300:
                 info["reason"].append(f"Thin content ({words} kata)")
@@ -420,6 +330,8 @@ def classify_posts(
                 info["reason"].append(f"Sedang ({words} < {min_words} kata)")
             if not has_heading:
                 info["reason"].append("Tanpa H2/H3")
+            if is_boilerplate:
+                info["reason"].append("Template H2/isi seragam (boilerplate)")
             if risk_match:
                 info["reason"].append(f"Kata terdeteksi: {risk_match.group(0)}")
             to_expand.append(info)
@@ -432,8 +344,14 @@ def classify_posts(
 
         already_strong.append(info)
 
-    # Prioritaskan artikel terpendek (1 kata, 200 kata, dst.) lebih dulu
-    to_expand.sort(key=lambda x: (x["words"], not x["has_heading"]))
+    # Prioritaskan artikel terpendek (<300w), lalu artikel template boilerplate, lalu sedang
+    to_expand.sort(
+        key=lambda x: (
+            0 if x["words"] < 300 else (1 if x.get("is_boilerplate") else 2),
+            x["words"],
+            not x["has_heading"],
+        )
+    )
     return {
         "to_draft": to_draft,
         "to_soft_clean": to_soft_clean,
@@ -571,29 +489,35 @@ def run_healer(
 
             body_words = count_words(strip_html_text(body_html))
             new_words = count_words(strip_html_text(final_html))
-            has_h = bool(re.search(r"<h[23]\b", final_html, re.IGNORECASE))
             has_preserved_img = (not item["has_img"]) or (first_src in final_html and "<img" in final_html.lower())
-            has_risk = bool(POLICY_RISK_RE.search(strip_html_text(final_html)[:600]))
+            quality_ok, quality_reasons = validate_adsense_quality(
+                item["cleaned_title"],
+                final_html,
+                min_words=min_words,
+                require_image=item["has_img"],
+            )
+            grew_if_needed = item.get("is_boilerplate") or (new_words > item["words"])
 
             if (
                 body_words < max(480, min_words - 40)
-                or new_words < min_words
-                or new_words <= item["words"]
-                or not has_h
+                or not quality_ok
+                or not grew_if_needed
                 or not has_preserved_img
-                or has_risk
             ):
                 reason = (
-                    f"body_words={body_words}, new_words={new_words} (min={min_words}, old={item['words']}), "
-                    f"has_h={has_h}, img_ok={has_preserved_img}, risk={has_risk}"
+                    f"body_words={body_words}, new_words={new_words} (old={item['words']}), "
+                    f"img_ok={has_preserved_img}, checks={quality_reasons}"
                 )
                 print(f"   [!] Batal PATCH {item['id']} (gagal quality gate: {reason})")
                 results["skipped"].append({"id": item["id"], "title": item["title"], "error": reason})
                 continue
 
             patch_url = f"https://www.googleapis.com/blogger/v3/blogs/{blog_id}/posts/{item['id']}"
-            blogger_request(patch_url, access_token, method="PATCH", payload={"content": final_html})
-            print(f"   ✅ [PATCHED] {item['words']}w -> {new_words}w (gambar asli dipertahankan)")
+            patch_payload: Dict[str, Any] = {"content": final_html}
+            if item["cleaned_title"] and item["cleaned_title"] != item["title"]:
+                patch_payload["title"] = item["cleaned_title"]
+            blogger_request(patch_url, access_token, method="PATCH", payload=patch_payload)
+            print(f"   ✅ [PATCHED] {item['words']}w -> {new_words}w (H2 unik + gambar asli utuh)")
             results["expanded"].append(
                 {
                     "id": item["id"],

@@ -22,7 +22,7 @@ on:
       max_repairs:
         description: "Maksimal artikel diperkaya per eksekusi"
         required: false
-        default: "40"
+        default: "50"
 
 permissions:
   contents: read
@@ -34,7 +34,7 @@ concurrency:
 jobs:
   heal-articles:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -60,7 +60,7 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
-          ARGS="--min-words 520 --max-repairs ${{ github.event.inputs.max_repairs || '40' }}"
+          ARGS="--min-words 500 --max-repairs ${{ github.event.inputs.max_repairs || '50' }}"
           if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
             ARGS="$ARGS --dry-run"
           fi

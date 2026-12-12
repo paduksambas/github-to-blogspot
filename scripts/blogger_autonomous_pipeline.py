@@ -33,6 +33,12 @@ if REPO_ROOT not in sys.path:
     sys.path.insert(0, REPO_ROOT)
 
 from generate_blogger_banner import generate_blogger_banner_16_9, detect_banner_theme
+from adsense_policy_guard import (
+    build_adsense_editorial_guidelines,
+    call_gemini_text,
+    clean_editorial_title,
+    is_adsense_safe_topic,
+)
 
 try:
     from facebook_viral_publisher import load_all_facebook_published_history, is_duplicate_news
@@ -179,42 +185,8 @@ def fetch_news_candidates() -> list[dict]:
 
 
 def call_gemini_api(prompt: str, api_key: str) -> str:
-    """Memanggil endpoint Gemini Generative AI untuk menyusun artikel panjang."""
-    models_to_try = [
-        "gemini-2.5-flash",
-        "gemini-2.0-flash",
-        "gemini-1.5-flash"
-    ]
-    url_base = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={key}"
-
-    payload = {
-        "contents": [{"parts": [{"text": prompt}]}],
-        "generationConfig": {
-            "temperature": 0.35,
-            "maxOutputTokens": 3500
-        }
-    }
-    data_bytes = json.dumps(payload).encode("utf-8")
-
-    for model in models_to_try:
-        try:
-            target_url = url_base.format(model=model, key=api_key)
-            req = urllib.request.Request(
-                target_url,
-                data=data_bytes,
-                headers={"Content-Type": "application/json"}
-            )
-            with urllib.request.urlopen(req, timeout=35) as resp:
-                res_json = json.loads(resp.read().decode("utf-8"))
-                candidates = res_json.get("candidates", [])
-                if candidates:
-                    parts = candidates[0].get("content", {}).get("parts", [])
-                    if parts and "text" in parts[0]:
-                        return parts[0]["text"]
-        except Exception as e:
-            print(f"[!] Model {model} terkendala: {e}, mencoba model berikutnya...")
-
-    raise RuntimeError("Gagal menghasilkan artikel melalui Gemini API.")
+    """Memanggil endpoint Gemini Generative AI dengan discovery model aktif & backoff."""
+    return call_gemini_text(prompt, api_key=api_key, temperature=0.45, max_output_tokens=3600)
 
 
 def generate_longform_blogger_article(
@@ -222,51 +194,44 @@ def generate_longform_blogger_article(
     api_key: str | None = None
 ) -> dict:
     """
-    Menyusun naskah artikel jurnalisme komprehensif (600–1200 kata)
-    dengan kaidah piramida terbalik, subjudul H2/H3, dan bukti empiris.
+    Menyusun naskah artikel jurnalisme komprehensif (650–850 kata)
+    sesuai aturan Google AdSense & Helpful Content (H2 dinamis unik per topik).
     """
-    raw_title = topic_data.get("title", "Isu Kebijakan Strategis Nasional dan Daerah")
+    raw_title = clean_editorial_title(topic_data.get("title", "Isu Kebijakan Strategis Nasional dan Daerah"))
     summary = topic_data.get("summary", "")
-    source = topic_data.get("source", "Redaksi Intelijen Paduka Sambas")
+    source = topic_data.get("source", "Tim Redaksi Paduka Sambas")
     category = topic_data.get("category", "Nasional")
+    adsense_rules = build_adsense_editorial_guidelines()
 
-    if api_key:
-        prompt = f"""
-Anda adalah Agen 03B (Senior Long-Form Investigative & SEO Journalist) untuk portal berita 'Paduka Sambas' (padukasambas.blogspot.com).
+    if not api_key:
+        raise RuntimeError("GEMINI_API_KEY wajib tersedia — menolak memproduksi artikel template statis demi keamanan AdSense.")
+
+    prompt = f"""
+Anda adalah Editor Senior Jurnalisme Berkualitas untuk portal berita 'Paduka Sambas' (padukasambas.blogspot.com).
 
 TUGAS ANDA:
-Tulis artikel jurnalisme mendalam dan komprehensif berbahasa Indonesia formal-jurnalistik berdasarkan berita berikut:
-- Topik / Judul Asli: {raw_title}
-- Ringkasan Awal : {summary}
-- Sumber Terpercaya : {source}
+Tulis artikel jurnalisme mendalam berbahasa Indonesia formal-jurnalistik berdasarkan topik berikut:
+- Topik / Judul Asli : {raw_title}
+- Ringkasan Awal     : {summary}
+- Sumber Terpercaya  : {source}
 - Kategori           : {category}
 
-STANDAR WAJIB ARTIKEL (ANTI-BOT & SEO GOOGLE 100%):
-1. Panjang Tulisan: Minimal 600 kata sampai 1000 kata (bukan ringkasan pendek).
-2. Struktur Piramida Terbalik:
-   - Paragraf 1-2 (Lead): Menjelaskan 5W + 1H secara lugas tanpa kata klise pembuka "Di era globalisasi" atau "Dalam artikel ini".
-   - Subjudul H2 Pertama: Menjelaskan kronologi, latar belakang, dan fakta regulasi/peristiwa terverifikasi.
-   - Subjudul H2 Kedua: Analisis dampak riil sosial-ekonomi terhadap masyarakat (sertakan relevansi kedaerahan atau perspektif ekonomi Kalimantan Barat/Sambas jika relevan).
-   - Blok Kutipan (Blockquote): Sertakan 1 kutipan pandangan pakar/analis kebijakan independen.
-   - Subjudul H2 Ketiga: Solusi konstruktif, rekomendasi mitigasi, dan langkah antisipasi ke depan.
-   - Paragraf Penutup: Ajakan refleksi kritis dan pertanyaan pemantik diskusi santun untuk kolom komentar.
-3. Keterbacaan: Kalimat efektif, paragraf berbobot (3-4 kalimat per paragraf), tidak repetitif.
-4. Output HANYA teks isi artikel dalam format Markdown murni (tanpa tag frontmatter YAML, karena frontmatter akan disematkan sistem secara terpisah).
+{adsense_rules}
 
-Mulai langsung dari naskah artikel:
+STRUKTUR TAMBAHAN:
+- Paragraf 1-2 (Lead): Jelaskan 5W + 1H secara lugas berdasarkan fakta awal di atas.
+- Buat 3 sampai 4 subjudul `##` (H2) yang DINAMIS dan SPESIFIK menyebut inti peristiwa/tokoh/isu di atas (DILARANG memakai H2 kaku/template).
+- Sertakan 1 blok kutipan (`> ...`) berisi rangkuman prinsip regulasi/analitis yang relevan (jangan membuat kutipan narasumber fiktif).
+- Paragraf Penutup: Ajak pembaca berdiskusi sehat di kolom komentar.
+- Output HANYA teks isi artikel dalam format Markdown murni (tanpa frontmatter YAML dan tanpa H1 `#`).
+
+Mulai langsung dari paragraf pembuka:
 """
-        try:
-            content_md = call_gemini_api(prompt, api_key).strip()
-        except Exception as e:
-            print(f"[!] Gagal AI Rewrite: {e}. Menggunakan fallback jurnalisme terstruktur.")
-            content_md = _build_structured_fallback_article(raw_title, summary, category)
-    else:
-        content_md = _build_structured_fallback_article(raw_title, summary, category)
+    content_md = call_gemini_api(prompt, api_key).strip()
+    if len(content_md.split()) < 450:
+        raise RuntimeError("Naskah Gemini terlalu pendek (<450 kata); batal menyimpan agar tidak menjadi thin content.")
 
-    # Pastikan judul jurnalistik berwibawa
     article_title = raw_title
-    if ":" not in article_title and len(article_title) < 55:
-        article_title = f"{raw_title}: Analisis Kebijakan, Realitas Lapangan, dan Dampaknya Bagi Masyarakat"
 
     labels = ["Berita", "Kebijakan", category]
     if any(k in raw_title.lower() for k in ["sambas", "kalbar", "pontianak"]):
@@ -407,8 +372,13 @@ def produce_and_package_blogger_post(
         print("[*] Memindai berita viral dan aktual dari feed...")
         candidates = fetch_news_candidates()
         
-        # 1. Filter riwayat internal Blogger
-        fresh = [c for c in candidates if c["link"] not in history and not any(slugify(c["title"]) in k for k in history.keys())]
+        # 1. Filter riwayat internal Blogger & AdSense Policy Guard
+        fresh = [
+            c for c in candidates
+            if c["link"] not in history
+            and not any(slugify(c["title"]) in k for k in history.keys())
+            and is_adsense_safe_topic(c["title"], c.get("summary", ""), strict_candidate=True)[0]
+        ]
 
         # 2. Harmonisasi Lintas Pilar (Pencegahan Duplikasi dengan Facebook)
         if fresh and load_all_facebook_published_history and is_duplicate_news:
