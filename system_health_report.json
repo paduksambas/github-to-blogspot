@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-12 12:02:16 WIB",
+  "timestamp": "2026-12-12 12:15:39 WIB",
   "overall_system_status": "OPERATIONAL_WITH_FALLBACKS",
   "is_immortal_ready": true,
   "diagnostics": {
@@ -8,12 +8,12 @@
       "message": "Token Page aktif untuk 'Paduka Sambas' (ID: 128057603730117).",
       "page_name": "Paduka Sambas",
       "is_permanent": true,
-      "latency_ms": 152
+      "latency_ms": 148
     },
     "gemini_ai": {
       "status": "HEALTHY",
       "message": "Gemini API siap dan aktif (50 model tersedia).",
-      "latency_ms": 158
+      "latency_ms": 127
     },
     "youtube_extractor": {
       "status": "HEALTHY",
@@ -27,9 +27,14 @@
     "news_feeds": {
       "status": "WARNING",
       "total_tested": 8,
-      "healthy_count": 7,
-      "dead_count": 1,
+      "healthy_count": 6,
+      "dead_count": 2,
       "dead_feeds": [
+        {
+          "name": "YouTube Narasi Newsroom",
+          "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCnOf30K0d0e8M7mc4FUzR0A",
+          "error": "HTTP Error 503: Service Unavailable"
+        },
         {
           "name": "YouTube BPS RI Official",
           "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCn4IaaxHaaP-mAjZzrAtixA",
@@ -39,22 +44,22 @@
       "sample_healthy_feeds": [
         {
           "name": "YouTube Kompas TV",
-          "latency_ms": 243
-        },
-        {
-          "name": "YouTube Narasi Newsroom",
-          "latency_ms": 116
+          "latency_ms": 117
         },
         {
           "name": "YouTube Metro TV",
-          "latency_ms": 136
+          "latency_ms": 25
+        },
+        {
+          "name": "YouTube tvOne News",
+          "latency_ms": 101
         }
       ],
-      "message": "7/8 feed berita online dan responsif."
+      "message": "6/8 feed berita online dan responsif."
     },
     "github_cron_heartbeat": {
       "status": "HEALTHY",
-      "last_heartbeat": "2026-12-12 12:02:19 WIB",
+      "last_heartbeat": "2026-12-12 12:15:41 WIB",
       "protection_status": "IMMORTAL_ACTIVE",
       "message": "Denyut nadi (Heartbeat) otomatis aktif. GitHub tidak akan pernah menonaktifkan cron."
     },
