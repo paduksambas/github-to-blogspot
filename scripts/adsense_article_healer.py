@@ -326,11 +326,11 @@ ARAHAN KHUSUS:
 {special_note}
 
 SYARAT WAJIB HASIL:
-1. Panjang tulisan: WAJIB antara 600 sampai 800 kata (berbobot, tidak bertele-tele atau mengulang kalimat).
+1. Panjang tulisan: WAJIB antara 680 sampai 850 kata (minimal 650 kata isi bersih; JANGAN di bawah 600 kata).
 2. Format Markdown murni (tanpa YAML frontmatter, tanpa menyisipkan URL gambar karena gambar asli akan dipasang kembali otomatis oleh sistem).
 3. Struktur wajib:
-   - 2 paragraf pembuka (Lead) yang kuat dan langsung ke inti informasi.
-   - Minimal 3 subjudul `##` (H2) yang deskriptif dan rapi.
+   - 2 paragraf pembuka (Lead) yang kuat dan langsung ke inti informasi (masing-masing 4-5 kalimat).
+   - Minimal 4 subjudul `##` (H2) yang deskriptif dan rapi; isi setiap subjudul dengan 2 paragraf analitis yang mendalam.
    - Sertakan 1 blok kutipan (`> ...`) berisi rangkuman analisis atau prinsip regulasi/teknis yang relevan (jangan menisbatkan kutipan ke narasumber fiktif).
    - 1 paragraf penutup yang konstruktif.
 4. Kepatuhan Kebijakan AdSense:
@@ -546,6 +546,17 @@ def run_healer(
             md_out = call_gemini_with_backoff(prompt, gemini_key)
             body_html = render_markdown_to_html(md_out)
             body_html = soften_test_match_phrase(body_html)
+
+            if count_words(strip_html_text(body_html)) < min_words:
+                expand_again_prompt = (
+                    f"Naskah berikut masih terlalu singkat ({count_words(strip_html_text(body_html))} kata). "
+                    f"Perluas dan dalami lagi analisis tiap subjudul `##` agar panjang total mencapai 680-850 kata "
+                    f"tanpa mengarang fakta baru.\n\nNASKAH:\n{md_out}"
+                )
+                md_retry = call_gemini_with_backoff(expand_again_prompt, gemini_key)
+                retry_html = soften_test_match_phrase(render_markdown_to_html(md_retry))
+                if count_words(strip_html_text(retry_html)) > count_words(strip_html_text(body_html)):
+                    body_html = retry_html
 
             # Gabungkan gambar asli di bagian atas + naskah baru + internal link SEO
             combined_html = f"{img_block}\n\n{body_html}".strip() if img_block else body_html
