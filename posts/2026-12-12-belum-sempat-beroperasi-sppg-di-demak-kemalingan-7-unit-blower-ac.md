@@ -2,7 +2,8 @@
 title: "Belum Sempat Beroperasi, SPPG di Demak Kemalingan 7 Unit Blower AC | BORGOL"
 labels: ['Nasional & Breaking', 'Kebijakan', 'Berita']
 description: "Analisis mendalam mengenai Belum Sempat Beroperasi, SPPG di Demak Kemalingan 7 Unit Blower AC | BORGOL. Menelaah regulasi resmi, fakta lapangan, dan i"
-status: "draft"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/belum-sempat-beroperasi-sppg-di-demak.html"
 date: "2026-12-12"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-12-belum-sempat-beroperasi-sppg-di-demak-kemalingan-7-unit-blower-ac.jpg"
 ---
