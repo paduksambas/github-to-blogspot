@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-13 14:45:46 WIB",
+  "timestamp": "2026-12-13 15:00:51 WIB",
   "overall_system_status": "OPERATIONAL_WITH_FALLBACKS",
   "is_immortal_ready": true,
   "diagnostics": {
@@ -8,12 +8,12 @@
       "message": "Token Page aktif untuk 'Paduka Sambas' (ID: 128057603730117).",
       "page_name": "Paduka Sambas",
       "is_permanent": true,
-      "latency_ms": 227
+      "latency_ms": 238
     },
     "gemini_ai": {
       "status": "HEALTHY",
       "message": "Gemini API siap dan aktif (50 model tersedia).",
-      "latency_ms": 102
+      "latency_ms": 115
     },
     "youtube_extractor": {
       "status": "HEALTHY",
@@ -27,44 +27,34 @@
     "news_feeds": {
       "status": "WARNING",
       "total_tested": 8,
-      "healthy_count": 5,
-      "dead_count": 3,
+      "healthy_count": 7,
+      "dead_count": 1,
       "dead_feeds": [
         {
-          "name": "YouTube Kompas TV",
-          "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC5BMIWZe9isJXLZZWPWvBlg",
-          "error": "HTTP Error 503: Service Unavailable"
-        },
-        {
-          "name": "YouTube tvOne News",
-          "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCER4rvDnRBPr_ncYW4UCZjg",
-          "error": "HTTP Error 503: Service Unavailable"
-        },
-        {
-          "name": "YouTube BPS RI Official",
-          "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCn4IaaxHaaP-mAjZzrAtixA",
-          "error": "HTTP Error 503: Service Unavailable"
+          "name": "Kumparan News",
+          "url": "https://news.google.com/rss/search?q=site:kumparan.com+when:2d&hl=id&gl=ID&ceid=ID:id",
+          "error": "HTTP Error 429: Too Many Requests"
         }
       ],
       "sample_healthy_feeds": [
         {
+          "name": "YouTube Kompas TV",
+          "latency_ms": 126
+        },
+        {
           "name": "YouTube Narasi Newsroom",
-          "latency_ms": 77
+          "latency_ms": 89
         },
         {
           "name": "YouTube Metro TV",
-          "latency_ms": 141
-        },
-        {
-          "name": "Google Trends Indonesia",
-          "latency_ms": 153
+          "latency_ms": 118
         }
       ],
-      "message": "5/8 feed berita online dan responsif."
+      "message": "7/8 feed berita online dan responsif."
     },
     "github_cron_heartbeat": {
       "status": "HEALTHY",
-      "last_heartbeat": "2026-12-13 14:45:49 WIB",
+      "last_heartbeat": "2026-12-13 15:00:54 WIB",
       "protection_status": "IMMORTAL_ACTIVE",
       "message": "Denyut nadi (Heartbeat) otomatis aktif. GitHub tidak akan pernah menonaktifkan cron."
     },
