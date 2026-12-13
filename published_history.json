@@ -1091,5 +1091,13 @@
       "Hot"
     ],
     "status": "published"
+  },
+  "https://www.youtube.com/shorts/1J7iav4asUY": {
+    "title": "Prabowo soal Anggaran Desa",
+    "md_path": "posts/2026-12-13-prabowo-soal-anggaran-desa.md",
+    "banner_path": "posts/images/2026-12-13-prabowo-soal-anggaran-desa.jpg",
+    "created_at": "2026-12-13 07:00:46 WIB",
+    "published_at": null,
+    "status": "draft_ready"
   }
 }
