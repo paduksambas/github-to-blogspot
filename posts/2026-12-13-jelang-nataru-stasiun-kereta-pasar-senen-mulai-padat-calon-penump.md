@@ -2,7 +2,8 @@
 title: "Jelang Nataru, Stasiun Kereta Pasar Senen Mulai Padat Calon Penumpang | KOMPAS SIANG"
 labels: ['Ekonomi', 'Berita', 'Nasional & Breaking', 'Kebijakan']
 description: "Analisis mendalam mengenai Jelang Nataru, Stasiun Kereta Pasar Senen Mulai Padat Calon Penumpang | KOMPAS SIANG. Menelaah regulasi resmi, fakta lapang"
-status: "draft"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/jelang-nataru-stasiun-kereta-pasar.html"
 date: "2026-12-13"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-13-jelang-nataru-stasiun-kereta-pasar-senen-mulai-padat-calon-penump.jpg"
 ---
