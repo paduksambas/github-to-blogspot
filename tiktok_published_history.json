@@ -343,5 +343,23 @@
     "publish_id": "v_inbox_file~v2.7718515010200356882",
     "api_status": "SEND_TO_USER_INBOX",
     "privacy_level": "INBOX_DRAFT"
+  },
+  {
+    "slot_mode": "affiliate",
+    "tiktok_api_mode": "inbox",
+    "title": "Buku The Psychology of Money / Atomic Habits (Original)",
+    "product_id": "bku-01",
+    "product_name": "Buku The Psychology of Money / Atomic Habits (Original)",
+    "search_keywords": "buku psychology of money atomic habits original",
+    "price_range": "Rp65.000 - Rp115.000",
+    "category": "Buku & Finansial",
+    "url": null,
+    "duration_sec": 31.7,
+    "compliance_passed": true,
+    "compliance_adjustments": 0,
+    "published_at": "2026-12-13 12:27:50 WIB",
+    "publish_id": "v_inbox_file~v2.7718655543774152725",
+    "api_status": "SEND_TO_USER_INBOX",
+    "privacy_level": "INBOX_DRAFT"
   }
 ]
