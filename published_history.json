@@ -1114,5 +1114,13 @@
     "created_at": "2026-12-13 08:42:18 WIB",
     "published_at": null,
     "status": "draft_ready"
+  },
+  "https://www.youtube.com/watch?v=YB2lYWl4TTM": {
+    "title": "Jelang Nataru, Stasiun Kereta Pasar Senen Mulai Padat Calon Penumpang | KOMPAS SIANG",
+    "md_path": "posts/2026-12-13-jelang-nataru-stasiun-kereta-pasar-senen-mulai-padat-calon-penump.md",
+    "banner_path": "posts/images/2026-12-13-jelang-nataru-stasiun-kereta-pasar-senen-mulai-padat-calon-penump.jpg",
+    "created_at": "2026-12-13 12:00:45 WIB",
+    "published_at": null,
+    "status": "draft_ready"
   }
 }
