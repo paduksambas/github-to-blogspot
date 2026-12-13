@@ -361,5 +361,23 @@
     "publish_id": "v_inbox_file~v2.7718655543774152725",
     "api_status": "SEND_TO_USER_INBOX",
     "privacy_level": "INBOX_DRAFT"
+  },
+  {
+    "slot_mode": "fyp",
+    "tiktok_api_mode": "inbox",
+    "title": "Bocah 2 Tahun Tewas Terlindas Mobil di Parkiran Masjid di Cimahi",
+    "product_id": null,
+    "product_name": null,
+    "search_keywords": null,
+    "price_range": null,
+    "category": "Indonesia",
+    "url": "https://www.cnnindonesia.com/nasional/20261213173115-20-1438345/bocah-2-tahun-tewas-terlindas-mobil-di-parkiran-masjid-di-cimahi",
+    "duration_sec": 32.7,
+    "compliance_passed": true,
+    "compliance_adjustments": 0,
+    "published_at": "2026-12-13 21:48:47 WIB",
+    "publish_id": "v_inbox_file~v2.7718800168359069716",
+    "api_status": "SEND_TO_USER_INBOX",
+    "privacy_level": "INBOX_DRAFT"
   }
 ]
