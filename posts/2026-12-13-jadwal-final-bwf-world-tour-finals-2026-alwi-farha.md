@@ -2,7 +2,8 @@
 title: "Jadwal Final BWF World Tour Finals 2026: Alwi Farhan Kartu AS Indonesia"
 labels: ["Bola", "Hot", "Berita"]
 description: "Jadwal final BWF World Tour Finals 2026 dibuka perang saudara wakil Indonesia. Alwi Farhan tampil sebagai kartu AS membidik gelar juara bergengsi."
-status: "draft"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/jadwal-final-bwf-world-tour-finals-2026.html"
 date: "2026-12-13"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-13-jadwal-final-bwf-world-tour-finals-2026-alwi-farha.jpg"
 source: "Tribunnews.com"
