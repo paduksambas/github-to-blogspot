@@ -2,7 +2,8 @@
 title: "Prabowo soal Anggaran Desa"
 labels: ['Berita', 'Nasional & Breaking', 'Kebijakan']
 description: "Analisis mendalam mengenai Prabowo soal Anggaran Desa. Menelaah regulasi resmi, fakta lapangan, dan implikasinya terhadap stabilitas masyarakat."
-status: "draft"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/prabowo-soal-anggaran-desa.html"
 date: "2026-12-13"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-13-prabowo-soal-anggaran-desa.jpg"
 ---
