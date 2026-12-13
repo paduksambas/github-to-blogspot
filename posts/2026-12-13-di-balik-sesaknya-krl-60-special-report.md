@@ -2,7 +2,8 @@
 title: "Di Balik Sesaknya KRL | 60' SPECIAL REPORT"
 labels: ['Kebijakan', 'Nasional & Breaking', 'Berita']
 description: "Analisis mendalam mengenai Di Balik Sesaknya KRL | 60' SPECIAL REPORT. Menelaah regulasi resmi, fakta lapangan, dan implikasinya terhadap stabilitas m"
-status: "draft"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/di-balik-sesaknya-krl-60-special-report.html"
 date: "2026-12-13"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-13-di-balik-sesaknya-krl-60-special-report.jpg"
 ---
