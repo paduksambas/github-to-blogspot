@@ -27,8 +27,8 @@
     "news_feeds": {
       "status": "WARNING",
       "total_tested": 8,
-      "healthy_count": 4,
-      "dead_count": 4,
+      "healthy_count": 3,
+      "dead_count": 5,
       "dead_feeds": [
         {
           "name": "YouTube Kompas TV",
@@ -43,6 +43,11 @@
         {
           "name": "YouTube Metro TV",
           "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCzl0OrB3-ehunyotIQvK77A",
+          "error": "HTTP Error 503: Service Unavailable"
+        },
+        {
+          "name": "YouTube BPS RI Official",
+          "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCn4IaaxHaaP-mAjZzrAtixA",
           "error": "HTTP Error 503: Service Unavailable"
         },
         {
@@ -65,7 +70,7 @@
           "latency_ms": 569
         }
       ],
-      "message": "4/8 feed berita online dan responsif."
+      "message": "3/8 feed berita online dan responsif."
     },
     "github_cron_heartbeat": {
       "status": "HEALTHY",
