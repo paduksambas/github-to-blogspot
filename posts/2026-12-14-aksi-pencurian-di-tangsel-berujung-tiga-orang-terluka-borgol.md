@@ -2,7 +2,8 @@
 title: "Aksi Pencurian di Tangsel Berujung Tiga Orang Terluka | BORGOL"
 labels: ['Nasional & Breaking', 'Berita', 'Kebijakan']
 description: "Analisis mendalam mengenai Aksi Pencurian di Tangsel Berujung Tiga Orang Terluka | BORGOL. Menelaah regulasi resmi, fakta lapangan, dan implikasinya t"
-status: "draft"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/aksi-pencurian-di-tangsel-berujung-tiga.html"
 date: "2026-12-14"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-14-aksi-pencurian-di-tangsel-berujung-tiga-orang-terluka-borgol.jpg"
 ---
