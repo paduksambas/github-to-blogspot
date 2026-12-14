@@ -397,5 +397,23 @@
     "publish_id": "v_inbox_file~v2.7718875739399161877",
     "api_status": "SEND_TO_USER_INBOX",
     "privacy_level": "INBOX_DRAFT"
+  },
+  {
+    "slot_mode": "affiliate",
+    "tiktok_api_mode": "inbox",
+    "title": "Microphone Clip-On Wireless Dual Mic (USB",
+    "product_id": "gdg-03",
+    "product_name": "Microphone Clip-On Wireless Dual Mic (USB-C / Lightning)",
+    "search_keywords": "mic wireless clip on noise reduction",
+    "price_range": "Rp65.000 - Rp185.000",
+    "category": "Gadget & Elektronik",
+    "url": null,
+    "duration_sec": 31.0,
+    "compliance_passed": true,
+    "compliance_adjustments": 0,
+    "published_at": "2026-12-14 11:42:23 WIB",
+    "publish_id": "v_inbox_file~v2.7719014952308197396",
+    "api_status": "SEND_TO_USER_INBOX",
+    "privacy_level": "INBOX_DRAFT"
   }
 ]
