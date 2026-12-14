@@ -2238,5 +2238,40 @@
         "code": 200
       }
     }
+  },
+  "padukasambas.blogspot.com/2026/12/ma-gandeng-wipo-dan-federal-court-of.html": {
+    "title": "MA Gandeng WIPO dan Federal Court of Australia Susun Pedoman Paten",
+    "url": "https://padukasambas.blogspot.com/2026/12/ma-gandeng-wipo-dan-federal-court-of.html",
+    "pushed_at": "2026-12-14 12:45:53 WIB",
+    "google_websub": {
+      "https://pubsubhubbub.appspot.com/": {
+        "status": "success",
+        "code": 204,
+        "msg": "Publish signal accepted by hub"
+      },
+      "https://pubsubhubbub.superfeedr.com/": {
+        "status": "success",
+        "code": 204,
+        "msg": "Publish signal accepted by hub"
+      }
+    },
+    "indexnow": {
+      "https://api.indexnow.org/indexnow": {
+        "status": "success",
+        "code": 202,
+        "urls_count": 1
+      },
+      "https://www.bing.com/indexnow": {
+        "status": "success",
+        "code": 202,
+        "urls_count": 1
+      }
+    },
+    "aggregators": {
+      "pingomatic": {
+        "status": "success",
+        "code": 200
+      }
+    }
   }
 }

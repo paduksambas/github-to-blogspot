@@ -2,7 +2,8 @@
 title: "MA Gandeng WIPO dan Federal Court of Australia Susun Pedoman Paten"
 labels: ['Kebijakan', 'Nasional & Breaking', 'Berita']
 description: "Analisis mendalam mengenai MA Gandeng WIPO dan Federal Court of Australia Susun Pedoman Paten. Menelaah regulasi resmi, fakta lapangan, dan implikasin"
-status: "draft"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/ma-gandeng-wipo-dan-federal-court-of.html"
 date: "2026-12-14"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-14-ma-gandeng-wipo-dan-federal-court-of-australia-susun-pedoman-pate.jpg"
 ---
