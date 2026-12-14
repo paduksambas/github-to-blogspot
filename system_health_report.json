@@ -36,6 +36,18 @@
           "error": "HTTP Error 503: Service Unavailable"
         },
         {
+          "name": "YouTube tvOne News",
+          "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCER4rvDnRBPr_ncYW4UCZjg",
+          "error": "HTTP Error 503: Service Unavailable"
+        },
+        {
+          "name": "YouTube BPS RI Official",
+          "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCn4IaaxHaaP-mAjZzrAtixA",
+          "error": "HTTP Error 503: Service Unavailable"
+        }
+      ],
+      "sample_healthy_feeds": [
+        {
           "name": "YouTube Narasi Newsroom",
           "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCnOf30K0d0e8M7mc4FUzR0A",
           "error": "HTTP Error 503: Service Unavailable"
