@@ -2,7 +2,8 @@
 title: "Semarang 10K Jadi Penutup Rangkaian The Ultimate 10K Series 2026 | KOMPAS MALAM"
 labels: ['Kebijakan', 'Nasional & Breaking', 'Berita']
 description: "Analisis mendalam mengenai Semarang 10K Jadi Penutup Rangkaian The Ultimate 10K Series 2026 | KOMPAS MALAM. Menelaah regulasi resmi, fakta lapangan, d"
-status: "draft"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/semarang-10k-jadi-penutup-rangkaian.html"
 date: "2026-12-14"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-14-semarang-10k-jadi-penutup-rangkaian-the-ultimate-10k-series-2026-.jpg"
 ---
