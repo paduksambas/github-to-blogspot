@@ -433,5 +433,23 @@
     "publish_id": "v_inbox_file~v2.7719191389703096340",
     "api_status": "SEND_TO_USER_INBOX",
     "privacy_level": "INBOX_DRAFT"
+  },
+  {
+    "slot_mode": "fyp",
+    "tiktok_api_mode": "inbox",
+    "title": "Detik-detik Serangan Udara Hantam Fasilitas Tahanan di Yaman",
+    "product_id": null,
+    "product_name": null,
+    "search_keywords": null,
+    "price_range": null,
+    "category": "World",
+    "url": "https://www.cnnindonesia.com/internasional/20261214183404-124-1438780/detik-detik-serangan-udara-hantam-fasilitas-tahanan-di-yaman-65-tewas",
+    "duration_sec": 28.1,
+    "compliance_passed": true,
+    "compliance_adjustments": 0,
+    "published_at": "2026-12-15 04:55:54 WIB",
+    "publish_id": "v_inbox_file~v2.7719281192008337429",
+    "api_status": "SEND_TO_USER_INBOX",
+    "privacy_level": "INBOX_DRAFT"
   }
 ]
