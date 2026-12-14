@@ -2,7 +2,8 @@
 title: "Timnas Indonesia Ukir Sejarah Dunia Usai Juara FIFA ASEAN Cup 2026"
 labels: ["Bola", "Berita"]
 description: "Timnas Indonesia resmi masuk buku rekor Guinness World Records setelah menjuarai FIFA ASEAN Cup 2026. Simak analisis di balik pencapaian bersejarah Garuda."
-status: "draft"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/timnas-indonesia-ukir-sejarah-dunia.html"
 date: "2026-12-14"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-14-timnas-indonesia-ukir-sejarah-dunia-usai-juara-fif.jpg"
 source: "Instagram"
