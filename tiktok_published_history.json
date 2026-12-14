@@ -415,5 +415,23 @@
     "publish_id": "v_inbox_file~v2.7719014952308197396",
     "api_status": "SEND_TO_USER_INBOX",
     "privacy_level": "INBOX_DRAFT"
+  },
+  {
+    "slot_mode": "fyp",
+    "tiktok_api_mode": "inbox",
+    "title": "realme 17 Ultra Resmi Pamer Desain, Flagship Gaming Pertama",
+    "product_id": null,
+    "product_name": null,
+    "search_keywords": null,
+    "price_range": null,
+    "category": "Gadget",
+    "url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxNd3BJdURYamhGSDNPSEJCZGFmV0U2M1pnalI5Y05mdnEzc0lLMi1tSVFFUzItRHU4SW1jWkx0a2hxczAtU3ZXMWwwelJkSFhzeVFXQ0JrbGVmUlFBaDM3TG1uQ1J3bEUtOTdvU0xJUF9ONmdMeF82Xzk4cmF3aTVCX0RqOUdPRlRFV2xYczNPMzNqYy0zcHRSeTd3YjJxNENyRnA0WWhxbF9HU2k1TExUY0VRWTJhODVPWGVXdXZRMl9Ca3dXY1VBNFo2WXpuRGtLYU5PUHZYcS1Mam1PcGdDcE5mYy1wbjJVRk5ab1ViUTM?oc=5",
+    "duration_sec": 31.5,
+    "compliance_passed": true,
+    "compliance_adjustments": 0,
+    "published_at": "2026-12-14 23:05:18 WIB",
+    "publish_id": "v_inbox_file~v2.7719191389703096340",
+    "api_status": "SEND_TO_USER_INBOX",
+    "privacy_level": "INBOX_DRAFT"
   }
 ]
