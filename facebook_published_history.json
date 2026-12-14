@@ -1635,5 +1635,17 @@
     "published_at": "2026-12-14 07:32:00 WIB",
     "image_card": "/home/runner/work/github-to-blogspot/github-to-blogspot/posts/facebook_drafts/fb_viral_card_1797208311.png",
     "region": "BERITA GLOBAL"
+  },
+  {
+    "title": "Gempa guncang China, sedikitnya 39 orang tewas dan 88 terluka",
+    "url": "https://www.cna.id/asia/gempa-china-39-tewas-88-terluka-54191",
+    "source": "CNA Indonesia",
+    "score": 185.0,
+    "quality_score": 91.1,
+    "quality_verdict": "PUBLISH_READY",
+    "theme": "breaking",
+    "published_at": "2026-12-14 12:11:25 WIB",
+    "image_card": "/home/runner/work/github-to-blogspot/github-to-blogspot/posts/facebook_drafts/fb_viral_card_1797225061.png",
+    "region": "BERITA GLOBAL"
   }
 ]
