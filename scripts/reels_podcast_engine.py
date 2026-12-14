@@ -54,6 +54,21 @@ def _clean_tts_text(text: str) -> str:
     return t
 
 
+def _strip_visual_emojis(text: str) -> str:
+    """Hapus karakter emoji/simbol non-font agar PIL tidak pernah merender kotak silang [x]."""
+    t = re.sub(r"[\U00010000-\U0010ffff\u2600-\u27bf\ufe0f]", "", str(text or ""))
+    return re.sub(r"\s+", " ", t).strip()
+
+
+def _clean_headline_for_video(title: str) -> str:
+    """Bersihkan tag siaran mentah seperti [FULL], tanggal (11/12/2026), | tvOne dari judul layar."""
+    t = _strip_visual_emojis(title)
+    t = re.sub(r"^\s*\[[^\]]+\]\s*", "", t)
+    t = re.sub(r"\(\s*\d{1,2}[/-]\d{1,2}[/-]\d{2,4}\s*\)", "", t)
+    t = re.sub(r"\s*\|\s*(?:tvone|kompas(?:\.com)?|detik(?:\w+)?|cnn\s*indonesia|tribun\w*|metro\s*tv)\s*$", "", t, flags=re.I)
+    return re.sub(r"\s+", " ", t).strip(" -|:") or _strip_visual_emojis(title)
+
+
 def _build_fallback_dialogue(article: Dict[str, Any]) -> List[Dict[str, str]]:
     """Menyusun dialog 2-suara natural yang relevan bila Gemini API sedang tidak tersedia."""
     title = _clean_tts_text(article.get("title", "Kabar terbaru hari ini"))
@@ -685,34 +700,53 @@ def fetch_dialogue_synced_scene_images(
             except Exception:
                 continue
 
-    # 2. Lengkapi dengan foto relevan per scene_query dari Wikimedia Commons (gratis, tanpa API key)
-    for q in scene_queries:
-        if len(scenes) >= max(4, len(scene_queries)):
-            break
-        wiki_url = (
-            "https://commons.wikimedia.org/w/api.php?action=query&format=json"
-            "&generator=search&gsrnamespace=6&gsrlimit=4"
-            f"&gsrsearch={urllib.parse.quote(q)}"
-            "&prop=imageinfo&iiprop=url|mime&iiurlwidth=1080"
-        )
-        try:
-            req = urllib.request.Request(wiki_url, headers={"User-Agent": "PadukaSambasReels/2.0 (https://padukasambas.com)"})
-            with urllib.request.urlopen(req, timeout=10, context=SSL_CONTEXT) as resp:
-                data = json.loads(resp.read().decode("utf-8"))
-                pages = (data.get("query") or {}).get("pages") or {}
-                for p in pages.values():
-                    info = (p.get("imageinfo") or [{}])[0]
-                    mime = str(info.get("mime") or "")
-                    if not mime.startswith("image/jpeg") and not mime.startswith("image/png"):
-                        continue
-                    img_u = info.get("thumburl") or info.get("url")
-                    if img_u:
-                        ireq = urllib.request.Request(img_u, headers={"User-Agent": "PadukaSambasReels/2.0"})
-                        with urllib.request.urlopen(ireq, timeout=10, context=SSL_CONTEXT) as ir:
-                            if _add_img_bytes(ir.read()):
-                                break
-        except Exception:
-            continue
+    # 2. Lengkapi dengan Foto Editorial Pexels/Pixabay dulu (jauh lebih bersih & relevan daripada banner acak Wikimedia)
+    pexels_key = os.environ.get("PEXELS_API_KEY", "").strip()
+    pixabay_key = os.environ.get("PIXABAY_API_KEY", "").strip()
+    target_scenes = max(4, len(scene_queries))
+
+    if pexels_key and len(scenes) < target_scenes:
+        for q in scene_queries:
+            if len(scenes) >= target_scenes:
+                break
+            try:
+                px_url = f"https://api.pexels.com/v1/search?query={urllib.parse.quote(q)}&orientation=portrait&per_page=3"
+                req = urllib.request.Request(px_url, headers={"Authorization": pexels_key, "User-Agent": "PadukaSambasReels/3.0"})
+                with urllib.request.urlopen(req, timeout=10, context=SSL_CONTEXT) as resp:
+                    photos = (json.loads(resp.read().decode("utf-8"))).get("photos") or []
+                    for ph in photos:
+                        src = (ph.get("src") or {}).get("large2x") or (ph.get("src") or {}).get("large")
+                        if src:
+                            ireq = urllib.request.Request(src, headers={"User-Agent": "Mozilla/5.0"})
+                            with urllib.request.urlopen(ireq, timeout=10, context=SSL_CONTEXT) as ir:
+                                if _add_img_bytes(ir.read()):
+                                    break
+            except Exception:
+                continue
+
+    if pixabay_key and len(scenes) < target_scenes:
+        for q in scene_queries:
+            if len(scenes) >= target_scenes:
+                break
+            try:
+                pb_url = f"https://pixabay.com/api/?key={pixabay_key}&q={urllib.parse.quote(q)}&image_type=photo&safesearch=true&per_page=3"
+                req = urllib.request.Request(pb_url, headers={"User-Agent": "PadukaSambasReels/3.0"})
+                with urllib.request.urlopen(req, timeout=10, context=SSL_CONTEXT) as resp:
+                    hits = (json.loads(resp.read().decode("utf-8"))).get("hits") or []
+                    for hit in hits:
+                        src = hit.get("largeImageURL") or hit.get("webformatURL")
+                        if src:
+                            ireq = urllib.request.Request(src, headers={"User-Agent": "Mozilla/5.0"})
+                            with urllib.request.urlopen(ireq, timeout=10, context=SSL_CONTEXT) as ir:
+                                if _add_img_bytes(ir.read()):
+                                    break
+            except Exception:
+                continue
+
+    # 3. Jika belum cukup (tidak ada API key atau video YouTube/Pexels/Pixabay kosong),
+    #    gunakan variasi multi-crop foto utama artikel (lebih relevan daripada gambar acak internet)
+    if len(scenes) < 2 and primary_img is not None:
+        scenes.append(primary_img)
 
     print(f"[+] Multi-Scene Visual Fallback siap: {len(scenes)} adegan berbeda (sinkron dialog).")
     return scenes
@@ -1045,37 +1079,40 @@ def _draw_active_word_subtitle_box(
         lines.append(cur_line)
 
     line_h = 58
-    box_h = line_h * len(lines) + 38
-    box_y = 1148 - (box_h // 2)
+    box_h = line_h * len(lines) + 34
+    # Safe-Zone Facebook Reels: taruh subtitle di tengah (y ~ 940) agar bebas UI bawah & tombol kanan
+    box_y = 950 - (box_h // 2)
 
-    sub_overlay = Image.new("RGBA", (w - 80, box_h), (6, 10, 20, 236))
+    sub_overlay = Image.new("RGBA", (w - 110, box_h), (6, 10, 20, 222))
     ImageDraw.Draw(sub_overlay).rounded_rectangle(
-        [0, 0, w - 80, box_h], radius=22, outline=active_color, width=4
+        [0, 0, w - 110, box_h], radius=22, outline=active_color, width=4
     )
-    frame.paste(sub_overlay, (40, box_y), sub_overlay)
+    frame.paste(sub_overlay, (55, box_y), sub_overlay)
 
     # Pill Nama Pembicara di atas Kotak Subtitle (Kiri jika PADUKA, Kanan jika LARA)
     sp_label = "PADUKA BICARA" if active_speaker == "PADUKA" else "LARA BICARA"
     bb_sp = f_speaker_tag.getbbox(sp_label)
     sp_w = (bb_sp[2] - bb_sp[0]) + 34
-    sp_x = 68 if active_speaker == "PADUKA" else (w - 68 - sp_w)
+    sp_x = 76 if active_speaker == "PADUKA" else (w - 76 - sp_w)
     draw.rounded_rectangle(
-        [sp_x, box_y - 26, sp_x + sp_w, box_y + 14],
+        [sp_x, box_y - 24, sp_x + sp_w, box_y + 14],
         radius=14, fill=active_color, outline=(10, 15, 28), width=2
     )
-    draw.text((sp_x + 17, box_y - 20), sp_label, font=f_speaker_tag, fill=(10, 15, 28))
+    draw.text((sp_x + 17, box_y - 19), sp_label, font=f_speaker_tag, fill=(10, 15, 28))
 
-    # Gambar setiap baris dengan Active Word Highlight
-    text_y = box_y + 22
+    # Gambar setiap baris dengan Active Word Highlight (teks dibersihkan dari emoji kotak)
+    text_y = box_y + 20
     for line_tokens in lines:
-        total_lw = sum(tk["w"] for tk in line_tokens) + space_w * max(len(line_tokens) - 1, 0)
+        clean_tokens = [{**tk, "text": _strip_visual_emojis(tk["text"])} for tk in line_tokens]
+        total_lw = sum(tk["w"] for tk in clean_tokens) + space_w * max(len(clean_tokens) - 1, 0)
         cx = (w - total_lw) // 2
-        for tk in line_tokens:
+        for tk in clean_tokens:
+            if not tk["text"]:
+                continue
             if tk["active"]:
-                # Pill highlight terang di belakang kata yang sedang diucapkan
                 draw.rounded_rectangle(
-                    [cx - 8, text_y - 3, cx + tk["w"] + 8, text_y + 46],
-                    radius=10, fill=active_color
+                    [cx - 9, text_y - 3, cx + tk["w"] + 9, text_y + 50],
+                    radius=11, fill=active_color
                 )
                 draw.text((cx, text_y), tk["text"], font=f_sub, fill=(10, 15, 28))
             else:
@@ -1098,20 +1135,20 @@ def render_dual_host_podcast_video(
     gemini_api_key: Optional[str] = None,
 ) -> str:
     """
-    Merender Video Facebook Reels Podcast 2-Suara V2 (1080 x 1920 px @ 15fps):
-    - Real Moving Video Background (YouTube Berita Asli atau Auto-Search YouTube B-Roll)
-    - Fallback Dynamic Multi-Cut Motion Camera (pan/zoom sinematik berganti tiap giliran host)
-    - Zero-Drift WordBoundary Active Word Highlight Subtitle & Lip-Sync Eksak
-    - Dual-Host Studio Deck: PADUKA (Kiri) vs LARA (Kanan) + Live Animated Equalizer
+    Merender Video Facebook Reels Podcast 2-Suara V3 (1080 x 1920 px @ 24fps):
+    - Intro Pattern-Interrupt 0-2.4 detik layar penuh (zoom foto berita nyata + hook headline)
+    - Hybrid B-Roll: memadukan foto berita asli + multi-scene dengan video B-Roll agar selalu relevan
+    - Active-Speaker Zoom & Glow + Zero-Drift Active Word Subtitle (CapCut-style)
+    - Facebook Reels Safe-Zone: Deck host di y=1140-1435 & margin kanan aman dari tombol UI FB
     """
     w, h = 1080, 1920
-    fps = 15
+    fps = 24
 
     duration = (exact_duration if exact_duration else get_audio_duration_ffmpeg(audio_path, ffmpeg_exe)) + 0.35
     total_frames = int(round(duration * fps))
     theme = detect_card_theme(article.get("title", ""), article.get("category", ""))
 
-    print(f"[*] Merender {total_frames} frame Video Reels Podcast 2-Suara V2 ({duration:.2f} detik @ {fps}fps)...")
+    print(f"[*] Merender {total_frames} frame Video Reels Podcast 2-Suara V3 ({duration:.2f} detik @ {fps}fps)...")
 
     theme_accents = {
         "finance": (0, 220, 255),
@@ -1143,9 +1180,10 @@ def render_dual_host_podcast_video(
     if not os.path.exists(os.path.join(assets_dir, p_closed_f)):
         p_closed_f, p_open_f = "lion_anchor_closed.jpg", "lion_anchor_speaking.jpg"
 
-    host_size = (340, 340)
+    host_size = (280, 280)
+    host_size_zoom = (312, 312)
     paduka_open, paduka_closed, paduka_dim = _load_host_images(
-        assets_dir, p_closed_f, p_open_f, host_size, (30, 41, 59)
+        assets_dir, p_closed_f, p_open_f, host_size_zoom, (30, 41, 59)
     )
 
     if os.path.exists(os.path.join(assets_dir, "lioness_cohost_closed.jpg")):
@@ -1154,11 +1192,13 @@ def render_dual_host_podcast_video(
         l_closed_f, l_open_f = "lion_daerah_closed.jpg", "lion_daerah_speaking.jpg"
 
     lara_open, lara_closed, lara_dim = _load_host_images(
-        assets_dir, l_closed_f, l_open_f, host_size, (59, 30, 50)
+        assets_dir, l_closed_f, l_open_f, host_size_zoom, (59, 30, 50)
     )
 
-    host_mask = Image.new("L", host_size, 0)
-    ImageDraw.Draw(host_mask).rounded_rectangle([0, 0, host_size[0], host_size[1]], radius=44, fill=255)
+    host_mask_sm = Image.new("L", host_size, 0)
+    ImageDraw.Draw(host_mask_sm).rounded_rectangle([0, 0, host_size[0], host_size[1]], radius=40, fill=255)
+    host_mask_lg = Image.new("L", host_size_zoom, 0)
+    ImageDraw.Draw(host_mask_lg).rounded_rectangle([0, 0, host_size_zoom[0], host_size_zoom[1]], radius=44, fill=255)
 
     # 2. Foto HD Fallback (diperbesar 1.25x agar bisa pan/zoom bebas tanpa kotak hitam)
     photo_url = article.get("image_url", "")
@@ -1226,7 +1266,8 @@ def render_dual_host_podcast_video(
             broll_source_type = "pixabay"
 
     scene_images: List[Image.Image] = [p_img_raw]
-    if not yt_frames:
+    # V3: Selalu kumpulkan foto adegan berita asli jika sumber B-Roll bukan YouTube berita langsung
+    if (not yt_frames) or (broll_source_type in ("pexels", "pixabay")):
         fetched_scenes = fetch_dialogue_synced_scene_images(
             article=article,
             scene_queries=scene_queries,
@@ -1236,43 +1277,48 @@ def render_dual_host_podcast_video(
         )
         if fetched_scenes:
             scene_images = fetched_scenes
-            if len(scene_images) > 1:
-                broll_source_type = "multi_scene_photo"
 
     total_yt_frames = len(yt_frames)
     article["_broll_source_type"] = broll_source_type
     if total_yt_frames > 0:
-        print(f"[🎬 VIDEO BERGERAK AKTIF ({broll_source_type.upper()})] Menggunakan {total_yt_frames} frame video bergerak @ {fps}fps!")
+        print(f"[🎬 VIDEO BERGERAK V3 ({broll_source_type.upper()})] {total_yt_frames} frame @ {fps}fps + {len(scene_images)} foto berita!")
     else:
-        print(f"[🎥 MULTI-SCENE MOTION CAMERA AKTIF] Menggunakan {len(scene_images)} adegan berbeda (berganti otomatis mengikuti percakapan)!")
+        print(f"[🎥 MULTI-SCENE MOTION CAMERA V3] {len(scene_images)} adegan berita @ {fps}fps!")
 
-    # 4. Fonts & Static Overlays
+    # 4. Fonts & Static Overlays (V3 Facebook Reels Safe-Zone)
+    f_hook_big = get_system_font("impact", 58)
     f_impact_l = get_system_font("impact", 36)
-    f_pill = get_system_font("bold", 21)
-    f_src = get_system_font("bold", 17)
-    f_speaker_tag = get_system_font("bold", 22)
-    f_sub = get_system_font("bold", 40)
-    f_name = get_system_font("bold", 20)
-    f_onair = get_system_font("bold", 18)
-    f_cta = get_system_font("impact", 30)
+    f_pill = get_system_font("bold", 20)
+    f_src = get_system_font("bold", 16)
+    f_speaker_tag = get_system_font("bold", 21)
+    f_sub = get_system_font("bold", 42)
+    f_name = get_system_font("bold", 18)
+    f_onair = get_system_font("bold", 17)
+    f_cta = get_system_font("impact", 26)
 
-    top_overlay = Image.new("RGBA", (w, 240), (8, 12, 22, 220))
-    bottom_overlay = Image.new("RGBA", (w, 580), (6, 10, 20, 225))
+    top_overlay = Image.new("RGBA", (w, 224), (8, 12, 22, 208))
+    bottom_overlay = Image.new("RGBA", (w, 840), (6, 10, 20, 212))
+    hook_top_grad = Image.new("RGBA", (w, 560), (6, 10, 20, 200))
 
-    title_lines = textwrap.wrap(article.get("title", ""), width=32)[:2]
-    src_name = article.get("source") or article.get("source_name") or article.get("publisher") or "Portal Berita Terverifikasi"
+    clean_title = _clean_headline_for_video(article.get("title", ""))
+    title_lines = textwrap.wrap(clean_title, width=32)[:2]
+    hook_lines = textwrap.wrap(clean_title.upper(), width=20)[:3]
+    src_name = _strip_visual_emojis(article.get("source") or article.get("source_name") or article.get("publisher") or "Portal Berita Terverifikasi")
     if broll_uploader:
-        src_label = f"SUMBER: {src_name.upper()} • VIDEO: {broll_uploader.upper()} (FAIR USE)"
+        src_label = f"SUMBER: {src_name.upper()} | VISUAL: {broll_uploader.upper()}"
     elif total_yt_frames > 0 or "youtube" in str(src_name).lower():
-        src_label = f"SUMBER: {src_name.upper()} • YOUTUBE (FAIR USE)"
+        src_label = f"SUMBER: {src_name.upper()} | YOUTUBE"
     else:
         src_label = f"DOKUMENTASI: {src_name.upper()}"
-    if len(src_label) > 64:
-        src_label = src_label[:61] + "..."
+    if len(src_label) > 62:
+        src_label = src_label[:59] + "..."
 
-    paduka_x, host_y = 40, 1415
-    lara_x = w - 40 - host_size[0]
+    # Safe-Zone X/Y: LARA berhenti di x=972 (sisakan 108px kanan bebas dari tombol Like/Share FB!)
+    # & seluruh host/CTA selesai di y <= 1525 (sisakan 395px bawah bebas dari caption native FB Reels!)
+    paduka_x, host_y = 48, 1142
+    lara_x = w - 108 - host_size[0]
     pw_big, ph_big = p_img_raw.size
+    intro_dur = 2.40
 
     try:
         for frame_idx in range(total_frames):
@@ -1282,17 +1328,13 @@ def render_dual_host_podcast_video(
 
             # Deteksi cue & kata aktif secara eksak pada waktu t
             active_cue: Optional[Dict[str, Any]] = None
-            active_cue_idx = -1
-            for c_i, cue in enumerate(cues):
+            for cue in cues:
                 if cue["start"] <= t <= cue["end"]:
                     active_cue = cue
-                    active_cue_idx = c_i
                     break
 
             active_speaker = active_cue["speaker"] if active_cue else None
             is_speaking = active_speaker is not None
-
-            # Cek apakah tepat pada detik `t` ada kata yang sedang terucap (untuk lip-sync super presisi!)
             word_is_sounding = False
             if active_cue:
                 c_words = active_cue.get("words") or []
@@ -1306,9 +1348,13 @@ def render_dual_host_podcast_video(
 
             active_color = color_paduka if active_speaker == "PADUKA" else (color_lara if active_speaker == "LARA" else accent)
 
-            # A. Background Video Bergerak 9:16 (YouTube Footage atau Multi-Cut Motion Camera)
-            if total_yt_frames > 0:
-                # Loop mulus jika audio sedikit lebih panjang dari potongan video YouTube
+            # A. Background:
+            #    - 0.0s .. 2.4s: Intro Hook pakai Foto Berita Asli Zoom Cepat (agar 100% relevan dengan judul!)
+            #    - >= 2.4s: YouTube footage penuh, atau selang-seling Foto Berita Asli & Stock B-Roll tiap 4 detik
+            use_news_photo_bg = (t < intro_dur) or (total_yt_frames == 0) or (
+                broll_source_type in ("pexels", "pixabay") and (int((t - intro_dur) // 4.0) % 2 == 1) and len(scene_images) >= 1
+            )
+            if not use_news_photo_bg and total_yt_frames > 0:
                 yt_f = yt_frames[frame_idx % total_yt_frames]
                 try:
                     yt_img = Image.open(yt_f).convert("RGB")
@@ -1318,122 +1364,185 @@ def render_dual_host_podcast_video(
                 except Exception:
                     frame.paste(p_img_raw.crop((0, 0, w, h)), (0, 0))
             else:
-                # Dynamic Multi-Scene Motion Camera: berganti adegan foto berbeda mengikuti progres percakapan!
                 prog = t / max(duration, 1.0)
-                scene_idx = min(len(scene_images) - 1, int(prog * len(scene_images)))
-                cur_scene_img = scene_images[scene_idx]
-                sw_big, sh_big = cur_scene_img.size
-                if active_speaker == "PADUKA":
-                    zoom = 1.08 + 0.14 * ((t * 0.25) % 1.0)
-                    pan_x_ratio = 0.2 + 0.6 * (0.5 + 0.5 * math.sin(t * 0.55))
+                if t < intro_dur:
+                    cur_scene_img = p_img_raw if (photo_url and photo_url.startswith("http")) else scene_images[0]
+                    zoom = 1.02 + 0.14 * (t / intro_dur)
+                    pan_x_ratio = 0.5
                 else:
-                    zoom = 1.22 - 0.14 * ((t * 0.25) % 1.0)
-                    pan_x_ratio = 0.8 - 0.6 * (0.5 + 0.5 * math.sin(t * 0.55))
+                    scene_idx = min(len(scene_images) - 1, int(prog * len(scene_images)))
+                    cur_scene_img = scene_images[scene_idx]
+                    if active_speaker == "PADUKA":
+                        zoom = 1.06 + 0.12 * ((t * 0.25) % 1.0)
+                        pan_x_ratio = 0.25 + 0.5 * (0.5 + 0.5 * math.sin(t * 0.55))
+                    else:
+                        zoom = 1.18 - 0.12 * ((t * 0.25) % 1.0)
+                        pan_x_ratio = 0.75 - 0.5 * (0.5 + 0.5 * math.sin(t * 0.55))
+                sw_big, sh_big = cur_scene_img.size
                 cw_z = min(sw_big, int(w / (zoom / 1.25)))
                 ch_z = min(sh_big, int(h / (zoom / 1.25)))
-                cx_z = int((sw_big - cw_z) * pan_x_ratio)
-                cy_z = int((sh_big - ch_z) * (0.35 + 0.25 * math.cos(prog * math.pi)))
+                cx_z = max(0, min(sw_big - cw_z, int((sw_big - cw_z) * pan_x_ratio)))
+                cy_z = max(0, min(sh_big - ch_z, int((sh_big - ch_z) * (0.35 + 0.20 * math.cos(prog * math.pi)))))
                 p_crop = cur_scene_img.crop((cx_z, cy_z, cx_z + cw_z, cy_z + ch_z)).resize((w, h), Image.Resampling.BILINEAR)
                 frame.paste(p_crop, (0, 0))
 
-            # B. Overlay Atas & Bawah + Progress Bar Berjalan di Paling Atas (0-6 px)
-            frame.paste(top_overlay, (0, 0), top_overlay)
+            # Progress Bar Paling Atas (selalu tampil)
             prog_w = int(w * min(t / max(duration, 0.1), 1.0))
             draw.rectangle([0, 0, w, 7], fill=(30, 41, 59))
             draw.rectangle([0, 0, prog_w, 7], fill=active_color)
-            draw.line([(0, 240), (w, 240)], fill=accent, width=3)
 
-            frame.paste(bottom_overlay, (0, 1340), bottom_overlay)
-            draw.line([(0, 1340), (w, 1340)], fill=(51, 65, 85), width=2)
+            # MODE 1: INTRO HOOK PATTERN-INTERRUPT (0.0s .. 2.4s)
+            if t < intro_dur:
+                frame.paste(hook_top_grad, (0, 7), hook_top_grad)
+                draw.line([(0, 567), (w, 567)], fill=accent, width=4)
 
-            # Pill ON AIR Berkedip (Kiri Atas)
+                blink_on = int(t * 4) % 2 == 0
+                draw.rounded_rectangle([46, 36, 405, 84], radius=24, fill=(220, 38, 38), outline=(255, 255, 255), width=2)
+                draw.ellipse([66, 51, 84, 69], fill=(255, 255, 255) if blink_on else (252, 165, 165))
+                draw.text((96, 46), "BREAKING • PADUKA SAMBAS", font=f_pill, fill=(255, 255, 255))
+
+                hy = 122
+                for hl in hook_lines:
+                    bb = f_hook_big.getbbox(hl)
+                    hw = bb[2] - bb[0]
+                    hx = max(46, (w - hw) // 2)
+                    draw.text((hx + 3, hy + 3), hl, font=f_hook_big, fill=(0, 0, 0))
+                    draw.text((hx, hy), hl, font=f_hook_big, fill=(255, 255, 255))
+                    hy += 74
+
+                bb_s = f_src.getbbox(src_label)
+                sw = bb_s[2] - bb_s[0]
+                sx = (w - sw - 28) // 2
+                draw.rounded_rectangle([sx, 488, sx + sw + 28, 528], radius=12, fill=(10, 15, 28), outline=accent, width=2)
+                draw.text((sx + 14, 497), src_label, font=f_src, fill=accent)
+
+                # Subtitle tetap tampil jelas di tengah bawah saat intro!
+                if active_cue:
+                    _draw_active_word_subtitle_box(frame, draw, active_cue, t, w, active_color, f_speaker_tag, f_sub)
+
+                # Mini badge preview host masuk di t=2.2s (flash transisi halus)
+                if t >= intro_dur - 0.14:
+                    flash = Image.new("RGBA", (w, h), (255, 255, 255, 70))
+                    frame.paste(flash, (0, 0), flash)
+
+                frame_file = os.path.join(tmp_frames_dir, f"frame_{frame_idx:04d}.jpg")
+                frame.save(frame_file, "JPEG", quality=88)
+                continue
+
+            # MODE 2: STUDIO PODCAST 2-HOST SAFE-ZONE (>= 2.4s)
+            frame.paste(top_overlay, (0, 7), top_overlay)
+            draw.line([(0, 231), (w, 231)], fill=accent, width=3)
+
+            frame.paste(bottom_overlay, (0, 1080), bottom_overlay)
+            draw.line([(0, 1080), (w, 1080)], fill=(51, 65, 85), width=2)
+
+            # Pill ON AIR Berkedip (Kiri Atas) & Brand (Kanan Atas)
             blink_on = int(t * 2) % 2 == 0
-            draw.rounded_rectangle([35, 24, 385, 68], radius=22, fill=(220, 38, 38), outline=(255, 255, 255), width=2)
+            draw.rounded_rectangle([40, 24, 370, 66], radius=21, fill=(220, 38, 38), outline=(255, 255, 255), width=2)
             dot_col = (255, 255, 255) if blink_on else (252, 165, 165)
-            draw.ellipse([54, 38, 70, 54], fill=dot_col)
-            draw.text((82, 33), "PODCAST KILAT • 2 HOST", font=f_pill, fill=(255, 255, 255))
+            draw.ellipse([58, 37, 74, 53], fill=dot_col)
+            draw.text((84, 33), "PODCAST KILAT • 2 HOST", font=f_pill, fill=(255, 255, 255))
 
-            # Pill Brand (Kanan Atas) - Presisi rata tengah
-            draw.rounded_rectangle([w - 295, 24, w - 35, 68], radius=22, fill=(15, 23, 42), outline=accent, width=2)
+            draw.rounded_rectangle([w - 285, 24, w - 40, 66], radius=21, fill=(15, 23, 42), outline=accent, width=2)
             brand_txt = "PADUKA SAMBAS"
             bb_br = f_pill.getbbox(brand_txt)
             br_w = bb_br[2] - bb_br[0]
-            draw.text((w - 295 + (260 - br_w) // 2, 33), brand_txt, font=f_pill, fill=accent)
+            draw.text((w - 285 + (245 - br_w) // 2, 33), brand_txt, font=f_pill, fill=accent)
 
             # Mega Headline 2 Baris
-            ty = 84
+            ty = 80
             for tl in title_lines:
                 bb = f_impact_l.getbbox(tl)
                 tw = bb[2] - bb[0]
-                tx = max(35, (w - tw) // 2)
+                tx = max(40, (w - tw) // 2)
                 draw.text((tx + 2, ty + 2), tl, font=f_impact_l, fill=(0, 0, 0))
                 draw.text((tx, ty), tl, font=f_impact_l, fill=(255, 255, 255))
-                ty += 48
+                ty += 46
 
             # Atribusi Sumber
             bb_s = f_src.getbbox(src_label)
             sw = bb_s[2] - bb_s[0]
-            sx = (w - sw - 26) // 2
-            draw.rounded_rectangle([sx, 188, sx + sw + 26, 224], radius=10, fill=(10, 15, 28), outline=accent, width=1)
-            draw.text((sx + 13, 195), src_label, font=f_src, fill=(241, 245, 249))
+            sx = (w - sw - 24) // 2
+            draw.rounded_rectangle([sx, 178, sx + sw + 24, 212], radius=10, fill=(10, 15, 28), outline=accent, width=1)
+            draw.text((sx + 12, 185), src_label, font=f_src, fill=(241, 245, 249))
 
-            # C. Subtitle Fleksibel Active-Word Highlight (Tengah)
+            # C. Subtitle Fleksibel Active-Word Highlight (Safe-Zone y=950)
             if active_cue:
                 _draw_active_word_subtitle_box(
                     frame, draw, active_cue, t, w, active_color, f_speaker_tag, f_sub
                 )
 
-            # D. Dual-Host Studio Deck (PADUKA Kiri & LARA Kanan) + Lip-Sync Eksak Mengikuti WordBoundary
+            # D. Dual-Host Studio Deck (y=1142..1422, Safe-Zone di atas caption Facebook!)
             mouth_open = word_is_sounding and (int(t * 9) % 2 == 1)
 
-            # --- HOST KIRI: PADUKA ---
+            # --- HOST KIRI: PADUKA (Active Speaker Zoom) ---
             paduka_active = (active_speaker == "PADUKA")
             paduka_border = color_paduka if paduka_active else color_idle
-            paduka_pad = 8 if paduka_active else 3
-            draw.rounded_rectangle(
-                [paduka_x - paduka_pad, host_y - paduka_pad, paduka_x + host_size[0] + paduka_pad, host_y + host_size[1] + paduka_pad],
-                radius=48, fill=paduka_border
-            )
             p_sprite = (paduka_open if mouth_open else paduka_closed) if paduka_active else paduka_dim
-            frame.paste(p_sprite, (paduka_x, host_y), host_mask)
+            if paduka_active:
+                p_box = host_size_zoom
+                p_pos = (paduka_x - (p_box[0] - host_size[0]) // 2, host_y - (p_box[1] - host_size[1]) // 2)
+                p_mask = host_mask_lg
+                p_pad = 9
+            else:
+                p_sprite = p_sprite.resize(host_size, Image.Resampling.BILINEAR)
+                p_box = host_size
+                p_pos = (paduka_x, host_y)
+                p_mask = host_mask_sm
+                p_pad = 3
+            draw.rounded_rectangle(
+                [p_pos[0] - p_pad, p_pos[1] - p_pad, p_pos[0] + p_box[0] + p_pad, p_pos[1] + p_box[1] + p_pad],
+                radius=46, fill=paduka_border
+            )
+            frame.paste(p_sprite, p_pos, p_mask)
 
             p_name = "PADUKA • ANCHOR"
             bb_pn = f_name.getbbox(p_name)
-            pn_w = (bb_pn[2] - bb_pn[0]) + 28
-            pn_x = paduka_x + (host_size[0] - pn_w) // 2
+            pn_w = (bb_pn[2] - bb_pn[0]) + 24
+            pn_x = p_pos[0] + (p_box[0] - pn_w) // 2
             draw.rounded_rectangle(
-                [pn_x, host_y + host_size[1] - 26, pn_x + pn_w, host_y + host_size[1] + 16],
-                radius=14, fill=(10, 15, 28), outline=paduka_border, width=2
+                [pn_x, p_pos[1] + p_box[1] - 20, pn_x + pn_w, p_pos[1] + p_box[1] + 18],
+                radius=12, fill=(10, 15, 28), outline=paduka_border, width=2
             )
-            draw.text((pn_x + 14, host_y + host_size[1] - 18), p_name, font=f_name, fill=paduka_border)
+            draw.text((pn_x + 12, p_pos[1] + p_box[1] - 13), p_name, font=f_name, fill=paduka_border)
 
-            # --- HOST KANAN: LARA ---
+            # --- HOST KANAN: LARA (Active Speaker Zoom, bebas margin kanan 108px) ---
             lara_active = (active_speaker == "LARA")
             lara_border = color_lara if lara_active else color_idle
-            lara_pad = 8 if lara_active else 3
-            draw.rounded_rectangle(
-                [lara_x - lara_pad, host_y - lara_pad, lara_x + host_size[0] + lara_pad, host_y + host_size[1] + lara_pad],
-                radius=48, fill=lara_border
-            )
             l_sprite = (lara_open if mouth_open else lara_closed) if lara_active else lara_dim
-            frame.paste(l_sprite, (lara_x, host_y), host_mask)
+            if lara_active:
+                l_box = host_size_zoom
+                l_pos = (lara_x - (l_box[0] - host_size[0]) // 2, host_y - (l_box[1] - host_size[1]) // 2)
+                l_mask = host_mask_lg
+                l_pad = 9
+            else:
+                l_sprite = l_sprite.resize(host_size, Image.Resampling.BILINEAR)
+                l_box = host_size
+                l_pos = (lara_x, host_y)
+                l_mask = host_mask_sm
+                l_pad = 3
+            draw.rounded_rectangle(
+                [l_pos[0] - l_pad, l_pos[1] - l_pad, l_pos[0] + l_box[0] + l_pad, l_pos[1] + l_box[1] + l_pad],
+                radius=46, fill=lara_border
+            )
+            frame.paste(l_sprite, l_pos, l_mask)
 
             l_name = "LARA • CO-HOST"
             bb_ln = f_name.getbbox(l_name)
-            ln_w = (bb_ln[2] - bb_ln[0]) + 28
-            ln_x = lara_x + (host_size[0] - ln_w) // 2
+            ln_w = (bb_ln[2] - bb_ln[0]) + 24
+            ln_x = l_pos[0] + (l_box[0] - ln_w) // 2
             draw.rounded_rectangle(
-                [ln_x, host_y + host_size[1] - 26, ln_x + ln_w, host_y + host_size[1] + 16],
-                radius=14, fill=(10, 15, 28), outline=lara_border, width=2
+                [ln_x, l_pos[1] + l_box[1] - 20, ln_x + ln_w, l_pos[1] + l_box[1] + 18],
+                radius=12, fill=(10, 15, 28), outline=lara_border, width=2
             )
-            draw.text((ln_x + 14, host_y + host_size[1] - 18), l_name, font=f_name, fill=lara_border)
+            draw.text((ln_x + 12, l_pos[1] + l_box[1] - 13), l_name, font=f_name, fill=lara_border)
 
             # --- TENGAH: LIVE ANIMATED AUDIO EQUALIZER WAVEFORM ---
-            eq_center_x = w // 2
-            eq_center_y = host_y + (host_size[1] // 2) + 10
-            num_bars = 9
-            bar_w = 14
-            bar_gap = 12
+            eq_center_x = (paduka_x + host_size[0] + lara_x) // 2
+            eq_center_y = host_y + (host_size[1] // 2) + 12
+            num_bars = 8
+            bar_w = 13
+            bar_gap = 10
             total_eq_w = num_bars * bar_w + (num_bars - 1) * bar_gap
             eq_start_x = eq_center_x - (total_eq_w // 2)
 
@@ -1441,40 +1550,41 @@ def render_dual_host_podcast_video(
             bb_d = f_onair.getbbox(dir_txt)
             dw = bb_d[2] - bb_d[0]
             draw.rounded_rectangle(
-                [eq_center_x - dw // 2 - 16, host_y + 38, eq_center_x + dw // 2 + 16, host_y + 74],
-                radius=12, fill=(15, 23, 42), outline=active_color if is_speaking else color_idle, width=2
+                [eq_center_x - dw // 2 - 14, host_y + 28, eq_center_x + dw // 2 + 14, host_y + 62],
+                radius=11, fill=(15, 23, 42), outline=active_color if is_speaking else color_idle, width=2
             )
-            draw.text((eq_center_x - dw // 2, host_y + 45), dir_txt, font=f_onair, fill=active_color if is_speaking else (148, 163, 184))
+            draw.text((eq_center_x - dw // 2, host_y + 35), dir_txt, font=f_onair, fill=active_color if is_speaking else (148, 163, 184))
 
             for b in range(num_bars):
                 bx = eq_start_x + b * (bar_w + bar_gap)
-                env = 1.0 - abs(b - (num_bars - 1) / 2.0) / 5.5
+                env = 1.0 - abs(b - (num_bars - 1) / 2.0) / 5.0
                 if word_is_sounding:
                     wave_v = 0.5 + 0.5 * math.sin(t * (16.0 + b * 2.9) + b * 1.4)
-                    bar_h = int(32 + 142 * env * wave_v)
+                    bar_h = int(28 + 124 * env * wave_v)
                     b_col = active_color
                 elif is_speaking:
-                    bar_h = int(22 + 22 * env)
+                    bar_h = int(20 + 20 * env)
                     b_col = active_color
                 else:
-                    bar_h = int(16 + 10 * env)
+                    bar_h = int(14 + 8 * env)
                     b_col = (71, 85, 105)
                 draw.rounded_rectangle(
                     [bx, eq_center_y - bar_h // 2, bx + bar_w, eq_center_y + bar_h // 2],
-                    radius=7, fill=b_col
+                    radius=6, fill=b_col
                 )
 
-            # E. Footer CTA Engagement Bar (1825 - 1920 px)
-            draw.rectangle([0, 1825, w, 1920], fill=(220, 38, 38))
+            # E. Safe-Zone Debate CTA Pill (y=1468..1522, di atas zona caption Facebook!)
             cta_text = "TIM PADUKA ATAU TIM LARA? KOMEN DI BAWAH!"
             bb_cta = f_cta.getbbox(cta_text)
             cw = bb_cta[2] - bb_cta[0]
-            draw.text(((w - cw) // 2, 1854), cta_text, font=f_cta, fill=(255, 255, 255))
+            cx_cta = (w - cw - 48) // 2
+            draw.rounded_rectangle([cx_cta, 1468, cx_cta + cw + 48, 1522], radius=16, fill=(220, 38, 38), outline=(255, 255, 255), width=2)
+            draw.text((cx_cta + 24, 1480), cta_text, font=f_cta, fill=(255, 255, 255))
 
             frame_file = os.path.join(tmp_frames_dir, f"frame_{frame_idx:04d}.jpg")
-            frame.save(frame_file, "JPEG", quality=86)
+            frame.save(frame_file, "JPEG", quality=88)
 
-        # 5. Kompilasi Video MP4 dengan FFmpeg (audio + video persis 15fps zero-drift)
+        # 5. Kompilasi Video MP4 dengan FFmpeg (24fps smooth zero-drift)
         cmd = [
             ffmpeg_exe, "-y",
             "-framerate", str(fps),
@@ -1482,6 +1592,7 @@ def render_dual_host_podcast_video(
             "-i", audio_path,
             "-c:v", "libx264",
             "-preset", "veryfast",
+            "-crf", "22",
             "-pix_fmt", "yuv420p",
             "-movflags", "+faststart",
             "-c:a", "aac",
@@ -1493,7 +1604,7 @@ def render_dual_host_podcast_video(
         if res.returncode != 0:
             raise RuntimeError(f"FFmpeg render error: {res.stderr[-300:]}")
 
-        print(f"[+] Video Reels Podcast 2-Suara V2 berhasil dirender: {output_video_path} ({os.path.getsize(output_video_path)} bytes)")
+        print(f"[+] Video Reels Podcast 2-Suara V3 berhasil dirender: {output_video_path} ({os.path.getsize(output_video_path)} bytes)")
         return output_video_path
     finally:
         shutil.rmtree(tmp_frames_dir, ignore_errors=True)
