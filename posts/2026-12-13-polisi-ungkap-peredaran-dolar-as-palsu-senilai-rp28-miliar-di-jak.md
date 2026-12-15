@@ -2,8 +2,9 @@
 title: "Polisi Ungkap Peredaran Dolar AS Palsu Senilai Rp28 Miliar di Jaksel, 3 Pelaku Ditangkap | BORGOL"
 labels: ['Nasional & Breaking', 'Kebijakan', 'Berita']
 description: "Analisis mendalam mengenai Polisi Ungkap Peredaran Dolar AS Palsu Senilai Rp28 Miliar di Jaksel, 3 Pelaku Ditangkap | BORGOL. Menelaah regulasi resmi,"
-status: "draft"
-date: "2026-12-13"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/polisi-ungkap-peredaran-dolar-as-palsu.html"
+date: "2026-12-16"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-13-polisi-ungkap-peredaran-dolar-as-palsu-senilai-rp28-miliar-di-jak.jpg"
 ---
 
