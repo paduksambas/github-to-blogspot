@@ -2413,5 +2413,40 @@
         "code": 200
       }
     }
+  },
+  "padukasambas.blogspot.com/2026/12/pedagang-meninggal-dunia-usai-dianiaya.html": {
+    "title": "Pedagang Meninggal Dunia usai Dianiaya Sesama Pedagang",
+    "url": "https://padukasambas.blogspot.com/2026/12/pedagang-meninggal-dunia-usai-dianiaya.html",
+    "pushed_at": "2026-12-15 17:45:39 WIB",
+    "google_websub": {
+      "https://pubsubhubbub.appspot.com/": {
+        "status": "success",
+        "code": 204,
+        "msg": "Publish signal accepted by hub"
+      },
+      "https://pubsubhubbub.superfeedr.com/": {
+        "status": "success",
+        "code": 204,
+        "msg": "Publish signal accepted by hub"
+      }
+    },
+    "indexnow": {
+      "https://api.indexnow.org/indexnow": {
+        "status": "success",
+        "code": 202,
+        "urls_count": 1
+      },
+      "https://www.bing.com/indexnow": {
+        "status": "success",
+        "code": 202,
+        "urls_count": 1
+      }
+    },
+    "aggregators": {
+      "pingomatic": {
+        "status": "success",
+        "code": 200
+      }
+    }
   }
 }

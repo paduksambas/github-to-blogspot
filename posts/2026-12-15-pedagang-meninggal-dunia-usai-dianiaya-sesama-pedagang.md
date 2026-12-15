@@ -2,7 +2,8 @@
 title: "Pedagang Meninggal Dunia usai Dianiaya Sesama Pedagang"
 labels: ['Nasional & Breaking', 'Berita', 'Kebijakan']
 description: "Analisis mendalam mengenai Pedagang Meninggal Dunia usai Dianiaya Sesama Pedagang. Menelaah regulasi resmi, fakta lapangan, dan implikasinya terhadap "
-status: "draft"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/pedagang-meninggal-dunia-usai-dianiaya.html"
 date: "2026-12-15"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-15-pedagang-meninggal-dunia-usai-dianiaya-sesama-pedagang.jpg"
 ---
