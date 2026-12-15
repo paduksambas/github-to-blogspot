@@ -2,7 +2,8 @@
 title: "Wapres Amran ke Papua! Bereskan Masalah HAM dan Pembangunan? | On Point with Adisty 105"
 labels: ['Nasional & Breaking', 'Kebijakan', 'Berita']
 description: "Analisis mendalam mengenai Wapres Amran ke Papua! Bereskan Masalah HAM dan Pembangunan? | On Point with Adisty 105. Menelaah regulasi resmi, fakta lap"
-status: "draft"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/wapres-amran-ke-papua-bereskan-masalah.html"
 date: "2026-12-15"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-15-wapres-amran-ke-papua-bereskan-masalah-ham-dan-pembangunan-on-poi.jpg"
 ---
