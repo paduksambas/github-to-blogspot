@@ -2,8 +2,9 @@
 title: "Dinamika Politik Istana: Saat Prabowo Kenalkan Amran Sebagai Wapres di Rapat Kabinet"
 labels: ["Berita", "Hot"]
 description: "Analisis mendalam dinamika politik usai Prabowo perkenalkan Amran sebagai wakil presiden di rapat kabinet, memicu spekulasi suksesi kepemimpinan nasional."
-status: "draft"
-date: "2026-12-11"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/dinamika-politik-istana-saat-prabowo.html"
+date: "2026-12-16"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-11-dinamika-politik-istana-saat-prabowo-kenalkan-amra.jpg"
 source: "Media Nasional"
 ---
