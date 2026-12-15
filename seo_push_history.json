@@ -2343,5 +2343,40 @@
         "code": 200
       }
     }
+  },
+  "padukasambas.blogspot.com/2026/12/serunya-station-hopping-di-jakarta.html": {
+    "title": "Serunya Station Hopping di Jakarta, Berburu Kuliner Dekat Stasiun Kereta | JALAN-JALAN",
+    "url": "https://padukasambas.blogspot.com/2026/12/serunya-station-hopping-di-jakarta.html",
+    "pushed_at": "2026-12-15 07:45:45 WIB",
+    "google_websub": {
+      "https://pubsubhubbub.appspot.com/": {
+        "status": "success",
+        "code": 204,
+        "msg": "Publish signal accepted by hub"
+      },
+      "https://pubsubhubbub.superfeedr.com/": {
+        "status": "success",
+        "code": 204,
+        "msg": "Publish signal accepted by hub"
+      }
+    },
+    "indexnow": {
+      "https://api.indexnow.org/indexnow": {
+        "status": "success",
+        "code": 202,
+        "urls_count": 1
+      },
+      "https://www.bing.com/indexnow": {
+        "status": "success",
+        "code": 202,
+        "urls_count": 1
+      }
+    },
+    "aggregators": {
+      "pingomatic": {
+        "status": "success",
+        "code": 200
+      }
+    }
   }
 }

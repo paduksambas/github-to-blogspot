@@ -2,8 +2,9 @@
 title: "Serunya Station Hopping di Jakarta, Berburu Kuliner Dekat Stasiun Kereta | JALAN-JALAN"
 labels: ['Berita', 'Kebijakan', 'Nasional & Breaking']
 description: "Analisis mendalam mengenai Serunya Station Hopping di Jakarta, Berburu Kuliner Dekat Stasiun Kereta | JALAN-JALAN. Menelaah regulasi resmi, fakta lapa"
-status: "draft"
-date: "2026-12-13"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/serunya-station-hopping-di-jakarta.html"
+date: "2026-12-15"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-13-serunya-station-hopping-di-jakarta-berburu-kuliner-dekat-stasiun-.jpg"
 ---
 
