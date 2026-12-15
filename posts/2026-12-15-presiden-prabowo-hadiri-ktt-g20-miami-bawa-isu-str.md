@@ -2,8 +2,9 @@
 title: "Presiden Prabowo Hadiri KTT G20 Miami Bawa Isu Strategis"
 labels: ["Berita", "Hot"]
 description: "Presiden Prabowo Subianto hadir dalam KTT G20 di Miami untuk menyuarakan kepentingan ekonomi strategis Indonesia dan kerja sama global berkelanjutan."
-status: "draft"
-date: "2026-12-15"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/presiden-prabowo-hadiri-ktt-g20-miami.html"
+date: "2026-12-16"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-15-presiden-prabowo-hadiri-ktt-g20-miami-bawa-isu-str.jpg"
 source: "Media Nasional"
 ---
