@@ -2378,5 +2378,40 @@
         "code": 200
       }
     }
+  },
+  "padukasambas.blogspot.com/2026/12/orang-indonesia-dan-kopi-seberapa-dekat.html": {
+    "title": "Orang Indonesia dan Kopi, Seberapa Dekat Sih? #SadarStatistik #EdukasiStatistik #Kopi #BoomClap",
+    "url": "https://padukasambas.blogspot.com/2026/12/orang-indonesia-dan-kopi-seberapa-dekat.html",
+    "pushed_at": "2026-12-15 12:42:06 WIB",
+    "google_websub": {
+      "https://pubsubhubbub.appspot.com/": {
+        "status": "success",
+        "code": 204,
+        "msg": "Publish signal accepted by hub"
+      },
+      "https://pubsubhubbub.superfeedr.com/": {
+        "status": "success",
+        "code": 204,
+        "msg": "Publish signal accepted by hub"
+      }
+    },
+    "indexnow": {
+      "https://api.indexnow.org/indexnow": {
+        "status": "success",
+        "code": 202,
+        "urls_count": 1
+      },
+      "https://www.bing.com/indexnow": {
+        "status": "success",
+        "code": 202,
+        "urls_count": 1
+      }
+    },
+    "aggregators": {
+      "pingomatic": {
+        "status": "success",
+        "code": 200
+      }
+    }
   }
 }

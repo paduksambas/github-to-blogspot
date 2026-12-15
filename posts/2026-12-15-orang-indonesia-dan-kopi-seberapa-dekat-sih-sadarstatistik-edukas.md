@@ -2,7 +2,8 @@
 title: "Orang Indonesia dan Kopi, Seberapa Dekat Sih? #SadarStatistik #EdukasiStatistik #Kopi #BoomClap"
 labels: ['Kebijakan', 'Berita', 'Ekonomi & Data BPS']
 description: "Analisis mendalam mengenai Orang Indonesia dan Kopi, Seberapa Dekat Sih? #SadarStatistik #EdukasiStatistik #Kopi #BoomClap. Menelaah regulasi resmi, f"
-status: "draft"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/orang-indonesia-dan-kopi-seberapa-dekat.html"
 date: "2026-12-15"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-15-orang-indonesia-dan-kopi-seberapa-dekat-sih-sadarstatistik-edukas.jpg"
 ---
