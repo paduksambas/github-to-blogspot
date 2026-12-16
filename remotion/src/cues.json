@@ -1,0 +1,47 @@
+{
+ "cues": [
+  {
+   "speaker": "LARA",
+   "text": "Bupati terguling naik becak listrik, kok bisa?",
+   "start": 0.3,
+   "end": 3.54
+  },
+  {
+   "speaker": "PADUKA",
+   "text": "Kejadiannya saat uji coba kendaraan listrik di acara resmi daerah.",
+   "start": 3.79,
+   "end": 7.79
+  },
+  {
+   "speaker": "LARA",
+   "text": "Artinya buat warga yang mau pakai becak listrik apa?",
+   "start": 8.04,
+   "end": 12.08
+  },
+  {
+   "speaker": "PADUKA",
+   "text": "Kendaraan listrik tetap harus diuji rem dan keseimbangannya sebelum dipakai di jalan umum.",
+   "start": 12.33,
+   "end": 17.73
+  },
+  {
+   "speaker": "LARA",
+   "text": "Terus yang harus dilakukan sekarang apa?",
+   "start": 17.98,
+   "end": 20.9
+  },
+  {
+   "speaker": "PADUKA",
+   "text": "Cek rem, pakai helm, dan jangan bawa penumpang sebelum lolos uji keselamatan.",
+   "start": 21.15,
+   "end": 25.91
+  },
+  {
+   "speaker": "LARA",
+   "text": "Menurutmu becak listrik ini aman atau bahaya? Komen ya!",
+   "start": 26.16,
+   "end": 30.52
+  }
+ ],
+ "duration": 30.52
+}

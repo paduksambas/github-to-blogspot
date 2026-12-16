@@ -881,11 +881,26 @@ def run_reels_publisher(dry_run=False, force=False, mode="podcast"):
         cues, exact_dur = asyncio.run(
             create_dual_host_podcast_audio_and_cues(dialogue, podcast_wav_path, FFMPEG_EXE)
         )
-        render_dual_host_podcast_video(
-            chosen, dialogue, podcast_wav_path, cues, video_output_path,
-            ffmpeg_exe=FFMPEG_EXE, extract_yt_fn=extract_youtube_video_frames,
-            exact_duration=exact_dur, gemini_api_key=gemini_key
-        )
+        # Mesin utama: Remotion sinematik (ilustrasi AI + karaoke eksak).
+        # Bila gagal, fallback otomatis ke renderer PIL V4 agar Reels tetap tayang.
+        try:
+            try:
+                from scripts.remotion_renderer import render_remotion_reels
+            except ImportError:
+                from remotion_renderer import render_remotion_reels
+            render_remotion_reels(
+                chosen, dialogue, podcast_wav_path, cues, video_output_path,
+                ffmpeg_exe=FFMPEG_EXE, exact_duration=exact_dur,
+                gemini_api_key=gemini_key,
+                theme=detect_card_theme(chosen.get("title", ""), chosen.get("category", "")),
+            )
+        except Exception as remotion_exc:
+            print(f"[!] Render Remotion gagal ({str(remotion_exc)[:200]}), fallback ke PIL V4...")
+            render_dual_host_podcast_video(
+                chosen, dialogue, podcast_wav_path, cues, video_output_path,
+                ffmpeg_exe=FFMPEG_EXE, extract_yt_fn=extract_youtube_video_frames,
+                exact_duration=exact_dur, gemini_api_key=gemini_key
+            )
         try:
             if os.path.exists(podcast_wav_path):
                 os.remove(podcast_wav_path)
