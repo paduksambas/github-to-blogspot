@@ -523,5 +523,23 @@
     "publish_id": "v_inbox_file~v2.7719790624999901191",
     "api_status": "SEND_TO_USER_INBOX",
     "privacy_level": "INBOX_DRAFT"
+  },
+  {
+    "slot_mode": "affiliate",
+    "tiktok_api_mode": "inbox",
+    "title": "Charger GaN Fast Charging 33W–65W Multi",
+    "product_id": "gdg-01",
+    "product_name": "Charger GaN Fast Charging 33W–65W Multi-Port",
+    "search_keywords": "charger gan 65w fast charging type c",
+    "price_range": "Rp85.000 - Rp220.000",
+    "category": "Gadget & Elektronik",
+    "url": null,
+    "duration_sec": 33.4,
+    "compliance_passed": true,
+    "compliance_adjustments": 0,
+    "published_at": "2026-12-16 19:48:14 WIB",
+    "publish_id": "v_inbox_file~v2.7719882372669884436",
+    "api_status": "SEND_TO_USER_INBOX",
+    "privacy_level": "INBOX_DRAFT"
   }
 ]
