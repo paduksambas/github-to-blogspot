@@ -3,13 +3,11 @@ name: Hourly Facebook Viral News Publisher
 on:
   schedule:
     # 1. Trigger Jadwal Utama: Menit :17 (07:17, 11:17, 15:17, 19:17, 21:17 WIB = 5x/hari jam prime-time)
-    - cron: '17 0,4,8,12,14 * * *'
+    - cron: '17 0,5,12 * * *'
 
     # 2. OPSI 2 (Sweeper Cadangan): Menit :27 jika menit :17 terlewat oleh antrean server GitHub
-    - cron: '27 0,4,8,12,14 * * *'
 
     # 3. OPSI 3 (Sweeper Darurat): Menit :37 jika menit :17 dan :27 keduanya sempat tertunda
-    - cron: '37 0,4,8,12,14 * * *'
 
   workflow_dispatch:
     inputs:
