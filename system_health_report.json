@@ -25,7 +25,7 @@
       "message": "yt-dlp v2026.12.12 siap. Status Cookies: Aktif (Pixabay HD Anti-Expired)."
     },
     "news_feeds": {
-      "status": "WARNING",
+      "status": "HEALTHY",
       "total_tested": 8,
       "healthy_count": 7,
       "dead_count": 1,
@@ -60,7 +60,7 @@
     },
     "storage_integrity": {
       "status": "HEALTHY",
-      "total_published_history_records": 483,
+      "total_published_history_records": 484,
       "valid_files": [
         {
           "file": "facebook_published_history.json",
@@ -80,11 +80,11 @@
         },
         {
           "file": "published_history.json",
-          "count": 93
+          "count": 94
         }
       ],
       "corrupted_files": [],
-      "message": "Integritas data 100% aman (483 riwayat publikasi tersimpan rapi)."
+      "message": "Integritas data 100% aman (484 riwayat publikasi tersimpan rapi)."
     }
   }
 }
