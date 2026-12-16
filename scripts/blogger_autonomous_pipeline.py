@@ -67,7 +67,7 @@ FEEDS_CATALOG = [
     {"name": "YouTube BPS RI Official", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCn4IaaxHaaP-mAjZzrAtixA", "category": "Ekonomi & Data BPS"},
     {"name": "Google Trends Indonesia", "url": "https://trends.google.co.id/trending/rss?geo=ID", "category": "Viral & Trending"},
     # --- PORTAL BERITA TERVERIFIKASI ---
-    {"name": "Kumparan News", "url": "https://news.google.com/rss/search?q=site:kumparan.com+when:2d&hl=id&gl=ID&ceid=ID:id", "category": "Nasional & Aktual"},
+    {"name": "Kumparan News", "url": "https://lapi.kumparan.com/v2.0/rss/", "category": "Nasional & Aktual"},
     {"name": "MSN / Microsoft News Indonesia", "url": "https://www.bing.com/news/search?q=berita+nasional+indonesia&format=rss", "category": "Nasional"},
     {"name": "MSN / Microsoft News Ekonomi", "url": "https://www.bing.com/news/search?q=ekonomi+indonesia&format=rss", "category": "Ekonomi & Pasar"},
     {"name": "CNN Nasional", "url": "https://www.cnnindonesia.com/nasional/rss", "category": "Nasional"},

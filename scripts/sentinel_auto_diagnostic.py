@@ -254,17 +254,36 @@ def check_feeds_catalog_health(max_feeds_to_test: int = 10) -> Dict[str, Any]:
         url = f.get("url")
         name = f.get("name")
         start = time.time()
-        try:
-            req = urllib.request.Request(url, headers=headers)
-            with urllib.request.urlopen(req, timeout=7, context=SSL_CTX) as resp:
-                status_code = resp.getcode()
-                lat = int((time.time() - start) * 1000)
-                if status_code == 200:
-                    healthy.append({"name": name, "latency_ms": lat})
-                else:
-                    dead.append({"name": name, "url": url, "error": f"HTTP {status_code}"})
-        except Exception as e:
-            dead.append({"name": name, "url": url, "error": str(e)[:100]})
+        last_error = None
+        # HTTP 429 = rate-limited, bukan feed mati: coba sekali lagi
+        # setelah jeda Retry-After (maks 10 detik) sebelum menyerah.
+        for attempt in range(2):
+            try:
+                req = urllib.request.Request(url, headers=headers)
+                with urllib.request.urlopen(req, timeout=7, context=SSL_CTX) as resp:
+                    status_code = resp.getcode()
+                    lat = int((time.time() - start) * 1000)
+                    if status_code == 200:
+                        healthy.append({"name": name, "latency_ms": lat})
+                        last_error = None
+                    else:
+                        last_error = f"HTTP {status_code}"
+                    break
+            except urllib.error.HTTPError as e:
+                last_error = str(e)[:100]
+                if e.code == 429 and attempt == 0:
+                    try:
+                        wait = min(int(e.headers.get("Retry-After") or 5), 10)
+                    except (TypeError, ValueError):
+                        wait = 5
+                    time.sleep(max(wait, 1))
+                    continue
+                break
+            except Exception as e:
+                last_error = str(e)[:100]
+                break
+        if last_error:
+            dead.append({"name": name, "url": url, "error": last_error})
 
     overall_status = "HEALTHY" if len(dead) == 0 else ("WARNING" if len(healthy) > 0 else "CRITICAL")
     return {
