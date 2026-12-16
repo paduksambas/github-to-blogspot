@@ -541,5 +541,23 @@
     "publish_id": "v_inbox_file~v2.7719882372669884436",
     "api_status": "SEND_TO_USER_INBOX",
     "privacy_level": "INBOX_DRAFT"
+  },
+  {
+    "slot_mode": "fyp",
+    "tiktok_api_mode": "inbox",
+    "title": "Lenovo Pamer Yoga Pro 9n, Laptop RTX Spark Rp79 Jutaan",
+    "product_id": null,
+    "product_name": null,
+    "search_keywords": null,
+    "price_range": null,
+    "category": "Gadget",
+    "url": "https://www.jagatreview.com/2026/12/lenovo-pamer-yoga-pro-9n/",
+    "duration_sec": 35.0,
+    "compliance_passed": true,
+    "compliance_adjustments": 0,
+    "published_at": "2026-12-16 22:47:26 WIB",
+    "publish_id": "v_inbox_file~v2.7719928791149168641",
+    "api_status": "SEND_TO_USER_INBOX",
+    "privacy_level": "INBOX_DRAFT"
   }
 ]
