@@ -8,7 +8,6 @@ on:
     # - 19:00 WIB (12:00 UTC): Slot 3 Cuan Affiliate #2 (Inbox Draft + Telegram Ping)
     # - 20:45 WIB (13:45 UTC): Slot 4 FYP Traffic Malam (Direct Post)
     - cron: '30 1 * * *'
-    - cron: '0 5,12 * * *'
     - cron: '45 13 * * *'
 
   workflow_dispatch:
