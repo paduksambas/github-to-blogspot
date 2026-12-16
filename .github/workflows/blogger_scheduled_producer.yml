@@ -4,7 +4,7 @@ on:
   schedule:
     # Diproduksi otomatis 4x sehari (30 menit sebelum slot tayang 07:30, 12:30, 17:30, 20:30 WIB)
     # Waktu UTC: 00:00, 05:00, 10:00, 13:00 UTC (WIB = UTC + 7)
-    - cron: '0 0,5,10,13 * * *'
+    - cron: '0 0,10 * * *'
 
   workflow_dispatch:
     inputs:
