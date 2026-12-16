@@ -649,6 +649,11 @@ ATURAN KEPATUHAN STANDAR KOMUNITAS META (WAJIB DIPATUHI AGAR BEBAS TEGURAN):
 - DILARANG GORE & VULGAR: Jangan mendeskripsikan darah, luka fisik mengerikan, atau bunuh diri secara grafis.
 - DISKUSI DEBAT DUA ARAH (BOBOT 7x REKOMENDASI META): discussion_prompt wajib berupa pertanyaan dilema atau pemantik diskusi 2 sudut pandang yang menggugah nalar publik secara santun, berimbang, dan etis (contoh: "Menurut Anda, apakah langkah ini sudah tepat melindungi rakyat, atau justru memberatkan pelaku di lapangan? Bagaimana jalan keluarnya? Tulis opini Anda di bawah!").
 - FAKTUAL & KREDIBEL: Ringkasan harus akurat sesuai fakta berita tanpa klaim palsu/hoaks.
+- GAYA BAHASA WARGA SAMBAS: lugas, hangat, membumi. Sapa pembaca sebagai warga, sesekali
+  sentuhan Melayu Sambas yang wajar. Hindari bahasa birokrasi dan kata khas AI
+  ("menakar", "anatomi isu", "kian menyita perhatian", "di tengah dinamika").
+- MANFAAT NYATA: impact wajib menyebut manfaat/dampak praktis bagi warga (harga, jalan,
+  layanan, keselamatan, kantong) dan bila relevan tarik ke Sambas/Kalbar tanpa mengarang.
 
 ATURAN JSON KETAT:
 - badge_gold: 1-2 kata kapital kategori berita (contoh: GEOPOLITIK, NASIONAL, EKONOMI, HUKUM)
@@ -661,7 +666,7 @@ ATURAN JSON KETAT:
 - impact: Paragraf ketiga yang menjelaskan dampak bagi masyarakat atau perkembangan selanjutnya
 - discussion_prompt: 1-2 kalimat pemantik debat konstruktif untuk memicu obrolan berbalas di kolom komentar
 - first_comment: Tulis 1 komentar pertama redaksi yang 100% ALAMI, ORGANIK, dan MEMBAHAS LANGSUNG SUBSTANSI BERITA INI. DILARANG MENGGUNAKAN TEMPLATE APAPUN. DILARANG memakai pembuka seperti 'Ruang Diskusi', 'Catatan Redaksi', 'Halo Sahabat'. DILARANG memakai penutup boilerplate kaku seperti 'Mari jaga kolom komentar...', 'Catatan Etika...'. DILARANG mengutip ulang judul berita di dalam tanda kutip. DILARANG mencantumkan tautan/link apapun. Struktur: Kalimat 1-2 mengulas cerdas fakta menarik atau tokoh/persoalan spesifik dari berita; Kalimat 3-4 mengajukan pertanyaan terbuka yang tajam dan memantik warganet berdiskusi dari 2 sudut pandang berbeda.
-- hashtags: Array 5 tagar relevan tanpa tanda pagar (contoh: ["PadukaSambas", "BeritaViral", "TrendingHariIni", ...])
+- hashtags: Array 5 tagar SPESIFIK topik + lokal tanpa tanda pagar (contoh: ["PadukaSambas", "Sambas", "Kalbar", "HargaSembako", "InfoSambas"]). DILARANG tagar generik seperti BeritaViral/TrendingHariIni.
 
 Balas HANYA dengan blok JSON valid tanpa teks pengantar."""
 
@@ -820,6 +825,11 @@ def run_hourly_facebook_publisher(dry_run=False, force=False):
             continue
 
         score = calculate_virality_score(item, all_titles)
+        try:
+            from scripts.pillar_calendar import pillar_score_adjustment
+        except ImportError:
+            from pillar_calendar import pillar_score_adjustment
+        score += pillar_score_adjustment(title, item.get("summary", ""), item.get("category", ""))
         item["virality_score"] = score
         scored_candidates.append(item)
 

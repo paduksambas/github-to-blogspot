@@ -118,7 +118,7 @@ def save_story_history(entry):
     print(f"[+] Riwayat Story Facebook diperbarui ({len(history)} entri).")
 
 
-def render_story_card_916(data, output_path="posts/facebook_drafts/story_card.png"):
+def render_story_card_916(data, output_path="posts/facebook_drafts/story_card.png", frame=1):
     """
     Merender Master Story Card 9:16 (1080 x 1920 px) berstandar visual Instagram/Facebook Story:
     - 0 - 280 px   : Header Story (Logo Paduka Sambas, badge kategori, indikator update)
@@ -186,7 +186,8 @@ def render_story_card_916(data, output_path="posts/facebook_drafts/story_card.pn
     # Label Kanan Atas
     f_cat = get_system_font("bold", 28)
     cat_text = data.get("category", "KABAR TERKINI").upper()[:16]
-    draw.text((320, 65), "SOROTAN UTAMA", font=f_cat, fill=(255, 255, 255))
+    frame_labels = {1: "1/3 • HOOK", 2: "2/3 • FAKTA & MANFAAT", 3: "3/3 • PILIHANMU?"}
+    draw.text((320, 65), frame_labels.get(frame, "SOROTAN UTAMA"), font=f_cat, fill=(255, 255, 255))
     f_date = get_system_font("regular", 22)
     draw.text((320, 105), datetime.now().strftime("%d %B %Y | Berita Terpilih"), font=f_date, fill=accent)
 
@@ -220,8 +221,12 @@ def render_story_card_916(data, output_path="posts/facebook_drafts/story_card.pn
     draw.rectangle([0, 1280, w, 1720], fill=box_bg)
     draw.line([(0, 1280), (w, 1280)], fill=(0, 0, 0), width=6)
 
-    # Judul Besar
+    # Judul Besar (berbeda per frame: hook -> manfaat -> pilihan)
     title = data.get("title", "")
+    if frame == 2:
+        title = "Kenapa ini penting buat warga?"
+    elif frame == 3:
+        title = "Menurutmu gimana?"
     f_stitle = get_system_font("bold", 46)
     lines = textwrap.wrap(title, width=34)
     y_pos = 1315
@@ -231,6 +236,10 @@ def render_story_card_916(data, output_path="posts/facebook_drafts/story_card.pn
 
     # Ringkasan Singkat
     summary = data.get("summary", "")
+    if frame == 1:
+        summary = "Geser ke story berikutnya, ada fakta dan manfaatnya buat warga."
+    elif frame == 3:
+        summary = "Balas story ini dengan pendapatmu, atau cek ulasan lengkapnya di feed dan Reels Paduka Sambas."
     if summary:
         f_sum = get_system_font("regular", 26)
         s_lines = textwrap.wrap(summary, width=54)
@@ -239,13 +248,24 @@ def render_story_card_916(data, output_path="posts/facebook_drafts/story_card.pn
             draw.text((50, y_pos), sl, font=f_sum, fill=(40, 40, 40) if theme in ["finance", "justice", "tech"] else (20, 20, 20))
             y_pos += 38
 
+    if frame == 3:
+        closing = (data.get("title", "") + " " + data.get("summary", "")).lower()
+        left, right = ("AMAN", "BAHAYA") if ("aman" in closing or "bahaya" in closing) else ("SETUJU", "TIDAK SETUJU")
+        f_choice = get_system_font("impact", 54)
+        draw.rounded_rectangle([50, 1080, 515, 1230], radius=28, fill=(22, 163, 74), outline=(255, 255, 255), width=4)
+        draw.rounded_rectangle([565, 1080, 1030, 1230], radius=28, fill=(220, 38, 38), outline=(255, 255, 255), width=4)
+        for txt, cx in ((left, 282), (right, 797)):
+            bb = f_choice.getbbox(txt)
+            draw.text((cx - (bb[2] - bb[0]) // 2, 1128), txt, font=f_choice, fill=(255, 255, 255))
+
     # 4. ZONA FOOTER CALL TO ACTION (1720 - 1920 px)
     draw.rectangle([0, 1720, w, 1920], fill=theme_bg)
     draw.line([(0, 1720), (w, 1720)], fill=accent, width=5)
 
     f_cta1 = get_system_font("impact", 36)
     f_cta2 = get_system_font("bold", 24)
-    draw.text((w // 2 - 210, 1760), "CEK BERITA DI FEED", font=f_cta1, fill=(255, 255, 255))
+    cta_map = {1: "GESER • ADA FAKTANYA", 2: "GESER • PILIHANMU?", 3: "BALAS STORY INI"}
+    draw.text((w // 2 - 260, 1760), cta_map.get(frame, "CEK BERITA DI FEED"), font=f_cta1, fill=(255, 255, 255))
     draw.text((w // 2 - 270, 1820), "👆 Buka Profil Paduka Sambas untuk Ulasan Lengkap", font=f_cta2, fill=accent)
 
     card.save(output_path, "PNG", quality=95)
@@ -403,6 +423,11 @@ def run_story_publisher(dry_run=False, force=False):
             continue
 
         score = calculate_virality_score(item, all_titles)
+        try:
+            from scripts.pillar_calendar import pillar_score_adjustment
+        except ImportError:
+            from pillar_calendar import pillar_score_adjustment
+        score += pillar_score_adjustment(title, item.get("summary", ""), item.get("category", ""))
         item["score"] = score
         candidates.append(item)
 
@@ -427,7 +452,11 @@ def run_story_publisher(dry_run=False, force=False):
     draft_dir = os.path.join(REPO_ROOT, "posts", "facebook_drafts")
     os.makedirs(draft_dir, exist_ok=True)
     out_file = os.path.join(draft_dir, f"fb_story_card_{int(datetime.now().timestamp())}.png")
-    render_story_card_916(chosen, out_file)
+    story_files = []
+    for _frame in (1, 2, 3):
+        _f = out_file.replace(".png", f"_f{_frame}.png")
+        render_story_card_916(chosen, _f, frame=_frame)
+        story_files.append(_f)
 
     # 3.5 Audit Standar Kualitas Konten 100% (Quality Gate 8-Agen)
     detected_story_theme = detect_card_theme(chosen.get("title", ""), chosen.get("category", ""))
@@ -448,7 +477,11 @@ def run_story_publisher(dry_run=False, force=False):
         print("[*] Mode DRY-RUN aktif: Kartu Story 9:16 dan audit mutu 100% berhasil dievaluasi tanpa diunggah.")
         return True
 
-    story_id = publish_story_to_facebook(out_file)
+    story_id = None
+    for _f in story_files:
+        _sid = publish_story_to_facebook(_f)
+        if _sid:
+            story_id = _sid
     if story_id:
         record = {
             "title": chosen["title"],

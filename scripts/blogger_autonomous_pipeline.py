@@ -208,9 +208,12 @@ def generate_longform_blogger_article(
 
     prompt = f"""
 Anda adalah Editor Senior Jurnalisme Berkualitas untuk portal berita 'Paduka Sambas' (padukasambas.blogspot.com).
+Pembaca Anda warga Sambas dan Kalimantan Barat. Tulis dengan bahasa Indonesia yang lugas,
+hangat, dan membumi seperti wartawan daerah yang dipercaya warga — bukan bahasa birokrasi.
 
 TUGAS ANDA:
-Tulis artikel jurnalisme mendalam berbahasa Indonesia formal-jurnalistik berdasarkan topik berikut:
+Tulis artikel berdasarkan topik berikut, HANYA dari fakta pada ringkasan. DILARANG mengarang
+angka, nama, kutipan, jadwal, atau dampak yang tidak ada di ringkasan.
 - Topik / Judul Asli : {raw_title}
 - Ringkasan Awal     : {summary}
 - Sumber Terpercaya  : {source}
@@ -218,16 +221,42 @@ Tulis artikel jurnalisme mendalam berbahasa Indonesia formal-jurnalistik berdasa
 
 {adsense_rules}
 
-STRUKTUR TAMBAHAN:
-- Paragraf 1-2 (Lead): Jelaskan 5W + 1H secara lugas berdasarkan fakta awal di atas.
-- Buat 3 sampai 4 subjudul `##` (H2) yang DINAMIS dan SPESIFIK menyebut inti peristiwa/tokoh/isu di atas (DILARANG memakai H2 kaku/template).
-- Sertakan 1 blok kutipan (`> ...`) berisi rangkuman prinsip regulasi/analitis yang relevan (jangan membuat kutipan narasumber fiktif).
-- Paragraf Penutup: Ajak pembaca berdiskusi sehat di kolom komentar.
-- Output HANYA teks isi artikel dalam format Markdown murni (tanpa frontmatter YAML dan tanpa H1 `#`).
+ATURAN BAHASA (WAJIB):
+- Kalimat pendek dan jelas. Hindari kata khas AI: "menakar", "anatomi isu", "sahih",
+  "kian menyita perhatian", "di tengah dinamika", "tak dapat dipungkiri", "perlu dicatat bahwa".
+- Sebut dampaknya bagi warga Sambas/Kalbar hanya bila masuk akal dari fakta, tanpa mengarang.
+- Panjang artikel 550-750 kata. Lebih baik padat dan jujur daripada panjang tapi berputar-putar.
 
-Mulai langsung dari paragraf pembuka:
+STRUKTUR:
+- Judul baru: tulis ulang judul asli (jangan sama persis), mengandung kata kunci utama,
+  tambahkan konteks Sambas/Kalbar hanya bila relevan. Maksimal 70 karakter.
+- Meta description unik 130-150 karakter yang merangkum manfaat artikel bagi pembaca.
+- Paragraf 1-2 (Lead): 5W + 1H lugas dari fakta ringkasan.
+- 3 subjudul `##` (H2) spesifik menyebut inti peristiwa.
+- 1 subjudul `## Manfaat dan yang Perlu Dilakukan Warga` berisi poin praktis (tips, syarat,
+  jadwal, cara mengecek) yang benar-benar bisa dilakukan pembaca.
+- 1 subjudul `## Pertanyaan yang Sering Ditanyakan` berisi 2-3 tanya-jawab singkat.
+- Paragraf penutup: ajak pembaca berdiskusi sehat di kolom komentar.
+- Sebut sumber berita di dalam artikel.
+
+OUTPUT HANYA JSON valid tanpa teks lain:
+{{"title": "...", "meta_description": "...", "content": "isi artikel markdown tanpa H1"}}
 """
-    content_md = call_gemini_api(prompt, api_key).strip()
+    raw_out = call_gemini_api(prompt, api_key).strip()
+    # judul hasil tulis ulang AI (fallback judul asli bila JSON gagal)
+    meta_desc = ""
+    content_md = raw_out
+    _m = re.search(r"\{.*\}", raw_out, re.S)
+    if _m:
+        try:
+            _parsed = json.loads(_m.group(0))
+            if _parsed.get("content"):
+                content_md = str(_parsed["content"]).strip()
+                if _parsed.get("title"):
+                    article_title = str(_parsed["title"]).strip()[:90]
+                meta_desc = str(_parsed.get("meta_description", "")).strip()[:150]
+        except Exception:
+            pass
     if len(content_md.split()) < 450:
         raise RuntimeError("Naskah Gemini terlalu pendek (<450 kata); batal menyimpan agar tidak menjadi thin content.")
 
@@ -239,8 +268,8 @@ Mulai langsung dari paragraf pembuka:
     if any(k in raw_title.lower() for k in ["ekonomi", "uang", "pasar", "harga", "tani", "pangan"]):
         labels.append("Ekonomi")
 
-    # Deskripsi meta SEO (maksimal 150 karakter untuk Blogger customMetaData)
-    meta_desc = f"Analisis mendalam mengenai {raw_title}. Menelaah regulasi resmi, fakta lapangan, dan implikasinya terhadap stabilitas masyarakat."[:150]
+    if not meta_desc:
+        meta_desc = (summary or raw_title)[:150]
 
     return {
         "title": article_title,
