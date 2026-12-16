@@ -5,21 +5,8 @@ on:
     # Patroli Mandiri Staggered Tiap 30 Menit (:13 & :43) Anti-Throttle GitHub
     # Dipasangkan dengan Backup Alarm di facebook_monitor_metrics.yml (:28 & :58)
     # -> Total Patroli Terpadu Tetap Setiap 15 Menit (:13, :28, :43, :58) Sepanjang 24 Jam!
-    - cron: '13,43 * * * *'
+    - cron: '13 0,6,12,18 * * *'
 
-  # Trigger Otomatis Setiap Kali Ada SATU SAJA Workflow Aktif yang Selesai (Full Wake-Up Mesh)
-  workflow_run:
-    workflows:
-      - "Hourly Facebook Viral News Publisher"
-      - "Scheduled Draft Publisher (Blogger & Facebook)"
-      - "Daily Facebook Story Publisher"
-      - "Daily Facebook Text Discussion Publisher"
-      - "Daily Facebook Reels Publisher"
-      - "Facebook Health & Follower Metrics Monitor"
-      - "Auto News Bot (Scanner, AI Rewriter & Publisher)"
-      - "Blogger Autonomous Article & 16:9 Banner Producer"
-    types:
-      - completed
 
   workflow_dispatch:
     inputs:
