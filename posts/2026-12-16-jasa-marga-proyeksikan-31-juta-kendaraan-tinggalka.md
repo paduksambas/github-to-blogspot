@@ -2,7 +2,8 @@
 title: "Jasa Marga Proyeksikan 3,1 Juta Kendaraan Tinggalkan Jakarta Saat Nataru"
 labels: ["Bisnis", "Hot", "Travel"]
 description: "Jasa Marga proyeksikan 3,1 juta kendaraan keluar Jakarta pada libur Nataru. Lonjakan volume lalu lintas ini naik signifikan dibanding periode sebelumnya."
-status: "draft"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/jasa-marga-proyeksikan-31-juta.html"
 date: "2026-12-16"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-16-jasa-marga-proyeksikan-31-juta-kendaraan-tinggalka.jpg"
 source: "Media Nasional"
