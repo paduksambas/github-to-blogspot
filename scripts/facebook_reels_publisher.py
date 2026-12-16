@@ -816,6 +816,19 @@ def run_reels_publisher(dry_run=False, force=False, mode="podcast"):
             continue
 
         score = calculate_virality_score(item, all_titles)
+        # V4 Engagement: utamakan berita yang dekat & bermanfaat buat penonton
+        # Sambas/Kalbar (lokal, harga, cuaca, layanan), turunkan geopolitik global
+        # yang jauh dari kehidupan penonton kecuali ada dampak langsung ke Indonesia.
+        _hay = f"{title} {item.get('summary', '')} {item.get('category', '')}".lower()
+        _local_kw = ["sambas", "kalimantan barat", "kalbar", "pontianak", "singkawang",
+                     "harga", "cuaca", "banjir", "jalan rusak", "bantuan", "blt",
+                     "sekolah", "kesehatan", "listrik", "air bersih", "umkm",
+                     "petani", "nelayan", "pasar", "bbm", "sembako", "gempa"]
+        score += 18 * sum(1 for kw in _local_kw if kw in _hay)
+        _global_kw = ["xi jinping", "donald trump", "as-china", "amerika serikat dan china",
+                      "uni eropa", "nato", "ukraina", "timur tengah"]
+        if any(kw in _hay for kw in _global_kw) and "indonesia" not in _hay:
+            score -= 25
         item["score"] = score
         candidates.append(item)
 
@@ -884,10 +897,16 @@ def run_reels_publisher(dry_run=False, force=False, mode="podcast"):
         if "?" not in closing_q:
             closing_q = f"{closing_q} Bagaimana menurut Anda?"
         lead_fact = dialogue[1]["text"] if len(dialogue) >= 2 else ""
+        # Giliran manfaat praktis = dialog Paduka terakhir sebelum CTA penutup
+        benefit_line = dialogue[-2]["text"] if len(dialogue) >= 4 else ""
+        caption_parts = []
         if lead_fact:
-            reels_script_caption = f"{lead_fact}\n\n💬 {closing_q}"
-        else:
-            reels_script_caption = f"💬 {closing_q}"
+            caption_parts.append(lead_fact)
+        if benefit_line and benefit_line != lead_fact:
+            caption_parts.append(f"✅ Manfaatnya: {benefit_line}")
+        caption_parts.append(f"💬 {closing_q}")
+        caption_parts.append("📌 Simpan & bagikan ke keluarga yang perlu tahu info ini.")
+        reels_script_caption = "\n\n".join(caption_parts)
         headline_prefix = "📌"
     else:
         reels_script = generate_reels_script_with_gemini(chosen, gemini_key)

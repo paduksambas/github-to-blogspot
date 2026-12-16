@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-PADUKA SAMBAS — DUAL-HOST AI PODCAST REELS ENGINE V2 (ZERO-DRIFT SYNC + REAL VIDEO B-ROLL)
+PADUKA SAMBAS — DUAL-HOST AI PODCAST REELS ENGINE V4 (ENGAGEMENT + MANFAAT) (ZERO-DRIFT SYNC + REAL VIDEO B-ROLL)
 ==========================================================================================
 Studio Video Pendek Vertikal 9:16 (1080 x 1920 px @ 15fps) dengan:
 1. Naskah Dialog 2 Presenter AI (Pria 'PADUKA' & Wanita 'LARA') bertempo cepat & memicu debat.
@@ -95,6 +95,8 @@ def _build_fallback_dialogue(article: Dict[str, Any]) -> List[Dict[str, str]]:
             {"speaker": "PADUKA", "text": f"Serius, ini bikin heboh suporter. {detail_sentence}"},
             {"speaker": "LARA", "text": "Waduh, banyak fans pasti kaget banget. Efeknya ke kompetisi bakal besar dong?"},
             {"speaker": "PADUKA", "text": "Jelas! Peta persaingan bakal berubah total dan semua mata kini tertuju ke langkah selanjutnya."},
+            {"speaker": "LARA", "text": "Jadi manfaatnya buat suporter apa nih?"},
+            {"speaker": "PADUKA", "text": "Kita jadi tahu arah tim lebih awal, jadi tidak cuma ikut heboh tanpa paham dampaknya."},
             {"speaker": "LARA", "text": "Kalau menurut kalian gimana? Keputusan ini sudah tepat atau justru bikin kecewa? Komen di bawah ya!"}
         ]
     elif theme in ("gadget", "tech"):
@@ -103,6 +105,8 @@ def _build_fallback_dialogue(article: Dict[str, Any]) -> List[Dict[str, str]]:
             {"speaker": "PADUKA", "text": f"Benar banget! {detail_sentence}"},
             {"speaker": "LARA", "text": "Wah menarik nih, tapi kira-kira sepadan nggak sama ekspektasi pengguna di Indonesia?"},
             {"speaker": "PADUKA", "text": "Itu yang bikin ramai dibahas netizen, karena persaingannya sekarang makin ketat soal fitur dan harga."},
+            {"speaker": "LARA", "text": "Jadi yang harus dilakukan pengguna sekarang apa?"},
+            {"speaker": "PADUKA", "text": "Jangan buru-buru beli. Bandingkan kebutuhan, harga, dan garansinya dulu supaya tidak menyesal."},
             {"speaker": "LARA", "text": "Menurut kalian gimana? Worth it ditunggu atau mending pakai yang lama dulu? Tulis di kolom komentar!"}
         ]
     else:
@@ -111,6 +115,8 @@ def _build_fallback_dialogue(article: Dict[str, Any]) -> List[Dict[str, str]]:
             {"speaker": "PADUKA", "text": f"Betul, isu ini langsung jadi sorotan besar. {detail_sentence}"},
             {"speaker": "LARA", "text": "Serius bisa sampai begitu? Lalu dampaknya ke masyarakat luas kira-kira gimana?"},
             {"speaker": "PADUKA", "text": "Ini yang sekarang jadi perhatian utama banyak pihak, apalagi publik menanti langkah tegas dan transparansi."},
+            {"speaker": "LARA", "text": "Jadi manfaatnya buat warga apa, Paduka?"},
+            {"speaker": "PADUKA", "text": "Warga jadi tahu dampaknya lebih awal dan bisa bersiap, bukan cuma kaget saat sudah terjadi."},
             {"speaker": "LARA", "text": "Kalau pandangan kalian gimana nih? Setuju atau punya pendapat berbeda? Tulis di kolom komentar ya!"}
         ]
 
@@ -121,7 +127,7 @@ def generate_podcast_dialogue_with_gemini(
 ) -> List[Dict[str, str]]:
     """
     Menyusun naskah dialog Podcast Kilat 2-Suara (PADUKA & LARA) dalam format JSON array.
-    Target: 5 giliran cepat, total 65-85 kata (~24-32 detik), hook eksplosif + debat netizen.
+    Target: 7 giliran cepat, total 95-120 kata (~35-45 detik), struktur Apa-Kenapa-Dampak-Manfaat.
     """
     fallback = _build_fallback_dialogue(article)
     if not gemini_api_key:
@@ -138,15 +144,22 @@ Judul Berita: {title}
 Ringkasan: {summary}
 
 KARAKTER HOST:
-- LARA (Wanita): Ekspresif, spontan, mewakili rasa penasaran netizen ("Eh, serius nih?", "Kok bisa gitu?", penutup pancingan komentar).
-- PADUKA (Pria): Tegas, cerdas, lugas menyampaikan fakta inti dan analisis tajam.
+- LARA (Wanita): Suara penonton awam. Ekspresif, skeptis, selalu bertanya "artinya buat kita apa?".
+- PADUKA (Pria): Tegas, cerdas, lugas menyampaikan fakta, angka, dan manfaat praktisnya.
 
-ATURAN STRUKTUR WAJIB (5 GILIRAN BOLAK-BALIK):
-1. LARA (Hook 0-4 detik): TANPA SALAM ("Halo guys" DILARANG)! Langsung lempar kalimat pembuka bikin penasaran tentang topik berita ini (10-14 kata).
-2. PADUKA (Fakta 1): Jawab singkat & tajam dengan fakta paling krusial dari berita (14-18 kata).
-3. LARA (Reaksi Kritis Netizen): Menyahut spontan mempertanyakan dampak atau sisi menariknya (9-13 kata).
-4. PADUKA (Fakta 2 / Analisis): Berikan konteks penting, angka, atau konsekuensi utamanya (14-18 kata).
-5. LARA (Debate Trigger CTA): Tutup dengan pertanyaan 2 kubu yang memancing penonton berkomentar (11-15 kata).
+ATURAN STRUKTUR WAJIB (7 GILIRAN, RUMUS APA-KENAPA-DAMPAK-MANFAAT):
+1. LARA (Hook 0-2 detik): TANPA SALAM! Langsung konflik, angka, atau dampaknya (maksimal 12 kata). Bikin orang berhenti scroll.
+2. PADUKA (Fakta inti): Apa yang terjadi, di mana, kapan. Singkat dan tajam (13-17 kata).
+3. LARA (Kenapa penting): Tanya seperti penonton, misalnya "Artinya buat warga apa?" (8-12 kata).
+4. PADUKA (Dampak nyata): Dampak ke harga, keselamatan, jalan, layanan, atau kantong warga. Bila relevan, tarik ke Sambas/Kalbar tanpa mengarang fakta (15-19 kata).
+5. LARA (Mini-hook): Pancing rasa penasaran lagi, misalnya "Terus yang harus dilakukan sekarang apa?" (8-12 kata).
+6. PADUKA (Manfaat praktis): Tips, jadwal, syarat, harga, lokasi, atau cara mengeceknya. Ini bagian yang membuat penonton menyimpan dan membagikan video (15-19 kata).
+7. LARA (CTA spesifik): Pertanyaan dua pilihan yang dekat dengan pengalaman penonton, bukan pertanyaan umum (11-15 kata).
+
+ATURAN KEJUJURAN:
+- Hook tidak boleh menjanjikan lebih dari isi berita. Dilarang clickbait berlebihan.
+- Bedakan fakta dan pendapat. Sebut lokasi/sumber bila ada di ringkasan.
+- Jangan mengarang angka, nama, atau dampak lokal yang tidak ada di ringkasan.
 
 SYARAT FORMAT KETAT:
 - Kembalikan HANYA JSON Array valid tanpa penjelasan lain!
@@ -154,6 +167,8 @@ SYARAT FORMAT KETAT:
 - Jangan pakai emoji, jangan pakai markdown, jangan pakai singkatan aneh yang susah dibaca suara AI.
 - Contoh format output:
 [
+  {{"speaker": "LARA", "text": "..."}},
+  {{"speaker": "PADUKA", "text": "..."}},
   {{"speaker": "LARA", "text": "..."}},
   {{"speaker": "PADUKA", "text": "..."}},
   {{"speaker": "LARA", "text": "..."}},
@@ -199,7 +214,7 @@ SYARAT FORMAT KETAT:
                     if len(tx) >= 8:
                         cleaned_dialogue.append({"speaker": sp, "text": tx})
 
-                if 4 <= len(cleaned_dialogue) <= 7:
+                if 4 <= len(cleaned_dialogue) <= 8:
                     print(f"[+] Naskah Podcast 2-Suara AI ({model}) sukses disusun ({len(cleaned_dialogue)} giliran)!")
                     return cleaned_dialogue
         except Exception:
@@ -1111,7 +1126,7 @@ def _draw_active_word_subtitle_box(
                 continue
             if tk["active"]:
                 draw.rounded_rectangle(
-                    [cx - 9, text_y - 3, cx + tk["w"] + 9, text_y + 50],
+                    [cx - 9, text_y - 3, cx + tk["w"] + 9, text_y + 54],
                     radius=11, fill=active_color
                 )
                 draw.text((cx, text_y), tk["text"], font=f_sub, fill=(10, 15, 28))
@@ -1135,8 +1150,8 @@ def render_dual_host_podcast_video(
     gemini_api_key: Optional[str] = None,
 ) -> str:
     """
-    Merender Video Facebook Reels Podcast 2-Suara V3 (1080 x 1920 px @ 24fps):
-    - Intro Pattern-Interrupt 0-2.4 detik layar penuh (zoom foto berita nyata + hook headline)
+    Merender Video Facebook Reels Podcast 2-Suara V4 (1080 x 1920 px @ 24fps):
+    - Intro Pattern-Interrupt 0-2.0 detik, hook headline besar + kata kunci emas layar penuh (zoom foto berita nyata + hook headline)
     - Hybrid B-Roll: memadukan foto berita asli + multi-scene dengan video B-Roll agar selalu relevan
     - Active-Speaker Zoom & Glow + Zero-Drift Active Word Subtitle (CapCut-style)
     - Facebook Reels Safe-Zone: Deck host di y=1140-1435 & margin kanan aman dari tombol UI FB
@@ -1148,7 +1163,7 @@ def render_dual_host_podcast_video(
     total_frames = int(round(duration * fps))
     theme = detect_card_theme(article.get("title", ""), article.get("category", ""))
 
-    print(f"[*] Merender {total_frames} frame Video Reels Podcast 2-Suara V3 ({duration:.2f} detik @ {fps}fps)...")
+    print(f"[*] Merender {total_frames} frame Video Reels Podcast 2-Suara V4 ({duration:.2f} detik @ {fps}fps)...")
 
     theme_accents = {
         "finance": (0, 220, 255),
@@ -1195,10 +1210,11 @@ def render_dual_host_podcast_video(
         assets_dir, l_closed_f, l_open_f, host_size_zoom, (59, 30, 50)
     )
 
+    # V4: host berbentuk lingkaran (lebih bersih, fokus ke wajah)
     host_mask_sm = Image.new("L", host_size, 0)
-    ImageDraw.Draw(host_mask_sm).rounded_rectangle([0, 0, host_size[0], host_size[1]], radius=40, fill=255)
+    ImageDraw.Draw(host_mask_sm).ellipse([0, 0, host_size[0], host_size[1]], fill=255)
     host_mask_lg = Image.new("L", host_size_zoom, 0)
-    ImageDraw.Draw(host_mask_lg).rounded_rectangle([0, 0, host_size_zoom[0], host_size_zoom[1]], radius=44, fill=255)
+    ImageDraw.Draw(host_mask_lg).ellipse([0, 0, host_size_zoom[0], host_size_zoom[1]], fill=255)
 
     # 2. Foto HD Fallback (diperbesar 1.25x agar bisa pan/zoom bebas tanpa kotak hitam)
     photo_url = article.get("image_url", "")
@@ -1281,28 +1297,28 @@ def render_dual_host_podcast_video(
     total_yt_frames = len(yt_frames)
     article["_broll_source_type"] = broll_source_type
     if total_yt_frames > 0:
-        print(f"[🎬 VIDEO BERGERAK V3 ({broll_source_type.upper()})] {total_yt_frames} frame @ {fps}fps + {len(scene_images)} foto berita!")
+        print(f"[🎬 VIDEO BERGERAK V4 ({broll_source_type.upper()})] {total_yt_frames} frame @ {fps}fps + {len(scene_images)} foto berita!")
     else:
-        print(f"[🎥 MULTI-SCENE MOTION CAMERA V3] {len(scene_images)} adegan berita @ {fps}fps!")
+        print(f"[🎥 MULTI-SCENE MOTION CAMERA V4] {len(scene_images)} adegan berita @ {fps}fps!")
 
-    # 4. Fonts & Static Overlays (V3 Facebook Reels Safe-Zone)
-    f_hook_big = get_system_font("impact", 58)
-    f_impact_l = get_system_font("impact", 36)
+    # 4. Fonts & Static Overlays (V4 Facebook Reels Safe-Zone, tipografi lebih besar)
+    f_hook_big = get_system_font("impact", 74)
+    f_impact_l = get_system_font("impact", 42)
     f_pill = get_system_font("bold", 20)
     f_src = get_system_font("bold", 16)
     f_speaker_tag = get_system_font("bold", 21)
-    f_sub = get_system_font("bold", 42)
+    f_sub = get_system_font("bold", 46)
     f_name = get_system_font("bold", 18)
     f_onair = get_system_font("bold", 17)
     f_cta = get_system_font("impact", 26)
 
-    top_overlay = Image.new("RGBA", (w, 224), (8, 12, 22, 208))
+    top_overlay = Image.new("RGBA", (w, 248), (8, 12, 22, 208))
     bottom_overlay = Image.new("RGBA", (w, 840), (6, 10, 20, 212))
-    hook_top_grad = Image.new("RGBA", (w, 560), (6, 10, 20, 200))
+    hook_top_grad = Image.new("RGBA", (w, 640), (6, 10, 20, 200))
 
     clean_title = _clean_headline_for_video(article.get("title", ""))
-    title_lines = textwrap.wrap(clean_title, width=32)[:2]
-    hook_lines = textwrap.wrap(clean_title.upper(), width=20)[:3]
+    title_lines = textwrap.wrap(clean_title, width=28)[:2]
+    hook_lines = textwrap.wrap(clean_title.upper(), width=17)[:3]
     src_name = _strip_visual_emojis(article.get("source") or article.get("source_name") or article.get("publisher") or "Portal Berita Terverifikasi")
     if broll_uploader:
         src_label = f"SUMBER: {src_name.upper()} | VISUAL: {broll_uploader.upper()}"
@@ -1318,7 +1334,7 @@ def render_dual_host_podcast_video(
     paduka_x, host_y = 48, 1142
     lara_x = w - 108 - host_size[0]
     pw_big, ph_big = p_img_raw.size
-    intro_dur = 2.40
+    intro_dur = 2.00
 
     try:
         for frame_idx in range(total_frames):
@@ -1352,7 +1368,7 @@ def render_dual_host_podcast_video(
             #    - 0.0s .. 2.4s: Intro Hook pakai Foto Berita Asli Zoom Cepat (agar 100% relevan dengan judul!)
             #    - >= 2.4s: YouTube footage penuh, atau selang-seling Foto Berita Asli & Stock B-Roll tiap 4 detik
             use_news_photo_bg = (t < intro_dur) or (total_yt_frames == 0) or (
-                broll_source_type in ("pexels", "pixabay") and (int((t - intro_dur) // 4.0) % 2 == 1) and len(scene_images) >= 1
+                broll_source_type in ("pexels", "pixabay") and (int((t - intro_dur) // 2.5) % 2 == 1) and len(scene_images) >= 1
             )
             if not use_news_photo_bg and total_yt_frames > 0:
                 yt_f = yt_frames[frame_idx % total_yt_frames]
@@ -1388,13 +1404,13 @@ def render_dual_host_podcast_video(
 
             # Progress Bar Paling Atas (selalu tampil)
             prog_w = int(w * min(t / max(duration, 0.1), 1.0))
-            draw.rectangle([0, 0, w, 7], fill=(30, 41, 59))
-            draw.rectangle([0, 0, prog_w, 7], fill=active_color)
+            draw.rectangle([0, 0, w, 10], fill=(30, 41, 59))
+            draw.rectangle([0, 0, prog_w, 10], fill=active_color)
 
             # MODE 1: INTRO HOOK PATTERN-INTERRUPT (0.0s .. 2.4s)
             if t < intro_dur:
                 frame.paste(hook_top_grad, (0, 7), hook_top_grad)
-                draw.line([(0, 567), (w, 567)], fill=accent, width=4)
+                draw.line([(0, 647), (w, 647)], fill=accent, width=4)
 
                 blink_on = int(t * 4) % 2 == 0
                 draw.rounded_rectangle([46, 36, 405, 84], radius=24, fill=(220, 38, 38), outline=(255, 255, 255), width=2)
@@ -1402,19 +1418,20 @@ def render_dual_host_podcast_video(
                 draw.text((96, 46), "BREAKING • PADUKA SAMBAS", font=f_pill, fill=(255, 255, 255))
 
                 hy = 122
-                for hl in hook_lines:
+                for hl_idx, hl in enumerate(hook_lines):
                     bb = f_hook_big.getbbox(hl)
                     hw = bb[2] - bb[0]
                     hx = max(46, (w - hw) // 2)
+                    hook_fill = (250, 204, 21) if hl_idx == len(hook_lines) - 1 else (255, 255, 255)
                     draw.text((hx + 3, hy + 3), hl, font=f_hook_big, fill=(0, 0, 0))
-                    draw.text((hx, hy), hl, font=f_hook_big, fill=(255, 255, 255))
-                    hy += 74
+                    draw.text((hx, hy), hl, font=f_hook_big, fill=hook_fill)
+                    hy += 88
 
                 bb_s = f_src.getbbox(src_label)
                 sw = bb_s[2] - bb_s[0]
                 sx = (w - sw - 28) // 2
-                draw.rounded_rectangle([sx, 488, sx + sw + 28, 528], radius=12, fill=(10, 15, 28), outline=accent, width=2)
-                draw.text((sx + 14, 497), src_label, font=f_src, fill=accent)
+                draw.rounded_rectangle([sx, 568, sx + sw + 28, 608], radius=12, fill=(10, 15, 28), outline=accent, width=2)
+                draw.text((sx + 14, 577), src_label, font=f_src, fill=accent)
 
                 # Subtitle tetap tampil jelas di tengah bawah saat intro!
                 if active_cue:
@@ -1430,8 +1447,8 @@ def render_dual_host_podcast_video(
                 continue
 
             # MODE 2: STUDIO PODCAST 2-HOST SAFE-ZONE (>= 2.4s)
-            frame.paste(top_overlay, (0, 7), top_overlay)
-            draw.line([(0, 231), (w, 231)], fill=accent, width=3)
+            frame.paste(top_overlay, (0, 10), top_overlay)
+            draw.line([(0, 258), (w, 258)], fill=accent, width=3)
 
             frame.paste(bottom_overlay, (0, 1080), bottom_overlay)
             draw.line([(0, 1080), (w, 1080)], fill=(51, 65, 85), width=2)
@@ -1441,7 +1458,7 @@ def render_dual_host_podcast_video(
             draw.rounded_rectangle([40, 24, 370, 66], radius=21, fill=(220, 38, 38), outline=(255, 255, 255), width=2)
             dot_col = (255, 255, 255) if blink_on else (252, 165, 165)
             draw.ellipse([58, 37, 74, 53], fill=dot_col)
-            draw.text((84, 33), "PODCAST KILAT • 2 HOST", font=f_pill, fill=(255, 255, 255))
+            draw.text((84, 33), "60 DETIK PADUKA", font=f_pill, fill=(255, 255, 255))
 
             draw.rounded_rectangle([w - 285, 24, w - 40, 66], radius=21, fill=(15, 23, 42), outline=accent, width=2)
             brand_txt = "PADUKA SAMBAS"
@@ -1457,14 +1474,14 @@ def render_dual_host_podcast_video(
                 tx = max(40, (w - tw) // 2)
                 draw.text((tx + 2, ty + 2), tl, font=f_impact_l, fill=(0, 0, 0))
                 draw.text((tx, ty), tl, font=f_impact_l, fill=(255, 255, 255))
-                ty += 46
+                ty += 52
 
             # Atribusi Sumber
             bb_s = f_src.getbbox(src_label)
             sw = bb_s[2] - bb_s[0]
             sx = (w - sw - 24) // 2
-            draw.rounded_rectangle([sx, 178, sx + sw + 24, 212], radius=10, fill=(10, 15, 28), outline=accent, width=1)
-            draw.text((sx + 12, 185), src_label, font=f_src, fill=(241, 245, 249))
+            draw.rounded_rectangle([sx, 196, sx + sw + 24, 230], radius=10, fill=(10, 15, 28), outline=accent, width=1)
+            draw.text((sx + 12, 203), src_label, font=f_src, fill=(241, 245, 249))
 
             # C. Subtitle Fleksibel Active-Word Highlight (Safe-Zone y=950)
             if active_cue:
@@ -1481,7 +1498,8 @@ def render_dual_host_podcast_video(
             p_sprite = (paduka_open if mouth_open else paduka_closed) if paduka_active else paduka_dim
             if paduka_active:
                 p_box = host_size_zoom
-                p_pos = (paduka_x - (p_box[0] - host_size[0]) // 2, host_y - (p_box[1] - host_size[1]) // 2)
+                bob = int(5 * math.sin(t * 5.6)) if word_is_sounding else 0
+                p_pos = (paduka_x - (p_box[0] - host_size[0]) // 2, host_y - (p_box[1] - host_size[1]) // 2 + bob)
                 p_mask = host_mask_lg
                 p_pad = 9
             else:
@@ -1490,9 +1508,9 @@ def render_dual_host_podcast_video(
                 p_pos = (paduka_x, host_y)
                 p_mask = host_mask_sm
                 p_pad = 3
-            draw.rounded_rectangle(
+            draw.ellipse(
                 [p_pos[0] - p_pad, p_pos[1] - p_pad, p_pos[0] + p_box[0] + p_pad, p_pos[1] + p_box[1] + p_pad],
-                radius=46, fill=paduka_border
+                fill=paduka_border
             )
             frame.paste(p_sprite, p_pos, p_mask)
 
@@ -1512,7 +1530,8 @@ def render_dual_host_podcast_video(
             l_sprite = (lara_open if mouth_open else lara_closed) if lara_active else lara_dim
             if lara_active:
                 l_box = host_size_zoom
-                l_pos = (lara_x - (l_box[0] - host_size[0]) // 2, host_y - (l_box[1] - host_size[1]) // 2)
+                bob = int(5 * math.sin(t * 5.6 + 1.2)) if word_is_sounding else 0
+                l_pos = (lara_x - (l_box[0] - host_size[0]) // 2, host_y - (l_box[1] - host_size[1]) // 2 + bob)
                 l_mask = host_mask_lg
                 l_pad = 9
             else:
@@ -1521,9 +1540,9 @@ def render_dual_host_podcast_video(
                 l_pos = (lara_x, host_y)
                 l_mask = host_mask_sm
                 l_pad = 3
-            draw.rounded_rectangle(
+            draw.ellipse(
                 [l_pos[0] - l_pad, l_pos[1] - l_pad, l_pos[0] + l_box[0] + l_pad, l_pos[1] + l_box[1] + l_pad],
-                radius=46, fill=lara_border
+                fill=lara_border
             )
             frame.paste(l_sprite, l_pos, l_mask)
 
@@ -1573,8 +1592,14 @@ def render_dual_host_podcast_video(
                     radius=6, fill=b_col
                 )
 
-            # E. Safe-Zone Debate CTA Pill (y=1468..1522, di atas zona caption Facebook!)
-            cta_text = "TIM PADUKA ATAU TIM LARA? KOMEN DI BAWAH!"
+            # E. CTA bertahap (y=1468..1522): tengah video ajak simpan/bagikan,
+            # akhir video baru ajak komentar dengan pertanyaan spesifik dialog.
+            if t >= duration - 9.0:
+                cta_text = "MENURUTMU GIMANA? KOMEN DI BAWAH!"
+            elif t >= duration * 0.55:
+                cta_text = "SIMPAN & BAGIKAN KE KELUARGA"
+            else:
+                cta_text = "60 DETIK PADUKA • UPDATE TIAP HARI"
             bb_cta = f_cta.getbbox(cta_text)
             cw = bb_cta[2] - bb_cta[0]
             cx_cta = (w - cw - 48) // 2
@@ -1604,7 +1629,7 @@ def render_dual_host_podcast_video(
         if res.returncode != 0:
             raise RuntimeError(f"FFmpeg render error: {res.stderr[-300:]}")
 
-        print(f"[+] Video Reels Podcast 2-Suara V3 berhasil dirender: {output_video_path} ({os.path.getsize(output_video_path)} bytes)")
+        print(f"[+] Video Reels Podcast 2-Suara V4 berhasil dirender: {output_video_path} ({os.path.getsize(output_video_path)} bytes)")
         return output_video_path
     finally:
         shutil.rmtree(tmp_frames_dir, ignore_errors=True)
