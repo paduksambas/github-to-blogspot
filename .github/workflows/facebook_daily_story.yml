@@ -6,10 +6,8 @@ on:
     - cron: '12 1,6,14 * * *'
 
     # 2. OPSI 2 (Sweeper Cadangan): Menit :22 jika menit :12 terlewat antrean server GitHub
-    - cron: '22 1,6,14 * * *'
 
     # 3. OPSI 3 (Sweeper Darurat): Menit :32 jika menit :12 dan :22 keduanya sempat tertunda
-    - cron: '32 1,6,14 * * *'
 
   workflow_dispatch:
     inputs:
