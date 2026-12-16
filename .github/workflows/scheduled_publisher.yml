@@ -3,13 +3,11 @@ name: Scheduled Draft Publisher (Blogger & Facebook)
 on:
   schedule:
     # 1. Trigger Jadwal Utama: Menit :30 (07:30, 12:30, 17:30, 20:30 WIB)
-    - cron: '30 0,5,10,13 * * *'
+    - cron: '30 0,10 * * *'
 
     # 2. OPSI 2 (Sweeper Cadangan): Menit :40 jika menit :30 terlewat antrean server GitHub
-    - cron: '40 0,5,10,13 * * *'
 
     # 3. OPSI 3 (Sweeper Darurat): Menit :50 jika menit :30 dan :40 keduanya sempat tertunda
-    - cron: '50 0,5,10,13 * * *'
 
   workflow_dispatch:
     inputs:
