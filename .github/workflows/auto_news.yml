@@ -5,7 +5,7 @@ on:
     # Berjalan otomatis setiap 3 jam sekali (8 kali sehari sepanjang siklus berita)
     # Waktu WIB: 01:00, 04:00, 07:00, 10:00, 13:00, 16:00, 19:00, 22:00 WIB
     # Waktu UTC: 18:00, 21:00, 00:00, 03:00, 06:00, 09:00, 12:00, 15:00 UTC
-    - cron: '0 */3 * * *'
+    - cron: '0 0,6,12 * * *'
   workflow_dispatch: # Bisa dijalankan manual kapan saja via tombol Run Workflow
 
 jobs:
