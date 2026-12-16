@@ -559,5 +559,23 @@
     "publish_id": "v_inbox_file~v2.7719928791149168641",
     "api_status": "SEND_TO_USER_INBOX",
     "privacy_level": "INBOX_DRAFT"
+  },
+  {
+    "slot_mode": "fyp",
+    "tiktok_api_mode": "inbox",
+    "title": "5 Berita Terpopuler Internasional Hari Ini",
+    "product_id": null,
+    "product_name": null,
+    "search_keywords": null,
+    "price_range": null,
+    "category": "World",
+    "url": "https://news.detik.com/internasional/d-8801141/5-berita-terpopuler-internasional-hari-ini",
+    "duration_sec": 32.0,
+    "compliance_passed": true,
+    "compliance_adjustments": 0,
+    "published_at": "2026-12-17 04:58:51 WIB",
+    "publish_id": "v_inbox_file~v2.7720024138362013717",
+    "api_status": "SEND_TO_USER_INBOX",
+    "privacy_level": "INBOX_DRAFT"
   }
 ]
