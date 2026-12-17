@@ -2,7 +2,8 @@
 title: "Timnas DOTA 2 Indonesia Santai Tanpa Beban Emas di WEC 2026"
 labels: ["Bola", "Tekno", "Hot"]
 description: "Timnas DOTA 2 Indonesia menegaskan tidak terbebani target medali emas di WEC 2026, fokus memberikan permainan terbaik untuk Merah Putih."
-status: "draft"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/timnas-dota-2-indonesia-santai-tanpa.html"
 date: "2026-12-17"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-17-timnas-dota-2-indonesia-santai-tanpa-beban-emas-di.jpg"
 source: "ANTARA News"
