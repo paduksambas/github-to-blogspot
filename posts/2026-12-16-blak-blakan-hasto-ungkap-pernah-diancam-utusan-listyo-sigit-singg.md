@@ -2,8 +2,9 @@
 title: "BLAK-BLAKAN! Hasto Ungkap Pernah Diancam Utusan Listyo Sigit, Singgung Penolakan Jokowi 3 Periode"
 labels: ['Kebijakan', 'Berita', 'Nasional & Breaking']
 description: "Analisis mendalam mengenai BLAK-BLAKAN! Hasto Ungkap Pernah Diancam Utusan Listyo Sigit, Singgung Penolakan Jokowi 3 Periode. Menelaah regulasi resmi,"
-status: "draft"
-date: "2026-12-16"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/blak-blakan-hasto-ungkap-pernah-diancam.html"
+date: "2026-12-17"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-16-blak-blakan-hasto-ungkap-pernah-diancam-utusan-listyo-sigit-singg.jpg"
 ---
 
