@@ -2,8 +2,9 @@
 title: "Mitchell Baker Hengkang, Striker Timnas Indonesia Jadi Incaran"
 labels: ["Bola", "Berita"]
 description: "Mitchell Baker resmi meninggalkan Georgetown, membuka spekulasi ketertarikan klub Inggris terhadap striker andalan Timnas Indonesia. Simak analisis lengkapnya."
-status: "draft"
-date: "2026-12-16"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/mitchell-baker-hengkang-striker-timnas.html"
+date: "2026-12-17"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-16-mitchell-baker-hengkang-striker-timnas-indonesia-j.jpg"
 source: "Pontianak Post"
 ---
