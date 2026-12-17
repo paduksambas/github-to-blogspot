@@ -595,5 +595,23 @@
     "publish_id": "v_inbox_file~v2.7720173209552504838",
     "api_status": "SEND_TO_USER_INBOX",
     "privacy_level": "INBOX_DRAFT"
+  },
+  {
+    "slot_mode": "fyp",
+    "tiktok_api_mode": "inbox",
+    "title": "46 WNI jadi tentara bayaran Rusia, 2 tewas, 2 berhasil",
+    "product_id": null,
+    "product_name": null,
+    "search_keywords": null,
+    "price_range": null,
+    "category": "Indonesia",
+    "url": "https://www.cna.id/indonesia/46-wni-tentara-bayaran-rusia-kemlu-54406",
+    "duration_sec": 31.6,
+    "compliance_passed": true,
+    "compliance_adjustments": 0,
+    "published_at": "2026-12-18 01:42:31 WIB",
+    "publish_id": "v_inbox_file~v2.7720345078493218868",
+    "api_status": "SEND_TO_USER_INBOX",
+    "privacy_level": "INBOX_DRAFT"
   }
 ]
