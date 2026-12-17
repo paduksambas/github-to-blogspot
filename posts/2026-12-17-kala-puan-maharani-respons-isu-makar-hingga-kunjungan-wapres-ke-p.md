@@ -2,7 +2,8 @@
 title: "Kala Puan Maharani Respons Isu Makar hingga Kunjungan Wapres ke Papua"
 labels: ['Nasional & Breaking', 'Berita', 'Kebijakan']
 description: "Liputan video resmi dari YouTube Kompas TV: Kala Puan Maharani Respons Isu Makar hingga Kunjungan Wapres ke Papua"
-status: "draft"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/kala-puan-maharani-respons-isu-makar.html"
 date: "2026-12-17"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-17-kala-puan-maharani-respons-isu-makar-hingga-kunjungan-wapres-ke-p.jpg"
 ---
