@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-17 13:15:39 WIB",
+  "timestamp": "2026-12-17 13:32:43 WIB",
   "overall_system_status": "OPERATIONAL_WITH_FALLBACKS",
   "is_immortal_ready": true,
   "diagnostics": {
@@ -8,12 +8,12 @@
       "message": "Token Page aktif untuk 'Paduka Sambas' (ID: 128057603730117).",
       "page_name": "Paduka Sambas",
       "is_permanent": true,
-      "latency_ms": 179
+      "latency_ms": 446
     },
     "gemini_ai": {
       "status": "HEALTHY",
       "message": "Gemini API siap dan aktif (50 model tersedia).",
-      "latency_ms": 142
+      "latency_ms": 117
     },
     "youtube_extractor": {
       "status": "HEALTHY",
@@ -27,8 +27,8 @@
     "news_feeds": {
       "status": "WARNING",
       "total_tested": 8,
-      "healthy_count": 4,
-      "dead_count": 4,
+      "healthy_count": 3,
+      "dead_count": 5,
       "dead_feeds": [
         {
           "name": "YouTube Kompas TV",
@@ -38,6 +38,11 @@
         {
           "name": "YouTube Narasi Newsroom",
           "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCnOf30K0d0e8M7mc4FUzR0A",
+          "error": "HTTP Error 503: Service Unavailable"
+        },
+        {
+          "name": "YouTube Metro TV",
+          "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCzl0OrB3-ehunyotIQvK77A",
           "error": "HTTP Error 503: Service Unavailable"
         },
         {
@@ -53,29 +58,29 @@
       ],
       "sample_healthy_feeds": [
         {
-          "name": "YouTube Metro TV",
-          "latency_ms": 26
-        },
-        {
           "name": "Google Trends Indonesia",
-          "latency_ms": 194
+          "latency_ms": 925
         },
         {
           "name": "Kumparan News",
-          "latency_ms": 946
+          "latency_ms": 818
+        },
+        {
+          "name": "MSN / Microsoft News Indonesia",
+          "latency_ms": 225
         }
       ],
-      "message": "4/8 feed berita online dan responsif."
+      "message": "3/8 feed berita online dan responsif."
     },
     "github_cron_heartbeat": {
       "status": "HEALTHY",
-      "last_heartbeat": "2026-12-17 13:15:43 WIB",
+      "last_heartbeat": "2026-12-17 13:32:47 WIB",
       "protection_status": "IMMORTAL_ACTIVE",
       "message": "Denyut nadi (Heartbeat) otomatis aktif. GitHub tidak akan pernah menonaktifkan cron."
     },
     "storage_integrity": {
       "status": "HEALTHY",
-      "total_published_history_records": 507,
+      "total_published_history_records": 508,
       "valid_files": [
         {
           "file": "facebook_published_history.json",
@@ -83,7 +88,7 @@
         },
         {
           "file": "facebook_story_history.json",
-          "count": 83
+          "count": 84
         },
         {
           "file": "facebook_text_history.json",
@@ -99,7 +104,7 @@
         }
       ],
       "corrupted_files": [],
-      "message": "Integritas data 100% aman (507 riwayat publikasi tersimpan rapi)."
+      "message": "Integritas data 100% aman (508 riwayat publikasi tersimpan rapi)."
     }
   }
 }
