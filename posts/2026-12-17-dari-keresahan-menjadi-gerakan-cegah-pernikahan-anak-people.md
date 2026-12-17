@@ -2,7 +2,8 @@
 title: "Dari Keresahan menjadi Gerakan Cegah Pernikahan Anak | People"
 labels: ['Berita', 'Kebijakan', 'Investigasi & Publik']
 description: "Ketahui gerakan cegah pernikahan anak yang diangkat Narasi Newsroom. Dari keresahan warga menjadi aksi nyata melindungi masa depan generasi muda."
-status: "draft"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/dari-keresahan-menjadi-gerakan-cegah.html"
 date: "2026-12-17"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-17-dari-keresahan-menjadi-gerakan-cegah-pernikahan-anak-people.jpg"
 ---
