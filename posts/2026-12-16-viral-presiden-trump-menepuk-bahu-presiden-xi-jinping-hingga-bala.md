@@ -2,8 +2,9 @@
 title: "Viral Presiden Trump Menepuk Bahu Presiden Xi Jinping, hingga Balasan Jempol"
 labels: ['Berita', 'Nasional & Breaking', 'Kebijakan']
 description: "Analisis mendalam mengenai Viral Presiden Trump Menepuk Bahu Presiden Xi Jinping, hingga Balasan Jempol. Menelaah regulasi resmi, fakta lapangan, dan "
-status: "draft"
-date: "2026-12-16"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/viral-presiden-trump-menepuk-bahu.html"
+date: "2026-12-18"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-16-viral-presiden-trump-menepuk-bahu-presiden-xi-jinping-hingga-bala.jpg"
 ---
 
