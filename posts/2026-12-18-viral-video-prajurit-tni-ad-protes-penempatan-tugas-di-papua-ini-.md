@@ -2,7 +2,8 @@
 title: "Viral Video Prajurit TNI Ad Protes Penempatan Tugas di Papua, Ini Tanggapan Kadispenad"
 labels: ['Berita', 'Nasional & Breaking', 'Kebijakan']
 description: "Simak tanggapan resmi Kadispenad menanggapi video viral prajurit TNI AD yang memprotes penempatan tugas ke Papua bersumber dari liputan Kompas TV."
-status: "draft"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/viral-video-prajurit-tni-ad-protes.html"
 date: "2026-12-18"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-18-viral-video-prajurit-tni-ad-protes-penempatan-tugas-di-papua-ini-.jpg"
 ---
