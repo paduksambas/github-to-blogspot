@@ -2833,5 +2833,40 @@
         "code": 200
       }
     }
+  },
+  "padukasambas.blogspot.com/2026/12/john-herdman-bidik-piala-dunia-2030.html": {
+    "title": "John Herdman Bidik Piala Dunia 2030 Usai Raih Anugerah VIVA 2026",
+    "url": "https://padukasambas.blogspot.com/2026/12/john-herdman-bidik-piala-dunia-2030.html",
+    "pushed_at": "2026-12-18 12:44:22 WIB",
+    "google_websub": {
+      "https://pubsubhubbub.appspot.com/": {
+        "status": "success",
+        "code": 204,
+        "msg": "Publish signal accepted by hub"
+      },
+      "https://pubsubhubbub.superfeedr.com/": {
+        "status": "success",
+        "code": 204,
+        "msg": "Publish signal accepted by hub"
+      }
+    },
+    "indexnow": {
+      "https://api.indexnow.org/indexnow": {
+        "status": "success",
+        "code": 202,
+        "urls_count": 1
+      },
+      "https://www.bing.com/indexnow": {
+        "status": "success",
+        "code": 202,
+        "urls_count": 1
+      }
+    },
+    "aggregators": {
+      "pingomatic": {
+        "status": "success",
+        "code": 200
+      }
+    }
   }
 }

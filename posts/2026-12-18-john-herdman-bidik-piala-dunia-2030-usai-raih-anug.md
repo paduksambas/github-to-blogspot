@@ -2,7 +2,8 @@
 title: "John Herdman Bidik Piala Dunia 2030 Usai Raih Anugerah VIVA 2026"
 labels: ["Bola", "Hot"]
 description: "John Herdman tegaskan ambisi bawa Timnas Indonesia lolos Piala Dunia 2030 usai sabet anugerah bergengsi VIVA.co.id 2026."
-status: "draft"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/john-herdman-bidik-piala-dunia-2030.html"
 date: "2026-12-18"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-18-john-herdman-bidik-piala-dunia-2030-usai-raih-anug.jpg"
 source: "VIVA.co.id"
