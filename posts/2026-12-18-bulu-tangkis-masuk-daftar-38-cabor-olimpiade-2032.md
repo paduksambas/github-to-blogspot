@@ -2,7 +2,8 @@
 title: "Bulu Tangkis Masuk Daftar 38 Cabor Olimpiade 2032"
 labels: ["Bola", "Hot"]
 description: "Bulu tangkis resmi masuk daftar 38 cabor rekomendasi Olimpiade Brisbane 2032, dengan keputusan final IOC dijadwalkan pada April 2027 mendatang."
-status: "draft"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/bulu-tangkis-masuk-daftar-38-cabor.html"
 date: "2026-12-18"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-18-bulu-tangkis-masuk-daftar-38-cabor-olimpiade-2032.jpg"
 source: "Tribunnews.com"
