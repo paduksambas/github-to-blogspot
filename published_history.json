@@ -1500,5 +1500,13 @@
     "created_at": "2026-12-18 20:00:53 WIB",
     "published_at": null,
     "status": "draft_ready"
+  },
+  "https://www.youtube.com/watch?v=3QpBOnvtrdI": {
+    "title": "Pertahankan Ponsel, Warga Terseret Motor Penjambret hingga 500 Meter di Jatinegara | KOMPAS MALAM",
+    "md_path": "posts/2026-12-18-pertahankan-ponsel-warga-terseret-motor-penjambret-hingga-500-met.md",
+    "banner_path": "posts/images/2026-12-18-pertahankan-ponsel-warga-terseret-motor-penjambret-hingga-500-met.jpg",
+    "created_at": "2026-12-18 23:03:09 WIB",
+    "published_at": null,
+    "status": "draft_ready"
   }
 }
