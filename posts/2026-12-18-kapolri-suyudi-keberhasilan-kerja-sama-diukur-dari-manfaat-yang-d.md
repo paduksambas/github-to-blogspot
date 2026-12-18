@@ -2,7 +2,8 @@
 title: "Kapolri Suyudi: Keberhasilan Kerja Sama Diukur dari Manfaat yang Dirasakan Masyarakat"
 labels: ['Nasional & Breaking', 'Berita', 'Kebijakan']
 description: "Liputan video resmi dari YouTube Kompas TV: Kapolri Suyudi: Keberhasilan Kerja Sama Diukur dari Manfaat yang Dirasakan Masyarakat"
-status: "draft"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/kapolri-suyudi-keberhasilan-kerja-sama.html"
 date: "2026-12-18"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-18-kapolri-suyudi-keberhasilan-kerja-sama-diukur-dari-manfaat-yang-d.jpg"
 ---
