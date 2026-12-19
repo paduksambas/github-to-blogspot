@@ -2,8 +2,9 @@
 title: "Pertahankan Ponsel, Warga Terseret Motor Penjambret hingga 500 Meter di Jatinegara | KOMPAS MALAM"
 labels: ['Nasional & Breaking', 'Berita', 'Kebijakan']
 description: "Seorang warga terseret motor sejauh 500 meter saat mempertahankan ponsel dari jambret di Jatinegara. Simak kronologi dan tips keamanan dari Paduka Sam"
-status: "draft"
-date: "2026-12-18"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/pertahankan-ponsel-warga-terseret-motor.html"
+date: "2026-12-19"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-18-pertahankan-ponsel-warga-terseret-motor-penjambret-hingga-500-met.jpg"
 ---
 
