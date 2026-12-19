@@ -1589,5 +1589,13 @@
     "created_at": "2026-12-19 20:00:45 WIB",
     "published_at": null,
     "status": "draft_ready"
+  },
+  "https://www.youtube.com/watch?v=5MeXAM-wxUY": {
+    "title": "Wisata Malam Bangkok! Menjelajahi Asiatique The Riverfront Thailand",
+    "md_path": "posts/2026-12-19-wisata-malam-bangkok-menjelajahi-asiatique-the-riverfront-thailan.md",
+    "banner_path": "posts/images/2026-12-19-wisata-malam-bangkok-menjelajahi-asiatique-the-riverfront-thailan.jpg",
+    "created_at": "2026-12-19 22:21:14 WIB",
+    "published_at": null,
+    "status": "draft_ready"
   }
 }
