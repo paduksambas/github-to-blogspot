@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18 09:07:27 WIB",
+  "updated_at": "2026-12-19 08:59:16 WIB",
   "market": "Indonesia (TikTok Shop Affiliate)",
   "methodology": "Kurasi produk impulse-buying & high-conversion TikTok Shop Indonesia (Sweet Spot Rp30rb-Rp250rb, Komisi 8%-25%, Rating target >=4.8) + Sinkronisasi Radar Tren Berita/Pencarian Indonesia.",
   "golden_rules": [
@@ -104,7 +104,7 @@
       "recommended_post_time_wib": "11:30 & 17:30 WIB",
       "live_trend_boost": 8,
       "total_priority_score": 95.5,
-      "live_trend_hook": "Jajal Langsung Ray-Ban Meta Gen 3, Bisakah Gantikan Smartphone? - CNN Indonesia",
+      "live_trend_hook": "banjir",
       "enabled": true
     },
     {
@@ -142,7 +142,7 @@
       "recommended_post_time_wib": "16:30 & 20:00 WIB",
       "live_trend_boost": 8,
       "total_priority_score": 94.9,
-      "live_trend_hook": "Jajal Langsung Ray-Ban Meta Gen 3, Bisakah Gantikan Smartphone? - CNN Indonesia",
+      "live_trend_hook": "banjir",
       "enabled": true
     },
     {
@@ -316,7 +316,7 @@
       "recommended_post_time_wib": "12:00 & 19:00 WIB",
       "live_trend_boost": 8,
       "total_priority_score": 93.4,
-      "live_trend_hook": "Jajal Langsung Ray-Ban Meta Gen 3, Bisakah Gantikan Smartphone? - CNN Indonesia",
+      "live_trend_hook": "banjir",
       "enabled": true
     },
     {
@@ -430,7 +430,7 @@
       "recommended_post_time_wib": "12:00 & 18:30 WIB",
       "live_trend_boost": 8,
       "total_priority_score": 91.4,
-      "live_trend_hook": "Jajal Langsung Ray-Ban Meta Gen 3, Bisakah Gantikan Smartphone? - CNN Indonesia",
+      "live_trend_hook": "banjir",
       "enabled": true
     }
   ],
