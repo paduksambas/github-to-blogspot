@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-19 13:00:57 WIB",
+  "timestamp": "2026-12-19 13:16:12 WIB",
   "overall_system_status": "OPERATIONAL_WITH_FALLBACKS",
   "is_immortal_ready": true,
   "diagnostics": {
@@ -8,12 +8,12 @@
       "message": "Token Page aktif untuk 'Paduka Sambas' (ID: 128057603730117).",
       "page_name": "Paduka Sambas",
       "is_permanent": true,
-      "latency_ms": 376
+      "latency_ms": 165
     },
     "gemini_ai": {
       "status": "HEALTHY",
       "message": "Gemini API siap dan aktif (50 model tersedia).",
-      "latency_ms": 70
+      "latency_ms": 99
     },
     "youtube_extractor": {
       "status": "HEALTHY",
@@ -59,28 +59,28 @@
       "sample_healthy_feeds": [
         {
           "name": "Google Trends Indonesia",
-          "latency_ms": 168
+          "latency_ms": 357
         },
         {
           "name": "Kumparan News",
-          "latency_ms": 946
+          "latency_ms": 717
         },
         {
           "name": "MSN / Microsoft News Indonesia",
-          "latency_ms": 160
+          "latency_ms": 221
         }
       ],
       "message": "3/8 feed berita online dan responsif."
     },
     "github_cron_heartbeat": {
       "status": "HEALTHY",
-      "last_heartbeat": "2026-12-19 13:01:01 WIB",
+      "last_heartbeat": "2026-12-19 13:16:15 WIB",
       "protection_status": "IMMORTAL_ACTIVE",
       "message": "Denyut nadi (Heartbeat) otomatis aktif. GitHub tidak akan pernah menonaktifkan cron."
     },
     "storage_integrity": {
       "status": "HEALTHY",
-      "total_published_history_records": 551,
+      "total_published_history_records": 552,
       "valid_files": [
         {
           "file": "facebook_published_history.json",
@@ -88,7 +88,7 @@
         },
         {
           "file": "facebook_story_history.json",
-          "count": 89
+          "count": 90
         },
         {
           "file": "facebook_text_history.json",
@@ -104,7 +104,7 @@
         }
       ],
       "corrupted_files": [],
-      "message": "Integritas data 100% aman (551 riwayat publikasi tersimpan rapi)."
+      "message": "Integritas data 100% aman (552 riwayat publikasi tersimpan rapi)."
     }
   }
 }
