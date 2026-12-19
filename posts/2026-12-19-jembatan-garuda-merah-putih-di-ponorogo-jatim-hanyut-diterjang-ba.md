@@ -2,7 +2,8 @@
 title: "Jembatan Garuda Merah Putih di Ponorogo Jatim, Hanyut Diterjang Banjir | KOMPAS PETANG"
 labels: ['Berita', 'Nasional & Breaking', 'Kebijakan']
 description: "Simak informasi lengkap tentang jembatan Garuda Merah Putih di Ponorogo Jatim yang hanyut diterjang banjir berdasarkan liputan resmi Kompas TV."
-status: "draft"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/jembatan-garuda-merah-putih-di-ponorogo.html"
 date: "2026-12-19"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-19-jembatan-garuda-merah-putih-di-ponorogo-jatim-hanyut-diterjang-ba.jpg"
 ---
