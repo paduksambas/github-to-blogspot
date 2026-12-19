@@ -1576,5 +1576,13 @@
     "created_at": "2026-12-19 11:45:22 WIB",
     "published_at": null,
     "status": "draft_ready"
+  },
+  "https://www.youtube.com/watch?v=HhFffE5Tkgo": {
+    "title": "Jembatan Garuda Merah Putih di Ponorogo Jatim, Hanyut Diterjang Banjir | KOMPAS PETANG",
+    "md_path": "posts/2026-12-19-jembatan-garuda-merah-putih-di-ponorogo-jatim-hanyut-diterjang-ba.md",
+    "banner_path": "posts/images/2026-12-19-jembatan-garuda-merah-putih-di-ponorogo-jatim-hanyut-diterjang-ba.jpg",
+    "created_at": "2026-12-19 20:00:45 WIB",
+    "published_at": null,
+    "status": "draft_ready"
   }
 }
