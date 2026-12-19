@@ -2,7 +2,8 @@
 title: "Jadwal Lengkap Timnas Indonesia 2027: Misi Besar di Asia"
 labels: ["Bola", "Berita"]
 description: "Simak jadwal lengkap Timnas Indonesia sepanjang tahun 2027, mencakup FIFA Matchday hingga target besar di Piala Asia demi dongkrak peringkat FIFA."
-status: "draft"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/jadwal-lengkap-timnas-indonesia-2027.html"
 date: "2026-12-19"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-19-jadwal-lengkap-timnas-indonesia-2027-misi-besar-di.jpg"
 source: "MetroTVNews.com"
