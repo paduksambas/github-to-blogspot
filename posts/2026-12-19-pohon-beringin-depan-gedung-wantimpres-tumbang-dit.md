@@ -2,7 +2,8 @@
 title: "Pohon Beringin Depan Gedung Wantimpres Tumbang Diterjang Hujan"
 labels: ["Berita", "Hot"]
 description: "Pohon beringin besar di depan Gedung Wantimpres tumbang akibat hujan deras disertai angin kencang, memicu kemacetan arus lalu lintas."
-status: "draft"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/pohon-beringin-depan-gedung-wantimpres.html"
 date: "2026-12-19"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-19-pohon-beringin-depan-gedung-wantimpres-tumbang-dit.jpg"
 source: "Media Nasional"
