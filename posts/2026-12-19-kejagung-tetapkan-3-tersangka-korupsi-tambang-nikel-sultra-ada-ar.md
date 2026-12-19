@@ -2,7 +2,8 @@
 title: "Kejagung Tetapkan 3 Tersangka Korupsi Tambang Nikel Sultra, Ada Arif Kurniawan"
 labels: ['Kebijakan', 'Berita', 'Nasional & Breaking']
 description: "Liputan video resmi dari YouTube Kompas TV: [FULL] Kejagung Tetapkan 3 Tersangka Korupsi Tambang Nikel Sultra, Ada Arif Kurniawan"
-status: "draft"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/kejagung-tetapkan-3-tersangka-korupsi.html"
 date: "2026-12-19"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-19-kejagung-tetapkan-3-tersangka-korupsi-tambang-nikel-sultra-ada-ar.jpg"
 ---
