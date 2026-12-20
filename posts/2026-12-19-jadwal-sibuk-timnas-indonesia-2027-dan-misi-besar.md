@@ -2,8 +2,9 @@
 title: "Jadwal Sibuk Timnas Indonesia 2027 dan Misi Besar Asia"
 labels: ["Bola", "Berita"]
 description: "Simak daftar pertandingan Timnas Indonesia tahun 2027 dengan agenda padat dan misi besar di kancah sepak bola Asia yang sarat tantangan."
-status: "draft"
-date: "2026-12-19"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/jadwal-sibuk-timnas-indonesia-2027-dan.html"
+date: "2026-12-20"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-19-jadwal-sibuk-timnas-indonesia-2027-dan-misi-besar.jpg"
 source: "Suara Surabaya"
 ---
