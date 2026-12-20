@@ -685,5 +685,23 @@
     "publish_id": "v_inbox_file~v2.7721275908547577908",
     "api_status": "SEND_TO_USER_INBOX",
     "privacy_level": "INBOX_DRAFT"
+  },
+  {
+    "slot_mode": "fyp",
+    "tiktok_api_mode": "inbox",
+    "title": "2 Ilmuwan Iran Tewas dalam Ledakan, Diduga Jadi Target",
+    "product_id": null,
+    "product_name": null,
+    "search_keywords": null,
+    "price_range": null,
+    "category": "World",
+    "url": "https://www.cnnindonesia.com/internasional/20261220225211-120-1441181/2-ilmuwan-iran-tewas-dalam-ledakan-diduga-jadi-target-pembunuhan",
+    "duration_sec": 31.5,
+    "compliance_passed": true,
+    "compliance_adjustments": 0,
+    "published_at": "2026-12-21 00:59:13 WIB",
+    "publish_id": "v_inbox_file~v2.7721446854978684948",
+    "api_status": "SEND_TO_USER_INBOX",
+    "privacy_level": "INBOX_DRAFT"
   }
 ]
