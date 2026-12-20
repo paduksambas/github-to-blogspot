@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-20 21:15:49 WIB",
+  "timestamp": "2026-12-20 21:32:40 WIB",
   "overall_system_status": "100_PERCENT_IMMORTAL_HEALTHY",
   "is_immortal_ready": true,
   "diagnostics": {
@@ -8,12 +8,12 @@
       "message": "Token Page aktif untuk 'Paduka Sambas' (ID: 128057603730117).",
       "page_name": "Paduka Sambas",
       "is_permanent": true,
-      "latency_ms": 143
+      "latency_ms": 312
     },
     "gemini_ai": {
       "status": "HEALTHY",
       "message": "Gemini API siap dan aktif (50 model tersedia).",
-      "latency_ms": 75
+      "latency_ms": 87
     },
     "youtube_extractor": {
       "status": "HEALTHY",
@@ -33,32 +33,32 @@
       "sample_healthy_feeds": [
         {
           "name": "YouTube Kompas TV",
-          "latency_ms": 12
+          "latency_ms": 97
         },
         {
           "name": "YouTube Narasi Newsroom",
-          "latency_ms": 66
+          "latency_ms": 85
         },
         {
           "name": "YouTube Metro TV",
-          "latency_ms": 11
+          "latency_ms": 87
         }
       ],
       "message": "8/8 feed berita online dan responsif."
     },
     "github_cron_heartbeat": {
       "status": "HEALTHY",
-      "last_heartbeat": "2026-12-20 21:15:52 WIB",
+      "last_heartbeat": "2026-12-20 21:32:44 WIB",
       "protection_status": "IMMORTAL_ACTIVE",
       "message": "Denyut nadi (Heartbeat) otomatis aktif. GitHub tidak akan pernah menonaktifkan cron."
     },
     "storage_integrity": {
       "status": "HEALTHY",
-      "total_published_history_records": 586,
+      "total_published_history_records": 587,
       "valid_files": [
         {
           "file": "facebook_published_history.json",
-          "count": 173
+          "count": 174
         },
         {
           "file": "facebook_story_history.json",
@@ -78,7 +78,7 @@
         }
       ],
       "corrupted_files": [],
-      "message": "Integritas data 100% aman (586 riwayat publikasi tersimpan rapi)."
+      "message": "Integritas data 100% aman (587 riwayat publikasi tersimpan rapi)."
     }
   }
 }
