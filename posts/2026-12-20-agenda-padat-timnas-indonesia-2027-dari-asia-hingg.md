@@ -2,7 +2,8 @@
 title: "Agenda Padat Timnas Indonesia 2027: Dari Asia Hingga Dunia"
 labels: ["Bola", "Berita"]
 description: "Simak jadwal lengkap pertandingan internasional Timnas Indonesia tahun 2027, mulai dari perjuangan di Piala Asia hingga kualifikasi Piala Dunia."
-status: "draft"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/agenda-padat-timnas-indonesia-2027-dari.html"
 date: "2026-12-20"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-20-agenda-padat-timnas-indonesia-2027-dari-asia-hingg.jpg"
 source: "https://janalokajournal.id/"
