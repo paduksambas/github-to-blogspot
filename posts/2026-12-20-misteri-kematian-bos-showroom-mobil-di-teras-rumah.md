@@ -2,7 +2,8 @@
 title: "Misteri Kematian Bos Showroom Mobil di Teras Rumah Enji Baskoro"
 labels: ["Berita", "Hot"]
 description: "Investigasi kematian bos showroom mobil di teras rumah Enji Baskoro memicu tanda tanya besar. Polisi periksa saksi dan kumpulkan bukti."
-status: "draft"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/misteri-kematian-bos-showroom-mobil-di.html"
 date: "2026-12-20"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-20-misteri-kematian-bos-showroom-mobil-di-teras-rumah.jpg"
 source: "Media Nasional"
