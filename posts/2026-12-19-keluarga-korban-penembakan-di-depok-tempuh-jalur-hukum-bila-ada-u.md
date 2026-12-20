@@ -2,8 +2,9 @@
 title: "Keluarga Korban Penembakan di Depok Tempuh Jalur Hukum Bila Ada Unsur Pembunuhan"
 labels: ['Nasional & Breaking', 'Kebijakan', 'Berita']
 description: "Keluarga korban penembakan di Depok tegaskan akan menempuh jalur hukum jika ditemukan unsur pembunuhan. Simak kabar terbaru dari sumber terpercaya."
-status: "draft"
-date: "2026-12-19"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/keluarga-korban-penembakan-di-depok.html"
+date: "2026-12-20"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-19-keluarga-korban-penembakan-di-depok-tempuh-jalur-hukum-bila-ada-u.jpg"
 ---
 
