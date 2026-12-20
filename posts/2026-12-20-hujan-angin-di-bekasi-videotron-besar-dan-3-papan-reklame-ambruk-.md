@@ -2,7 +2,8 @@
 title: "Hujan Angin di Bekasi, Videotron Besar dan 3 Papan Reklame Ambruk | KOMPAS MALAM"
 labels: ['Nasional & Breaking', 'Kebijakan', 'Berita']
 description: "Peristiwa cuaca ekstrem berupa hujan angin di Bekasi mengakibatkan satu videotron besar dan tiga papan reklame ambruk berdasarkan liputan Kompas TV."
-status: "draft"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/hujan-angin-di-bekasi-videotron-besar.html"
 date: "2026-12-20"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-20-hujan-angin-di-bekasi-videotron-besar-dan-3-papan-reklame-ambruk-.jpg"
 ---
