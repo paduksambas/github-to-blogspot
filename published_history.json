@@ -1756,5 +1756,17 @@
       "Berita",
       "Kebijakan"
     ]
+  },
+  "berita politik hari ini nasional - kabar pemilu hingga pilkada indonesia": {
+    "title": "Dinamika Politik Nasional: Dari Pemilu hingga Pilkada",
+    "published_title": "Dinamika Politik Nasional: Dari Pemilu hingga Pilkada",
+    "file": "posts/2026-12-21-dinamika-politik-nasional-dari-pemilu-hingga-pilka.md",
+    "md_path": "posts/2026-12-21-dinamika-politik-nasional-dari-pemilu-hingga-pilka.md",
+    "thumbnail": "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-21-dinamika-politik-nasional-dari-pemilu-hingga-pilka.jpg",
+    "bg_image": "",
+    "original_url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b293abb2ce74a4ebe2fab6eeaeb5346&url=https%3a%2f%2fwww.liputan6.com%2fnews%2fpolitik&c=7758719246773479753&mkt=en-us",
+    "created_at": "2026-12-21 14:42:32 WIB",
+    "published_at": null,
+    "status": "draft_ready"
   }
 }
