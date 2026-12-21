@@ -2,8 +2,9 @@
 title: "Dinamika Politik Nasional: Dari Pemilu hingga Pilkada"
 labels: ["Berita", "Hot"]
 description: "Analisis mendalam seputar dinamika politik nasional Indonesia, mulai dari evaluasi pemilu hingga peta kekuatan kontestasi pilkada terbaru."
-status: "draft"
-date: "2026-12-21"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/dinamika-politik-nasional-dari-pemilu.html"
+date: "2026-12-22"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-21-dinamika-politik-nasional-dari-pemilu-hingga-pilka.jpg"
 source: "Kabar Pemilu Hingga Pilkada Indonesia"
 ---

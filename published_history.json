@@ -1766,7 +1766,12 @@
     "bg_image": "",
     "original_url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b293abb2ce74a4ebe2fab6eeaeb5346&url=https%3a%2f%2fwww.liputan6.com%2fnews%2fpolitik&c=7758719246773479753&mkt=en-us",
     "created_at": "2026-12-21 14:42:32 WIB",
-    "published_at": null,
-    "status": "draft_ready"
+    "published_at": "2026-12-22 02:53:44",
+    "status": "published",
+    "blogger_url": "https://padukasambas.blogspot.com/2026/12/dinamika-politik-nasional-dari-pemilu.html",
+    "labels": [
+      "Berita",
+      "Hot"
+    ]
   }
 }
