@@ -2,7 +2,8 @@
 title: "Dokter Forensik UI & Peneliti ISESS Soal Upaya Otopsi Ulang Kematian Bos Showroom di Depok"
 labels: ['Nasional & Breaking', 'Berita', 'Kebijakan']
 description: "Simak analisis Dokter Forensik UI dan Peneliti ISESS terkait rencana otopsi ulang kasus kematian bos showroom di Depok demi transparansi hukum."
-status: "draft"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/dokter-forensik-ui-peneliti-isess-soal.html"
 date: "2026-12-21"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-21-dokter-forensik-ui-peneliti-isess-soal-upaya-otopsi-ulang-kematia.jpg"
 ---

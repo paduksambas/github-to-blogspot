@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-21 20:30:46 WIB",
+  "timestamp": "2026-12-21 20:46:04 WIB",
   "overall_system_status": "100_PERCENT_IMMORTAL_HEALTHY",
   "is_immortal_ready": true,
   "diagnostics": {
@@ -8,12 +8,12 @@
       "message": "Token Page aktif untuk 'Paduka Sambas' (ID: 128057603730117).",
       "page_name": "Paduka Sambas",
       "is_permanent": true,
-      "latency_ms": 284
+      "latency_ms": 200
     },
     "gemini_ai": {
       "status": "HEALTHY",
       "message": "Gemini API siap dan aktif (50 model tersedia).",
-      "latency_ms": 108
+      "latency_ms": 73
     },
     "youtube_extractor": {
       "status": "HEALTHY",
@@ -33,11 +33,11 @@
       "sample_healthy_feeds": [
         {
           "name": "YouTube Kompas TV",
-          "latency_ms": 287
+          "latency_ms": 74
         },
         {
           "name": "YouTube Narasi Newsroom",
-          "latency_ms": 263
+          "latency_ms": 81
         },
         {
           "name": "YouTube Metro TV",
@@ -48,7 +48,7 @@
     },
     "github_cron_heartbeat": {
       "status": "HEALTHY",
-      "last_heartbeat": "2026-12-21 20:30:49 WIB",
+      "last_heartbeat": "2026-12-21 20:46:07 WIB",
       "protection_status": "IMMORTAL_ACTIVE",
       "message": "Denyut nadi (Heartbeat) otomatis aktif. GitHub tidak akan pernah menonaktifkan cron."
     },
