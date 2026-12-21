@@ -2,7 +2,8 @@
 title: "Blokade Pelabuhan Ketapang Dibuka, Antrean Truk Mulai Menyeberang ke Bali | SAPA MALAM"
 labels: ['Kebijakan', 'Nasional & Breaking', 'Berita']
 description: "Liputan video resmi dari YouTube Kompas TV: Blokade Pelabuhan Ketapang Dibuka, Antrean Truk Mulai Menyeberang ke Bali | SAPA MALAM"
-status: "draft"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/blokade-pelabuhan-ketapang-dibuka.html"
 date: "2026-12-21"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-21-blokade-pelabuhan-ketapang-dibuka-antrean-truk-mulai-menyeberang-.jpg"
 ---
