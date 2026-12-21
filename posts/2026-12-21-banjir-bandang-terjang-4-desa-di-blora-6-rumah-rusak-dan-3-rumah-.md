@@ -2,7 +2,8 @@
 title: "Banjir Bandang Terjang 4 Desa di Blora, 6 Rumah Rusak dan 3 Rumah Roboh | SAPA SIANG"
 labels: ['Berita', 'Kebijakan', 'Nasional & Breaking']
 description: "Banjir bandang melanda empat desa di Blora, Jawa Tengah. Enam rumah rusak dan tiga lainnya roboh akibat terjangan air bah yang datang tiba-tiba."
-status: "draft"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/banjir-bandang-terjang-4-desa-di-blora.html"
 date: "2026-12-21"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-21-banjir-bandang-terjang-4-desa-di-blora-6-rumah-rusak-dan-3-rumah-.jpg"
 ---
