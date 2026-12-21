@@ -2,7 +2,8 @@
 title: "ASEAN DEFA Resmi Diteken di Manila, Indonesia Motor Ekonomi Digital"
 labels: ["Berita", "Bisnis"]
 description: "Negara ASEAN resmi teken ASEAN DEFA di Manila. Indonesia catat sejarah penting sebagai negara penggagas utama kerja sama ekonomi digital regional."
-status: "draft"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/asean-defa-resmi-diteken-di-manila.html"
 date: "2026-12-21"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-21-asean-defa-resmi-diteken-di-manila-indonesia-motor.jpg"
 source: "Media Nasional"
