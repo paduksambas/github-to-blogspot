@@ -703,5 +703,23 @@
     "publish_id": "v_inbox_file~v2.7721446854978684948",
     "api_status": "SEND_TO_USER_INBOX",
     "privacy_level": "INBOX_DRAFT"
+  },
+  {
+    "slot_mode": "affiliate",
+    "tiktok_api_mode": "inbox",
+    "title": "Kipas Angin Mini Portable High",
+    "product_id": "rt-05",
+    "product_name": "Kipas Angin Mini Portable High-Speed (Turbo Fan)",
+    "search_keywords": "kipas angin mini turbo high speed baterai awet",
+    "price_range": "Rp59.000 - Rp149.000",
+    "category": "Rumah Tangga & Solutif",
+    "url": null,
+    "duration_sec": 30.9,
+    "compliance_passed": true,
+    "compliance_adjustments": 0,
+    "published_at": "2026-12-21 14:43:06 WIB",
+    "publish_id": "v_inbox_file~v2.7721658656605964308",
+    "api_status": "SEND_TO_USER_INBOX",
+    "privacy_level": "INBOX_DRAFT"
   }
 ]
