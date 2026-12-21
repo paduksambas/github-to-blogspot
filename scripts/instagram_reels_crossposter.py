@@ -106,6 +106,9 @@ def crosspost_reel_to_instagram(
       langsung pakai https://graph.instagram.com/v21.0/me/media & /me/media_publish.
     - Mode 2 (Legacy Facebook Page Linked IG): pakai FB_PAGE_ACCESS_TOKEN + IG_USER_ID.
     """
+    if os.environ.get("ENABLE_IG_CROSSPOST", "").strip().lower() != "true":
+        print("[IG-CROSSPOST] Dinonaktifkan (set ENABLE_IG_CROSSPOST=true untuk mengaktifkan lagi).")
+        return None
     ig_token = os.environ.get("IG_ACCESS_TOKEN", "").strip().strip('"\'')
     pid = (page_id or os.environ.get("FB_PAGE_ID", "")).strip().strip('"\'')
     tok = (page_token or os.environ.get("FB_PAGE_ACCESS_TOKEN", "")).strip().strip('"\'')
@@ -198,5 +201,8 @@ if __name__ == "__main__":
         help="Caption Instagram Reels",
     )
     args = parser.parse_args()
+    if os.environ.get("ENABLE_IG_CROSSPOST", "").strip().lower() != "true":
+        print("[IG-CROSSPOST] Dinonaktifkan (set ENABLE_IG_CROSSPOST=true untuk mengaktifkan lagi).")
+        sys.exit(0)
     mid = crosspost_reel_to_instagram(args.video, args.caption)
     sys.exit(0 if mid else 1)

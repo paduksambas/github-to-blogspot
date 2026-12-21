@@ -85,16 +85,12 @@ jobs:
           YOUTUBE_COOKIES: ${{ secrets.YOUTUBE_COOKIES }}
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
-          CLOUDINARY_URL: ${{ secrets.CLOUDINARY_URL }}
-          IG_USER_ID: ${{ secrets.IG_USER_ID }}
-          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
           if [ "${{ github.event.inputs.ig_only }}" = "true" ]; then
-            echo "[*] Mode IG-ONLY aktif: Menguji unggah langsung ke Instagram Reels (@paduka_sambas)..."
-            python scripts/instagram_reels_crossposter.py --video docs/preview_reels_tech.mp4
-            exit $?
+            echo "[IG-CROSSPOST] Dinonaktifkan (tidak ada upload ke Instagram)."
+            exit 0
           fi
           CMD="python scripts/facebook_reels_publisher.py"
           if [ -n "${{ github.event.inputs.mode }}" ]; then
