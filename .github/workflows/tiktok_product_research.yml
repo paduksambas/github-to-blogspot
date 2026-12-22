@@ -1,9 +1,10 @@
 name: Daily TikTok Affiliate Product Research Radar
 
 on:
-  schedule:
-    # Jalan otomatis 1x setiap pagi pukul 06:05 WIB (23:05 UTC)
-    - cron: '5 23 * * *'
+  # DINONAKTIFKAN sementara atas permintaan admin (2026-12-22) — hanya bisa dijalankan manual lewat workflow_dispatch
+  # schedule:
+  #   # Jalan otomatis 1x setiap pagi pukul 06:05 WIB (23:05 UTC)
+  #   - cron: '5 23 * * *'
   workflow_dispatch:
 
 concurrency:

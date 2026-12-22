@@ -176,15 +176,28 @@ def inspect_workflow_health() -> List[Dict[str, Any]]:
         return []
 
 
+INTENTIONALLY_PAUSED_WORKFLOWS = {
+    "tiktok_daily_studio.yml",
+    "tiktok_product_research.yml",
+}
+
+
 def auto_enable_disabled_workflows(workflows: List[Dict[str, Any]]) -> List[str]:
-    """Membypass warning inaktivitas dengan mengaktifkan kembali workflow otomatis."""
+    """Membypass warning inaktivitas dengan mengaktifkan kembali workflow otomatis (kecuali yang sengaja dijeda manual)."""
     enabled_list = []
     for wf in workflows:
-        state = wf.get("state", "").lower()
+        state = str(wf.get("state", "")).lower()
         wf_id = str(wf.get("id"))
         wf_name = wf.get("name")
-        if "disabled" in state:
-            print(f"[🚨 WARNING INAKTIVITAS] Workflow '{wf_name}' dinonaktifkan GitHub. Mengaktifkan kembali...")
+        wf_path = str(wf.get("path", "")).lower()
+        wf_basename = os.path.basename(wf_path)
+
+        if wf_basename in INTENTIONALLY_PAUSED_WORKFLOWS:
+            print(f"[⏸️ DIJEDA MANUAL] Melewati '{wf_name}' ({wf_basename}) karena sengaja dinonaktifkan.")
+            continue
+
+        if state == "disabled_inactivity":
+            print(f"[🚨 WARNING INAKTIVITAS] Workflow '{wf_name}' dinonaktifkan GitHub karena inaktivitas. Mengaktifkan kembali...")
             code, out, err = run_gh_command(["workflow", "enable", wf_id])
             if code == 0:
                 print(f"[✅ AUTO-CLICK SUKSES] Workflow '{wf_name}' berhasil diaktifkan kembali!")

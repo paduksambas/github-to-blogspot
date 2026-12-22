@@ -1,14 +1,15 @@
 name: Independent TikTok Autonomous Studio (Biro 6)
 
 on:
-  schedule:
-    # Strategi 80/20 Mandiri (Terpisah Total dari Facebook):
-    # - 08:30 WIB (01:30 UTC): Slot 1 FYP Traffic (Direct Post)
-    # - 12:00 WIB (05:00 UTC): Slot 2 Cuan Affiliate #1 (Inbox Draft + Telegram Ping)
-    # - 19:00 WIB (12:00 UTC): Slot 3 Cuan Affiliate #2 (Inbox Draft + Telegram Ping)
-    # - 20:45 WIB (13:45 UTC): Slot 4 FYP Traffic Malam (Direct Post)
-    - cron: '30 1 * * *'
-    - cron: '45 13 * * *'
+  # DINONAKTIFKAN sementara atas permintaan admin (2026-12-22) — hanya bisa dijalankan manual lewat workflow_dispatch
+  # schedule:
+  #   # Strategi 80/20 Mandiri (Terpisah Total dari Facebook):
+  #   # - 08:30 WIB (01:30 UTC): Slot 1 FYP Traffic (Direct Post)
+  #   # - 12:00 WIB (05:00 UTC): Slot 2 Cuan Affiliate #1 (Inbox Draft + Telegram Ping)
+  #   # - 19:00 WIB (12:00 UTC): Slot 3 Cuan Affiliate #2 (Inbox Draft + Telegram Ping)
+  #   # - 20:45 WIB (13:45 UTC): Slot 4 FYP Traffic Malam (Direct Post)
+  #   - cron: '30 1 * * *'
+  #   - cron: '45 13 * * *'
 
   workflow_dispatch:
     inputs:
