@@ -2,7 +2,8 @@
 title: "POV Mengunjungi Pohon Natal 17 Meter di Depan Istana Kepresidenan Jakarta untuk Natal 2026"
 labels: ['Nasional & Breaking', 'Berita', 'Kebijakan']
 description: "Liputan video resmi dari YouTube Kompas TV: POV Mengunjungi Pohon Natal 17 Meter di Depan Istana Kepresidenan Jakarta untuk Natal 2026"
-status: "draft"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/pov-mengunjungi-pohon-natal-17-meter-di.html"
 date: "2026-12-22"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-22-pov-mengunjungi-pohon-natal-17-meter-di-depan-istana-kepresidenan.jpg"
 ---
