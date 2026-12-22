@@ -721,5 +721,23 @@
     "publish_id": "v_inbox_file~v2.7721658656605964308",
     "api_status": "SEND_TO_USER_INBOX",
     "privacy_level": "INBOX_DRAFT"
+  },
+  {
+    "slot_mode": "affiliate",
+    "tiktok_api_mode": "inbox",
+    "title": "Jas Hujan Setelan PVC Tebal Anti",
+    "product_id": "oto-02",
+    "product_name": "Jas Hujan Setelan PVC Tebal Anti-Rembes",
+    "search_keywords": "jas hujan tebal anti rembes press",
+    "price_range": "Rp65.000 - Rp145.000",
+    "category": "Otomotif & Harian",
+    "url": null,
+    "duration_sec": 31.9,
+    "compliance_passed": true,
+    "compliance_adjustments": 0,
+    "published_at": "2026-12-22 14:48:45 WIB",
+    "publish_id": "v_inbox_file~v2.7722031749395564565",
+    "api_status": "SEND_TO_USER_INBOX",
+    "privacy_level": "INBOX_DRAFT"
   }
 ]
