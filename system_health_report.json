@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-22 17:00:54 WIB",
+  "timestamp": "2026-12-22 17:15:46 WIB",
   "overall_system_status": "100_PERCENT_IMMORTAL_HEALTHY",
   "is_immortal_ready": true,
   "diagnostics": {
@@ -8,12 +8,12 @@
       "message": "Token Page aktif untuk 'Paduka Sambas' (ID: 128057603730117).",
       "page_name": "Paduka Sambas",
       "is_permanent": true,
-      "latency_ms": 226
+      "latency_ms": 205
     },
     "gemini_ai": {
       "status": "HEALTHY",
       "message": "Gemini API siap dan aktif (50 model tersedia).",
-      "latency_ms": 100
+      "latency_ms": 121
     },
     "youtube_extractor": {
       "status": "HEALTHY",
@@ -33,28 +33,28 @@
       "sample_healthy_feeds": [
         {
           "name": "YouTube Kompas TV",
-          "latency_ms": 119
+          "latency_ms": 138
         },
         {
           "name": "YouTube Narasi Newsroom",
-          "latency_ms": 67
+          "latency_ms": 152
         },
         {
           "name": "YouTube Metro TV",
-          "latency_ms": 235
+          "latency_ms": 39
         }
       ],
       "message": "8/8 feed berita online dan responsif."
     },
     "github_cron_heartbeat": {
       "status": "HEALTHY",
-      "last_heartbeat": "2026-12-22 17:00:58 WIB",
+      "last_heartbeat": "2026-12-22 17:15:50 WIB",
       "protection_status": "IMMORTAL_ACTIVE",
       "message": "Denyut nadi (Heartbeat) otomatis aktif. GitHub tidak akan pernah menonaktifkan cron."
     },
     "storage_integrity": {
       "status": "HEALTHY",
-      "total_published_history_records": 625,
+      "total_published_history_records": 626,
       "valid_files": [
         {
           "file": "facebook_published_history.json",
@@ -74,11 +74,11 @@
         },
         {
           "file": "published_history.json",
-          "count": 122
+          "count": 123
         }
       ],
       "corrupted_files": [],
-      "message": "Integritas data 100% aman (625 riwayat publikasi tersimpan rapi)."
+      "message": "Integritas data 100% aman (626 riwayat publikasi tersimpan rapi)."
     }
   }
 }
