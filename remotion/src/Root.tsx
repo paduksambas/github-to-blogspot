@@ -14,6 +14,7 @@ const defaultProps: PadukaNewsProps = {
   cues: cuesData.cues,
   audioFile: "voice_sync.mp3",
   imageFile: "ilustrasi.jpg",
+  videoFile: "",
   imageLabel: "Ilustrasi AI",
   audioDuration: cuesData.duration,
 };

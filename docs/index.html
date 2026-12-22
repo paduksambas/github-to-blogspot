@@ -3888,11 +3888,11 @@
         title: "Reels Singa + Subtitle",
         workflowName: "Daily Facebook Reels Publisher",
         workflowFile: "facebook_daily_reels.yml",
-        scheduleText: "3x Sehari (11:45, 16:45 & 20:45 WIB)",
+        scheduleText: "2x Sehari (11:45 & 19:45 WIB)",
         historyFile: "facebook_reels_history.json",
-        minIntervalMinutes: 240,
-        slots: [{h: 11, m: 45}, {h: 16, m: 45}, {h: 20, m: 45}],
-        nextTimesWIB: () => getNextDailyTime([{h: 11, m: 45}, {h: 16, m: 45}, {h: 20, m: 45}])
+        minIntervalMinutes: 360,
+        slots: [{h: 11, m: 45}, {h: 19, m: 45}],
+        nextTimesWIB: () => getNextDailyTime([{h: 11, m: 45}, {h: 19, m: 45}])
       },
       {
         id: "blogger",
@@ -5199,7 +5199,7 @@
         lead: "Studio Produksi Video Pendek Vertikal Dinamis dengan Presenter Singa 3D & Takarir Aktif",
         aspectRatio: "9:16 Video MP4 (1080 x 1920 px, 30–60 Detik)",
         targetAudience: "Pengguna Facebook Reels, Instagram Reels, & TikTok yang menyukai video edukatif",
-        slots: "11:45, 16:45, & 20:45 WIB (3 Slot Prime Time Video)",
+        slots: "11:45 & 19:45 WIB (2 Slot Prime Time Video Berkualitas)",
         status: "🟢 Otonom & Aktif",
         accentColor: "#ef4444",
         agents: [
@@ -5209,7 +5209,7 @@
           { no: "03", name: "Social Copywriter", role: "Voiceover script 90–120 kata (durasi 35–50 detik bertempo pas)" },
           { no: "06", name: "Interviewer", role: "Call to Action verbal di detik akhir video ('Tulis tanggapanmu di bawah!')" },
           { no: "04", name: "Visual Designer", role: "LEAD BIRO: Animasi ekspresi Singa Sambas + render subtitle SRT dinamis FFmpeg" },
-          { no: "07", name: "Daily Planner", role: "Slot tayang 3 prime time harian (11:45, 16:45, & 20:45 WIB)" },
+          { no: "07", name: "Daily Planner", role: "Slot tayang 2 prime time harian (11:45 & 19:45 WIB)" },
           { no: "08", name: "Business Planner", role: "Evaluasi Average Watch Time, rasio selesai tonton, & share rate" },
           { no: "09", name: "Operations Sentinel", role: "Watchdog rendering FFmpeg cloud & verifikasi penerbitan video MP4" }
         ]

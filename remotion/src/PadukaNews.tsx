@@ -3,6 +3,7 @@ import {
   AbsoluteFill,
   Audio,
   Img,
+  OffthreadVideo,
   interpolate,
   spring,
   staticFile,
@@ -34,6 +35,7 @@ export type PadukaNewsProps = {
   cues: Cue[];
   audioFile: string;
   imageFile: string;
+  videoFile?: string;
   imageLabel: string;
   audioDuration: number;
 };
@@ -140,24 +142,33 @@ export const PadukaNews: React.FC<PadukaNewsProps> = (props) => {
     <AbsoluteFill style={{background: NAVY, fontFamily: "Poppins", overflow: "hidden"}}>
       <Audio src={staticFile(props.audioFile)} />
       <style>{`@font-face{font-family:Anton;src:url(${staticFile("Anton-Regular.ttf")})}@font-face{font-family:Poppins;src:url(${staticFile("Poppins-Bold.ttf")});font-weight:700}`}</style>
-      <Img
-        src={staticFile(props.imageFile)}
-        style={{
-          position: "absolute", width: "100%", height: "100%", objectFit: "cover",
-          transform: `scale(${bgScale}) translate(${shake}px, ${bgY}px)`,
-          filter: "saturate(1.15) contrast(1.12) brightness(.92)",
-        }}
-      />
+      {props.videoFile ? (
+        <OffthreadVideo
+          src={staticFile(props.videoFile)}
+          muted
+          style={{
+            position: "absolute", width: "100%", height: "100%", objectFit: "cover",
+            transform: `scale(${1.05 + punch}) translate(${shake}px, 0px)`,
+            filter: "saturate(1.12) contrast(1.08) brightness(.88)",
+          }}
+        />
+      ) : (
+        <Img
+          src={staticFile(props.imageFile)}
+          style={{
+            position: "absolute", width: "100%", height: "100%", objectFit: "cover",
+            transform: `scale(${bgScale}) translate(${shake}px, ${bgY}px)`,
+            filter: "saturate(1.15) contrast(1.12) brightness(.92)",
+          }}
+        />
+      )}
       <AbsoluteFill style={{background: "linear-gradient(180deg, rgba(6,10,20,.82) 0%, rgba(6,10,20,.05) 34%, rgba(6,10,20,.12) 55%, rgba(6,10,20,.94) 82%)"}} />
       <AbsoluteFill style={{background: "radial-gradient(ellipse at center, transparent 42%, rgba(0,0,0,.72) 100%)"}} />
-      <div style={{position: "absolute", top: 0, left: 0, right: 0, height: interpolate(frame, [0, 26], [0, 86], {extrapolateRight: "clamp"}), background: "#000"}} />
-      <div style={{position: "absolute", bottom: 0, left: 0, right: 0, height: interpolate(frame, [0, 26], [0, 86], {extrapolateRight: "clamp"}), background: "#000"}} />
-      <AbsoluteFill style={{opacity: 0.07, backgroundImage: "repeating-conic-gradient(#fff 0 .0001%, transparent .0002% .0003%)", backgroundSize: "180px 180px", transform: `translate(${(frame * 37) % 60 - 30}px, ${(frame * 53) % 60 - 30}px) scale(1.2)`}} />
       <AbsoluteFill style={{background: "linear-gradient(115deg, transparent 30%, rgba(250,204,21,.14) 48%, transparent 62%)", transform: `translateX(${interpolate(frame, [0, durationInFrames], [-900, 900])}px)`}} />
 
       <div style={{position: "absolute", top: 0, left: 0, height: 12, width: `${progress * 100}%`, background: speakerColor}} />
       <div style={{position: "absolute", top: 108, left: 48, background: "#dc2626", color: "#fff", borderRadius: 999, padding: "14px 30px", fontSize: 32, fontWeight: 700, letterSpacing: 1}}>
-        ● 60 DETIK PADUKA
+        ● KILAS PADUKA
       </div>
       <div style={{position: "absolute", top: 108, right: 48, border: `3px solid ${GOLD}`, color: GOLD, borderRadius: 999, padding: "12px 28px", fontSize: 32, fontWeight: 700}}>
         PADUKA SAMBAS

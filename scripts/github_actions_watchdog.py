@@ -76,7 +76,7 @@ PILLARS_ROSTER = [
         "history_file": "facebook_reels_history.json",
         "is_blogger": False,
         "slots": [
-            (11, 45), (16, 45), (20, 45)
+            (11, 45), (19, 45)
         ]
     },
     {
@@ -390,6 +390,47 @@ def execute_direct_cloud_rescue_for_pillar(pillar: Dict[str, Any], slot_label: s
                 return False
 
     elif pid == "reels":
+        # Guard 1: Cek cooldown riwayat publikasi Reels terakhir (minimal 5 jam / 300 menit)
+        history_path = pillar["history_file"]
+        if not os.path.exists(history_path):
+            history_path = os.path.join("..", history_path)
+        if os.path.exists(history_path):
+            try:
+                with open(history_path, "r", encoding="utf-8") as hf:
+                    reels_hist = json.load(hf)
+                if isinstance(reels_hist, list) and reels_hist:
+                    latest_dt = None
+                    for entry in reels_hist:
+                        if isinstance(entry, dict):
+                            dt_cand = parse_datetime_to_wib(entry.get("published_at") or entry.get("timestamp") or "")
+                            if dt_cand and (latest_dt is None or dt_cand > latest_dt):
+                                latest_dt = dt_cand
+                    if latest_dt is not None:
+                        mins_since = (get_wib_now() - latest_dt).total_seconds() / 60.0
+                        if 0 <= mins_since < 300:
+                            print(f"[🛡️ COOLDOWN REELS] Reel terakhir terbit {mins_since:.0f} menit lalu (< 300 mnt). Melewati dispatch rescue.")
+                            return True
+            except Exception as ce:
+                print(f"[!] Peringatan cek cooldown riwayat Reels: {ce}")
+
+        # Guard 2: Cek apakah workflow Reels baru saja berjalan < 60 menit lalu
+        r_code, r_out, _ = run_gh_command([
+            "run", "list", "--workflow", wf_file, "--limit", "1", "--json", "createdAt,status"
+        ])
+        if r_code == 0 and r_out:
+            try:
+                recent_runs = json.loads(r_out)
+                if recent_runs:
+                    created_raw = str(recent_runs[0].get("createdAt", "")).strip()
+                    if created_raw:
+                        created_dt = datetime.fromisoformat(created_raw.replace("Z", "+00:00"))
+                        mins_since_run = (datetime.now(timezone.utc) - created_dt).total_seconds() / 60.0
+                        if 0 <= mins_since_run < 60:
+                            print(f"[🛡️ COOLDOWN RUNNER REELS] Workflow '{wf_file}' baru dipicu {mins_since_run:.0f} menit lalu (< 60 mnt). Melewati duplikasi rescue.")
+                            return True
+            except Exception as re_exc:
+                print(f"[!] Peringatan cek cooldown runner Reels: {re_exc}")
+
         code, out, err = run_gh_command(["workflow", "run", wf_file])
         if code == 0:
             print(f"[✅ REELS DISPATCH SUKSES] Workflow '{wf_file}' dipicu di Cloud Runner! {out}")

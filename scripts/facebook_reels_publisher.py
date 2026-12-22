@@ -117,6 +117,126 @@ def save_reels_history(entry):
     print(f"[+] Riwayat Reels Facebook diperbarui ({len(history)} entri).")
 
 
+def is_reels_in_cooldown(reels_history, cooldown_hours=5.0):
+    """Cek apakah Reel terakhir masih dalam masa jeda anti-spam (default 5 jam)."""
+    wib_tz = timezone(timedelta(hours=7))
+    latest_dt = None
+    for entry in (reels_history or []):
+        if not isinstance(entry, dict):
+            continue
+        raw_ts = str(entry.get("published_at") or entry.get("timestamp") or "").strip()
+        if not raw_ts:
+            continue
+        cleaned = raw_ts.replace(" WIB", "").strip()
+        dt_obj = None
+        for fmt in (
+            "%Y-%m-%d %H:%M:%S",
+            "%Y-%m-%dT%H:%M:%S",
+            "%Y-%m-%dT%H:%M:%S.%f",
+            "%Y-%m-%d %H:%M",
+        ):
+            try:
+                dt_obj = datetime.strptime(cleaned, fmt).replace(tzinfo=wib_tz)
+                break
+            except ValueError:
+                pass
+        if dt_obj is None:
+            try:
+                parsed = datetime.fromisoformat(cleaned.replace("Z", "+00:00"))
+                dt_obj = parsed.astimezone(wib_tz) if parsed.tzinfo else parsed.replace(tzinfo=wib_tz)
+            except ValueError:
+                continue
+        if latest_dt is None or dt_obj > latest_dt:
+            latest_dt = dt_obj
+
+    if latest_dt is None:
+        return False, None
+
+    mins_since = (get_wib_now() - latest_dt).total_seconds() / 60.0
+    if 0 <= mins_since < (cooldown_hours * 60.0):
+        return True, mins_since
+    return False, mins_since
+
+
+def clean_reels_headline(title):
+    """Bersihkan embel-embel siaran TV/YouTube agar judul hook Reels tajam & enak dibaca."""
+    raw = str(title or "").strip()
+    t = raw
+    # Hapus tag kurung siku di awal (mis. [FULL], [BREAKING])
+    t = re.sub(r"^\s*\[[^\]]+\]\s*", "", t)
+    # Hapus awalan program TV
+    t = re.sub(
+        r"^(?:special\s+program|kilas\s+siang|kilas\s+pagi|kilas\s+malam|breaking\s+news|"
+        r"live\s+report|top\s+news|headline\s+news|kompas\s+petang|kompas\s+siang|kompas\s+pagi)"
+        r"\s*[-:|•]+\s*",
+        "",
+        t,
+        flags=re.IGNORECASE,
+    )
+    # Hapus hashtag umum YouTube Shorts
+    t = re.sub(r"#(?:shorts?|viral|news|youtube|breakingnews|fyp)\b", "", t, flags=re.IGNORECASE)
+    # Hapus tanggal dalam kurung mis. (12/12/2026)
+    t = re.sub(r"\(\s*\d{1,2}[/-]\d{1,2}[/-]\d{2,4}\s*\)", "", t)
+    # Hapus akhiran segmen - [Prioritas Indonesia] atau - [...] di akhir judul
+    t = re.sub(r"\s*[-–—]\s*\[[^\]]+\]\s*$", "", t)
+    # Hapus akhiran kanal TV/media di belakang tanda pipa |
+    t = re.sub(
+        r"\s*\|\s*(?:ma\s*news|fakta\s+tvone|jmp|tvone[^|]*|kompas[^|]*|metro\s*tv[^|]*|"
+        r"cnn\s*indonesia[^|]*|detik[^|]*|tribun[^|]*|narasi[^|]*|antara[^|]*|"
+        r"inews[^|]*|liputan\s*6[^|]*|cnbc\s*indonesia[^|]*|sindo[^|]*)\s*$",
+        "",
+        t,
+        flags=re.IGNORECASE,
+    )
+    # Ulangi sekali jika ada akhiran ganda (mis. "| Fakta tvOne | JMP")
+    t = re.sub(
+        r"\s*\|\s*(?:ma\s*news|fakta\s+tvone|jmp|tvone[^|]*|kompas[^|]*|metro\s*tv[^|]*|"
+        r"cnn\s*indonesia[^|]*|detik[^|]*|tribun[^|]*|narasi[^|]*|antara[^|]*|"
+        r"inews[^|]*|liputan\s*6[^|]*|cnbc\s*indonesia[^|]*|sindo[^|]*)\s*$",
+        "",
+        t,
+        flags=re.IGNORECASE,
+    )
+    t = re.sub(r"\s+", " ", t).strip(" -–—|:•")
+    return t or raw
+
+
+def is_live_video(title):
+    """Deteksi siaran langsung / live streaming yang tidak cocok untuk Reels."""
+    t_str = str(title or "")
+    t_up = t_str.upper()
+    live_keywords = ["🔴", "LIVE", "SIARAN LANGSUNG", "STREAMING", "BERLANGSUNG", "SIDANG TUNTUTAN"]
+    return any(kw in t_up or kw in t_str for kw in live_keywords)
+
+
+def is_boring_or_ceremonial_reels_topic(title, summary="", source=""):
+    """Saring topik TV filler/seremonial yang terbukti sepi engagement di Facebook Reels."""
+    blob = f"{title} {summary} {source}".lower()
+    banned_phrases = [
+        "special program",
+        "kilas siang",
+        "ma news",
+        "peradilan militer",
+        "terima penghargaan",
+        "raih penghargaan",
+        "meraih penghargaan",
+        "penghargaan kategori",
+        "apresiasi kinerja",
+        "rapat paripurna",
+        "serah terima jabatan",
+        "sertijab",
+        "pelantikan pejabat",
+        "seminar nasional",
+        "webinar",
+        "talkshow",
+        "profil tokoh",
+        "hari jadi instansi",
+        "kunjungan kerja",
+        "satwa langka argentina",
+    ]
+    return any(p in blob for p in banned_phrases)
+
+
 def generate_reels_script_with_gemini(article, gemini_api_key=None):
     """
     Menyusun naskah suara berita Reels berorientasi High-Engagement & Retensi Tinggi (15-20 detik).
@@ -777,6 +897,12 @@ def run_reels_publisher(dry_run=False, force=False, mode="podcast"):
     all_published_items = load_all_facebook_published_history()
     reels_history = load_reels_history()
 
+    if not force and not dry_run:
+        in_cd, mins_ago = is_reels_in_cooldown(reels_history, cooldown_hours=5.0)
+        if in_cd:
+            print(f"[🛡️ ANTI-SPAM COOLDOWN] Reel terakhir baru terbit {mins_ago:.0f} menit lalu (< 300 mnt). Melewati publikasi agar reach tidak terpecah.")
+            return True
+
     # 1. Muat artikel dari katalog MD-V14
     feed_catalog = load_mdv14_feed_catalog()
     enabled_feeds = [f for f in feed_catalog if f.get("enabled", True)]
@@ -815,46 +941,67 @@ def run_reels_publisher(dry_run=False, force=False, mode="podcast"):
         if not is_safe:
             continue
 
+        if is_live_video(title):
+            continue
+
+        if is_boring_or_ceremonial_reels_topic(title, item.get("summary", ""), item.get("source_name", "")):
+            continue
+
         score = calculate_virality_score(item, all_titles)
-        # V4 Engagement: utamakan berita yang dekat & bermanfaat buat penonton
-        # Sambas/Kalbar (lokal, harga, cuaca, layanan), turunkan geopolitik global
-        # yang jauh dari kehidupan penonton kecuali ada dampak langsung ke Indonesia.
+        # V5 Engagement: utamakan berita Kalbar/Sambas, dampak kantong warga, & hukum/viral Indonesia;
+        # beri penalti berat pada geopolitik luar negeri yang tidak menyentuh Indonesia.
         _hay = f"{title} {item.get('summary', '')} {item.get('category', '')}".lower()
-        _local_kw = ["sambas", "kalimantan barat", "kalbar", "pontianak", "singkawang",
-                     "harga", "cuaca", "banjir", "jalan rusak", "bantuan", "blt",
-                     "sekolah", "kesehatan", "listrik", "air bersih", "umkm",
-                     "petani", "nelayan", "pasar", "bbm", "sembako", "gempa"]
-        score += 18 * sum(1 for kw in _local_kw if kw in _hay)
-        _global_kw = ["xi jinping", "donald trump", "as-china", "amerika serikat dan china",
-                      "uni eropa", "nato", "ukraina", "timur tengah"]
-        if any(kw in _hay for kw in _global_kw) and "indonesia" not in _hay:
-            score -= 25
+
+        _local_kw = [
+            "sambas", "kalimantan barat", "kalbar", "pontianak", "singkawang",
+            "mempawah", "bengkayang", "ketapang", "sintang", "kapuas hulu", "kubu raya",
+        ]
+        score += min(70, 35 * sum(1 for kw in _local_kw if kw in _hay))
+
+        _wallet_kw = [
+            "bbm", "pertalite", "pertamax", "lpg", "gas 3 kg", "bansos", "blt", "pkh", "bpnt",
+            "sembako", "beras", "harga", "listrik", "pln", "bpjs", "gaji", "umr", "ump", "thr",
+            "pajak", "ppn", "subsidi", "tarif", "tol", "tiket", "mudik", "cpns", "pppk",
+            "beasiswa", "kur", "pinjol", "penipuan", "rekening",
+        ]
+        score += min(66, 22 * sum(1 for kw in _wallet_kw if kw in _hay))
+
+        _viral_citizen_kw = [
+            "viral", "aturan baru", "tilang", "etle", "sim", "stnk", "kpk", "korupsi", "ott",
+            "polisi", "tersangka", "vonis", "cuaca ekstrem", "bmkg", "banjir", "longsor", "gempa",
+            "jalan rusak", "jembatan", "sekolah", "kesehatan", "umkm", "petani", "nelayan",
+            "pasar", "sawit", "karet",
+        ]
+        score += min(48, 16 * sum(1 for kw in _viral_citizen_kw if kw in _hay))
+
+        _id_anchor_kw = ["indonesia", "wni", "rupiah", "sambas", "kalbar", "jakarta", "prabowo", "kemlu"]
+        _global_kw = [
+            "argentina", "ekuador", "lebanon", "hizbullah", "israel", "gaza", "palestina",
+            "ukraina", "rusia", "iran", "nato", "uni eropa", "xi jinping", "donald trump",
+            "as-china", "amerika serikat", "timur tengah", "venezuela", "kolombia", "peru",
+            "chile", "suriah", "yaman", "sudan", "afrika selatan", "meksiko", "kanada",
+            "prancis", "jerman", "inggris", "korea utara", "taiwan",
+        ]
+        if any(kw in _hay for kw in _global_kw) and not any(ak in _hay for ak in _id_anchor_kw):
+            score -= 65
+
         item["score"] = score
         candidates.append(item)
 
     if not candidates:
-        print("[*] Semua berita terbaru sudah pernah diangkat di pilar Facebook/Blogger. Berhenti demi mencegah duplikasi.")
+        print("[*] Semua berita terbaru sudah pernah diangkat atau disaring. Berhenti demi menjaga kualitas Reels.")
         return True
 
-    # Prioritaskan kandidat video YouTube terverifikasi (Kompas TV, Narasi, tvOne, Metro TV, BPS RI)
-    # Kecualikan siaran langsung / live streaming yang belum selesai diproses YouTube
-    def is_live_video(title):
-        t_up = title.upper()
-        live_keywords = ["🔴", "LIVE", "SIARAN LANGSUNG", "STREAMING", "BERLANGSUNG", "SIDANG TUNTUTAN"]
-        return any(kw in t_up or kw in title for kw in live_keywords)
-
-    yt_candidates = [
-        c for c in candidates
-        if ("youtube.com" in c.get("url", "").lower() or "youtu.be" in c.get("url", "").lower())
-        and not is_live_video(c.get("title", ""))
-    ]
-    if yt_candidates:
-        yt_candidates.sort(key=lambda x: x["score"], reverse=True)
-        chosen = yt_candidates[0]
-        print(f"[★] Memprioritaskan Video Berita YouTube Terverifikasi (Non-Live): {chosen['title']} ({chosen.get('source_name')})")
-    else:
-        candidates.sort(key=lambda x: x["score"], reverse=True)
-        chosen = candidates[0]
+    # Urutkan SEMUA kandidat berdasarkan skor tertinggi (tanpa override paksa YouTube TV filler)
+    candidates.sort(key=lambda x: x["score"], reverse=True)
+    print("[*] Top 3 Kandidat Reels berdasarkan Skor Engagement:")
+    for rank, cand in enumerate(candidates[:3], 1):
+        print(f"    {rank}. [Skor {cand['score']}] {cand['title']} ({cand.get('source_name', '-')})")
+    chosen = candidates[0]
+    chosen["raw_title"] = chosen["title"]
+    chosen["title"] = clean_reels_headline(chosen["title"])
+    if chosen["title"] != chosen["raw_title"]:
+        print(f"[+] Judul hook dibersihkan: '{chosen['raw_title']}' -> '{chosen['title']}'")
 
     # Pastikan foto tersedia
     final_img = chosen.get("image_url")
@@ -914,13 +1061,12 @@ def run_reels_publisher(dry_run=False, force=False, mode="podcast"):
         lead_fact = dialogue[1]["text"] if len(dialogue) >= 2 else ""
         # Giliran manfaat praktis = dialog Paduka terakhir sebelum CTA penutup
         benefit_line = dialogue[-2]["text"] if len(dialogue) >= 4 else ""
-        caption_parts = []
+        caption_parts = [f"💬 {closing_q}"]
         if lead_fact:
             caption_parts.append(lead_fact)
         if benefit_line and benefit_line != lead_fact:
             caption_parts.append(f"✅ Manfaatnya: {benefit_line}")
-        caption_parts.append(f"💬 {closing_q}")
-        caption_parts.append("📌 Simpan & bagikan ke keluarga yang perlu tahu info ini.")
+        caption_parts.append("📌 Simpan & bagikan ke keluarga atau warga yang perlu tahu info ini.")
         reels_script_caption = "\n\n".join(caption_parts)
         headline_prefix = "📌"
     else:
@@ -931,7 +1077,13 @@ def run_reels_publisher(dry_run=False, force=False, mode="podcast"):
         headline_prefix = "📌"
 
     theme_detected = detect_card_theme(chosen.get("title", ""), chosen.get("category", ""))
-    dynamic_tags = " ".join(f"#{t}" for t in get_dynamic_hashtags(theme_detected))
+    tag_list = list(get_dynamic_hashtags(theme_detected))
+    seen_tags = {t.lower().lstrip("#") for t in tag_list}
+    for extra_tag in ("PadukaSambas", "Kalbar", "ReelsIndonesia"):
+        if extra_tag.lower() not in seen_tags:
+            tag_list.append(extra_tag)
+            seen_tags.add(extra_tag.lower())
+    dynamic_tags = " ".join(f"#{t.lstrip('#')}" for t in tag_list)
     src_title = chosen.get("source_name") or chosen.get("publisher") or "Media Terverifikasi"
     is_yt = "youtube" in str(chosen.get("url", "")).lower() or "youtube" in str(src_title).lower()
     if is_yt:
@@ -939,7 +1091,7 @@ def run_reels_publisher(dry_run=False, force=False, mode="podcast"):
         src_clause = f"Dokumentasi: {clean_src} (YouTube) • Diulas untuk telaah jurnalisme publik (Fair Use / Pasal 44 UU Hak Cipta No. 28/2014)"
     else:
         src_clause = f"Sumber: {src_title}"
-    raw_caption = f"{headline_prefix} {chosen['title']}\n\n{reels_script_caption}\n\n⚖️ {src_clause}\n\n{dynamic_tags} #ReelsIndonesia"
+    raw_caption = f"{headline_prefix} {chosen['title']}\n\n{reels_script_caption}\n\n⚖️ {src_clause}\n\n{dynamic_tags}"
     caption = sanitize_caption_anti_clickbait(raw_caption)
 
     if dry_run:
@@ -953,30 +1105,17 @@ def run_reels_publisher(dry_run=False, force=False, mode="podcast"):
 
     video_id = publish_reels_to_facebook(video_output_path, caption)
     if video_id:
-        # First Comment Engagement Booster (100% Relevan dengan Topik Video Reels)
-        fb_page_token = os.environ.get("FB_PAGE_ACCESS_TOKEN", "")
-        if fb_page_token:
-            try:
-                from scripts.fb_token_helper import resolve_page_access_token
-            except ImportError:
-                from fb_token_helper import resolve_page_access_token
-            fb_page_token = resolve_page_access_token(os.environ.get("FB_PAGE_ID", ""), fb_page_token)
-            try:
-                try:
-                    from first_comment_booster import generate_contextual_first_comment, post_first_comment_to_facebook
-                except ImportError:
-                    from scripts.first_comment_booster import generate_contextual_first_comment, post_first_comment_to_facebook
-                reels_comment = generate_contextual_first_comment(chosen, gemini_api_key=gemini_key)
-                post_first_comment_to_facebook(video_id, reels_comment, fb_page_token)
-            except Exception as ce:
-                print(f"[!] Warning first comment reels: {ce}")
+        # First-Comment API dinonaktifkan: Meta Graph API mengembalikan Error #200
+        # (pages_read_user_content memerlukan App Review). CTA debat sudah diletakkan di
+        # baris atas caption dan audio penutup Reels.
+        print("[*] Auto First-Comment dilewati (Meta #200 memerlukan App Review pages_read_user_content; CTA debat sudah diletakkan di baris atas caption & audio penutup).")
 
         # Cross-Post Instagram Reels dinonaktifkan sementara (hanya publish ke Facebook Page)
         ig_media_id = None
         print("[IG-CROSSPOST] Dinonaktifkan (hanya publish ke Facebook Page).")
 
         broll_src = chosen.get("_broll_source_type", "unknown")
-        yt_cookie_ok = broll_src in ("youtube", "pixabay", "pexels")
+        yt_cookie_ok = broll_src in ("youtube", "pixabay", "pexels", "gemini_ai")
 
         # Hanya kirim peringatan cookies jika SEMUA sumber video bergerak (YouTube, Pixabay, Pexels) gagal!
         if not yt_cookie_ok and os.environ.get("YOUTUBE_COOKIES"):
