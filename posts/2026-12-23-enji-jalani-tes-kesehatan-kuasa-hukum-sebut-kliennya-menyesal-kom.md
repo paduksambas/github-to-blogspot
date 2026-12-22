@@ -2,7 +2,8 @@
 title: "Enji Jalani Tes Kesehatan, Kuasa Hukum Sebut Kliennya Menyesal | KOMPAS MALAM"
 labels: ['Nasional & Breaking', 'Berita', 'Kebijakan']
 description: "Enji menjalani tes kesehatan resmi seperti dilansir Kompas TV. Kuasa hukum menyebut kliennya menunjukkan rasa menyesal mendalam atas kasus yang menjer"
-status: "draft"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/enji-jalani-tes-kesehatan-kuasa-hukum.html"
 date: "2026-12-23"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-23-enji-jalani-tes-kesehatan-kuasa-hukum-sebut-kliennya-menyesal-kom.jpg"
 ---
