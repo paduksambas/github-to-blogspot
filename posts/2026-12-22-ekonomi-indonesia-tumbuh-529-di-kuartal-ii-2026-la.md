@@ -2,7 +2,8 @@
 title: "Ekonomi Indonesia Tumbuh 5,29% di Kuartal II 2026, Lampaui Ekspektasi Pasar"
 labels: ["Bisnis", "Berita"]
 description: "BPS umumkan ekonomi Indonesia kuartal II 2026 tumbuh 5,29 persen, melampaui konsensus pasar didorong akselerasi sektor strategis."
-status: "draft"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/ekonomi-indonesia-tumbuh-529-di-kuartal.html"
 date: "2026-12-22"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-22-ekonomi-indonesia-tumbuh-529-di-kuartal-ii-2026-la.jpg"
 source: "Media Nasional"

@@ -1790,8 +1790,13 @@
     "bg_image": "https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?w=1200&q=80",
     "original_url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2a139fe1fc4c638c6f1b955aff8e1f&url=https%3a%2f%2fwww.liputan6.com%2fbisnis%2fread%2f8263089%2fbps-umumkan-ekonomi-indonesia-kuartal-ii-2026-tumbuh-529-begini-reaksi-pasar&c=2498101587059042016&mkt=en-us",
     "created_at": "2026-12-22 06:08:35 WIB",
-    "published_at": null,
-    "status": "draft_ready"
+    "published_at": "2026-12-22 17:45:45",
+    "status": "published",
+    "blogger_url": "https://padukasambas.blogspot.com/2026/12/ekonomi-indonesia-tumbuh-529-di-kuartal.html",
+    "labels": [
+      "Bisnis",
+      "Berita"
+    ]
   },
   "https://www.youtube.com/shorts/lYOUmj2EcyM": {
     "title": "Senjata AI Bisa tentukan target sendiri?",
