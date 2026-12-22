@@ -627,7 +627,8 @@
     "https://images.unsplash.com/photo-1505664194779-8beaceb93744?w=1200&q=80",
     "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=1200&q=80",
     "https://images.unsplash.com/photo-1474487548417-781cb71495f3?w=1200&q=80",
-    "https://upload.wikimedia.org/wikipedia/commons/4/46/Detroit_Electric_Car_Mt._Rainier.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    "https://upload.wikimedia.org/wikipedia/commons/4/46/Detroit_Electric_Car_Mt._Rainier.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?w=1200&q=80"
   ],
   "https://www.youtube.com/watch?v=dFDHs55jg_I": {
     "title": "Razia Gabungan di Rutan Kelas I Depok, Polisi Temukan 6 Tahanan Positif Narkoba | BORGOL",
@@ -1779,5 +1780,17 @@
       "Berita",
       "Hot"
     ]
+  },
+  "bps umumkan ekonomi indonesia kuartal ii 2026 tumbuh 5,29%, begini reaksi pasar": {
+    "title": "Ekonomi Indonesia Tumbuh 5,29% di Kuartal II 2026, Lampaui Ekspektasi Pasar",
+    "published_title": "Ekonomi Indonesia Tumbuh 5,29% di Kuartal II 2026, Lampaui Ekspektasi Pasar",
+    "file": "posts/2026-12-22-ekonomi-indonesia-tumbuh-529-di-kuartal-ii-2026-la.md",
+    "md_path": "posts/2026-12-22-ekonomi-indonesia-tumbuh-529-di-kuartal-ii-2026-la.md",
+    "thumbnail": "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-22-ekonomi-indonesia-tumbuh-529-di-kuartal-ii-2026-la.jpg",
+    "bg_image": "https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?w=1200&q=80",
+    "original_url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2a139fe1fc4c638c6f1b955aff8e1f&url=https%3a%2f%2fwww.liputan6.com%2fbisnis%2fread%2f8263089%2fbps-umumkan-ekonomi-indonesia-kuartal-ii-2026-tumbuh-529-begini-reaksi-pasar&c=2498101587059042016&mkt=en-us",
+    "created_at": "2026-12-22 06:08:35 WIB",
+    "published_at": null,
+    "status": "draft_ready"
   }
 }
