@@ -3498,5 +3498,40 @@
         "code": 200
       }
     }
+  },
+  "padukasambas.blogspot.com/2026/12/alwi-farhan-tembus-7-besar-dunia-bni.html": {
+    "title": "Alwi Farhan Tembus 7 Besar Dunia, BNI dan PBSI Perkuat Pembinaan",
+    "url": "https://padukasambas.blogspot.com/2026/12/alwi-farhan-tembus-7-besar-dunia-bni.html",
+    "pushed_at": "2026-12-22 12:45:59 WIB",
+    "google_websub": {
+      "https://pubsubhubbub.appspot.com/": {
+        "status": "success",
+        "code": 204,
+        "msg": "Publish signal accepted by hub"
+      },
+      "https://pubsubhubbub.superfeedr.com/": {
+        "status": "success",
+        "code": 204,
+        "msg": "Publish signal accepted by hub"
+      }
+    },
+    "indexnow": {
+      "https://api.indexnow.org/indexnow": {
+        "status": "success",
+        "code": 202,
+        "urls_count": 1
+      },
+      "https://www.bing.com/indexnow": {
+        "status": "success",
+        "code": 202,
+        "urls_count": 1
+      }
+    },
+    "aggregators": {
+      "pingomatic": {
+        "status": "success",
+        "code": 200
+      }
+    }
   }
 }

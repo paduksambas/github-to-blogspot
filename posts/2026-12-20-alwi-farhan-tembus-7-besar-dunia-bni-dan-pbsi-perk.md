@@ -2,8 +2,9 @@
 title: "Alwi Farhan Tembus 7 Besar Dunia, BNI dan PBSI Perkuat Pembinaan"
 labels: ["Bola", "Bisnis", "Berita"]
 description: "Prestasi membanggakan dicetak pebulu tangkis Alwi Farhan yang menembus 7 besar dunia berkat dukungan pembinaan berkelanjutan dari BNI dan PBSI."
-status: "draft"
-date: "2026-12-20"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/alwi-farhan-tembus-7-besar-dunia-bni.html"
+date: "2026-12-22"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-20-alwi-farhan-tembus-7-besar-dunia-bni-dan-pbsi-perk.jpg"
 source: "Warta Ekonomi"
 ---
