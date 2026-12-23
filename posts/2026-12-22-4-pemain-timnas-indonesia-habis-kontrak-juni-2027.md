@@ -2,8 +2,9 @@
 title: "4 Pemain Timnas Indonesia Habis Kontrak Juni 2027"
 labels: ["Bola", "Berita", "Hot"]
 description: "Daftar 4 pemain kunci Timnas Indonesia yang kontraknya akan habis pada Juni 2027, memicu spekulasi masa depan karier mereka di klub."
-status: "draft"
-date: "2026-12-22"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/4-pemain-timnas-indonesia-habis-kontrak.html"
+date: "2026-12-23"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-22-4-pemain-timnas-indonesia-habis-kontrak-juni-2027.jpg"
 source: "CNN Indonesia"
 ---
