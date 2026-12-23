@@ -628,7 +628,8 @@
     "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=1200&q=80",
     "https://images.unsplash.com/photo-1474487548417-781cb71495f3?w=1200&q=80",
     "https://upload.wikimedia.org/wikipedia/commons/4/46/Detroit_Electric_Car_Mt._Rainier.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?w=1200&q=80"
+    "https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?w=1200&q=80",
+    "https://img.antaranews.com/cache/800x533/2026/10/07/7f943119-53ef-4a70-9f2d-75f54b05f9b4.jpeg"
   ],
   "https://www.youtube.com/watch?v=dFDHs55jg_I": {
     "title": "Razia Gabungan di Rutan Kelas I Depok, Polisi Temukan 6 Tahanan Positif Narkoba | BORGOL",
@@ -1866,6 +1867,18 @@
     "md_path": "posts/2026-12-23-talud-jalur-penyelamat-darurat-di-purworejo-ambrol-1-orang-luka-k.md",
     "banner_path": "posts/images/2026-12-23-talud-jalur-penyelamat-darurat-di-purworejo-ambrol-1-orang-luka-k.jpg",
     "created_at": "2026-12-23 20:00:50 WIB",
+    "published_at": null,
+    "status": "draft_ready"
+  },
+  "jadwal perdana league cup indonesia 2026/2027: ada psms vs persija": {
+    "title": "Jadwal League Cup 2026/2027: Debut Panas PSMS vs Persija",
+    "published_title": "Jadwal League Cup 2026/2027: Debut Panas PSMS vs Persija",
+    "file": "posts/2026-12-23-jadwal-league-cup-20262027-debut-panas-psms-vs-per.md",
+    "md_path": "posts/2026-12-23-jadwal-league-cup-20262027-debut-panas-psms-vs-per.md",
+    "thumbnail": "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-23-jadwal-league-cup-20262027-debut-panas-psms-vs-per.jpg",
+    "bg_image": "https://img.antaranews.com/cache/800x533/2026/10/07/7f943119-53ef-4a70-9f2d-75f54b05f9b4.jpeg",
+    "original_url": "https://www.antaranews.com/berita/5803621/jadwal-perdana-league-cup-indonesia-2026-2027-ada-psms-vs-persija",
+    "created_at": "2026-12-23 13:27:27 WIB",
     "published_at": null,
     "status": "draft_ready"
   }
