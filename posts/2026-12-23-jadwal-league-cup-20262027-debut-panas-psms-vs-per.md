@@ -2,7 +2,8 @@
 title: "Jadwal League Cup 2026/2027: Debut Panas PSMS vs Persija"
 labels: ["Bola", "Berita"]
 description: "Jadwal perdana League Cup Indonesia 2026/2027 hadirkan duel klasik PSMS Medan vs Persija Jakarta. Simak format turnamen baru sepak bola nasional."
-status: "draft"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/jadwal-league-cup-20262027-debut-panas.html"
 date: "2026-12-23"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-23-jadwal-league-cup-20262027-debut-panas-psms-vs-per.jpg"
 source: "Media Nasional"
