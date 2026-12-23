@@ -2,8 +2,9 @@
 title: "Habiburokhman Sesalkan Sidang Perundungan Silva Digelar Tertutup, Dorong Sidang Terbuka | SAPA MALAM"
 labels: ['Kebijakan', 'Nasional & Breaking', 'Berita']
 description: "Habiburokhman menyesalkan sidang perundungan Silva digelar tertutup dan mendorong sidang terbuka agar keadilan transparan untuk publik."
-status: "draft"
-date: "2026-12-23"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/habiburokhman-sesalkan-sidang.html"
+date: "2026-12-24"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-23-habiburokhman-sesalkan-sidang-perundungan-silva-digelar-tertutup-.jpg"
 ---
 
