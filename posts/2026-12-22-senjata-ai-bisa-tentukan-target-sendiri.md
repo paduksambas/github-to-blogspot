@@ -2,8 +2,9 @@
 title: "Senjata AI Bisa tentukan target sendiri?"
 labels: ['Nasional & Breaking', 'Berita', 'Kebijakan']
 description: "Simak fakta teknologi senjata AI yang mampu menentukan target sendiri berdasarkan liputan resmi YouTube Kompas TV untuk pembaca Paduka Sambas."
-status: "draft"
-date: "2026-12-22"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/senjata-ai-bisa-tentukan-target-sendiri.html"
+date: "2026-12-23"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-22-senjata-ai-bisa-tentukan-target-sendiri.jpg"
 ---
 
