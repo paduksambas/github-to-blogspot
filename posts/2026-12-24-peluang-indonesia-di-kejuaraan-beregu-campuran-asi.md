@@ -2,7 +2,8 @@
 title: "Peluang Indonesia di Kejuaraan Beregu Campuran Asia 2027"
 labels: ["Bola", "Berita"]
 description: "Menakar peluang Indonesia di Kejuaraan Beregu Campuran Asia 2027 dengan peta kekuatan atlet muda dan persiapan PBSI menghadapi rival berat."
-status: "draft"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/peluang-indonesia-di-kejuaraan-beregu.html"
 date: "2026-12-24"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-24-peluang-indonesia-di-kejuaraan-beregu-campuran-asi.jpg"
 source: "ANTARA News"

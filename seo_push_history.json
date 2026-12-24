@@ -3848,5 +3848,40 @@
         "code": 200
       }
     }
+  },
+  "padukasambas.blogspot.com/2026/12/peluang-indonesia-di-kejuaraan-beregu.html": {
+    "title": "Peluang Indonesia di Kejuaraan Beregu Campuran Asia 2027",
+    "url": "https://padukasambas.blogspot.com/2026/12/peluang-indonesia-di-kejuaraan-beregu.html",
+    "pushed_at": "2026-12-24 20:43:59 WIB",
+    "google_websub": {
+      "https://pubsubhubbub.appspot.com/": {
+        "status": "success",
+        "code": 204,
+        "msg": "Publish signal accepted by hub"
+      },
+      "https://pubsubhubbub.superfeedr.com/": {
+        "status": "success",
+        "code": 204,
+        "msg": "Publish signal accepted by hub"
+      }
+    },
+    "indexnow": {
+      "https://api.indexnow.org/indexnow": {
+        "status": "success",
+        "code": 202,
+        "urls_count": 1
+      },
+      "https://www.bing.com/indexnow": {
+        "status": "success",
+        "code": 202,
+        "urls_count": 1
+      }
+    },
+    "aggregators": {
+      "pingomatic": {
+        "status": "success",
+        "code": 200
+      }
+    }
   }
 }
