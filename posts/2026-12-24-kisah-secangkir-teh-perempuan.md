@@ -2,7 +2,8 @@
 title: "Kisah Secangkir Teh & Perempuan"
 labels: ['Kebijakan', 'Investigasi & Publik', 'Berita']
 description: "Simak liputan video resmi Narasi Newsroom tentang Kisah Secangkir Teh & Perempuan. Investigasi mendalam yang mengungkap sisi lain kaum hawa."
-status: "draft"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/kisah-secangkir-teh-perempuan.html"
 date: "2026-12-24"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-24-kisah-secangkir-teh-perempuan.jpg"
 ---
