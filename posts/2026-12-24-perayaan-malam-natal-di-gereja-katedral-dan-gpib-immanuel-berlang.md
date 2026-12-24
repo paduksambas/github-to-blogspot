@@ -2,8 +2,9 @@
 title: "Perayaan Malam Natal di Gereja Katedral dan GPIB Immanuel Berlangsung Khidmat | SAPA MALAM"
 labels: ['Kebijakan', 'Berita', 'Nasional & Breaking']
 description: "Liputan video resmi dari YouTube Kompas TV: Perayaan Malam Natal di Gereja Katedral dan GPIB Immanuel Berlangsung Khidmat | SAPA MALAM"
-status: "draft"
-date: "2026-12-24"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/perayaan-malam-natal-di-gereja-katedral.html"
+date: "2026-12-25"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-24-perayaan-malam-natal-di-gereja-katedral-dan-gpib-immanuel-berlang.jpg"
 ---
 
