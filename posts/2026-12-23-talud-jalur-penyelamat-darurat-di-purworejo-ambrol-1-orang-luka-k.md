@@ -2,8 +2,9 @@
 title: "Talud Jalur Penyelamat Darurat di Purworejo Ambrol, 1 Orang Luka | KOMPAS PETANG"
 labels: ['Nasional & Breaking', 'Berita', 'Kebijakan']
 description: "Liputan video resmi dari YouTube Kompas TV: Talud Jalur Penyelamat Darurat di Purworejo Ambrol, 1 Orang Luka | KOMPAS PETANG"
-status: "draft"
-date: "2026-12-23"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/talud-jalur-penyelamat-darurat-di.html"
+date: "2026-12-24"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-23-talud-jalur-penyelamat-darurat-di-purworejo-ambrol-1-orang-luka-k.jpg"
 ---
 
