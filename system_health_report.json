@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-25 14:31:09 WIB",
+  "timestamp": "2026-12-25 14:45:47 WIB",
   "overall_system_status": "OPERATIONAL_WITH_FALLBACKS",
   "is_immortal_ready": true,
   "diagnostics": {
@@ -8,12 +8,12 @@
       "message": "Token Page aktif untuk 'Paduka Sambas' (ID: 128057603730117).",
       "page_name": "Paduka Sambas",
       "is_permanent": true,
-      "latency_ms": 314
+      "latency_ms": 212
     },
     "gemini_ai": {
       "status": "HEALTHY",
       "message": "Gemini API siap dan aktif (50 model tersedia).",
-      "latency_ms": 96
+      "latency_ms": 141
     },
     "youtube_extractor": {
       "status": "HEALTHY",
@@ -27,8 +27,8 @@
     "news_feeds": {
       "status": "WARNING",
       "total_tested": 8,
-      "healthy_count": 3,
-      "dead_count": 5,
+      "healthy_count": 4,
+      "dead_count": 4,
       "dead_feeds": [
         {
           "name": "YouTube Kompas TV",
@@ -46,11 +46,6 @@
           "error": "HTTP Error 503: Service Unavailable"
         },
         {
-          "name": "YouTube tvOne News",
-          "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCER4rvDnRBPr_ncYW4UCZjg",
-          "error": "HTTP Error 503: Service Unavailable"
-        },
-        {
           "name": "YouTube BPS RI Official",
           "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCn4IaaxHaaP-mAjZzrAtixA",
           "error": "HTTP Error 503: Service Unavailable"
@@ -58,23 +53,23 @@
       ],
       "sample_healthy_feeds": [
         {
+          "name": "YouTube tvOne News",
+          "latency_ms": 162
+        },
+        {
           "name": "Google Trends Indonesia",
-          "latency_ms": 379
+          "latency_ms": 371
         },
         {
           "name": "Kumparan News",
-          "latency_ms": 711
-        },
-        {
-          "name": "MSN / Microsoft News Indonesia",
-          "latency_ms": 204
+          "latency_ms": 877
         }
       ],
-      "message": "3/8 feed berita online dan responsif."
+      "message": "4/8 feed berita online dan responsif."
     },
     "github_cron_heartbeat": {
       "status": "HEALTHY",
-      "last_heartbeat": "2026-12-25 14:31:13 WIB",
+      "last_heartbeat": "2026-12-25 14:45:51 WIB",
       "protection_status": "IMMORTAL_ACTIVE",
       "message": "Denyut nadi (Heartbeat) otomatis aktif. GitHub tidak akan pernah menonaktifkan cron."
     },
