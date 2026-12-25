@@ -2,7 +2,8 @@
 title: "Guru SD di Surabaya Diduga Gelapkan Data Wali Murid untuk Pinjol, Kerugian Rp2 Miliar | SAPA MALAM"
 labels: ['Kebijakan', 'Berita', 'Nasional & Breaking']
 description: "Kasus guru SD di Surabaya gelapkan data wali murid untuk pinjol dengan kerugian Rp2 miliar terungkap dari laporan Kompas TV."
-status: "draft"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/guru-sd-di-surabaya-diduga-gelapkan.html"
 date: "2026-12-26"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-26-guru-sd-di-surabaya-diduga-gelapkan-data-wali-murid-untuk-pinjol-.jpg"
 ---
