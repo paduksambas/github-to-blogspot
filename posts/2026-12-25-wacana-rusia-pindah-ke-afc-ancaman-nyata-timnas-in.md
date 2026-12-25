@@ -2,7 +2,8 @@
 title: "Wacana Rusia Pindah ke AFC, Ancaman Nyata Timnas Indonesia?"
 labels: ["Bola", "Hot"]
 description: "Isu potensi kepindahan Rusia dari UEFA ke AFC memicu spekulasi ketat peta persaingan sepak bola Asia dan dampaknya pada peluang Timnas Indonesia."
-status: "draft"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/wacana-rusia-pindah-ke-afc-ancaman.html"
 date: "2026-12-25"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-25-wacana-rusia-pindah-ke-afc-ancaman-nyata-timnas-in.jpg"
 source: "Yoursay.id"
