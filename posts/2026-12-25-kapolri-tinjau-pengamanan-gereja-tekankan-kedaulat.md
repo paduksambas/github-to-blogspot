@@ -2,7 +2,8 @@
 title: "Kapolri Tinjau Pengamanan Gereja, Tekankan Kedaulatan Negara"
 labels: ["Berita", "Hot"]
 description: "Kapolri tinjau pengamanan Gereja Katedral dan GPIB Immanuel Jakarta saat Malam Natal, tegaskan komitmen negara jaga keamanan ibadah secara inklusif."
-status: "draft"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/kapolri-tinjau-pengamanan-gereja.html"
 date: "2026-12-25"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-25-kapolri-tinjau-pengamanan-gereja-tekankan-kedaulat.jpg"
 source: "Kompas.com"
