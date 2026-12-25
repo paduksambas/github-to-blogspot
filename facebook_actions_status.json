@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25 22:00:39 WIB",
+  "updated_at": "2026-12-25 23:00:45 WIB",
   "workflows": [
     {
       "id": 450696973,
@@ -123,11 +123,56 @@
   ],
   "runs": [
     {
-      "id": 51803620307,
+      "id": 51811078563,
+      "name": "Facebook Health & Follower Metrics Monitor",
+      "event": "workflow_dispatch",
+      "status": "in_progress",
+      "conclusion": null,
+      "created_at": "2026-12-25T16:00:24Z",
+      "html_url": "https://github.com/paduksambas/github-to-blogspot/actions/runs/51811078563"
+    },
+    {
+      "id": 51811078546,
       "name": "Agen 09 Cloud Operations Sentinel & Watchdog",
       "event": "workflow_dispatch",
       "status": "in_progress",
       "conclusion": null,
+      "created_at": "2026-12-25T16:00:24Z",
+      "html_url": "https://github.com/paduksambas/github-to-blogspot/actions/runs/51811078546"
+    },
+    {
+      "id": 51809242092,
+      "name": "Agen 09 Cloud Operations Sentinel & Watchdog",
+      "event": "workflow_dispatch",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-25T15:45:12Z",
+      "html_url": "https://github.com/paduksambas/github-to-blogspot/actions/runs/51809242092"
+    },
+    {
+      "id": 51807384281,
+      "name": "Agen 09 Cloud Operations Sentinel & Watchdog",
+      "event": "workflow_dispatch",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-25T15:30:17Z",
+      "html_url": "https://github.com/paduksambas/github-to-blogspot/actions/runs/51807384281"
+    },
+    {
+      "id": 51805520906,
+      "name": "Agen 09 Cloud Operations Sentinel & Watchdog",
+      "event": "workflow_dispatch",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-25T15:15:12Z",
+      "html_url": "https://github.com/paduksambas/github-to-blogspot/actions/runs/51805520906"
+    },
+    {
+      "id": 51803620307,
+      "name": "Agen 09 Cloud Operations Sentinel & Watchdog",
+      "event": "workflow_dispatch",
+      "status": "completed",
+      "conclusion": "success",
       "created_at": "2026-12-25T15:00:22Z",
       "html_url": "https://github.com/paduksambas/github-to-blogspot/actions/runs/51803620307"
     },
@@ -135,8 +180,8 @@
       "id": 51803620248,
       "name": "Facebook Health & Follower Metrics Monitor",
       "event": "workflow_dispatch",
-      "status": "in_progress",
-      "conclusion": null,
+      "status": "completed",
+      "conclusion": "success",
       "created_at": "2026-12-25T15:00:22Z",
       "html_url": "https://github.com/paduksambas/github-to-blogspot/actions/runs/51803620248"
     },
@@ -211,51 +256,6 @@
       "conclusion": "success",
       "created_at": "2026-12-25T13:45:12Z",
       "html_url": "https://github.com/paduksambas/github-to-blogspot/actions/runs/51794446399"
-    },
-    {
-      "id": 51793448722,
-      "name": "Agen 09 Cloud Operations Sentinel & Watchdog",
-      "event": "schedule",
-      "status": "completed",
-      "conclusion": "success",
-      "created_at": "2026-12-25T13:36:54Z",
-      "html_url": "https://github.com/paduksambas/github-to-blogspot/actions/runs/51793448722"
-    },
-    {
-      "id": 51792627450,
-      "name": "Agen 09 Cloud Operations Sentinel & Watchdog",
-      "event": "workflow_dispatch",
-      "status": "completed",
-      "conclusion": "success",
-      "created_at": "2026-12-25T13:30:18Z",
-      "html_url": "https://github.com/paduksambas/github-to-blogspot/actions/runs/51792627450"
-    },
-    {
-      "id": 51791816911,
-      "name": "Auto News Bot (Scanner, AI Rewriter & Publisher)",
-      "event": "schedule",
-      "status": "completed",
-      "conclusion": "success",
-      "created_at": "2026-12-25T13:23:30Z",
-      "html_url": "https://github.com/paduksambas/github-to-blogspot/actions/runs/51791816911"
-    },
-    {
-      "id": 51790797256,
-      "name": "Agen 09 Cloud Operations Sentinel & Watchdog",
-      "event": "workflow_dispatch",
-      "status": "completed",
-      "conclusion": "success",
-      "created_at": "2026-12-25T13:15:12Z",
-      "html_url": "https://github.com/paduksambas/github-to-blogspot/actions/runs/51790797256"
-    },
-    {
-      "id": 51788934086,
-      "name": "Daily Facebook Reels Publisher",
-      "event": "workflow_dispatch",
-      "status": "completed",
-      "conclusion": "success",
-      "created_at": "2026-12-25T13:00:21Z",
-      "html_url": "https://github.com/paduksambas/github-to-blogspot/actions/runs/51788934086"
     }
   ]
 }
