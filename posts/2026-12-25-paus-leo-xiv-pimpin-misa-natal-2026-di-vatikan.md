@@ -2,7 +2,8 @@
 title: "Paus Leo XIV Pimpin Misa Natal 2026 di Vatikan"
 labels: ['Berita', 'Kebijakan', 'Nasional & Breaking']
 description: "Simak informasi terkini mengenai Misa Natal 2026 yang dipimpin langsung oleh Paus Leo XIV di Vatikan, disiarkan langsung melalui kanal Kompas TV."
-status: "draft"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/paus-leo-xiv-pimpin-misa-natal-2026-di.html"
 date: "2026-12-25"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-25-paus-leo-xiv-pimpin-misa-natal-2026-di-vatikan.jpg"
 ---
