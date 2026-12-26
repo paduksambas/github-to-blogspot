@@ -90,7 +90,8 @@ const springIn = (frame: number, fps: number, delay = 0) =>
 export const PadukaNews: React.FC<PadukaNewsProps> = (props) => {
   const frame = useCurrentFrame();
   const {fps, durationInFrames} = useVideoConfig();
-  const cues = props.cues && props.cues.length > 0 ? props.cues : [{speaker: "PADUKA", text: props.headline, start: 0, end: 3}];
+  const hasCues = Boolean(props.cues && props.cues.length > 0);
+  const cues = hasCues ? props.cues : [{speaker: "PADUKA", text: "", start: 0, end: 3}];
   const tSec = frame / FPS;
   const totalSec = Math.max(1, durationInFrames / FPS);
   const progress = Math.min(1, Math.max(0, frame / Math.max(1, durationInFrames - 1)));
@@ -125,7 +126,7 @@ export const PadukaNews: React.FC<PadukaNewsProps> = (props) => {
 
   // Fase adegan berbasis progres durasi (hook 0-2.8s -> 3 fakta -> CTA penutup 4.5s terakhir)
   const isHookScene = tSec < Math.min(3.0, totalSec * 0.14);
-  const isCtaScene = tSec >= Math.max(totalSec - 4.8, totalSec * 0.78);
+  const isCtaScene = hasCues && tSec >= Math.max(totalSec - 4.8, totalSec * 0.78);
   const isFactsScene = !isHookScene && !isCtaScene;
   const layoutMode = props.layoutMode === "clipping" ? "clipping" : "berita";
 
@@ -492,6 +493,7 @@ export const PadukaNews: React.FC<PadukaNewsProps> = (props) => {
       )}
 
       {/* SUBTITLE KINETIK VIRAL (~60% TINGGI FRAME, TANPA KOTAK, 2–3 KATA, KAPITAL + OUTLINE TEBAL) */}
+      {hasCues && (
       <div
         style={{
           position: "absolute",
@@ -531,6 +533,7 @@ export const PadukaNews: React.FC<PadukaNewsProps> = (props) => {
           );
         })}
       </div>
+      )}
 
       {/* SATU MASKOT SINGA BERMAHKOTA HIDUP (MODE BERITA ONLY — MODE CLIPPING TANPA MASKOT) */}
       {layoutMode === "berita" && (
