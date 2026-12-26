@@ -45,7 +45,15 @@ PUBLIC_DIR = os.path.join(REMOTION_DIR, "public")
 SAMPLE_RATE = 48000
 
 VALID_URL_RE = re.compile(
-    r"^https?://(?:www\.|m\.|web\.)?(?:youtube\.com|youtu\.be|facebook\.com|fb\.watch)/",
+    r"^https://(?:"
+    r"(?:www\.|m\.|web\.)?(?:youtube\.com|youtu\.be|facebook\.com|fb\.watch)/"
+    r"|drive\.google\.com/"
+    r"|(?:www\.)?dropbox\.com/"
+    r"|res\.cloudinary\.com/"
+    r"|objects\.githubusercontent\.com/"
+    r"|github\.com/[^/]+/[^/]+/releases/download/"
+    r"|[^/\s]+/.*\.(?:mp4|mov|webm|m4v)(?:\?.*)?$"
+    r")",
     re.IGNORECASE,
 )
 
@@ -56,6 +64,47 @@ def now_wib_str() -> str:
 
 def is_valid_source_url(url: str) -> bool:
     return bool(VALID_URL_RE.match(str(url or "").strip()))
+
+
+def _is_direct_video_url(url: str) -> bool:
+    u = str(url or "").strip().lower()
+    return not any(h in u for h in ("youtube.com/", "youtu.be/", "facebook.com/", "fb.watch/"))
+
+
+def _normalize_direct_video_url(url: str) -> str:
+    u = str(url or "").strip()
+    gd_match = re.search(r"drive\.google\.com/file/d/([a-zA-Z0-9_-]+)", u)
+    if gd_match:
+        return f"https://drive.google.com/uc?export=download&id={gd_match.group(1)}"
+    if "dropbox.com/" in u.lower():
+        if "dl=0" in u:
+            return u.replace("dl=0", "dl=1")
+        if "dl=1" not in u:
+            return u + ("&dl=1" if "?" in u else "?dl=1")
+    return u
+
+
+def _download_direct_video(url: str, tmp_dir: str) -> str:
+    target_url = _normalize_direct_video_url(url)
+    out_path = os.path.join(tmp_dir, "src_direct.mp4")
+    print(f"[*] Mengunduh file video langsung: {target_url}")
+    req = urllib.request.Request(target_url, headers={"User-Agent": "Mozilla/5.0 (PadukaSambas-Clipper/1.0)"})
+    with urllib.request.urlopen(req, timeout=120) as resp, open(out_path, "wb") as fh:
+        while True:
+            chunk = resp.read(256 * 1024)
+            if not chunk:
+                break
+            fh.write(chunk)
+    if not os.path.exists(out_path) or os.path.getsize(out_path) <= 30_000:
+        raise RuntimeError("[STATUS: BUTUH FILE ASLI] File video langsung kosong atau terlalu kecil (<30 KB).")
+    qc = _probe_media(out_path)
+    if not qc.get("video_codec"):
+        raise RuntimeError(
+            "[STATUS: BUTUH FILE ASLI] Link tidak mengembalikan stream video MP4 yang valid "
+            "(pastikan akses link publik / direct download)."
+        )
+    print(f"[+] Unduh video langsung berhasil: {qc.get('width')}x{qc.get('height')} ({qc.get('video_codec')}), {os.path.getsize(out_path) / 1048576:.2f} MB")
+    return out_path
 
 
 def parse_start_seconds(raw_start: str) -> Optional[float]:
@@ -279,7 +328,8 @@ def _download_source_video(
             print(f"[*] Strategi '{label}' gagal: {str(exc)[:180]}")
 
     raise RuntimeError(
-        "[STATUS: BUTUH FILE ASLI] Link terkunci login/dibatasi di server GitHub. "
+        "[STATUS: BUTUH FILE ASLI] Link terkunci login/bot-check di server GitHub "
+        "(perbarui GitHub Secret YOUTUBE_COOKIES dari browser Incognito, atau gunakan link MP4 langsung / Google Drive / Cloudinary). "
         "Video tidak diganti foto sesuai aturan PANDUAN_SISTEM.md §2."
     )
 
@@ -605,7 +655,10 @@ def main() -> int:
 
     url = args.url.strip()
     if not is_valid_source_url(url):
-        print(f"[!] URL tidak didukung: {url}. Harus link https:// YouTube atau Facebook.")
+        print(
+            f"[!] URL tidak didukung: {url}. Harus link https:// YouTube, Facebook, "
+            "atau link langsung file video (.mp4/.mov/.webm, Google Drive, Dropbox, Cloudinary, GitHub Release)."
+        )
         return 1
 
     clip_dur = max(10, min(60, int(args.duration)))
@@ -615,18 +668,29 @@ def main() -> int:
     tmp_dir = tempfile.mkdtemp(prefix="paduka_clip_")
 
     try:
-        cookie_file = _find_cookie_file(tmp_dir)
-        meta = _probe_video_meta(url, cookie_file)
-        raw_title = args.headline.strip() or str(meta.get("title") or "Klip Viral Paduka Sambas")
-        credit = args.credit.strip() or str(meta.get("channel") or meta.get("uploader") or "Sumber Video")
-        start_sec = requested_start if requested_start is not None else _pick_auto_start(meta, float(clip_dur))
+        if _is_direct_video_url(url):
+            raw_title = args.headline.strip() or "Klip Viral Paduka Sambas"
+            credit = args.credit.strip() or "Sumber Video"
+            start_sec = requested_start if requested_start is not None else 0.0
+            print("\n=== STUDIO POTONG VIDEO CLOUD PADUKA SAMBAS (DIRECT MP4) ===")
+            print(f"URL      : {url}")
+            print(f"Format   : {args.format_mode} | Mulai: {start_sec:.1f}s | Durasi: {clip_dur}s")
+            print(f"Headline : {clean_headline(raw_title, 7)} | Kredit: {credit}")
+            src_path = _download_direct_video(url, tmp_dir)
+            is_pretrimmed = False
+        else:
+            cookie_file = _find_cookie_file(tmp_dir)
+            meta = _probe_video_meta(url, cookie_file)
+            raw_title = args.headline.strip() or str(meta.get("title") or "Klip Viral Paduka Sambas")
+            credit = args.credit.strip() or str(meta.get("channel") or meta.get("uploader") or "Sumber Video")
+            start_sec = requested_start if requested_start is not None else _pick_auto_start(meta, float(clip_dur))
 
-        print(f"\n=== STUDIO POTONG VIDEO CLOUD PADUKA SAMBAS ===")
-        print(f"URL      : {url}")
-        print(f"Format   : {args.format_mode} | Mulai: {start_sec:.1f}s | Durasi: {clip_dur}s")
-        print(f"Headline : {clean_headline(raw_title, 7)} | Kredit: {credit}")
+            print(f"\n=== STUDIO POTONG VIDEO CLOUD PADUKA SAMBAS ===")
+            print(f"URL      : {url}")
+            print(f"Format   : {args.format_mode} | Mulai: {start_sec:.1f}s | Durasi: {clip_dur}s")
+            print(f"Headline : {clean_headline(raw_title, 7)} | Kredit: {credit}")
 
-        src_path, is_pretrimmed = _download_source_video(url, start_sec, float(clip_dur), tmp_dir, ffmpeg_exe, cookie_file)
+            src_path, is_pretrimmed = _download_source_video(url, start_sec, float(clip_dur), tmp_dir, ffmpeg_exe, cookie_file)
         effective_start = 0.0 if is_pretrimmed else start_sec
 
         stamp = datetime.now(WIB).strftime("%Y%m%d_%H%M%S")

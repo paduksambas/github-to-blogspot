@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       source_url:
-        description: 'Link video YouTube atau Facebook yang ingin dipotong'
+        description: 'Link YouTube, Facebook, atau link langsung file video MP4 (Google Drive / Cloudinary / GitHub Release)'
         type: string
         required: true
       start_seconds:
