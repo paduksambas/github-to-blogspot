@@ -31,8 +31,8 @@
       "dead_count": 4,
       "dead_feeds": [
         {
-          "name": "YouTube Kompas TV",
-          "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC5BMIWZe9isJXLZZWPWvBlg",
+          "name": "YouTube Narasi Newsroom",
+          "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCnOf30K0d0e8M7mc4FUzR0A",
           "error": "HTTP Error 503: Service Unavailable"
         },
         {
