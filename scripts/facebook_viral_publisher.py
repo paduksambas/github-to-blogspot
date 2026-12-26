@@ -652,6 +652,10 @@ ATURAN KEPATUHAN STANDAR KOMUNITAS META (WAJIB DIPATUHI AGAR BEBAS TEGURAN):
 - GAYA BAHASA WARGA SAMBAS: lugas, hangat, membumi. Sapa pembaca sebagai warga, sesekali
   sentuhan Melayu Sambas yang wajar. Hindari bahasa birokrasi dan kata khas AI
   ("menakar", "anatomi isu", "kian menyita perhatian", "di tengah dinamika").
+- POLA TERBUKTI PADUKA SAMBAS: judul besar memancing komentar, utamakan isu Kalbar/regional + pernyataan tegas pejabat/sumber resmi bila ada. Sudut aman dan netral, tidak memihak, tidak menuduh tanpa bukti/putusan.
+- CEK FAKTA: hanya tulis fakta dari sumber. Isu yang belum resmi wajib ditulis "isu yang beredar" / "usulan yang beredar", jangan dinyatakan pasti, dan minta klarifikasi resmi.
+- CAPTION: fakta inti + dampak/manfaat warga + pertanyaan komentar. first_comment wajib siap pakai. Maksimal 5 hashtag, yang pertama PadukaSambas.
+- VISUAL: identitas navy #0A1931, marun #8B1538, emas #FFD700, label Ilustrasi AI bila gambar buatan AI.
 - MANFAAT NYATA: impact wajib menyebut manfaat/dampak praktis bagi warga (harga, jalan,
   layanan, keselamatan, kantong) dan bila relevan tarik ke Sambas/Kalbar tanpa mengarang.
 

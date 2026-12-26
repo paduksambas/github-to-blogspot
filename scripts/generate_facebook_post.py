@@ -5,7 +5,7 @@ Generator Postingan Halaman Facebook (Page) Paduka Sambas
 ========================================================
 Standar Resmi: Zero-Link Posting (Jurnalisme Native)
 Format Visual: Master News Card 4:5 (1080 x 1350 px) PNG
-Palet Warna  : Hijau Zamrud Sangat Gelap (#0B251C) & Kuning Emas Melayu (#F4C430)
+Palet Warna  : Navy #0A1931, Marun #8B1538, Emas #FFD700 (identitas Studio Reels)
 """
 
 import os
@@ -114,66 +114,16 @@ def generate_facebook_news_card(data, output_path="posts/facebook_drafts/news_ca
     if theme == "auto" or not theme:
         theme = detect_card_theme(data.get("title", ""), data.get("badge_gold", ""))
 
-    if theme == "finance":
-        top_bg = (12, 28, 58)
-        accent_color = (0, 220, 255)
-        badge_bg = (0, 220, 255)
-        badge_fg = (5, 15, 30)
-        bottom_bg = (245, 245, 245)
-        bottom_fg = (10, 20, 40)
-        accent_stripes = (12, 28, 58)
-        sub_bar_bg = (7, 18, 38)
-        footer_bg = (5, 12, 25)
-    elif theme == "justice":
-        top_bg = (22, 24, 28)
-        accent_color = (220, 38, 38)
-        badge_bg = (220, 38, 38)
-        badge_fg = (255, 255, 255)
-        bottom_bg = (235, 235, 238)
-        bottom_fg = (15, 15, 20)
-        accent_stripes = (220, 38, 38)
-        sub_bar_bg = (15, 16, 20)
-        footer_bg = (8, 9, 12)
-    elif theme == "daerah":
-        top_bg = (11, 55, 35)
-        accent_color = (250, 195, 30)
-        badge_bg = (250, 195, 30)
-        badge_fg = (10, 40, 25)
-        bottom_bg = (250, 195, 30)
-        bottom_fg = (10, 35, 20)
-        accent_stripes = (11, 55, 35)
-        sub_bar_bg = (8, 38, 24)
-        footer_bg = (5, 25, 15)
-    elif theme == "sports":
-        top_bg = (10, 42, 32)
-        accent_color = (250, 204, 21)
-        badge_bg = (250, 204, 21)
-        badge_fg = (10, 30, 20)
-        bottom_bg = (248, 250, 252)
-        bottom_fg = (15, 23, 42)
-        accent_stripes = (250, 204, 21)
-        sub_bar_bg = (8, 32, 24)
-        footer_bg = (5, 20, 15)
-    elif theme == "tech":
-        top_bg = (15, 23, 42)
-        accent_color = (6, 182, 212)
-        badge_bg = (6, 182, 212)
-        badge_fg = (15, 23, 42)
-        bottom_bg = (226, 232, 240)
-        bottom_fg = (15, 23, 42)
-        accent_stripes = (6, 182, 212)
-        sub_bar_bg = (10, 15, 30)
-        footer_bg = (5, 8, 18)
-    else:  # Default: 'breaking'
-        top_bg = (215, 25, 25)
-        accent_color = (255, 215, 0)
-        badge_bg = (255, 215, 0)
-        badge_fg = (0, 0, 0)
-        bottom_bg = (255, 215, 0)
-        bottom_fg = (10, 10, 10)
-        accent_stripes = (215, 25, 25)
-        sub_bar_bg = (20, 20, 22)
-        footer_bg = (8, 8, 8)
+    # Identitas terkunci Paduka Sambas: navy #0A1931, marun #8B1538, emas #FFD700
+    top_bg = (10, 25, 49)        # #0A1931
+    accent_color = (255, 215, 0) # #FFD700
+    badge_bg = (139, 21, 56)     # #8B1538
+    badge_fg = (255, 255, 255)
+    bottom_bg = (255, 215, 0)
+    bottom_fg = (10, 25, 49)
+    accent_stripes = (139, 21, 56)
+    sub_bar_bg = (139, 21, 56)
+    footer_bg = (10, 25, 49)
 
     # -------------------------------------------------------------
     # 1. ZONA ATAS (HEADER BANNER & BRANDING: 0 - 250 px)
@@ -502,18 +452,27 @@ def generate_facebook_caption(data):
 
     ht_str = " ".join([f"#{t.replace('#', '')}" for t in hashtags])
 
-    caption = f"""📌 {title.upper()}
+    # Maksimal 5 hashtag, selalu mulai #PadukaSambas
+    clean_tags = []
+    for t in hashtags:
+        t = t.replace("#", "").strip()
+        if t and t.lower() not in [x.lower() for x in clean_tags]:
+            clean_tags.append(t)
+    if not clean_tags or clean_tags[0].lower() != "padukasambas":
+        clean_tags = ["PadukaSambas"] + [t for t in clean_tags if t.lower() != "padukasambas"]
+    ht_str = " ".join([f"#{t}" for t in clean_tags[:5]])
 
-SAMBAS (PADUKA SAMBAS) — {lead}
+    caption = f"""{title.upper()}
+
+{lead}
 
 {body}
 
 {impact}
 
----
-💬 {discussion}
+{discussion}
 
-(Foto / Sumber: {source})
+Sumber: {source} | Ilustrasi AI
 
 {ht_str}"""
     return caption.strip()
