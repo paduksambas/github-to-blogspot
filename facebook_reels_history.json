@@ -1535,5 +1535,20 @@
     "video_file": "/home/runner/work/github-to-blogspot/github-to-blogspot/posts/facebook_drafts/reel_video_1798257767.mp4",
     "video_source": "pixabay",
     "youtube_cookie_ok": true
+  },
+  {
+    "title": "Tipu ARMY hingga Rp43 Juta,Wanita Penjual Tiket Konser BTSNyaris Diamuk",
+    "url": "https://www.youtube.com/watch?v=T67er5gsv88",
+    "video_id": "1756145599568284",
+    "published_at": "2026-12-26 16:51:33 WIB",
+    "video_file": "/home/runner/work/github-to-blogspot/github-to-blogspot/posts/clips_output/paduka_clip_model_utama_20261226_164643.mp4",
+    "video_source": "auto_radar_model_utama",
+    "youtube_cookie_ok": true,
+    "radar_metrics": {
+      "views": 3223,
+      "views_per_hour": 2754.7,
+      "age_hours": 1.17,
+      "score": 144.86
+    }
   }
 ]
