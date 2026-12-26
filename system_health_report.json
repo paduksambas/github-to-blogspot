@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-26 19:56:55 WIB",
+  "timestamp": "2026-12-27 04:44:12 WIB",
   "overall_system_status": "100_PERCENT_IMMORTAL_HEALTHY",
   "is_immortal_ready": true,
   "diagnostics": {
@@ -8,12 +8,12 @@
       "message": "Token Page aktif untuk 'Paduka Sambas' (ID: 128057603730117).",
       "page_name": "Paduka Sambas",
       "is_permanent": true,
-      "latency_ms": 179
+      "latency_ms": 222
     },
     "gemini_ai": {
       "status": "HEALTHY",
       "message": "Gemini API siap dan aktif (50 model tersedia).",
-      "latency_ms": 91
+      "latency_ms": 160
     },
     "youtube_extractor": {
       "status": "HEALTHY",
@@ -33,52 +33,52 @@
       "sample_healthy_feeds": [
         {
           "name": "YouTube Kompas TV",
-          "latency_ms": 28
+          "latency_ms": 1031
         },
         {
           "name": "YouTube Narasi Newsroom",
-          "latency_ms": 77
+          "latency_ms": 1022
         },
         {
           "name": "YouTube Metro TV",
-          "latency_ms": 23
+          "latency_ms": 995
         }
       ],
       "message": "8/8 feed berita online dan responsif."
     },
     "github_cron_heartbeat": {
       "status": "HEALTHY",
-      "last_heartbeat": "2026-12-26 19:56:58 WIB",
+      "last_heartbeat": "2026-12-27 04:44:21 WIB",
       "protection_status": "IMMORTAL_ACTIVE",
       "message": "Denyut nadi (Heartbeat) otomatis aktif. GitHub tidak akan pernah menonaktifkan cron."
     },
     "storage_integrity": {
       "status": "HEALTHY",
-      "total_published_history_records": 695,
+      "total_published_history_records": 700,
       "valid_files": [
         {
           "file": "facebook_published_history.json",
-          "count": 203
+          "count": 204
         },
         {
           "file": "facebook_story_history.json",
-          "count": 111
+          "count": 112
         },
         {
           "file": "facebook_text_history.json",
-          "count": 66
+          "count": 67
         },
         {
           "file": "facebook_reels_history.json",
-          "count": 176
+          "count": 177
         },
         {
           "file": "published_history.json",
-          "count": 139
+          "count": 140
         }
       ],
       "corrupted_files": [],
-      "message": "Integritas data 100% aman (695 riwayat publikasi tersimpan rapi)."
+      "message": "Integritas data 100% aman (700 riwayat publikasi tersimpan rapi)."
     }
   }
 }
