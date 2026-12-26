@@ -1550,5 +1550,20 @@
       "age_hours": 1.17,
       "score": 144.86
     }
+  },
+  {
+    "title": "Iran Pamer Pabrik Drone Bawah Tanah, Bakal Sasar Pangkalan AS",
+    "url": "https://www.youtube.com/watch?v=JvT9GletmpU",
+    "video_id": "3872467249558961",
+    "published_at": "2026-12-27 01:02:19 WIB",
+    "video_file": "/home/runner/work/github-to-blogspot/github-to-blogspot/posts/clips_output/paduka_clip_model_utama_20261227_005735.mp4",
+    "video_source": "auto_radar_model_utama",
+    "youtube_cookie_ok": true,
+    "radar_metrics": {
+      "views": 1632,
+      "views_per_hour": 347.2,
+      "age_hours": 4.7,
+      "score": 135.41
+    }
   }
 ]
