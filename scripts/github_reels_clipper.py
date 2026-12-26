@@ -44,6 +44,11 @@ REMOTION_DIR = os.path.join(REPO_ROOT, "remotion")
 PUBLIC_DIR = os.path.join(REMOTION_DIR, "public")
 SAMPLE_RATE = 48000
 
+
+class YouTubeBotCheckError(RuntimeError):
+    """Dilemparkan bila YouTube menolak download karena login/bot-check (YOUTUBE_COOKIES kadaluarsa)."""
+
+
 VALID_URL_RE = re.compile(
     r"^https://(?:"
     r"(?:www\.|m\.|web\.)?(?:youtube\.com|youtu\.be|facebook\.com|fb\.watch)/"
@@ -170,22 +175,39 @@ def build_copy_package(
     credit: str,
     format_mode: str,
     hook_note: str = "",
+    closing_question: str = "",
 ) -> Dict[str, str]:
-    """Bangun 4 blok paket siap kopi sesuai PANDUAN_SISTEM.md §7."""
+    """Bangun 4 blok paket siap kopi sesuai PANDUAN_SISTEM.md §7 (terintegrasi anti-clickbait & hashtag terkunci)."""
     clean_title = clean_headline(title, max_words=10)
     short_yt = clean_headline(title, max_words=5)
     credit_clean = re.sub(r"\s+", " ", str(credit or "Sumber Video")).strip()
-    tags_list = ["#PadukaSambas", "#Sambas", "#Kalbar", "#BeritaViral", "#ReelsIndonesia"]
-    fb_tags = " ".join(tags_list[:5])
+
+    try:
+        from facebook_reels_publisher import build_locked_reels_hashtags
+        from facebook_viral_publisher import sanitize_caption_anti_clickbait
+        from generate_facebook_post import detect_card_theme
+        theme = detect_card_theme(clean_title, "Berita")
+        fb_tags = build_locked_reels_hashtags(theme, title=clean_title, max_tags=5)
+    except Exception:
+        sanitize_caption_anti_clickbait = lambda s: s  # noqa: E731
+        fb_tags = "#PadukaSambas #Sambas #Kalbar #KabarTerkini #ReelsIndonesia"
 
     ai_note = "\n\nCatatan: Narasi dibantu AI (aktifkan label AI saat upload)." if format_mode == "model_utama" else ""
-    fb_block = (
+    if closing_question and closing_question.strip():
+        lead_prompt = closing_question.strip()
+    elif hook_note and hook_note.strip():
+        lead_prompt = hook_note.strip()
+    else:
+        lead_prompt = "Bagaimana pendapat kalian melihat momen ini?"
+
+    fb_block_raw = (
         f"📌 {clean_title}\n\n"
-        f"{hook_note.strip() if hook_note.strip() else 'Bagaimana pendapat kalian melihat momen ini?'}\n\n"
+        f"💬 {lead_prompt}\n\n"
         f"⚖️ Sumber video: {credit_clean}\n"
         f"🔗 {source_url}{ai_note}\n\n"
         f"{fb_tags}"
     )
+    fb_block = sanitize_caption_anti_clickbait(fb_block_raw)
     pin_block = "Menurut kalian gimana melihat kejadian ini? Tulis tanggapan paling jujur kalian di bawah! 👇"
     shorts_block = (
         f"JUDUL: {short_yt} #Shorts\n\n"
@@ -194,7 +216,7 @@ def build_copy_package(
         f"Ikuti @PadukaSambas untuk info & berita terbaru Sambas, Kalbar, dan Indonesia.{ai_note}\n\n"
         f"{fb_tags}"
     )
-    yt_tags = "Paduka Sambas, Sambas, Kalbar, Kalimantan Barat, berita viral, shorts indonesia, reels indonesia"
+    yt_tags = "Paduka Sambas, Sambas, Kalbar, Kalimantan Barat, kabar terkini, shorts indonesia, reels indonesia"
     return {
         "fb": fb_block,
         "pin": pin_block,
@@ -286,6 +308,8 @@ def _download_source_video(
         ("default-full", False, None, False),
     ]
 
+    last_err = ""
+    bot_check_detected = False
     for idx, (label, use_ck, clients, use_section) in enumerate(strategies):
         if use_ck and not cookie_file:
             continue
@@ -325,13 +349,23 @@ def _download_source_video(
                 print(f"[+] Unduh video berhasil via '{label}': {found[0]} ({os.path.getsize(found[0]) / 1048576:.2f} MB)")
                 return found[0], use_section
         except Exception as exc:
-            print(f"[*] Strategi '{label}' gagal: {str(exc)[:180]}")
+            err_txt = str(exc)
+            last_err = err_txt
+            err_low = err_txt.lower()
+            if "not a bot" in err_low or "sign in to confirm" in err_low:
+                bot_check_detected = True
+            print(f"[*] Strategi '{label}' gagal: {err_txt[:180]}")
 
-    raise RuntimeError(
+    is_youtube_url = any(h in str(url or "").lower() for h in ("youtube.com/", "youtu.be/"))
+    msg = (
         "[STATUS: BUTUH FILE ASLI] Link terkunci login/bot-check di server GitHub "
         "(perbarui GitHub Secret YOUTUBE_COOKIES dari browser Incognito, atau gunakan link MP4 langsung / Google Drive / Cloudinary). "
         "Video tidak diganti foto sesuai aturan PANDUAN_SISTEM.md §2."
     )
+    if bot_check_detected or is_youtube_url:
+        detail = f" Detail terakhir: {last_err[:140]}" if last_err else ""
+        raise YouTubeBotCheckError(msg + detail)
+    raise RuntimeError(msg)
 
 
 def _probe_media(path: str) -> Dict[str, Any]:
@@ -640,69 +674,62 @@ def _send_telegram_video_preview(video_path: str, caption: str) -> bool:
     return False
 
 
-def main() -> int:
-    parser = argparse.ArgumentParser(description="Paduka Sambas Cloud Video Clipper & Reels Studio")
-    parser.add_argument("--url", required=True, help="Link YouTube atau Facebook")
-    parser.add_argument("--start", default="auto", help="Detik mulai (angka, MM:SS, atau 'auto')")
-    parser.add_argument("--duration", type=int, default=35, help="Durasi klip (10-60 detik)")
-    parser.add_argument("--format", dest="format_mode", choices=["clip_full", "model_utama", "clip_raw"], default="clip_full")
-    parser.add_argument("--headline", default="", help="Override judul hook Titan One (maks 7 kata)")
-    parser.add_argument("--credit", default="", help="Override kredit sumber video")
-    parser.add_argument("--note", default="", help="Catatan sudut berita/fakta untuk Model Utama")
-    parser.add_argument("--publish-fb", action="store_true", help="Terbitkan langsung ke Facebook Page Reels")
-    parser.add_argument("--output-dir", default=os.path.join(REPO_ROOT, "posts", "clips_output"))
-    args = parser.parse_args()
-
-    url = args.url.strip()
-    if not is_valid_source_url(url):
-        print(
-            f"[!] URL tidak didukung: {url}. Harus link https:// YouTube, Facebook, "
-            "atau link langsung file video (.mp4/.mov/.webm, Google Drive, Dropbox, Cloudinary, GitHub Release)."
-        )
-        return 1
-
-    clip_dur = max(10, min(60, int(args.duration)))
-    requested_start = parse_start_seconds(args.start)
-    ffmpeg_exe = resolve_ffmpeg()
-    os.makedirs(args.output_dir, exist_ok=True)
+def _process_single_video_url(
+    url: str,
+    requested_start: Optional[float],
+    clip_dur: int,
+    format_mode: str,
+    headline_override: str,
+    credit_override: str,
+    note: str,
+    output_dir: str,
+    ffmpeg_exe: str,
+    publish_fb: bool = False,
+    dry_run: bool = False,
+    send_telegram: bool = True,
+    radar_candidate: Optional[Dict[str, Any]] = None,
+) -> Dict[str, Any]:
+    """Unduh, potong, render, QC, buat paket siap kopi, dan opsional publikasikan 1 video."""
     tmp_dir = tempfile.mkdtemp(prefix="paduka_clip_")
-
+    closing_question = ""
     try:
         if _is_direct_video_url(url):
-            raw_title = args.headline.strip() or "Klip Viral Paduka Sambas"
-            credit = args.credit.strip() or "Sumber Video"
+            raw_title = headline_override.strip() or "Klip Viral Paduka Sambas"
+            credit = credit_override.strip() or "Sumber Video"
             start_sec = requested_start if requested_start is not None else 0.0
             print("\n=== STUDIO POTONG VIDEO CLOUD PADUKA SAMBAS (DIRECT MP4) ===")
             print(f"URL      : {url}")
-            print(f"Format   : {args.format_mode} | Mulai: {start_sec:.1f}s | Durasi: {clip_dur}s")
+            print(f"Format   : {format_mode} | Mulai: {start_sec:.1f}s | Durasi: {clip_dur}s")
             print(f"Headline : {clean_headline(raw_title, 7)} | Kredit: {credit}")
             src_path = _download_direct_video(url, tmp_dir)
             is_pretrimmed = False
         else:
             cookie_file = _find_cookie_file(tmp_dir)
             meta = _probe_video_meta(url, cookie_file)
-            raw_title = args.headline.strip() or str(meta.get("title") or "Klip Viral Paduka Sambas")
-            credit = args.credit.strip() or str(meta.get("channel") or meta.get("uploader") or "Sumber Video")
+            radar_title = str((radar_candidate or {}).get("title") or "").strip()
+            radar_channel = str((radar_candidate or {}).get("channel") or "").strip()
+            raw_title = headline_override.strip() or str(meta.get("title") or radar_title or "Klip Viral Paduka Sambas")
+            credit = credit_override.strip() or str(meta.get("channel") or meta.get("uploader") or radar_channel or "Sumber Video")
             start_sec = requested_start if requested_start is not None else _pick_auto_start(meta, float(clip_dur))
 
-            print(f"\n=== STUDIO POTONG VIDEO CLOUD PADUKA SAMBAS ===")
+            print("\n=== STUDIO POTONG VIDEO CLOUD PADUKA SAMBAS ===")
             print(f"URL      : {url}")
-            print(f"Format   : {args.format_mode} | Mulai: {start_sec:.1f}s | Durasi: {clip_dur}s")
+            print(f"Format   : {format_mode} | Mulai: {start_sec:.1f}s | Durasi: {clip_dur}s")
             print(f"Headline : {clean_headline(raw_title, 7)} | Kredit: {credit}")
 
             src_path, is_pretrimmed = _download_source_video(url, start_sec, float(clip_dur), tmp_dir, ffmpeg_exe, cookie_file)
         effective_start = 0.0 if is_pretrimmed else start_sec
 
         stamp = datetime.now(WIB).strftime("%Y%m%d_%H%M%S")
-        out_mp4 = os.path.abspath(os.path.join(args.output_dir, f"paduka_clip_{args.format_mode}_{stamp}.mp4"))
+        out_mp4 = os.path.abspath(os.path.join(output_dir, f"paduka_clip_{format_mode}_{stamp}.mp4"))
 
-        if args.format_mode == "clip_raw":
+        if format_mode == "clip_raw":
             _render_clip_raw(src_path, effective_start, float(clip_dur), out_mp4, ffmpeg_exe)
         else:
             video_muted = os.path.join(tmp_dir, "clip_muted.mp4")
             poster_jpg = os.path.join(tmp_dir, "poster.jpg")
 
-            if args.format_mode == "clip_full":
+            if format_mode == "clip_full":
                 audio_wav = os.path.join(tmp_dir, "orig_audio.wav")
                 _trim_video_9_16_muted(src_path, effective_start, float(clip_dur), video_muted, ffmpeg_exe)
                 if not _extract_audio_48k_stereo(src_path, effective_start, float(clip_dur), audio_wav, ffmpeg_exe):
@@ -732,13 +759,19 @@ def main() -> int:
                 if not _extract_audio_48k_stereo(src_path, effective_start, hook_dur, orig_hook_wav, ffmpeg_exe):
                     _ensure_silent_wav(hook_dur, orig_hook_wav, ffmpeg_exe)
 
+                summary_note = note.strip() or str((radar_candidate or {}).get("summary") or "").strip() or f"Cuplikan video dari {credit}."
                 article_stub = {
                     "title": clean_headline(raw_title, 10),
-                    "summary": args.note.strip() or f"Cuplikan video dari {credit}.",
-                    "category": "Berita Viral",
+                    "summary": summary_note,
+                    "category": "Kabar Terkini",
                 }
                 gemini_key = os.environ.get("GEMINI_API_KEY", "").strip()
                 dialogue = generate_podcast_dialogue_with_gemini(article_stub, gemini_key)
+                if dialogue and isinstance(dialogue[-1], dict):
+                    closing_question = str(dialogue[-1].get("text") or "").strip()
+                    if closing_question and "?" not in closing_question:
+                        closing_question = f"{closing_question} Bagaimana menurut Anda?"
+
                 narr_wav = os.path.join(tmp_dir, "narration.wav")
                 raw_cues, narr_dur = asyncio.run(
                     create_dual_host_podcast_audio_and_cues(dialogue, narr_wav, ffmpeg_exe, mix_bgm=False)
@@ -780,9 +813,12 @@ def main() -> int:
 
         qc = _probe_media(out_mp4)
         size_mb = float(qc.get("size_bytes") or os.path.getsize(out_mp4)) / 1048576.0
-        pack = build_copy_package(raw_title, url, credit, args.format_mode, hook_note=args.note)
+        pack = build_copy_package(
+            raw_title, url, credit, format_mode,
+            hook_note=note, closing_question=closing_question,
+        )
 
-        pack_txt_path = os.path.join(args.output_dir, "paket_siap_kopi.txt")
+        pack_txt_path = os.path.join(output_dir, "paket_siap_kopi.txt")
         with open(pack_txt_path, "w", encoding="utf-8") as fh:
             fh.write(
                 "=== 1. DESKRIPSI FACEBOOK + HASHTAG ===\n"
@@ -795,10 +831,10 @@ def main() -> int:
                 f"{pack['tags']}\n"
             )
 
-        meta_out = {
+        meta_out: Dict[str, Any] = {
             "created_at": now_wib_str(),
             "source_url": url,
-            "format_mode": args.format_mode,
+            "format_mode": format_mode,
             "start_seconds": start_sec,
             "duration_requested": clip_dur,
             "headline": clean_headline(raw_title, 7),
@@ -808,7 +844,14 @@ def main() -> int:
             "qc": qc,
             "packages": pack,
         }
-        with open(os.path.join(args.output_dir, "clip_metadata.json"), "w", encoding="utf-8") as fh:
+        if radar_candidate:
+            meta_out["radar_metrics"] = {
+                "views": radar_candidate.get("views", 0),
+                "views_per_hour": radar_candidate.get("views_per_hour", 0),
+                "age_hours": radar_candidate.get("age_hours", 0),
+                "score": radar_candidate.get("score", 0),
+            }
+        with open(os.path.join(output_dir, "clip_metadata.json"), "w", encoding="utf-8") as fh:
             json.dump(meta_out, fh, ensure_ascii=False, indent=2)
 
         print("\n=== QC HASIL POTONG VIDEO ===")
@@ -819,12 +862,21 @@ def main() -> int:
 
         summary_path = os.environ.get("GITHUB_STEP_SUMMARY", "")
         if summary_path:
+            radar_line = ""
+            if radar_candidate:
+                radar_line = (
+                    f"- **Radar Viral:** Skor `{radar_candidate.get('score')}` | "
+                    f"`{radar_candidate.get('views', 0):,}` views | "
+                    f"`{radar_candidate.get('views_per_hour', 0):,.0f}` views/jam | "
+                    f"Umur `{radar_candidate.get('age_hours', 0):.1f}` jam\n"
+                )
             with open(summary_path, "a", encoding="utf-8") as sf:
                 sf.write(
                     f"## Studio Potong Video Paduka Sambas — Selesai\n\n"
                     f"- **File:** `{os.path.basename(out_mp4)}` ({size_mb:.2f} MB)\n"
-                    f"- **Format:** `{args.format_mode}` | **Video:** `{qc.get('width')}x{qc.get('height')} {qc.get('video_codec')}` | **Durasi:** `{qc.get('duration', 0):.1f}s`\n"
+                    f"- **Format:** `{format_mode}` | **Video:** `{qc.get('width')}x{qc.get('height')} {qc.get('video_codec')}` | **Durasi:** `{qc.get('duration', 0):.1f}s`\n"
                     f"- **Audio QC:** `{qc.get('audio_codec')} / {qc.get('sample_rate')} Hz / {qc.get('channels')} ch`\n"
+                    f"{radar_line}"
                     f"- **Sumber:** {credit} ({url})\n\n"
                     f"### 1. Deskripsi Facebook\n```\n{pack['fb']}\n```\n\n"
                     f"### 2. Komen Pin\n```\n{pack['pin']}\n```\n\n"
@@ -832,24 +884,233 @@ def main() -> int:
                     f"### 4. Tag YouTube\n```\n{pack['tags']}\n```\n"
                 )
 
-        _send_telegram_video_preview(out_mp4, pack["fb"])
+        if send_telegram:
+            _send_telegram_video_preview(out_mp4, pack["fb"])
 
-        if args.publish_fb:
+        vid_id = None
+        if publish_fb and not dry_run:
             from facebook_reels_publisher import publish_reels_to_facebook, save_reels_history
             vid_id = publish_reels_to_facebook(out_mp4, pack["fb"])
-            if vid_id:
-                save_reels_history({
-                    "title": clean_headline(raw_title, 10),
-                    "url": url,
-                    "video_id": vid_id,
-                    "published_at": now_wib_str(),
-                    "video_file": out_mp4,
-                    "video_source": f"clipper_{args.format_mode}",
-                    "youtube_cookie_ok": True,
-                })
-        return 0
+            if not vid_id:
+                return {
+                    "ok": False,
+                    "reason": "fb_publish_failed",
+                    "video_path": out_mp4,
+                    "source_url": url,
+                    "headline": clean_headline(raw_title, 10),
+                    "credit": credit,
+                    "qc": qc,
+                    "radar_candidate": radar_candidate,
+                }
+            record: Dict[str, Any] = {
+                "title": clean_headline(raw_title, 10),
+                "url": url,
+                "video_id": vid_id,
+                "published_at": now_wib_str(),
+                "video_file": out_mp4,
+                "video_source": f"auto_radar_{format_mode}" if radar_candidate else f"clipper_{format_mode}",
+                "youtube_cookie_ok": True,
+            }
+            if radar_candidate:
+                record["radar_metrics"] = {
+                    "views": radar_candidate.get("views", 0),
+                    "views_per_hour": radar_candidate.get("views_per_hour", 0),
+                    "age_hours": radar_candidate.get("age_hours", 0),
+                    "score": radar_candidate.get("score", 0),
+                }
+            save_reels_history(record)
+            try:
+                from storage_housekeeper import run_storage_cleanup
+                run_storage_cleanup(keep_latest_drafts=5, verbose=True)
+            except Exception:
+                pass
+        elif dry_run:
+            print(f"[*] Mode DRY-RUN aktif: klip berhasil dirender di {out_mp4} tanpa posting ke Facebook.")
+
+        return {
+            "ok": True,
+            "video_path": out_mp4,
+            "source_url": url,
+            "headline": clean_headline(raw_title, 10),
+            "credit": credit,
+            "qc": qc,
+            "video_id": vid_id,
+            "radar_candidate": radar_candidate,
+            "packages": pack,
+        }
     finally:
         shutil.rmtree(tmp_dir, ignore_errors=True)
+
+
+def run_cloud_clipper(
+    url: str = "auto",
+    start: str = "auto",
+    duration: int = 35,
+    format_mode: str = "model_utama",
+    headline: str = "",
+    credit: str = "",
+    note: str = "",
+    publish_fb: bool = False,
+    dry_run: bool = False,
+    force: bool = False,
+    output_dir: Optional[str] = None,
+    check_cooldown: bool = False,
+    send_telegram: bool = True,
+    max_candidates_to_try: int = 3,
+) -> Dict[str, Any]:
+    """
+    Orkestrator utama Cloud Video Clipper:
+      - Bila url == 'auto' (atau kosong), Radar AI memilih video YouTube paling cepat naik.
+      - Bila YouTube menolak cookies (YouTubeBotCheckError), langsung berhenti tanpa spam
+        dan mengembalikan reason='youtube_bot_check' agar scheduler bisa fallback aman.
+    """
+    out_dir = output_dir or os.path.join(REPO_ROOT, "posts", "clips_output")
+    os.makedirs(out_dir, exist_ok=True)
+    clip_dur = max(10, min(60, int(duration)))
+    requested_start = parse_start_seconds(start)
+    ffmpeg_exe = resolve_ffmpeg()
+
+    reels_history: List[Dict[str, Any]] = []
+    all_published_items: List[Dict[str, Any]] = []
+    try:
+        from facebook_reels_publisher import is_reels_in_cooldown, load_reels_history
+        from facebook_viral_publisher import load_all_facebook_published_history
+        reels_history = load_reels_history()
+        all_published_items = load_all_facebook_published_history()
+        if check_cooldown and publish_fb and not dry_run and not force:
+            in_cd, mins_ago = is_reels_in_cooldown(reels_history, cooldown_hours=5.0)
+            if in_cd:
+                print(f"[🛡️ ANTI-SPAM COOLDOWN] Reel terakhir baru terbit {mins_ago:.0f} menit lalu (< 300 mnt). Melewati clipper.")
+                return {"ok": True, "skipped_cooldown": True}
+    except Exception:
+        pass
+
+    target_url = str(url or "auto").strip()
+    if not target_url or target_url.lower() == "auto":
+        from viral_video_radar import discover_top_viral_videos
+        candidates = discover_top_viral_videos(
+            reels_history=reels_history,
+            all_published_items=all_published_items,
+            force=force,
+            top_k=max(5, int(max_candidates_to_try)),
+        )
+        if not candidates:
+            print("[*] Radar Video Viral: tidak ada kandidat video baru yang lolos filter.")
+            return {"ok": False, "reason": "no_candidates", "top_candidates": []}
+
+        last_err = ""
+        for idx, cand in enumerate(candidates[:max(1, int(max_candidates_to_try))], 1):
+            cand_url = cand.get("url", "")
+            print(
+                f"\n[🎯 RADAR PILIHAN #{idx}] Skor {cand.get('score')} | "
+                f"{cand.get('views', 0):,} views | {cand.get('views_per_hour', 0):,.0f}/jam | "
+                f"{cand.get('channel')} — {cand.get('title')}"
+            )
+            try:
+                res = _process_single_video_url(
+                    url=cand_url,
+                    requested_start=requested_start,
+                    clip_dur=clip_dur,
+                    format_mode=format_mode,
+                    headline_override=headline,
+                    credit_override=credit,
+                    note=note,
+                    output_dir=out_dir,
+                    ffmpeg_exe=ffmpeg_exe,
+                    publish_fb=publish_fb,
+                    dry_run=dry_run,
+                    send_telegram=send_telegram,
+                    radar_candidate=cand,
+                )
+                if res.get("ok"):
+                    res["top_candidates"] = candidates[:5]
+                    return res
+                last_err = str(res.get("reason") or "failed")
+            except YouTubeBotCheckError as exc:
+                print(f"[!] Bot-check YouTube terdeteksi pada kandidat #{idx}; hentikan percobaan kandidat lain agar tidak spam.")
+                return {
+                    "ok": False,
+                    "reason": "youtube_bot_check",
+                    "error": str(exc),
+                    "chosen_candidate": cand,
+                    "top_candidates": candidates[:5],
+                }
+            except Exception as exc:
+                last_err = str(exc)
+                print(f"[*] Kandidat #{idx} gagal diproses ({last_err[:180]}), mencoba kandidat berikutnya...")
+
+        return {
+            "ok": False,
+            "reason": "all_candidates_failed",
+            "error": last_err,
+            "top_candidates": candidates[:5],
+        }
+
+    if not is_valid_source_url(target_url):
+        msg = (
+            f"URL tidak didukung: {target_url}. Harus 'auto' atau link https:// YouTube, Facebook, "
+            "atau link langsung file video (.mp4/.mov/.webm, Google Drive, Dropbox, Cloudinary, GitHub Release)."
+        )
+        print(f"[!] {msg}")
+        return {"ok": False, "reason": "invalid_url", "error": msg}
+
+    try:
+        return _process_single_video_url(
+            url=target_url,
+            requested_start=requested_start,
+            clip_dur=clip_dur,
+            format_mode=format_mode,
+            headline_override=headline,
+            credit_override=credit,
+            note=note,
+            output_dir=out_dir,
+            ffmpeg_exe=ffmpeg_exe,
+            publish_fb=publish_fb,
+            dry_run=dry_run,
+            send_telegram=send_telegram,
+            radar_candidate=None,
+        )
+    except YouTubeBotCheckError as exc:
+        print(f"[!] {exc}")
+        return {"ok": False, "reason": "youtube_bot_check", "error": str(exc)}
+    except Exception as exc:
+        print(f"[!] Clipper gagal: {exc}")
+        return {"ok": False, "reason": "clip_error", "error": str(exc)}
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Paduka Sambas Cloud Video Clipper & Reels Studio")
+    parser.add_argument("--url", default="auto", help="'auto' (Radar Viral otomatis), atau link YouTube/Facebook/MP4")
+    parser.add_argument("--start", default="auto", help="Detik mulai (angka, MM:SS, atau 'auto')")
+    parser.add_argument("--duration", type=int, default=35, help="Durasi klip (10-60 detik)")
+    parser.add_argument("--format", dest="format_mode", choices=["clip_full", "model_utama", "clip_raw"], default="model_utama")
+    parser.add_argument("--headline", default="", help="Override judul hook Titan One (maks 7 kata)")
+    parser.add_argument("--credit", default="", help="Override kredit sumber video")
+    parser.add_argument("--note", default="", help="Catatan sudut berita/fakta untuk Model Utama")
+    parser.add_argument("--publish-fb", action="store_true", help="Terbitkan langsung ke Facebook Page Reels")
+    parser.add_argument("--dry-run", action="store_true", help="Render video tanpa posting ke Facebook")
+    parser.add_argument("--force", action="store_true", help="Abaikan riwayat lintas pilar & cooldown")
+    parser.add_argument("--check-cooldown", action="store_true", help="Hormati jeda anti-spam 5 jam")
+    parser.add_argument("--no-telegram", action="store_true", help="Jangan kirim preview video ke Telegram")
+    parser.add_argument("--output-dir", default=os.path.join(REPO_ROOT, "posts", "clips_output"))
+    args = parser.parse_args()
+
+    res = run_cloud_clipper(
+        url=args.url,
+        start=args.start,
+        duration=args.duration,
+        format_mode=args.format_mode,
+        headline=args.headline,
+        credit=args.credit,
+        note=args.note,
+        publish_fb=args.publish_fb,
+        dry_run=args.dry_run,
+        force=args.force,
+        output_dir=args.output_dir,
+        check_cooldown=args.check_cooldown,
+        send_telegram=(not args.no_telegram),
+    )
+    return 0 if res.get("ok") else 1
 
 
 if __name__ == "__main__":

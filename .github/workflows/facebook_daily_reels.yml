@@ -31,6 +31,14 @@ on:
         type: boolean
         required: false
         default: false
+      clip_strategy:
+        description: 'Strategi sumber Reels: auto_viral_clip (Radar YouTube otomatis + Model Utama, fallback B-Roll) atau berita_only'
+        type: choice
+        required: false
+        default: 'auto_viral_clip'
+        options:
+          - 'auto_viral_clip'
+          - 'berita_only'
 
 concurrency:
   group: facebook-daily-reels-publisher
@@ -53,6 +61,11 @@ jobs:
         with:
           python-version: '3.11'
           cache: 'pip'
+
+      - name: Setup Node.js (for Remotion rendering)
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
 
       - name: Setup Deno (JS Runtime for yt-dlp BotGuard & EJS solver)
         uses: denoland/setup-deno@v2
@@ -104,8 +117,22 @@ jobs:
           if [ "${{ github.event.inputs.force }}" = "true" ]; then
             CMD="$CMD --force"
           fi
+          CLIP_STRATEGY="${{ github.event.inputs.clip_strategy }}"
+          if [ -z "$CLIP_STRATEGY" ]; then
+            CLIP_STRATEGY="auto_viral_clip"
+          fi
+          CMD="$CMD --clip-strategy $CLIP_STRATEGY"
           echo "[*] Menjalankan: $CMD"
           eval $CMD
+
+      - name: Upload Clip Preview Artifact (if generated)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: paduka-auto-clip-${{ github.run_id }}
+          path: posts/clips_output/
+          retention-days: 7
+          if-no-files-found: ignore
 
       - name: Commit and push history updates
         if: always()

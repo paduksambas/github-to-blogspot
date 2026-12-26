@@ -4,9 +4,10 @@ on:
   workflow_dispatch:
     inputs:
       source_url:
-        description: 'Link YouTube, Facebook, atau link langsung file video MP4 (Google Drive / Cloudinary / GitHub Release)'
+        description: "Ketik 'auto' agar Radar AI otomatis memilih video paling naik, atau tempel link YouTube/Facebook/MP4"
         type: string
-        required: true
+        required: false
+        default: 'auto'
       start_seconds:
         description: 'Mulai detik (contoh: auto, 15, atau 01:30)'
         type: string
@@ -21,10 +22,10 @@ on:
         description: 'Format video hasil'
         type: choice
         required: false
-        default: 'clip_full'
+        default: 'model_utama'
         options:
-          - 'clip_full'
           - 'model_utama'
+          - 'clip_full'
           - 'clip_raw'
       headline:
         description: 'Opsional: Judul hook Titan One (maks 7 kata)'
@@ -116,10 +117,10 @@ jobs:
           PUBLISH_FB: ${{ github.event.inputs.publish_to_fb }}
         run: |
           ARGS=(
-            --url "$SRC_URL"
+            --url "${SRC_URL:-auto}"
             --start "${START_SEC:-auto}"
             --duration "${CLIP_DUR:-35}"
-            --format "${FMT_MODE:-clip_full}"
+            --format "${FMT_MODE:-model_utama}"
             --output-dir posts/clips_output
           )
           if [ -n "$HOOK_TITLE" ]; then ARGS+=(--headline "$HOOK_TITLE"); fi

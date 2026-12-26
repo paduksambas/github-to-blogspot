@@ -912,10 +912,10 @@ def build_locked_reels_hashtags(theme_detected, title="", max_tags=5):
     return " ".join(out)
 
 
-def run_reels_publisher(dry_run=False, force=False, mode="podcast", layout="berita"):
-    """Menjalankan siklus otomatisasi Facebook Reels (Default: Podcast 2-Suara AI: PADUKA & LARA)."""
+def run_reels_publisher(dry_run=False, force=False, mode="podcast", layout="berita", clip_strategy="auto_viral_clip"):
+    """Menjalankan siklus otomatisasi Facebook Reels (Utama: Auto-Radar Viral Clipper Model Utama -> fallback B-Roll Berita)."""
     print("\n" + "=" * 70)
-    print(f"PADUKA SAMBAS — FACEBOOK REELS (9:16) PUBLISHER [MODE: {mode.upper()}]")
+    print(f"PADUKA SAMBAS — FACEBOOK REELS (9:16) PUBLISHER [MODE: {mode.upper()} | STRATEGI: {clip_strategy.upper()}]")
     print(f"Waktu Eksekusi: {get_wib_now().strftime('%Y-%m-%d %H:%M:%S WIB')}")
     print("=" * 70)
 
@@ -927,6 +927,66 @@ def run_reels_publisher(dry_run=False, force=False, mode="podcast", layout="beri
         if in_cd:
             print(f"[🛡️ ANTI-SPAM COOLDOWN] Reel terakhir baru terbit {mins_ago:.0f} menit lalu (< 300 mnt). Melewati publikasi agar reach tidak terpecah.")
             return True
+
+    # Jalur Utama: Radar Video Viral Otomatis + Cloud Clipper (Model Utama)
+    if clip_strategy == "auto_viral_clip" and mode == "podcast":
+        print("\n[*] Menjalankan Radar Video Paling Naik + Cloud Clipper (format: model_utama)...")
+        try:
+            try:
+                from scripts.github_reels_clipper import run_cloud_clipper
+            except ImportError:
+                from github_reels_clipper import run_cloud_clipper
+
+            clip_res = run_cloud_clipper(
+                url="auto",
+                start="auto",
+                duration=35,
+                format_mode="model_utama",
+                publish_fb=(not dry_run),
+                dry_run=dry_run,
+                force=force,
+                output_dir=os.path.join(REPO_ROOT, "posts", "clips_output"),
+                check_cooldown=False,
+                send_telegram=False,
+                max_candidates_to_try=3,
+            )
+            if clip_res.get("ok"):
+                cand = clip_res.get("radar_candidate") or {}
+                print(
+                    f"\n[★ AUTO-RADAR CLIP SUKSES] '{clip_res.get('headline')}' "
+                    f"| Sumber: {clip_res.get('source_url')} "
+                    f"| Skor: {cand.get('score', '-')} ({cand.get('views_per_hour', '-')} views/jam)"
+                )
+                return True
+
+            reason = clip_res.get("reason", "unknown")
+            chosen_c = clip_res.get("chosen_candidate") or {}
+            print(f"\n[!] Auto-Radar Clipper beralih ke fallback B-Roll Berita (alasan: {reason}).")
+            if chosen_c:
+                print(
+                    f"    Kandidat #1 Radar: '{chosen_c.get('title')}' "
+                    f"| {chosen_c.get('views', 0):,} views | {chosen_c.get('views_per_hour', 0):,.0f}/jam "
+                    f"| Skor {chosen_c.get('score', '-')} | {chosen_c.get('url')}"
+                )
+            if reason == "youtube_bot_check" and not dry_run:
+                try:
+                    try:
+                        from telegram_notifier import send_telegram_alert
+                    except ImportError:
+                        from scripts.telegram_notifier import send_telegram_alert
+                    send_telegram_alert(
+                        "⚠️ YouTube Cookies Kadaluarsa — Reels Dialihkan ke Mode Berita B-Roll",
+                        f"Radar menemukan video paling naik: {chosen_c.get('title', '-')}\n"
+                        f"({chosen_c.get('views', 0):,} views | {chosen_c.get('views_per_hour', 0):,.0f} views/jam)\n"
+                        f"{chosen_c.get('url', '')}\n\n"
+                        "Namun YouTube menolak unduhan dari server GitHub (bot-check).\n"
+                        "Slot tayang tetap aman karena dialihkan otomatis ke mode Berita B-Roll.\n"
+                        "Perbarui GitHub Secret YOUTUBE_COOKIES dari jendela Incognito agar klip video YouTube asli kembali aktif."
+                    )
+                except Exception:
+                    pass
+        except Exception as radar_exc:
+            print(f"[!] Auto-Radar Clipper error ({str(radar_exc)[:180]}), fallback ke mode Berita B-Roll...")
 
     # 1. Muat artikel dari katalog MD-V14
     feed_catalog = load_mdv14_feed_catalog()
@@ -1180,8 +1240,15 @@ if __name__ == "__main__":
     parser.add_argument("--force", action="store_true", help="Abaikan riwayat Reels")
     parser.add_argument("--mode", choices=["podcast", "single"], default="podcast", help="Mode format video: podcast (2-Suara AI) atau single (1 Anchor)")
     parser.add_argument("--layout", choices=["berita", "clipping"], default="berita", help="Template visual Paduka Sambas: berita (maskot singa tunggal + 3 fakta) atau clipping (full layar tanpa maskot)")
+    parser.add_argument("--clip-strategy", choices=["auto_viral_clip", "berita_only"], default="auto_viral_clip", help="Strategi sumber: auto_viral_clip (Radar YouTube otomatis + Model Utama, fallback B-Roll) atau berita_only")
     args = parser.parse_args()
 
-    ok = run_reels_publisher(dry_run=args.dry_run, force=args.force, mode=args.mode, layout=args.layout)
+    ok = run_reels_publisher(
+        dry_run=args.dry_run,
+        force=args.force,
+        mode=args.mode,
+        layout=args.layout,
+        clip_strategy=args.clip_strategy,
+    )
     if not ok:
         sys.exit(1)
