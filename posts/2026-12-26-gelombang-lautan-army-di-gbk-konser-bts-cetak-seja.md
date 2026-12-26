@@ -2,7 +2,8 @@
 title: "Gelombang Lautan Army di GBK: Konser BTS Cetak Sejarah Baru"
 labels: ["Hot", "Berita"]
 description: "Kawasan GBK berubah menjadi lautan manusia saat konser BTS dimulai. Simak liputan mendalam mengenai fenomena budaya dan dampak ekonomi konser megah ini."
-status: "draft"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/gelombang-lautan-army-di-gbk-konser-bts.html"
 date: "2026-12-26"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-26-gelombang-lautan-army-di-gbk-konser-bts-cetak-seja.jpg"
 source: "Media Nasional"
