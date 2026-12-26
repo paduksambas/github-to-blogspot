@@ -43,7 +43,7 @@ SSL_CONTEXT.verify_mode = ssl.CERT_NONE
 VOICE_PADUKA = "id-ID-ArdiNeural"
 VOICE_LARA = "id-ID-GadisNeural"
 PODCAST_RATE = "+8%"
-SAMPLE_RATE = 44100
+SAMPLE_RATE = 48000
 
 
 def _clean_tts_text(text: str) -> str:
@@ -282,10 +282,10 @@ def _group_words_into_cues(
     word_events: List[Dict[str, Any]],
     time_offset: float,
     turn_end_global: float,
-    max_words_per_cue: int = 5
+    max_words_per_cue: int = 3
 ) -> List[Dict[str, Any]]:
     """
-    Mengelompokkan WordBoundary menjadi potongan subtitle pendek (4-5 kata) dengan
+    Mengelompokkan WordBoundary menjadi potongan subtitle pendek (2-3 kata) dengan
     timestamp kata-per-kata eksak untuk Active Word Highlighting.
     """
     if not word_events:
@@ -301,7 +301,7 @@ def _group_words_into_cues(
             groups.append(cur)
             cur = []
     if cur:
-        if len(cur) <= 2 and groups:
+        if len(cur) == 1 and groups and len(groups[-1]) < max_words_per_cue:
             groups[-1].extend(cur)
         else:
             groups.append(cur)
@@ -335,11 +335,11 @@ def _mix_studio_news_bgm(
     duration_sec: float,
     ffmpeg_exe: str,
     mixed_wav: str,
-    bgm_volume_db: float = -23.0,
+    bgm_volume_db: float = -21.0,
 ) -> bool:
     """
-    Mencampur musik latar (BGM) studio berita/podcast tipis (-23 dB) di bawah suara host
-    tanpa menggeser sinkronisasi audio (0.000ms drift, 100% bebas klaim hak cipta):
+    Mencampur musik latar (BGM) identitas Paduka Sambas (-21 dB) penuh awal-akhir
+    tanpa menggeser sinkronisasi audio (0ms drift, 48.000 Hz stereo, ~-20 LUFS):
       - Jika assets/news_bgm.mp3 ada, pakai file tersebut secara loop halus.
       - Jika tidak ada, sintesis ambient broadcast pad hangat (D-minor studio pulse) via FFmpeg lavfi.
     """
@@ -349,9 +349,10 @@ def _mix_studio_news_bgm(
     if os.path.exists(custom_bgm):
         filter_complex = (
             f"[1:a]aloop=loop=-1:size=2e+09,atrim=0:{duration_sec:.3f},"
-            f"lowpass=f=2200,volume={bgm_volume_db}dB,"
-            f"afade=t=in:st=0:d=1.0,afade=t=out:st={fade_out_start:.3f}:d=1.4[bgm];"
-            f"[0:a][bgm]amix=inputs=2:duration=first:dropout_transition=0:normalize=0[out]"
+            f"lowpass=f=2400,volume={bgm_volume_db}dB,"
+            f"afade=t=in:st=0:d=0.8,afade=t=out:st={fade_out_start:.3f}:d=1.4[bgm];"
+            f"[0:a][bgm]amix=inputs=2:duration=first:dropout_transition=0:normalize=0,"
+            f"loudnorm=I=-20:TP=-1.5:LRA=9[out]"
         )
         cmd = [
             ffmpeg_exe, "-y",
@@ -359,7 +360,7 @@ def _mix_studio_news_bgm(
             "-i", custom_bgm,
             "-filter_complex", filter_complex,
             "-map", "[out]",
-            "-ar", str(SAMPLE_RATE), "-ac", "1", "-c:a", "pcm_s16le",
+            "-ar", str(SAMPLE_RATE), "-ac", "2", "-c:a", "pcm_s16le",
             mixed_wav,
         ]
     else:
@@ -374,8 +375,9 @@ def _mix_studio_news_bgm(
         )
         filter_complex = (
             f"[1:a]lowpass=f=680,volume={bgm_volume_db}dB,"
-            f"afade=t=in:st=0:d=1.0,afade=t=out:st={fade_out_start:.3f}:d=1.4[bgm];"
-            f"[0:a][bgm]amix=inputs=2:duration=first:dropout_transition=0:normalize=0[out]"
+            f"afade=t=in:st=0:d=0.8,afade=t=out:st={fade_out_start:.3f}:d=1.4[bgm];"
+            f"[0:a][bgm]amix=inputs=2:duration=first:dropout_transition=0:normalize=0,"
+            f"loudnorm=I=-20:TP=-1.5:LRA=9[out]"
         )
         cmd = [
             ffmpeg_exe, "-y",
@@ -383,12 +385,12 @@ def _mix_studio_news_bgm(
             "-f", "lavfi", "-i", synth_expr,
             "-filter_complex", filter_complex,
             "-map", "[out]",
-            "-ar", str(SAMPLE_RATE), "-ac", "1", "-c:a", "pcm_s16le",
+            "-ar", str(SAMPLE_RATE), "-ac", "2", "-c:a", "pcm_s16le",
             mixed_wav,
         ]
 
     try:
-        res = subprocess.run(cmd, capture_output=True, text=True, timeout=30)
+        res = subprocess.run(cmd, capture_output=True, text=True, timeout=45)
         if res.returncode == 0 and os.path.exists(mixed_wav) and os.path.getsize(mixed_wav) > 1000:
             return True
     except Exception:
@@ -456,7 +458,7 @@ async def create_dual_host_podcast_audio_and_cues(
                     word_events=word_events,
                     time_offset=turn_start_global,
                     turn_end_global=turn_end_global,
-                    max_words_per_cue=5
+                    max_words_per_cue=3
                 )
                 for tc in turn_cues:
                     tc["turn_idx"] = idx
@@ -494,12 +496,25 @@ async def create_dual_host_podcast_audio_and_cues(
 
         exact_total_dur = total_samples_written / float(SAMPLE_RATE)
 
-        # Campurkan BGM studio berita/podcast tipis (-23 dB, bebas klaim hak cipta, 0ms drift) bila mix_bgm=True
+        # Campurkan BGM identitas Paduka Sambas (-21 dB, 48kHz stereo, ~-20 LUFS)
         mixed_wav = os.path.join(tmp_audio_dir, "master_podcast_bgm.wav")
         source_wav = master_wav
         if mix_bgm and _mix_studio_news_bgm(master_wav, exact_total_dur, ffmpeg_exe, mixed_wav):
             source_wav = mixed_wav
-            print("[🎵 STUDIO BGM AKTIF] Musik latar berita/podcast tipis (-23 dB) berhasil dicampur mulus!")
+            print("[🎵 STUDIO BGM AKTIF] Musik identitas (-21 dB) + 48kHz stereo (-20 LUFS) siap!")
+        else:
+            norm_wav = os.path.join(tmp_audio_dir, "master_podcast_48k_stereo.wav")
+            norm_cmd = [
+                ffmpeg_exe, "-y",
+                "-i", master_wav,
+                "-af", "loudnorm=I=-20:TP=-1.5:LRA=9",
+                "-ar", str(SAMPLE_RATE), "-ac", "2", "-c:a", "pcm_s16le",
+                norm_wav,
+            ]
+            res_norm = subprocess.run(norm_cmd, capture_output=True, text=True, timeout=45)
+            if res_norm.returncode == 0 and os.path.exists(norm_wav) and os.path.getsize(norm_wav) > 1000:
+                source_wav = norm_wav
+                print("[🔊 AUDIO QC] Master dinormalisasi ke 48.000 Hz stereo (-20 LUFS)!")
 
         # Jika output diminta .wav langsung copy; jika .mp3/.m4a encode 1x dari source_wav
         if output_audio_path.lower().endswith(".wav"):

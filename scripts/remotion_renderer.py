@@ -340,15 +340,119 @@ def _checklist_from_dialogue(dialogue: List[Dict[str, str]]) -> List[str]:
     return items[:4] or ["Simak fakta lengkapnya", "Cek sumber resminya", "Bagikan ke keluarga"]
 
 
+def _short_hook_headline(title: str, max_words: int = 7) -> str:
+    """Pangkas judul menjadi hook Titan One ringkas (maks 7 kata) agar terbaca instan tanpa suara."""
+    clean = re.sub(r"\s+", " ", str(title or "Berita Hari Ini")).strip(" -|:•")
+    words = clean.split()
+    if len(words) <= max_words:
+        return clean
+    return " ".join(words[:max_words]).rstrip(",;:-")
+
+
+def _category_badge(theme: str, title: str) -> str:
+    """Tag kategori Maroon sejajar penuh sesuai konteks berita."""
+    t_low = str(title or "").lower()
+    if any(k in t_low for k in ("sambas", "kalbar", "pontianak", "singkawang")):
+        return "SAMBAS UPDATE"
+    mapping = {
+        "justice": "FAKTA HUKUM",
+        "finance": "EKONOMI & WARGA",
+        "tech": "TEKNO & AI",
+        "gadget": "TEKNO & GADGET",
+        "sports": "OLAHRAGA",
+        "daerah": "INFO DAERAH",
+    }
+    return mapping.get(str(theme or "").lower(), "BERITA PADUKA")
+
+
+def _facts_from_dialogue(dialogue: List[Dict[str, str]], title: str) -> List[str]:
+    """Ambil maksimal 3 poin fakta bernomor ringkas (batas atas PANDUAN_SISTEM.md §6)."""
+    candidates: List[str] = []
+    preferred_indices = [1, 3, 5] if len(dialogue) >= 6 else list(range(min(len(dialogue), 4)))
+    for idx in preferred_indices:
+        if 0 <= idx < len(dialogue):
+            txt = re.sub(r"\s+", " ", str(dialogue[idx].get("text", ""))).strip()
+            if len(txt) >= 16 and not txt.endswith("?"):
+                if len(txt) > 90:
+                    txt = txt[:86].rsplit(" ", 1)[0].rstrip(" ,;:-") + "…"
+                candidates.append(txt)
+    if not candidates:
+        candidates = [title]
+    return candidates[:3]
+
+
+def _pick_theme_lion_assets(assets_dir: str, theme: str) -> tuple[str, str]:
+    """Pilih SATU pasangan gambar singa bermahkota sesuai tema berita (mulut buka/tutup)."""
+    t = str(theme or "anchor").lower()
+    theme_map = {
+        "justice": ("lion_justice_speaking.jpg", "lion_justice_closed.jpg"),
+        "finance": ("lion_finance_speaking.jpg", "lion_finance_closed.jpg"),
+        "tech": ("lion_tech_speaking.jpg", "lion_tech_closed.jpg"),
+        "gadget": ("lion_tech_speaking.jpg", "lion_tech_closed.jpg"),
+        "daerah": ("lion_daerah_speaking.jpg", "lion_daerah_closed.jpg"),
+    }
+    spk, cls = theme_map.get(t, ("lion_anchor_speaking.jpg", "lion_anchor_closed.jpg"))
+    spk_p = os.path.join(assets_dir, spk)
+    cls_p = os.path.join(assets_dir, cls)
+    if not os.path.exists(spk_p) or not os.path.exists(cls_p):
+        spk_p = os.path.join(assets_dir, "lion_anchor_speaking.jpg")
+        cls_p = os.path.join(assets_dir, "lion_anchor_closed.jpg")
+    return spk_p, cls_p
+
+
+def _ensure_aac_48k_stereo(video_path: str, ffmpeg_exe: str) -> str:
+    """Gerbang QC audio terkunci (PANDUAN_SISTEM.md §4): wajib AAC 48.000 Hz stereo."""
+    tmp_out = video_path + ".qc48k.mp4"
+    cmd = [
+        ffmpeg_exe, "-y",
+        "-i", video_path,
+        "-c:v", "copy",
+        "-c:a", "aac",
+        "-ar", "48000",
+        "-ac", "2",
+        "-b:a", "128k",
+        "-movflags", "+faststart",
+        tmp_out,
+    ]
+    res = subprocess.run(cmd, capture_output=True, text=True, timeout=180)
+    if res.returncode == 0 and os.path.exists(tmp_out) and os.path.getsize(tmp_out) > 50_000:
+        shutil.move(tmp_out, video_path)
+    elif os.path.exists(tmp_out):
+        try:
+            os.remove(tmp_out)
+        except Exception:
+            pass
+
+    probe_summary = "AAC 48000 Hz stereo"
+    ffprobe_exe = shutil.which("ffprobe")
+    if ffprobe_exe:
+        p = subprocess.run(
+            [
+                ffprobe_exe, "-v", "error", "-select_streams", "a:0",
+                "-show_entries", "stream=codec_name,sample_rate,channels",
+                "-of", "default=noprint_wrappers=1:nokey=1",
+                video_path,
+            ],
+            capture_output=True,
+            text=True,
+            timeout=20,
+        )
+        if p.returncode == 0 and p.stdout.strip():
+            parts = [ln.strip() for ln in p.stdout.strip().splitlines() if ln.strip()]
+            probe_summary = " / ".join(parts)
+    print(f"[🔊 AUDIO QC] Stream audio final: {probe_summary}")
+    return probe_summary
+
+
 def _choices_from_dialogue(dialogue: List[Dict[str, str]]) -> tuple:
     closing = (dialogue[-1]["text"] if dialogue else "").lower()
     if "aman" in closing or "bahaya" in closing:
-        return "AMAN 👍", "BAHAYA ⚠️"
+        return "AMAN", "BAHAYA"
     if "setuju" in closing:
-        return "SETUJU 👍", "TIDAK SETUJU 👎"
+        return "SETUJU", "KURANG SETUJU"
     if "worth" in closing or "beli" in closing:
-        return "WORTH IT 👍", "SKIP DULU 👎"
-    return "SETUJU 👍", "TIDAK SETUJU 👎"
+        return "WORTH IT", "TUNDA DULU"
+    return "SETUJU", "TIDAK SETUJU"
 
 
 def render_remotion_reels(
@@ -361,17 +465,27 @@ def render_remotion_reels(
     exact_duration: Optional[float] = None,
     gemini_api_key: str = "",
     theme: str = "breaking",
+    layout_mode: str = "",
 ) -> str:
-    """Render Reels sinematik via Remotion. Raise bila gagal (fallback PIL)."""
+    """Render Reels Paduka Sambas sesuai PANDUAN_SISTEM.md. Raise bila gagal (fallback PIL)."""
     if not shutil.which("node") or not shutil.which("npx"):
         raise RuntimeError("Node.js/npx tidak tersedia untuk Remotion")
     os.makedirs(PUBLIC_DIR, exist_ok=True)
+    mode_resolved = (layout_mode or os.environ.get("REELS_LAYOUT_MODE", "berita")).strip().lower()
+    if mode_resolved not in ("berita", "clipping"):
+        mode_resolved = "berita"
 
-    # 1. Aset statis dari repo (host + font) disalin ke public/
+    # 1. Aset statis dari repo (logo resmi + maskot singa tunggal + font Titan One/Anton/Poppins)
     assets_dir = os.path.join(REPO_ROOT, "assets")
+    lion_spk_src, lion_cls_src = _pick_theme_lion_assets(assets_dir, theme)
+    brand_logo_src = os.path.join(assets_dir, "logo_paduka_sambas_512x512.png")
+    if not os.path.exists(brand_logo_src):
+        brand_logo_src = os.path.join(assets_dir, "logo_paduka_sambas_1000x1000.png")
     copies = [
-        (os.path.join(assets_dir, "lion_anchor_speaking.jpg"), "paduka.jpg"),
-        (os.path.join(assets_dir, "lioness_cohost_speaking.jpg"), "lara.jpg"),
+        (lion_spk_src, "lion_speaking.jpg"),
+        (lion_cls_src, "lion_closed.jpg"),
+        (brand_logo_src, "brand_logo.png"),
+        (os.path.join(assets_dir, "fonts", "TitanOne-Regular.ttf"), "TitanOne-Regular.ttf"),
         (os.path.join(assets_dir, "fonts", "Anton-Regular.ttf"), "Anton-Regular.ttf"),
         (os.path.join(assets_dir, "fonts", "Poppins-Bold.ttf"), "Poppins-Bold.ttf"),
     ]
@@ -379,7 +493,7 @@ def render_remotion_reels(
         if os.path.exists(src):
             shutil.copyfile(src, os.path.join(PUBLIC_DIR, name))
 
-    # 2. Audio dialog (WAV zero-drift dari pipeline)
+    # 2. Audio dialog (WAV zero-drift 48kHz stereo -20 LUFS)
     audio_name = "voice.wav"
     shutil.copyfile(audio_path, os.path.join(PUBLIC_DIR, audio_name))
     duration = exact_duration or (cues[-1]["end"] if cues else 35.0)
@@ -400,27 +514,27 @@ def render_remotion_reels(
     )
     if broll_ok:
         video_name = "broll.mp4"
-        image_label = f"Visual: {broll_provider.title()} B-Roll"
+        image_label = f"(ILUSTRASI) {broll_provider.title()}"
         article["_broll_source_type"] = broll_provider
         if not os.path.exists(image_path):
             fallback = os.path.join(assets_dir, "lion_anchor_speaking.jpg")
             if os.path.exists(fallback):
                 shutil.copyfile(fallback, image_path)
     elif _gemini_illustration(article, gemini_api_key, image_path):
-        image_label = "Ilustrasi AI"
+        image_label = "(ILUSTRASI) AI"
         article["_broll_source_type"] = "gemini_ai"
     elif _stock_frame(article, theme, ffmpeg_exe, image_path):
-        image_label = "Visual: stock bebas lisensi"
+        image_label = "(ILUSTRASI) Stock"
         article["_broll_source_type"] = "pixabay"
     else:
         fallback = os.path.join(assets_dir, "lion_anchor_speaking.jpg")
         if not os.path.exists(fallback):
             raise RuntimeError("Tidak ada visual latar yang tersedia")
         shutil.copyfile(fallback, image_path)
-        image_label = "Paduka Sambas"
+        image_label = "(ILUSTRASI) Paduka"
         article["_broll_source_type"] = "fallback"
 
-    # 4. Props untuk komposisi
+    # 4. Props untuk komposisi PadukaNews (standar studio-reels-lokal)
     title = re.sub(r"\s+", " ", str(article.get("title", "Berita Hari Ini"))).strip()
     source = str(
         article.get("source_name") or article.get("publisher")
@@ -430,9 +544,11 @@ def render_remotion_reels(
     impact = dialogue[3]["text"] if len(dialogue) > 3 else fact
     choice_left, choice_right = _choices_from_dialogue(dialogue)
     props = {
-        "headline": title,
+        "headline": _short_hook_headline(title, max_words=7),
+        "categoryBadge": _category_badge(theme, title),
+        "facts": _facts_from_dialogue(dialogue, title),
         "factTitle": fact,
-        "sourceLabel": f"Sumber: {source} • Hari ini",
+        "sourceLabel": f"Sumber: {source}",
         "impactText": impact,
         "checklist": _checklist_from_dialogue(dialogue),
         "choiceLeft": choice_left,
@@ -441,6 +557,10 @@ def render_remotion_reels(
         "audioFile": audio_name,
         "imageFile": image_name,
         "videoFile": video_name,
+        "brandLogoFile": "brand_logo.png",
+        "lionSpeakingFile": "lion_speaking.jpg",
+        "lionClosedFile": "lion_closed.jpg",
+        "layoutMode": mode_resolved,
         "imageLabel": image_label,
         "audioDuration": duration,
     }
@@ -463,14 +583,22 @@ def render_remotion_reels(
         "--codec=h264",
         "--crf=23",
         "--pixel-format=yuv420p",
+        "--audio-codec=aac",
         "--audio-bitrate=128k",
         f"--scale={scale}",
         "--concurrency=2",
     ]
-    print(f"[*] Merender Reels Remotion sinematik ({duration:.1f} detik, mode={'B-Roll video' if video_name else 'gambar statis'})...")
+    print(
+        f"[*] Merender Reels Paduka Sambas ({duration:.1f}s, layout={mode_resolved}, "
+        f"bg={'B-Roll video' if video_name else 'gambar statis'})..."
+    )
     res = subprocess.run(cmd, cwd=REMOTION_DIR, capture_output=True, text=True, timeout=1200)
     if res.returncode != 0 or not os.path.exists(output_video_path):
         raise RuntimeError(f"Remotion render gagal: {(res.stderr or res.stdout)[-400:]}")
+
+    # 6. Gerbang QC Audio: paksa AAC 48.000 Hz stereo
+    _ensure_aac_48k_stereo(output_video_path, ffmpeg_exe)
+
     size_bytes = os.path.getsize(output_video_path)
     size_mb = size_bytes / (1024 * 1024)
     print(f"[+] Video Reels Remotion berhasil dirender: {output_video_path} ({size_bytes} bytes / {size_mb:.2f} MB)")

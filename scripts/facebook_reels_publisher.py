@@ -887,7 +887,32 @@ def publish_reels_to_facebook(video_path, caption, page_id=None, page_token=None
         return False
 
 
-def run_reels_publisher(dry_run=False, force=False, mode="podcast"):
+def build_locked_reels_hashtags(theme_detected, title="", max_tags=5):
+    """Standar PANDUAN_SISTEM.md §7: maksimal 5 hashtag, selalu diawali #PadukaSambas."""
+    candidates = ["PadukaSambas"]
+    if any(k in str(title or "").lower() for k in ("sambas", "kalbar", "pontianak", "singkawang")):
+        candidates.append("Sambas")
+    candidates.append("Kalbar")
+    for t in get_dynamic_hashtags(theme_detected):
+        clean_t = re.sub(r"[^A-Za-z0-9]", "", str(t).lstrip("#"))
+        if clean_t:
+            candidates.append(clean_t)
+    candidates.append("ReelsIndonesia")
+
+    out = []
+    seen = set()
+    for t in candidates:
+        low = t.lower()
+        if low in seen:
+            continue
+        seen.add(low)
+        out.append(f"#{t}")
+        if len(out) >= max_tags:
+            break
+    return " ".join(out)
+
+
+def run_reels_publisher(dry_run=False, force=False, mode="podcast", layout="berita"):
     """Menjalankan siklus otomatisasi Facebook Reels (Default: Podcast 2-Suara AI: PADUKA & LARA)."""
     print("\n" + "=" * 70)
     print(f"PADUKA SAMBAS — FACEBOOK REELS (9:16) PUBLISHER [MODE: {mode.upper()}]")
@@ -1040,6 +1065,7 @@ def run_reels_publisher(dry_run=False, force=False, mode="podcast"):
                 ffmpeg_exe=FFMPEG_EXE, exact_duration=exact_dur,
                 gemini_api_key=gemini_key,
                 theme=detect_card_theme(chosen.get("title", ""), chosen.get("category", "")),
+                layout_mode=layout,
             )
         except Exception as remotion_exc:
             print(f"[!] Render Remotion gagal ({str(remotion_exc)[:200]}), fallback ke PIL V4...")
@@ -1077,13 +1103,7 @@ def run_reels_publisher(dry_run=False, force=False, mode="podcast"):
         headline_prefix = "📌"
 
     theme_detected = detect_card_theme(chosen.get("title", ""), chosen.get("category", ""))
-    tag_list = list(get_dynamic_hashtags(theme_detected))
-    seen_tags = {t.lower().lstrip("#") for t in tag_list}
-    for extra_tag in ("PadukaSambas", "Kalbar", "ReelsIndonesia"):
-        if extra_tag.lower() not in seen_tags:
-            tag_list.append(extra_tag)
-            seen_tags.add(extra_tag.lower())
-    dynamic_tags = " ".join(f"#{t.lstrip('#')}" for t in tag_list)
+    dynamic_tags = build_locked_reels_hashtags(theme_detected, title=chosen.get("title", ""), max_tags=5)
     src_title = chosen.get("source_name") or chosen.get("publisher") or "Media Terverifikasi"
     is_yt = "youtube" in str(chosen.get("url", "")).lower() or "youtube" in str(src_title).lower()
     if is_yt:
@@ -1159,8 +1179,9 @@ if __name__ == "__main__":
     parser.add_argument("--dry-run", action="store_true", help="Render video tanpa unggah ke Facebook")
     parser.add_argument("--force", action="store_true", help="Abaikan riwayat Reels")
     parser.add_argument("--mode", choices=["podcast", "single"], default="podcast", help="Mode format video: podcast (2-Suara AI) atau single (1 Anchor)")
+    parser.add_argument("--layout", choices=["berita", "clipping"], default="berita", help="Template visual Paduka Sambas: berita (maskot singa tunggal + 3 fakta) atau clipping (full layar tanpa maskot)")
     args = parser.parse_args()
 
-    ok = run_reels_publisher(dry_run=args.dry_run, force=args.force, mode=args.mode)
+    ok = run_reels_publisher(dry_run=args.dry_run, force=args.force, mode=args.mode, layout=args.layout)
     if not ok:
         sys.exit(1)
