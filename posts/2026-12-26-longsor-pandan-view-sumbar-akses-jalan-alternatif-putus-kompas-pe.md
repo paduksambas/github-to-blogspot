@@ -2,7 +2,8 @@
 title: "Longsor Pandan View Sumbar, Akses Jalan Alternatif Putus | KOMPAS PETANG"
 labels: ['Nasional & Breaking', 'Berita', 'Kebijakan']
 description: "Akses jalan alternatif putus total akibat longsor di Pandan View Sumbar berdasarkan laporan resmi Kompas TV. Simak informasi lengkapnya di sini."
-status: "draft"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/longsor-pandan-view-sumbar-akses-jalan.html"
 date: "2026-12-26"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-26-longsor-pandan-view-sumbar-akses-jalan-alternatif-putus-kompas-pe.jpg"
 ---
