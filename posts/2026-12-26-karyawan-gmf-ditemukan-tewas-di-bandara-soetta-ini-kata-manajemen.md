@@ -2,7 +2,8 @@
 title: "Karyawan GMF Ditemukan Tewas di Bandara Soetta, Ini Kata Manajemen"
 labels: ['Berita', 'Kebijakan', 'Nasional & Aktual']
 description: "Karyawan PT Garuda Maintenance Facility Aero Asia berinisial CM ditemukan meninggal dunia di Bandara Soekarno-Hatta. Simak update berita terkini."
-status: "draft"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/karyawan-gmf-ditemukan-tewas-di-bandara.html"
 date: "2026-12-26"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-26-karyawan-gmf-ditemukan-tewas-di-bandara-soetta-ini-kata-manajemen.jpg"
 ---
