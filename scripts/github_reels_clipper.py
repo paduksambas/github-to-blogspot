@@ -24,6 +24,8 @@ import json
 import os
 import re
 import shutil
+import ssl
+import statistics
 import subprocess
 import sys
 import tempfile
@@ -271,8 +273,449 @@ def _probe_video_meta(url: str, cookie_file: Optional[str]) -> Dict[str, Any]:
     return {}
 
 
-def _pick_auto_start(meta: Dict[str, Any], clip_dur: float) -> float:
+_SSL_CONTEXT = ssl.create_default_context()
+_SSL_CONTEXT.check_hostname = False
+_SSL_CONTEXT.verify_mode = ssl.CERT_NONE
+
+_TRANSCRIPT_NOISE_RE = re.compile(r"\[[^\]]{1,40}\]|\([^)]{1,40}\)|♪+")
+_VTT_TIME_RE = re.compile(
+    r"(?:(\d{1,2}):)?(\d{2}):(\d{2})[.,](\d{3})\s*-->\s*(?:(\d{1,2}):)?(\d{2}):(\d{2})[.,](\d{3})"
+)
+_RMS_LEVEL_RE = re.compile(r"lavfi\.astats\.Overall\.RMS_level=([^\s]+)")
+
+
+def _clean_transcript_text(raw: str) -> str:
+    txt = _TRANSCRIPT_NOISE_RE.sub(" ", str(raw or ""))
+    txt = txt.replace("\n", " ").replace("\r", " ")
+    txt = re.sub(r"<[^>]+>", " ", txt)
+    txt = re.sub(r"\s+", " ", txt).strip()
+    return txt
+
+
+def _parse_json3_transcript(raw_text: str) -> List[Dict[str, Any]]:
+    data = json.loads(raw_text)
+    events = data.get("events") or []
+    frags: List[Dict[str, Any]] = []
+    for ev in events:
+        segs = ev.get("segs")
+        if not segs:
+            continue
+        start_ms = float(ev.get("tStartMs") or 0.0)
+        dur_ms = float(ev.get("dDurationMs") or 0.0)
+        text = _clean_transcript_text("".join(str(s.get("utf8") or "") for s in segs))
+        if not text:
+            continue
+        start_s = start_ms / 1000.0
+        end_s = (start_ms + max(dur_ms, 800.0)) / 1000.0
+        frags.append({"start": start_s, "end": end_s, "text": text})
+    return frags
+
+
+def _parse_vtt_transcript(raw_text: str) -> List[Dict[str, Any]]:
+    frags: List[Dict[str, Any]] = []
+    blocks = re.split(r"\r?\n\r?\n+", str(raw_text or ""))
+    for blk in blocks:
+        lines = [ln.strip() for ln in blk.splitlines() if ln.strip()]
+        if not lines:
+            continue
+        time_idx = -1
+        m = None
+        for i, ln in enumerate(lines):
+            m_cand = _VTT_TIME_RE.search(ln)
+            if m_cand:
+                time_idx = i
+                m = m_cand
+                break
+        if m is None or time_idx < 0:
+            continue
+        sh, sm, ss, sms, eh, em, es, ems = m.groups()
+        start_s = int(sh or 0) * 3600 + int(sm) * 60 + int(ss) + int(sms) / 1000.0
+        end_s = int(eh or 0) * 3600 + int(em) * 60 + int(es) + int(ems) / 1000.0
+        body = _clean_transcript_text(" ".join(lines[time_idx + 1:]))
+        if not body:
+            continue
+        frags.append({"start": start_s, "end": max(end_s, start_s + 0.5), "text": body})
+    return frags
+
+
+def _merge_transcript_segments(frags: List[Dict[str, Any]], max_time_s: float = 720.0, max_segments: int = 95) -> List[Dict[str, Any]]:
+    """Hilangkan duplikasi rolling caption lalu gabungkan fragmen pendek menjadi kalimat 3–7 detik."""
+    deduped: List[Dict[str, Any]] = []
+    for f in frags:
+        s = float(f.get("start") or 0.0)
+        e = float(f.get("end") or s + 1.0)
+        t = str(f.get("text") or "").strip()
+        if not t or s > max_time_s:
+            continue
+        if deduped:
+            prev_t = deduped[-1]["text"]
+            if t.lower() == prev_t.lower():
+                deduped[-1]["end"] = max(deduped[-1]["end"], e)
+                continue
+            if t.lower().startswith(prev_t.lower()) and len(t) > len(prev_t):
+                deduped[-1]["text"] = t
+                deduped[-1]["end"] = max(deduped[-1]["end"], e)
+                continue
+            if prev_t.lower().endswith(t.lower()):
+                continue
+        deduped.append({"start": s, "end": e, "text": t})
+
+    merged: List[Dict[str, Any]] = []
+    cur: Optional[Dict[str, Any]] = None
+    for f in deduped:
+        if cur is None:
+            cur = {"start": f["start"], "end": f["end"], "text": f["text"]}
+            continue
+        cur_dur = f["end"] - cur["start"]
+        gap = f["start"] - cur["end"]
+        ends_sentence = cur["text"].endswith((".", "!", "?"))
+        if (cur_dur <= 6.5 and gap <= 1.2 and not (ends_sentence and (cur["end"] - cur["start"]) >= 3.0)):
+            cur["end"] = max(cur["end"], f["end"])
+            cur["text"] = f"{cur['text']} {f['text']}".strip()
+        else:
+            merged.append(cur)
+            if len(merged) >= max_segments:
+                cur = None
+                break
+            cur = {"start": f["start"], "end": f["end"], "text": f["text"]}
+    if cur is not None and len(merged) < max_segments:
+        merged.append(cur)
+    return merged
+
+
+def _fetch_transcript_segments(meta: Dict[str, Any]) -> List[Dict[str, Any]]:
+    """Ambil subtitle/auto-caption YouTube beserta timestamp (prioritas: subtitles -> automatic_captions)."""
+    lang_priority = ("id", "id-orig", "id-ID", "en", "en-orig", "en-US")
+    sources = [meta.get("subtitles") or {}, meta.get("automatic_captions") or {}]
+
+    chosen_url = ""
+    chosen_ext = ""
+    for track_map in sources:
+        if not isinstance(track_map, dict) or not track_map:
+            continue
+        for lang in lang_priority:
+            tracks = track_map.get(lang)
+            if not isinstance(tracks, list) or not tracks:
+                continue
+            for fmt in ("json3", "vtt"):
+                for tr in tracks:
+                    if isinstance(tr, dict) and tr.get("ext") == fmt and str(tr.get("url") or "").startswith("http"):
+                        chosen_url = str(tr["url"])
+                        chosen_ext = fmt
+                        break
+                if chosen_url:
+                    break
+            if chosen_url:
+                break
+        if chosen_url:
+            break
+
+    if not chosen_url:
+        return []
+
+    try:
+        req = urllib.request.Request(
+            chosen_url,
+            headers={"User-Agent": "Mozilla/5.0 (PadukaSambas-Clipper/1.0)"},
+        )
+        with urllib.request.urlopen(req, timeout=10, context=_SSL_CONTEXT) as resp:
+            raw_text = resp.read().decode("utf-8", errors="ignore")
+        if chosen_ext == "json3":
+            frags = _parse_json3_transcript(raw_text)
+        else:
+            frags = _parse_vtt_transcript(raw_text)
+        return _merge_transcript_segments(frags)
+    except Exception as exc:
+        print(f"[*] Gagal mengambil transkrip subtitle: {str(exc)[:110]}")
+        return []
+
+
+def _collect_clip_transcript(segments: List[Dict[str, Any]], start_sec: float, clip_dur: float, max_chars: int = 450) -> str:
+    end_sec = start_sec + clip_dur
+    parts = [
+        str(s.get("text") or "").strip()
+        for s in segments
+        if float(s.get("end") or 0.0) >= start_sec and float(s.get("start") or 0.0) <= end_sec
+    ]
+    joined = re.sub(r"\s+", " ", " ".join(parts)).strip()
+    return joined[:max_chars]
+
+
+def _pick_moment_from_transcript_with_gemini(
+    segments: List[Dict[str, Any]],
+    title: str,
+    vid_dur: float,
+    clip_dur: float,
+    gemini_key: str,
+) -> Optional[Dict[str, Any]]:
+    key_clean = str(gemini_key or "").strip().strip("\"'")
+    if not key_clean or not segments:
+        return None
+
+    min_start = 3.0 if vid_dur > clip_dur + 10.0 else 0.0
+    max_start = max(0.0, vid_dur - clip_dur) if vid_dur > 0.0 else max(s["start"] for s in segments)
+    valid_segs = [s for s in segments if min_start <= float(s["start"]) <= max_start]
+    if not valid_segs:
+        return None
+
+    lines: List[str] = []
+    total_len = 0
+    for s in valid_segs:
+        mm = int(s["start"]) // 60
+        ss = int(s["start"]) % 60
+        line = f"[{mm:02d}:{ss:02d}] {s['text']}"
+        if total_len + len(line) + 1 > 5500:
+            break
+        lines.append(line)
+        total_len += len(line) + 1
+
+    transcript_block = "\n".join(lines)
+    prompt = (
+        f"Kamu editor video pendek viral Paduka Sambas.\n"
+        f"Judul video: {title}\n"
+        f"Durasi video: {vid_dur:.0f} detik | Durasi klip: {clip_dur:.0f} detik.\n"
+        f"Pilih SATU titik awal kalimat ({min_start:.0f} sampai {max_start:.0f} detik) "
+        f"yang paling panas, dramatis, emosional, atau memuat fakta/angka paling mengejutkan "
+        f"sebagai hook 4,5 detik pertama.\n"
+        f"JANGAN pilih intro salam TV (selamat pagi/siang/malam, pemirsa, bumper) atau ajakan subscribe.\n\n"
+        f"TRANSKRIP:\n{transcript_block}\n\n"
+        f"Balas HANYA JSON murni tanpa markdown:\n"
+        f'{{"start_seconds": 12, "hook_quote": "1 kalimat paling panas", "reason": "alasan singkat maks 12 kata"}}'
+    )
+
+    candidate_models = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-2.5-flash"]
+    for model in candidate_models:
+        endpoint = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={key_clean}"
+        payload = {
+            "contents": [{"parts": [{"text": prompt}]}],
+            "generationConfig": {"temperature": 0.2},
+        }
+        req = urllib.request.Request(
+            endpoint,
+            data=json.dumps(payload).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=15, context=_SSL_CONTEXT) as resp:
+                resp_json = json.loads(resp.read().decode("utf-8"))
+            raw = resp_json["candidates"][0]["content"]["parts"][0]["text"].strip()
+            raw = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw, flags=re.IGNORECASE).strip()
+            jm = re.search(r"\{.*\}", raw, flags=re.DOTALL)
+            if not jm:
+                continue
+            parsed = json.loads(jm.group(0))
+            picked = float(parsed.get("start_seconds"))
+            picked = max(min_start, min(max_start, picked))
+
+            # Snap ke awal kalimat terdekat (<= 2.5s) agar tidak terpotong di tengah kata
+            nearest = min(valid_segs, key=lambda s: abs(float(s["start"]) - picked))
+            if abs(float(nearest["start"]) - picked) <= 2.5:
+                picked = float(nearest["start"])
+                hook_quote = str(parsed.get("hook_quote") or nearest["text"]).strip()
+            else:
+                hook_quote = str(parsed.get("hook_quote") or "").strip()
+
+            return {
+                "start_sec": round(picked, 1),
+                "method": "gemini_transcript",
+                "reason": str(parsed.get("reason") or f"Momen paling panas dipilih {model}").strip()[:120],
+                "hook_quote": hook_quote[:200],
+                "clip_transcript": _collect_clip_transcript(segments, picked, clip_dur),
+            }
+        except Exception:
+            continue
+    return None
+
+
+def _pick_moment_from_transcript_heuristic(
+    segments: List[Dict[str, Any]],
+    vid_dur: float,
+    clip_dur: float,
+) -> Optional[Dict[str, Any]]:
+    if not segments:
+        return None
+    min_start = 3.0 if vid_dur > clip_dur + 10.0 else 0.0
+    max_start = max(0.0, vid_dur - clip_dur) if vid_dur > 0.0 else max(s["start"] for s in segments)
+    valid_segs = [s for s in segments if min_start <= float(s["start"]) <= max_start]
+    if not valid_segs:
+        return None
+
+    boost_terms = (
+        "rp", "juta", "miliar", "persen", "ditangkap", "diamuk", "korban", "tersangka",
+        "diduga", "ternyata", "fakta", "kronologi", "resmi", "naik", "turun", "viral",
+        "polisi", "kpk", "banjir", "longsor", "!", "?",
+    )
+    penalty_terms = (
+        "selamat pagi", "selamat siang", "selamat malam", "pemirsa", "kembali bersama",
+        "jangan lupa subscribe", "like dan komen", "terima kasih telah menonton",
+    )
+
+    best_seg = None
+    best_score = -9999.0
+    for s in valid_segs:
+        txt = str(s.get("text") or "")
+        low = txt.lower()
+        score = 0.0
+        for bt in boost_terms:
+            if bt in low:
+                score += 3.0 if bt in ("!", "?") else 5.0
+        for pt in penalty_terms:
+            if pt in low:
+                score -= 12.0
+        if len(txt.split()) >= 5:
+            score += 2.0
+        if score > best_score:
+            best_score = score
+            best_seg = s
+
+    if best_seg is None:
+        return None
+    picked = max(min_start, min(max_start, float(best_seg["start"])))
+    return {
+        "start_sec": round(picked, 1),
+        "method": "heuristic_transcript",
+        "reason": f"Skor kata kunci dramatis/fakta tertinggi ({best_score:.0f})",
+        "hook_quote": str(best_seg.get("text") or "").strip()[:200],
+        "clip_transcript": _collect_clip_transcript(segments, picked, clip_dur),
+    }
+
+
+def _download_probe_audio(
+    url: str,
+    tmp_dir: str,
+    ffmpeg_exe: str,
+    cookie_file: Optional[str],
+) -> Optional[str]:
+    """Unduh track audio super-ringan (<=96 kbps) untuk analisa puncak energi FFmpeg."""
+    import yt_dlp
+
+    outtmpl = os.path.join(tmp_dir, "probe_audio.%(ext)s")
+    opts: Dict[str, Any] = {
+        "format": "bestaudio[abr<=96]/worstaudio",
+        "outtmpl": outtmpl,
+        "noplaylist": True,
+        "quiet": True,
+        "no_warnings": True,
+        "socket_timeout": 20,
+        "ffmpeg_location": ffmpeg_exe,
+        "js_runtimes": {"deno": {}, "node": {}},
+        "remote_components": {"ejs": "github"},
+    }
+    if cookie_file:
+        opts["cookiefile"] = cookie_file
+    try:
+        with yt_dlp.YoutubeDL(opts) as ydl:
+            ydl.download([url])
+        found = [
+            os.path.join(tmp_dir, fn)
+            for fn in os.listdir(tmp_dir)
+            if fn.startswith("probe_audio.")
+            and not fn.endswith(".part")
+            and os.path.getsize(os.path.join(tmp_dir, fn)) > 5_000
+        ]
+        return found[0] if found else None
+    except Exception as exc:
+        print(f"[*] Probe audio ringan gagal: {str(exc)[:110]}")
+        return None
+
+
+def _detect_audio_energy_peak(
+    media_path: str,
+    vid_dur: float,
+    clip_dur: float,
+    ffmpeg_exe: str,
+) -> Optional[Dict[str, Any]]:
+    """Analisa puncak energi suara per detik via FFmpeg astats untuk menemukan momen aksi/intonasi tertinggi."""
+    if not media_path or not os.path.exists(media_path):
+        return None
+    if vid_dur <= 0.0:
+        probed = _probe_media(media_path)
+        vid_dur = float(probed.get("duration") or 0.0)
+
+    cmd = [
+        ffmpeg_exe, "-hide_banner", "-i", media_path,
+        "-vn", "-ac", "1",
+        "-af", "aresample=8000,asetnsamples=8000,astats=metadata=1:reset=1,ametadata=print:key=lavfi.astats.Overall.RMS_level:file=-",
+        "-f", "null", "-",
+    ]
+    try:
+        res = subprocess.run(cmd, capture_output=True, text=True, timeout=60)
+    except Exception as exc:
+        print(f"[*] Analisa puncak audio gagal: {str(exc)[:110]}")
+        return None
+
+    combined = f"{res.stdout}\n{res.stderr}"
+    rms_values: List[float] = []
+    for raw_val in _RMS_LEVEL_RE.findall(combined):
+        val_s = raw_val.strip().lower()
+        if val_s in ("-inf", "inf", "nan"):
+            rms_values.append(-90.0)
+        else:
+            try:
+                rms_values.append(float(val_s))
+            except ValueError:
+                rms_values.append(-90.0)
+
+    if len(rms_values) < 8:
+        return None
+
+    eff_dur = vid_dur if vid_dur > 0.0 else float(len(rms_values))
+    max_start = max(0.0, eff_dur - clip_dur)
+    skip_head = min(8.0, eff_dur * 0.12) if eff_dur > clip_dur + 12.0 else 0.0
+
+    median_rms = statistics.median(rms_values)
+    win = 5
+    max_idx = min(len(rms_values) - win, int(max_start))
+    start_idx = min(max(0, int(skip_head)), max(0, max_idx))
+    if max_idx < start_idx:
+        start_idx = 0
+        max_idx = max(0, len(rms_values) - win)
+
+    best_idx = start_idx
+    best_score = -9999.0
+    best_mean = -90.0
+    for i in range(start_idx, max_idx + 1):
+        chunk = rms_values[i:i + win]
+        if not chunk:
+            continue
+        w_mean = sum(chunk) / len(chunk)
+        score = w_mean + (w_mean - median_rms)
+        if score > best_score:
+            best_score = score
+            best_idx = i
+            best_mean = w_mean
+
+    start_s = max(0.0, min(max_start, float(best_idx) - 1.0))
+    return {
+        "start_sec": round(start_s, 1),
+        "method": "audio_peak",
+        "reason": f"Puncak energi audio ({best_mean:.1f} dB, median {median_rms:.1f} dB)",
+        "hook_quote": "",
+        "clip_transcript": "",
+    }
+
+
+def _pick_auto_start(
+    meta: Dict[str, Any],
+    clip_dur: float,
+    url: str = "",
+    tmp_dir: str = "",
+    ffmpeg_exe: str = "",
+    cookie_file: Optional[str] = None,
+    gemini_key: str = "",
+) -> Dict[str, Any]:
+    """
+    3-Layer Viral Moment Picker:
+      Layer 1: Grafik Most Replayed YouTube (heatmap)
+      Layer 2: Analisis Transkrip Subtitle (Gemini AI -> fallback heuristik kata kunci)
+      Layer 3: Deteksi Puncak Energi Audio (FFmpeg astats RMS)
+      Fallback: Lewati intro awal 10.0s bila video cukup panjang
+    """
     vid_dur = float(meta.get("duration") or 0.0)
+    title = str(meta.get("title") or "").strip()
+
+    # Layer 1: YouTube Most Replayed Heatmap
     hm = meta.get("heatmap") or []
     if hm:
         cand = [pt for pt in hm if float(pt.get("start_time", 0)) >= 5.0] or hm
@@ -280,11 +723,62 @@ def _pick_auto_start(meta: Dict[str, Any], clip_dur: float) -> float:
         start_s = max(0.0, float(peak.get("start_time", 0)) - 2.0)
         if vid_dur > clip_dur + 2.0:
             start_s = min(start_s, vid_dur - clip_dur)
-        print(f"[🔥 AUTO HOOK] Titik Most Replayed terdeteksi di {start_s:.1f}s!")
-        return round(start_s, 1)
-    if vid_dur > clip_dur + 20.0:
-        return 10.0
-    return 0.0
+        print(f"[🔥 MOMENT PICKER | LAYER 1: HEATMAP] Titik Most Replayed di {start_s:.1f}s!")
+        return {
+            "start_sec": round(start_s, 1),
+            "method": "heatmap",
+            "reason": "Puncak grafik Most Replayed YouTube",
+            "hook_quote": "",
+            "clip_transcript": "",
+        }
+
+    # Layer 2: Subtitle / Auto-Caption + Gemini AI (atau Heuristik)
+    try:
+        segments = _fetch_transcript_segments(meta)
+        if segments:
+            ai_pick = _pick_moment_from_transcript_with_gemini(segments, title, vid_dur, clip_dur, gemini_key)
+            if ai_pick:
+                print(
+                    f"[🔥 MOMENT PICKER | LAYER 2A: GEMINI] Mulai {ai_pick['start_sec']:.1f}s "
+                    f"— {ai_pick['reason']} | \"{ai_pick['hook_quote'][:70]}\""
+                )
+                return ai_pick
+            heur_pick = _pick_moment_from_transcript_heuristic(segments, vid_dur, clip_dur)
+            if heur_pick:
+                print(
+                    f"[🔥 MOMENT PICKER | LAYER 2B: HEURISTIK] Mulai {heur_pick['start_sec']:.1f}s "
+                    f"— {heur_pick['reason']} | \"{heur_pick['hook_quote'][:70]}\""
+                )
+                return heur_pick
+    except Exception as exc:
+        print(f"[*] Moment Picker Layer 2 dilewati: {str(exc)[:110]}")
+
+    # Layer 3: Puncak Energi Audio via FFmpeg astats (bila video <= 10 menit)
+    if url and tmp_dir and ffmpeg_exe and (clip_dur + 8.0 < vid_dur <= 600.0):
+        probe_path = _download_probe_audio(url, tmp_dir, ffmpeg_exe, cookie_file)
+        if probe_path:
+            peak_info = _detect_audio_energy_peak(probe_path, vid_dur, clip_dur, ffmpeg_exe)
+            try:
+                os.remove(probe_path)
+            except Exception:
+                pass
+            if peak_info:
+                print(
+                    f"[🔥 MOMENT PICKER | LAYER 3: AUDIO PEAK] Mulai {peak_info['start_sec']:.1f}s "
+                    f"— {peak_info['reason']}"
+                )
+                return peak_info
+
+    # Fallback terakhir
+    fallback_s = 10.0 if vid_dur > clip_dur + 20.0 else 0.0
+    print(f"[🔥 MOMENT PICKER | FALLBACK] Mulai {fallback_s:.1f}s (data heatmap/transkrip/puncak audio belum tersedia)")
+    return {
+        "start_sec": fallback_s,
+        "method": "fallback_intro",
+        "reason": "Lewati intro awal karena sinyal puncak belum tersedia",
+        "hook_quote": "",
+        "clip_transcript": "",
+    }
 
 
 def _download_source_video(
@@ -692,16 +1186,32 @@ def _process_single_video_url(
     """Unduh, potong, render, QC, buat paket siap kopi, dan opsional publikasikan 1 video."""
     tmp_dir = tempfile.mkdtemp(prefix="paduka_clip_")
     closing_question = ""
+    pick_info: Dict[str, Any] = {
+        "start_sec": requested_start if requested_start is not None else 0.0,
+        "method": "manual" if requested_start is not None else "fallback_intro",
+        "reason": "Waktu mulai manual" if requested_start is not None else "",
+        "hook_quote": "",
+        "clip_transcript": "",
+    }
+    gemini_key = os.environ.get("GEMINI_API_KEY", "").strip()
     try:
         if _is_direct_video_url(url):
             raw_title = headline_override.strip() or "Klip Viral Paduka Sambas"
             credit = credit_override.strip() or "Sumber Video"
-            start_sec = requested_start if requested_start is not None else 0.0
+            src_path = _download_direct_video(url, tmp_dir)
+            if requested_start is None:
+                peak_info = _detect_audio_energy_peak(src_path, 0.0, float(clip_dur), ffmpeg_exe)
+                if peak_info:
+                    pick_info = peak_info
+                    print(
+                        f"[🔥 MOMENT PICKER | LAYER 3: AUDIO PEAK] Mulai {pick_info['start_sec']:.1f}s "
+                        f"— {pick_info['reason']}"
+                    )
+            start_sec = float(pick_info["start_sec"])
             print("\n=== STUDIO POTONG VIDEO CLOUD PADUKA SAMBAS (DIRECT MP4) ===")
             print(f"URL      : {url}")
-            print(f"Format   : {format_mode} | Mulai: {start_sec:.1f}s | Durasi: {clip_dur}s")
+            print(f"Format   : {format_mode} | Mulai: {start_sec:.1f}s ({pick_info['method']}) | Durasi: {clip_dur}s")
             print(f"Headline : {clean_headline(raw_title, 7)} | Kredit: {credit}")
-            src_path = _download_direct_video(url, tmp_dir)
             is_pretrimmed = False
         else:
             cookie_file = _find_cookie_file(tmp_dir)
@@ -710,11 +1220,17 @@ def _process_single_video_url(
             radar_channel = str((radar_candidate or {}).get("channel") or "").strip()
             raw_title = headline_override.strip() or str(meta.get("title") or radar_title or "Klip Viral Paduka Sambas")
             credit = credit_override.strip() or str(meta.get("channel") or meta.get("uploader") or radar_channel or "Sumber Video")
-            start_sec = requested_start if requested_start is not None else _pick_auto_start(meta, float(clip_dur))
+            if requested_start is None:
+                pick_info = _pick_auto_start(
+                    meta, float(clip_dur),
+                    url=url, tmp_dir=tmp_dir, ffmpeg_exe=ffmpeg_exe,
+                    cookie_file=cookie_file, gemini_key=gemini_key,
+                )
+            start_sec = float(pick_info["start_sec"])
 
             print("\n=== STUDIO POTONG VIDEO CLOUD PADUKA SAMBAS ===")
             print(f"URL      : {url}")
-            print(f"Format   : {format_mode} | Mulai: {start_sec:.1f}s | Durasi: {clip_dur}s")
+            print(f"Format   : {format_mode} | Mulai: {start_sec:.1f}s ({pick_info['method']}) | Durasi: {clip_dur}s")
             print(f"Headline : {clean_headline(raw_title, 7)} | Kredit: {credit}")
 
             src_path, is_pretrimmed = _download_source_video(url, start_sec, float(clip_dur), tmp_dir, ffmpeg_exe, cookie_file)
@@ -759,13 +1275,18 @@ def _process_single_video_url(
                 if not _extract_audio_48k_stereo(src_path, effective_start, hook_dur, orig_hook_wav, ffmpeg_exe):
                     _ensure_silent_wav(hook_dur, orig_hook_wav, ffmpeg_exe)
 
-                summary_note = note.strip() or str((radar_candidate or {}).get("summary") or "").strip() or f"Cuplikan video dari {credit}."
+                base_note = note.strip() or str((radar_candidate or {}).get("summary") or "").strip() or f"Cuplikan video dari {credit}."
+                clip_ctx_parts: List[str] = []
+                if pick_info.get("hook_quote"):
+                    clip_ctx_parts.append(f"Kutipan hook klip: {pick_info['hook_quote']}")
+                if pick_info.get("clip_transcript"):
+                    clip_ctx_parts.append(f"Transkrip momen klip: {pick_info['clip_transcript']}")
+                summary_note = (" | ".join(clip_ctx_parts) + " | " + base_note) if clip_ctx_parts else base_note
                 article_stub = {
                     "title": clean_headline(raw_title, 10),
                     "summary": summary_note,
                     "category": "Kabar Terkini",
                 }
-                gemini_key = os.environ.get("GEMINI_API_KEY", "").strip()
                 dialogue = generate_podcast_dialogue_with_gemini(article_stub, gemini_key)
                 if dialogue and isinstance(dialogue[-1], dict):
                     closing_question = str(dialogue[-1].get("text") or "").strip()
@@ -842,6 +1363,12 @@ def _process_single_video_url(
             "video_file": os.path.basename(out_mp4),
             "size_mb": round(size_mb, 2),
             "qc": qc,
+            "moment_picker": {
+                "method": pick_info.get("method", ""),
+                "start_seconds": start_sec,
+                "reason": pick_info.get("reason", ""),
+                "hook_quote": pick_info.get("hook_quote", ""),
+            },
             "packages": pack,
         }
         if radar_candidate:
@@ -876,6 +1403,7 @@ def _process_single_video_url(
                     f"- **File:** `{os.path.basename(out_mp4)}` ({size_mb:.2f} MB)\n"
                     f"- **Format:** `{format_mode}` | **Video:** `{qc.get('width')}x{qc.get('height')} {qc.get('video_codec')}` | **Durasi:** `{qc.get('duration', 0):.1f}s`\n"
                     f"- **Audio QC:** `{qc.get('audio_codec')} / {qc.get('sample_rate')} Hz / {qc.get('channels')} ch`\n"
+                    f"- **Moment Picker:** `{pick_info.get('method')}` @ `{start_sec:.1f}s` — {pick_info.get('reason', '-')}\n"
                     f"{radar_line}"
                     f"- **Sumber:** {credit} ({url})\n\n"
                     f"### 1. Deskripsi Facebook\n```\n{pack['fb']}\n```\n\n"
