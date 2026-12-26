@@ -3,42 +3,29 @@ name: Daily Facebook Reels Publisher
 on:
   schedule:
     # 2 Slot Prime Time Harian: Siang (11:45 WIB / 04:45 UTC) & Malam (19:45 WIB / 12:45 UTC)
-    # Menghasilkan 2 Reels/Hari = 14 Reels/Minggu (kualitas tinggi, bebas spam & anti-cannibalization)
+    # Menghasilkan 2 Reels/Hari = 14 Reels/Minggu (Mode A: Murni Klip YouTube Format Baru, 0% B-Roll)
     - cron: '45 4,12 * * *'
 
   workflow_dispatch:
     inputs:
       dry_run:
-        description: 'Mode Uji Coba (Dry-Run): buat narasi dan video MP4 tanpa posting ke Facebook'
+        description: 'Mode Uji Coba (Dry-Run): potong & render video MP4 tanpa posting ke Facebook'
         type: boolean
         required: false
         default: false
       force:
-        description: 'Paksa posting (abaikan riwayat pernah tayang)'
+        description: 'Paksa posting (abaikan jeda cooldown & riwayat lintas pilar)'
         type: boolean
         required: false
         default: false
-      mode:
-        description: 'Format video Reels: podcast (2-Suara AI: Paduka & Lara) atau single (1 Anchor)'
+      format_mode:
+        description: 'Format video baru (tanpa B-Roll)'
         type: choice
         required: false
-        default: 'podcast'
+        default: 'model_utama'
         options:
-          - 'podcast'
-          - 'single'
-      ig_only:
-        description: 'Tes upload ke Instagram Reels SAJA (tanpa posting ke Facebook Page)'
-        type: boolean
-        required: false
-        default: false
-      clip_strategy:
-        description: 'Strategi sumber Reels: auto_viral_clip (Radar YouTube otomatis + Model Utama, fallback B-Roll) atau berita_only'
-        type: choice
-        required: false
-        default: 'auto_viral_clip'
-        options:
-          - 'auto_viral_clip'
-          - 'berita_only'
+          - 'model_utama'
+          - 'clip_full'
 
 concurrency:
   group: facebook-daily-reels-publisher
@@ -84,44 +71,32 @@ jobs:
           YOUTUBE_COOKIES: ${{ secrets.YOUTUBE_COOKIES }}
         run: |
           if [ -n "$YOUTUBE_COOKIES" ]; then
-            echo "$YOUTUBE_COOKIES" > youtube_cookies.txt
-            echo "[+] Cookies YouTube terpasang untuk otentikasi streaming."
+            printf '%s\n' "$YOUTUBE_COOKIES" > youtube_cookies.txt
+            echo "[+] Cookies YouTube terpasang untuk otentikasi unduhan."
           else
-            echo "[*] Secret YOUTUBE_COOKIES tidak diatur, menggunakan mode fallback."
+            echo "[*] Secret YOUTUBE_COOKIES tidak diatur."
           fi
 
-      - name: Run Daily Facebook Reels Publisher
+      - name: Run Daily Facebook Reels Publisher (Mode A — Clip Only)
         env:
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
           FB_PAGE_ACCESS_TOKEN: ${{ secrets.FB_PAGE_ACCESS_TOKEN }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           YOUTUBE_COOKIES: ${{ secrets.YOUTUBE_COOKIES }}
-          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
-          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
-          if [ "${{ github.event.inputs.ig_only }}" = "true" ]; then
-            echo "[IG-CROSSPOST] Dinonaktifkan (tidak ada upload ke Instagram)."
-            exit 0
+          FMT_MODE="${{ github.event.inputs.format_mode }}"
+          if [ -z "$FMT_MODE" ]; then
+            FMT_MODE="model_utama"
           fi
-          CMD="python scripts/facebook_reels_publisher.py"
-          if [ -n "${{ github.event.inputs.mode }}" ]; then
-            CMD="$CMD --mode ${{ github.event.inputs.mode }}"
-          else
-            CMD="$CMD --mode podcast"
-          fi
+          CMD="python scripts/facebook_reels_publisher.py --format $FMT_MODE"
           if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
             CMD="$CMD --dry-run"
           fi
           if [ "${{ github.event.inputs.force }}" = "true" ]; then
             CMD="$CMD --force"
           fi
-          CLIP_STRATEGY="${{ github.event.inputs.clip_strategy }}"
-          if [ -z "$CLIP_STRATEGY" ]; then
-            CLIP_STRATEGY="auto_viral_clip"
-          fi
-          CMD="$CMD --clip-strategy $CLIP_STRATEGY"
           echo "[*] Menjalankan: $CMD"
           eval $CMD
 
@@ -140,10 +115,10 @@ jobs:
           rm -f youtube_cookies.txt || true
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          
+
           # Tambahkan hanya riwayat JSON agar repositori tetap ringan tanpa file video biner
           git add facebook_reels_history.json || true
-          
+
           if git diff --staged --quiet; then
             echo "[*] Tidak ada pembaruan riwayat Reels yang perlu di-commit."
           else

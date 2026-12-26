@@ -255,6 +255,8 @@ def _probe_video_meta(url: str, cookie_file: Optional[str]) -> Dict[str, Any]:
             "no_warnings": True,
             "skip_download": True,
             "noplaylist": True,
+            "source_address": "0.0.0.0",
+            "socket_timeout": 20,
             "js_runtimes": {"deno": {}, "node": {}},
             "remote_components": {"ejs": "github"},
         }
@@ -597,7 +599,9 @@ def _download_probe_audio(
         "noplaylist": True,
         "quiet": True,
         "no_warnings": True,
+        "source_address": "0.0.0.0",
         "socket_timeout": 20,
+        "retries": 2,
         "ffmpeg_location": ffmpeg_exe,
         "js_runtimes": {"deno": {}, "node": {}},
         "remote_components": {"ejs": "github"},
@@ -794,19 +798,22 @@ def _download_source_video(
 
     start_hh = format_hhmmss(start_sec)
     end_hh = format_hhmmss(start_sec + clip_dur + 2.0)
-    strategies = [
-        ("cookies-section", True, None, True),
-        ("android_vr-section", False, ["android_vr", "mweb"], True),
-        ("cookies-full", True, None, False),
-        ("android_vr-full", False, ["android_vr", "mweb"], False),
-        ("default-full", False, None, False),
-    ]
+    if cookie_file:
+        strategies = [
+            ("cookies-section", True, None, True),
+            ("cookies-full", True, None, False),
+            ("cookies-android_vr-full", True, ["android_vr", "mweb"], False),
+        ]
+    else:
+        strategies = [
+            ("android_vr-section", False, ["android_vr", "mweb"], True),
+            ("android_vr-full", False, ["android_vr", "mweb"], False),
+            ("default-full", False, None, False),
+        ]
 
     last_err = ""
-    bot_check_detected = False
+    cookie_bot_check_detected = False
     for idx, (label, use_ck, clients, use_section) in enumerate(strategies):
-        if use_ck and not cookie_file:
-            continue
         base_name = f"src_{idx}"
         outtmpl = os.path.join(tmp_dir, f"{base_name}.%(ext)s")
         opts: Dict[str, Any] = {
@@ -816,6 +823,11 @@ def _download_source_video(
             "noplaylist": True,
             "quiet": True,
             "no_warnings": True,
+            "source_address": "0.0.0.0",
+            "socket_timeout": 25,
+            "retries": 3,
+            "fragment_retries": 3,
+            "extractor_retries": 2,
             "ffmpeg_location": ffmpeg_exe,
             "js_runtimes": {"deno": {}, "node": {}},
             "remote_components": {"ejs": "github"},
@@ -829,7 +841,7 @@ def _download_source_video(
             opts["force_keyframes_at_cuts"] = True
 
         try:
-            print(f"[*] Mengunduh video via yt-dlp ({label}, {start_hh}-{end_hh})...")
+            print(f"[*] Mengunduh video via yt-dlp ({label}, {start_hh}-{end_hh}, IPv4)...")
             with yt_dlp.YoutubeDL(opts) as ydl:
                 ydl.download([url])
             found = [
@@ -846,20 +858,21 @@ def _download_source_video(
             err_txt = str(exc)
             last_err = err_txt
             err_low = err_txt.lower()
-            if "not a bot" in err_low or "sign in to confirm" in err_low:
-                bot_check_detected = True
+            if ("not a bot" in err_low or "sign in to confirm" in err_low) and (use_ck or not cookie_file):
+                cookie_bot_check_detected = True
             print(f"[*] Strategi '{label}' gagal: {err_txt[:180]}")
 
-    is_youtube_url = any(h in str(url or "").lower() for h in ("youtube.com/", "youtu.be/"))
-    msg = (
-        "[STATUS: BUTUH FILE ASLI] Link terkunci login/bot-check di server GitHub "
-        "(perbarui GitHub Secret YOUTUBE_COOKIES dari browser Incognito, atau gunakan link MP4 langsung / Google Drive / Cloudinary). "
-        "Video tidak diganti foto sesuai aturan PANDUAN_SISTEM.md §2."
+    detail = f" Detail terakhir: {last_err[:140]}" if last_err else ""
+    if cookie_bot_check_detected:
+        raise YouTubeBotCheckError(
+            "[STATUS: BUTUH FILE ASLI] Link terkunci login/bot-check di server GitHub "
+            "(perbarui GitHub Secret YOUTUBE_COOKIES dari profil Chrome khusus / Incognito). "
+            "Video tidak diganti foto/B-Roll sesuai aturan Mode A."
+            + detail
+        )
+    raise RuntimeError(
+        f"[STATUS: GAGAL UNDUH KANDIDAT] Video gagal diunduh karena jaringan/CDN/ketersediaan video.{detail}"
     )
-    if bot_check_detected or is_youtube_url:
-        detail = f" Detail terakhir: {last_err[:140]}" if last_err else ""
-        raise YouTubeBotCheckError(msg + detail)
-    raise RuntimeError(msg)
 
 
 def _probe_media(path: str) -> Dict[str, Any]:
@@ -1484,7 +1497,7 @@ def run_cloud_clipper(
     output_dir: Optional[str] = None,
     check_cooldown: bool = False,
     send_telegram: bool = True,
-    max_candidates_to_try: int = 3,
+    max_candidates_to_try: int = 5,
 ) -> Dict[str, Any]:
     """
     Orkestrator utama Cloud Video Clipper:
