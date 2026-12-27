@@ -2,8 +2,9 @@
 title: "Meriah! Kim Jong Un Resmikan Resor Ski Baru di Gunung Paektu, Korea Utara"
 labels: ['Berita', 'Kebijakan', 'Nasional & Breaking']
 description: "Simak laporan resmi peresmian resor ski baru di Gunung Paektu oleh pemimpin Korea Utara Kim Jong Un yang diliput langsung Kompas TV."
-status: "draft"
-date: "2026-12-27"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/meriah-kim-jong-un-resmikan-resor-ski.html"
+date: "2026-12-28"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-27-meriah-kim-jong-un-resmikan-resor-ski-baru-di-gunung-paektu-korea.jpg"
 ---
 
