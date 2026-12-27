@@ -1,16 +1,11 @@
 {
   "page_name": "Paduka Sambas",
-  "followers_count": 954,
-  "fan_count": 954,
+  "followers_count": 955,
+  "fan_count": 955,
   "token_status": "ONLINE",
   "error_message": "",
-  "checked_at": "2026-12-26 14:00:49 WIB",
+  "checked_at": "2026-12-27 09:41:17 WIB",
   "history": [
-    {
-      "date": "2026-11-27",
-      "followers_count": 948,
-      "fan_count": 948
-    },
     {
       "date": "2026-11-28",
       "followers_count": 947,
@@ -155,6 +150,11 @@
       "date": "2026-12-26",
       "followers_count": 954,
       "fan_count": 954
+    },
+    {
+      "date": "2026-12-27",
+      "followers_count": 955,
+      "fan_count": 955
     }
   ],
   "instagram": {
