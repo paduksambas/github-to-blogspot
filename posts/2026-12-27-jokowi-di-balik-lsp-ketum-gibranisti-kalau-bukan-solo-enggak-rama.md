@@ -2,7 +2,8 @@
 title: "Jokowi di Balik LSP? Ketum Gibranisti: Kalau Bukan Solo Enggak Ramai"
 labels: ['Nasional & Breaking', 'Berita', 'Kebijakan']
 description: "Liputan video resmi dari YouTube Kompas TV: Jokowi di Balik LSP? Ketum Gibranisti: Kalau Bukan Solo Enggak Ramai"
-status: "draft"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/jokowi-di-balik-lsp-ketum-gibranisti.html"
 date: "2026-12-27"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-27-jokowi-di-balik-lsp-ketum-gibranisti-kalau-bukan-solo-enggak-rama.jpg"
 ---
