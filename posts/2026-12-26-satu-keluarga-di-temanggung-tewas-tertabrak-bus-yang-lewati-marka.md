@@ -2,8 +2,9 @@
 title: "Satu Keluarga di Temanggung Tewas Tertabrak Bus yang Lewati Marka Jalan"
 labels: ['Berita', 'Nasional & Aktual', 'Kebijakan']
 description: "Kecelakaan maut melibatkan bus yang melewati marka jalan merenggut nyawa satu keluarga di Temanggung, Jawa Tengah. Simak laporan lengkapnya."
-status: "draft"
-date: "2026-12-26"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/satu-keluarga-di-temanggung-tewas.html"
+date: "2026-12-27"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-26-satu-keluarga-di-temanggung-tewas-tertabrak-bus-yang-lewati-marka.jpg"
 ---
 

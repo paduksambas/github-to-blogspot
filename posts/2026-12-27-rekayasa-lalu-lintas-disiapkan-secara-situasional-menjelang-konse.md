@@ -2,7 +2,8 @@
 title: "Rekayasa Lalu Lintas Disiapkan Secara Situasional Menjelang Konser Hari Kedua Bts di Gbk"
 labels: ['Kebijakan', 'Berita', 'Nasional & Breaking']
 description: "Simak informasi rekayasa lalu lintas situasional di GBK untuk konser hari kedua BTS berdasarkan liputan resmi YouTube Kompas TV."
-status: "draft"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/rekayasa-lalu-lintas-disiapkan-secara.html"
 date: "2026-12-27"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-27-rekayasa-lalu-lintas-disiapkan-secara-situasional-menjelang-konse.jpg"
 ---
