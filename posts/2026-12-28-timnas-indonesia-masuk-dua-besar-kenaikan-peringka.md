@@ -2,7 +2,8 @@
 title: "Timnas Indonesia Masuk Dua Besar Kenaikan Peringkat FIFA di ASEAN"
 labels: ["Bola", "Berita"]
 description: "Timnas Indonesia mencatat lonjakan signifikan dengan naik enam tingkat sepanjang 2026, menjadikannya dalam jajaran dua besar kenaikan ranking FIFA di Asia Tenggara."
-status: "draft"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/timnas-indonesia-masuk-dua-besar.html"
 date: "2026-12-28"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-28-timnas-indonesia-masuk-dua-besar-kenaikan-peringka.jpg"
 source: "Tribratanews Polda Jabar"
