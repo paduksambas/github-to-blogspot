@@ -2,7 +2,8 @@
 title: "Tangis Siti Pertanyakan Barangnya Hilang di dalam Police Line, Ini Penjelasan Kapolres Kebumen"
 labels: ['Berita', 'Nasional & Aktual', 'Kebijakan']
 description: "Simak penjelasan resmi Polres Kebumen terkait perkembangan kasus Siti Muhajiroh yang sempat viral karena menangis kehilangan barang di SPKT."
-status: "draft"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/tangis-siti-pertanyakan-barangnya.html"
 date: "2026-12-28"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-28-tangis-siti-pertanyakan-barangnya-hilang-di-dalam-police-line-ini.jpg"
 ---
