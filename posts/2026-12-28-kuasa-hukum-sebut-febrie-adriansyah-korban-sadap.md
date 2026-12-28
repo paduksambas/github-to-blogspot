@@ -2,7 +2,8 @@
 title: "Kuasa Hukum Sebut Febrie Adriansyah Korban Sadap"
 labels: ['Nasional & Breaking', 'Kebijakan', 'Berita']
 description: "Liputan video resmi dari YouTube Kompas TV: Kuasa Hukum Sebut Febrie Adriansyah Korban Sadap"
-status: "draft"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/kuasa-hukum-sebut-febrie-adriansyah.html"
 date: "2026-12-28"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-28-kuasa-hukum-sebut-febrie-adriansyah-korban-sadap.jpg"
 ---
