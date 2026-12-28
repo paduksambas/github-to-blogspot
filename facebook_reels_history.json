@@ -1580,5 +1580,20 @@
       "age_hours": 2.21,
       "score": 133.14
     }
+  },
+  {
+    "title": "Siasat Sekuritas Saat Bisnis Brokerage Sepi di Tengah Sentimen MSCI",
+    "url": "https://www.youtube.com/watch?v=gW5YZ5iMmCk",
+    "video_id": "1258452479845431",
+    "published_at": "2026-12-28 11:06:04 WIB",
+    "video_file": "/home/runner/work/github-to-blogspot/github-to-blogspot/posts/clips_output/paduka_clip_model_utama_20261228_110205.mp4",
+    "video_source": "auto_radar_model_utama",
+    "youtube_cookie_ok": true,
+    "radar_metrics": {
+      "views": 1974,
+      "views_per_hour": 43.8,
+      "age_hours": 45.02,
+      "score": 77.53
+    }
   }
 ]
