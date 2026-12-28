@@ -2,7 +2,8 @@
 title: "Wisatawan Candi Borobudur Ramai Pengunjung saat Libur Nataru | BERITA UTAMA"
 labels: ['Berita', 'Kebijakan', 'Nasional & Breaking']
 description: "Kawasan Candi Borobudur dipadati wisatawan saat libur Nataru berdasarkan laporan video resmi YouTube Kompas TV. Simak informasi lengkapnya di sini."
-status: "draft"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/wisatawan-candi-borobudur-ramai.html"
 date: "2026-12-29"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-29-wisatawan-candi-borobudur-ramai-pengunjung-saat-libur-nataru-beri.jpg"
 ---
