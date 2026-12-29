@@ -2,7 +2,8 @@
 title: "BTS Gelar Konser di GBK, Jakarta Berubah Jadi Lautan Ungu | BERITA UTAMA"
 labels: ['Nasional & Breaking', 'Kebijakan', 'Berita']
 description: "Ketahui liputan resmi YouTube Kompas TV saat BTS menggelar konser akbar di Stadion Utama Gelora Bung Karno yang mengubah Jakarta jadi lautan ungu."
-status: "draft"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/bts-gelar-konser-di-gbk-jakarta-berubah.html"
 date: "2026-12-29"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-29-bts-gelar-konser-di-gbk-jakarta-berubah-jadi-lautan-ungu-berita-u.jpg"
 ---
