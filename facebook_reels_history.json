@@ -1610,5 +1610,20 @@
       "age_hours": 2.23,
       "score": 181.6
     }
+  },
+  {
+    "title": "Pernyataan Presiden Prabowo Subianto di Peresmian Sekolah Rakyat Kampus Tual",
+    "url": "https://www.youtube.com/watch?v=AShb1ZRf2Vw",
+    "video_id": "2253997405993059",
+    "published_at": "2026-12-29 16:05:30 WIB",
+    "video_file": "/home/runner/work/github-to-blogspot/github-to-blogspot/posts/clips_output/paduka_clip_model_utama_20261229_160225.mp4",
+    "video_source": "auto_radar_model_utama",
+    "youtube_cookie_ok": true,
+    "radar_metrics": {
+      "views": 1205,
+      "views_per_hour": 680.8,
+      "age_hours": 1.77,
+      "score": 162.61
+    }
   }
 ]
