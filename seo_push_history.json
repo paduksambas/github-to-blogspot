@@ -4478,5 +4478,75 @@
         "code": 200
       }
     }
+  },
+  "padukasambas.blogspot.com/2026/12/konser-bts-hari-terakhir-army-penuhi.html": {
+    "title": "Konser Bts Hari Terakhir, Army Penuhi Gbk Sejak Pagi",
+    "url": "https://padukasambas.blogspot.com/2026/12/konser-bts-hari-terakhir-army-penuhi.html",
+    "pushed_at": "2026-12-29 22:07:37 WIB",
+    "google_websub": {
+      "https://pubsubhubbub.appspot.com/": {
+        "status": "success",
+        "code": 204,
+        "msg": "Publish signal accepted by hub"
+      },
+      "https://pubsubhubbub.superfeedr.com/": {
+        "status": "success",
+        "code": 204,
+        "msg": "Publish signal accepted by hub"
+      }
+    },
+    "indexnow": {
+      "https://api.indexnow.org/indexnow": {
+        "status": "success",
+        "code": 202,
+        "urls_count": 1
+      },
+      "https://www.bing.com/indexnow": {
+        "status": "success",
+        "code": 202,
+        "urls_count": 1
+      }
+    },
+    "aggregators": {
+      "pingomatic": {
+        "status": "success",
+        "code": 200
+      }
+    }
+  },
+  "padukasambas.blogspot.com/2026/12/wakil-ketua-dpr-ri-sufmi-dasco-hadiri.html": {
+    "title": "Wakil Ketua DPR RI Sufmi Dasco Hadiri Sidang Kasus Kematian Silva di PN Surabaya",
+    "url": "https://padukasambas.blogspot.com/2026/12/wakil-ketua-dpr-ri-sufmi-dasco-hadiri.html",
+    "pushed_at": "2026-12-29 22:09:13 WIB",
+    "google_websub": {
+      "https://pubsubhubbub.appspot.com/": {
+        "status": "success",
+        "code": 204,
+        "msg": "Publish signal accepted by hub"
+      },
+      "https://pubsubhubbub.superfeedr.com/": {
+        "status": "success",
+        "code": 204,
+        "msg": "Publish signal accepted by hub"
+      }
+    },
+    "indexnow": {
+      "https://api.indexnow.org/indexnow": {
+        "status": "success",
+        "code": 202,
+        "urls_count": 1
+      },
+      "https://www.bing.com/indexnow": {
+        "status": "success",
+        "code": 202,
+        "urls_count": 1
+      }
+    },
+    "aggregators": {
+      "pingomatic": {
+        "status": "success",
+        "code": 200
+      }
+    }
   }
 }

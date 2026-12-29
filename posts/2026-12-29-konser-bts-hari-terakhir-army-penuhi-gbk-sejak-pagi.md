@@ -2,7 +2,8 @@
 title: "Konser Bts Hari Terakhir, Army Penuhi Gbk Sejak Pagi"
 labels: ['Nasional & Breaking', 'Kebijakan', 'Berita']
 description: "Ribuan penggemar BTS atau ARMY memadati area GBK sejak pagi untuk hari terakhir konser. Simak liputan langsung dari YouTube Kompas TV di sini."
-status: "draft"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/konser-bts-hari-terakhir-army-penuhi.html"
 date: "2026-12-29"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-29-konser-bts-hari-terakhir-army-penuhi-gbk-sejak-pagi.jpg"
 ---

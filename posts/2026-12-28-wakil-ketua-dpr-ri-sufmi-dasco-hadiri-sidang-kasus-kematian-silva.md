@@ -2,8 +2,9 @@
 title: "Wakil Ketua DPR RI Sufmi Dasco Hadiri Sidang Kasus Kematian Silva di PN Surabaya"
 labels: ['Berita', 'Nasional & Breaking', 'Kebijakan']
 description: "Wakil Ketua DPR RI Sufmi Dasco hadir langsung dalam sidang kasus kematian Silva di PN Surabaya. Simak rangkuman fakta dari liputan Kompas TV berikut."
-status: "draft"
-date: "2026-12-28"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/wakil-ketua-dpr-ri-sufmi-dasco-hadiri.html"
+date: "2026-12-29"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-28-wakil-ketua-dpr-ri-sufmi-dasco-hadiri-sidang-kasus-kematian-silva.jpg"
 ---
 
