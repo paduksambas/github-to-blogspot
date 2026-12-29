@@ -2,8 +2,9 @@
 title: "Wisata Malam Bangkok! Menjelajahi Asiatique The Riverfront Thailand"
 labels: ['Berita', 'Nasional & Breaking', 'Kebijakan']
 description: "Liputan video resmi dari YouTube Kompas TV: Wisata Malam Bangkok! Menjelajahi Asiatique The Riverfront Thailand"
-status: "draft"
-date: "2026-12-19"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/wisata-malam-bangkok-menjelajahi.html"
+date: "2026-12-30"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-19-wisata-malam-bangkok-menjelajahi-asiatique-the-riverfront-thailan.jpg"
 ---
 
