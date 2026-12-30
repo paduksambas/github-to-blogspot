@@ -2254,5 +2254,13 @@
     "created_at": "2026-12-29 19:48:49 WIB",
     "published_at": null,
     "status": "draft_ready"
+  },
+  "https://www.youtube.com/watch?v=VaNiz7Mt8YA": {
+    "title": "Optimisme & Realita Ekonomi 2027, Dibayangi Kekhawatiran Beban Biaya Hidup | BUSINESS TALK",
+    "md_path": "posts/2026-12-30-optimisme-realita-ekonomi-2027-dibayangi-kekhawatiran-beban-biaya.md",
+    "banner_path": "posts/images/2026-12-30-optimisme-realita-ekonomi-2027-dibayangi-kekhawatiran-beban-biaya.jpg",
+    "created_at": "2026-12-30 07:01:00 WIB",
+    "published_at": null,
+    "status": "draft_ready"
   }
 }
