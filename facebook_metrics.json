@@ -4,13 +4,8 @@
   "fan_count": 956,
   "token_status": "ONLINE",
   "error_message": "",
-  "checked_at": "2026-12-29 11:44:07 WIB",
+  "checked_at": "2026-12-30 10:34:58 WIB",
   "history": [
-    {
-      "date": "2026-11-30",
-      "followers_count": 947,
-      "fan_count": 947
-    },
     {
       "date": "2026-12-01",
       "followers_count": 947,
@@ -153,6 +148,11 @@
     },
     {
       "date": "2026-12-29",
+      "followers_count": 956,
+      "fan_count": 956
+    },
+    {
+      "date": "2026-12-30",
       "followers_count": 956,
       "fan_count": 956
     }
