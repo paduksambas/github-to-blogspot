@@ -2,7 +2,8 @@
 title: "Agresi Ilegal Amerika Serikat ke Kuba | Zona Bisnis"
 labels: ['Berita', 'Nasional & Politik', 'Kebijakan']
 description: "Simak liputan video resmi YouTube Metro TV mengenai agresi ilegal Amerika Serikat ke Kuba dalam program Zona Bisnis dengan ulasan mendalam."
-status: "draft"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/agresi-ilegal-amerika-serikat-ke-kuba.html"
 date: "2026-12-30"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-30-agresi-ilegal-amerika-serikat-ke-kuba-zona-bisnis.jpg"
 ---
