@@ -2,7 +2,8 @@
 title: "Penampakan Banjir Lahar Gunung Semeru Bawa Material Batu, Warga Hentikan Aktivitas | BERUT"
 labels: ['Kebijakan', 'Berita', 'Nasional & Breaking']
 description: "Liputan video resmi dari YouTube Kompas TV: Penampakan Banjir Lahar Gunung Semeru Bawa Material Batu, Warga Hentikan Aktivitas | BERUT"
-status: "draft"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/penampakan-banjir-lahar-gunung-semeru.html"
 date: "2026-12-31"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-31-penampakan-banjir-lahar-gunung-semeru-bawa-material-batu-warga-he.jpg"
 ---
