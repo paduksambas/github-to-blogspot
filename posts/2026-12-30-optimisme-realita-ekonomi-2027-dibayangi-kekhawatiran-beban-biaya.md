@@ -2,7 +2,8 @@
 title: "Optimisme & Realita Ekonomi 2027, Dibayangi Kekhawatiran Beban Biaya Hidup | BUSINESS TALK"
 labels: ['Kebijakan', 'Ekonomi', 'Nasional & Breaking', 'Berita']
 description: "Simak kupasan Kompas TV soal proyeksi ekonomi 2027 yang penuh optimisme namun tetap dibayangi kekhawatiran warga terhadap beban biaya hidup."
-status: "draft"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/optimisme-realita-ekonomi-2027.html"
 date: "2026-12-30"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-30-optimisme-realita-ekonomi-2027-dibayangi-kekhawatiran-beban-biaya.jpg"
 ---

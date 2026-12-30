@@ -2,7 +2,8 @@
 title: "Angkot Beroperasi di Puncak Akan Ditilang saat Malam Tahun Baru"
 labels: ['Nasional & Breaking', 'Kebijakan', 'Berita']
 description: "Ketahui aturan tegas penertiban angkutan kota di kawasan Puncak saat malam Tahun Baru berdasarkan liputan resmi YouTube Kompas TV."
-status: "draft"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/angkot-beroperasi-di-puncak-akan.html"
 date: "2026-12-30"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-30-angkot-beroperasi-di-puncak-akan-ditilang-saat-malam-tahun-baru.jpg"
 ---
