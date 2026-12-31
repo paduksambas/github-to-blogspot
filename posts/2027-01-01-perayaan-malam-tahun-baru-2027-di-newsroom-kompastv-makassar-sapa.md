@@ -2,7 +2,8 @@
 title: "Perayaan Malam Tahun Baru 2027 di Newsroom KompasTV Makassar | SAPA TAHUN BARU"
 labels: ['Berita', 'Kebijakan', 'Nasional & Breaking']
 description: "Simak liputan resmi YouTube Kompas TV mengenai perayaan malam pergantian tahun 2027 di ruang redaksi Newsroom KompasTV Makassar."
-status: "draft"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/perayaan-malam-tahun-baru-2027-di.html"
 date: "2027-01-01"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2027-01-01-perayaan-malam-tahun-baru-2027-di-newsroom-kompastv-makassar-sapa.jpg"
 ---
