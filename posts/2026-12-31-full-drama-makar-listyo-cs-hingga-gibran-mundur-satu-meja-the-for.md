@@ -2,7 +2,8 @@
 title: "FULL! Drama Makar Listyo Cs hingga Gibran Mundur | SATU MEJA THE FORUM"
 labels: ['Kebijakan', 'Berita', 'Nasional & Breaking']
 description: "Simak rangkuman lengkap drama makar Listyo Sigit Prabowo dan mundurnya Gibran Rakabuming Raka dari tayangan resmi Satu Meja The Forum."
-status: "draft"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/full-drama-makar-listyo-cs-hingga.html"
 date: "2026-12-31"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-31-full-drama-makar-listyo-cs-hingga-gibran-mundur-satu-meja-the-for.jpg"
 ---
