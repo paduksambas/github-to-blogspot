@@ -2,7 +2,8 @@
 title: "Prabowo Optimistis Rupiah Segera Menguat, Investasi Asing Jadi Salah Satu Penopang | JMP"
 labels: ['Kebijakan', 'Berita', 'Nasional & Breaking']
 description: "Presiden Prabowo Subianto optimistis nilai tukar Rupiah segera menguat dan menjadikan investasi asing sebagai salah satu penopang utamanya."
-status: "draft"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/prabowo-optimistis-rupiah-segera.html"
 date: "2026-12-31"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-31-prabowo-optimistis-rupiah-segera-menguat-investasi-asing-jadi-sal.jpg"
 ---
