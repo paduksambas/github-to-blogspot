@@ -2,7 +2,8 @@
 title: "Pemicu Gempa M 6,4 di Laut Trenggalek: Deformasi Batuan di Dasar Laut"
 labels: ['Berita', 'Kebijakan', 'Nasional & Aktual']
 description: "Simak informasi terbaru dari BMKG mengenai pembaruan magnitudo gempa Trenggalek menjadi M 6,4 akibat deformasi batuan di dasar laut pada kedalaman 71 "
-status: "draft"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/pemicu-gempa-m-64-di-laut-trenggalek.html"
 date: "2026-12-31"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-31-pemicu-gempa-m-64-di-laut-trenggalek-deformasi-batuan-di-dasar-la.jpg"
 ---
