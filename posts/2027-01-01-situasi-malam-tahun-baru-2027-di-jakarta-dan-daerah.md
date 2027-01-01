@@ -2,7 +2,8 @@
 title: "Situasi Malam Tahun Baru 2027 di Jakarta dan Daerah"
 labels: ['Kebijakan', 'Berita', 'Nasional & Breaking']
 description: "Simak liputan langsung situasi malam Tahun Baru 2027 di Jakarta dan berbagai daerah di Indonesia berdasarkan tayangan resmi YouTube Kompas TV."
-status: "draft"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/situasi-malam-tahun-baru-2027-di.html"
 date: "2027-01-01"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2027-01-01-situasi-malam-tahun-baru-2027-di-jakarta-dan-daerah.jpg"
 ---
