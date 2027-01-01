@@ -2,8 +2,9 @@
 title: "Zulfydar Ajak Warga Kalbar Jaga Keamanan Jelang 2027"
 labels: ["Berita", "Daerah"]
 description: "Zulfydar mengajak masyarakat Kalimantan Barat menjaga kedamaian dan stabilitas keamanan menyambut Tahun Baru 2027 demi kemajuan daerah."
-status: "draft"
-date: "2026-12-31"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2026/12/zulfydar-ajak-warga-kalbar-jaga.html"
+date: "2027-01-01"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2026-12-31-zulfydar-ajak-warga-kalbar-jaga-keamanan-jelang-20.jpg"
 source: "Pontianak Post"
 ---
