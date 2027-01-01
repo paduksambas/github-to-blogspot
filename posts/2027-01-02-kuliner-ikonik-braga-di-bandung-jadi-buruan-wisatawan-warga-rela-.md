@@ -2,7 +2,8 @@
 title: "Kuliner Ikonik Braga di Bandung Jadi Buruan Wisatawan, Warga Rela Antre Panjang! | BERUT"
 labels: ['Kebijakan', 'Nasional & Breaking', 'Berita']
 description: "Liputan video resmi dari YouTube Kompas TV: Kuliner Ikonik Braga di Bandung Jadi Buruan Wisatawan, Warga Rela Antre Panjang! | BERUT"
-status: "draft"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2027/01/kuliner-ikonik-braga-di-bandung-jadi.html"
 date: "2027-01-02"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2027-01-02-kuliner-ikonik-braga-di-bandung-jadi-buruan-wisatawan-warga-rela-.jpg"
 ---
