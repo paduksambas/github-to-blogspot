@@ -2,8 +2,9 @@
 title: "DAR DER DOR! Deret Kembang Api Perayaan Tahun Baru 2027 di Korut, China, AS hingga Jakarta"
 labels: ['Nasional & Breaking', 'Kebijakan', 'Berita']
 description: "Saksikan kemeriahan perayaan Tahun Baru 2027 dari Korea Utara, China, Amerika Serikat hingga Jakarta dalam liputan video resmi Kompas TV."
-status: "draft"
-date: "2027-01-01"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2027/01/dar-der-dor-deret-kembang-api-perayaan.html"
+date: "2027-01-02"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2027-01-01-dar-der-dor-deret-kembang-api-perayaan-tahun-baru-2027-di-korut-c.jpg"
 ---
 

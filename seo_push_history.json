@@ -4968,5 +4968,40 @@
         "code": 200
       }
     }
+  },
+  "padukasambas.blogspot.com/2027/01/dar-der-dor-deret-kembang-api-perayaan.html": {
+    "title": "DAR DER DOR! Deret Kembang Api Perayaan Tahun Baru 2027 di Korut, China, AS hingga Jakarta",
+    "url": "https://padukasambas.blogspot.com/2027/01/dar-der-dor-deret-kembang-api-perayaan.html",
+    "pushed_at": "2027-01-02 13:03:45 WIB",
+    "google_websub": {
+      "https://pubsubhubbub.appspot.com/": {
+        "status": "success",
+        "code": 204,
+        "msg": "Publish signal accepted by hub"
+      },
+      "https://pubsubhubbub.superfeedr.com/": {
+        "status": "success",
+        "code": 204,
+        "msg": "Publish signal accepted by hub"
+      }
+    },
+    "indexnow": {
+      "https://api.indexnow.org/indexnow": {
+        "status": "success",
+        "code": 202,
+        "urls_count": 1
+      },
+      "https://www.bing.com/indexnow": {
+        "status": "success",
+        "code": 202,
+        "urls_count": 1
+      }
+    },
+    "aggregators": {
+      "pingomatic": {
+        "status": "success",
+        "code": 200
+      }
+    }
   }
 }
