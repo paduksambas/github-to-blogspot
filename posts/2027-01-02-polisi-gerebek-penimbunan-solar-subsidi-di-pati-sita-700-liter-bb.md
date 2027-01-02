@@ -2,7 +2,8 @@
 title: "Polisi Gerebek Penimbunan Solar Subsidi di Pati, Sita 700 Liter BBM | BORGOL"
 labels: ['Berita', 'Kebijakan', 'Nasional & Breaking']
 description: "Simak laporan penggerebekan penimbunan solar subsidi di Pati oleh kepolisian dengan barang bukti 700 liter yang bersumber dari liputan resmi Kompas TV"
-status: "draft"
+status: "publish"
+blogger_url: "https://padukasambas.blogspot.com/2027/01/polisi-gerebek-penimbunan-solar-subsidi.html"
 date: "2027-01-02"
 thumbnail: "https://cdn.jsdelivr.net/gh/paduksambas/github-to-blogspot@main/posts/images/2027-01-02-polisi-gerebek-penimbunan-solar-subsidi-di-pati-sita-700-liter-bb.jpg"
 ---

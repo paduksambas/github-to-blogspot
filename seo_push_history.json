@@ -5003,5 +5003,40 @@
         "code": 200
       }
     }
+  },
+  "padukasambas.blogspot.com/2027/01/polisi-gerebek-penimbunan-solar-subsidi.html": {
+    "title": "Polisi Gerebek Penimbunan Solar Subsidi di Pati, Sita 700 Liter BBM | BORGOL",
+    "url": "https://padukasambas.blogspot.com/2027/01/polisi-gerebek-penimbunan-solar-subsidi.html",
+    "pushed_at": "2027-01-02 20:39:41 WIB",
+    "google_websub": {
+      "https://pubsubhubbub.appspot.com/": {
+        "status": "success",
+        "code": 204,
+        "msg": "Publish signal accepted by hub"
+      },
+      "https://pubsubhubbub.superfeedr.com/": {
+        "status": "success",
+        "code": 204,
+        "msg": "Publish signal accepted by hub"
+      }
+    },
+    "indexnow": {
+      "https://api.indexnow.org/indexnow": {
+        "status": "success",
+        "code": 202,
+        "urls_count": 1
+      },
+      "https://www.bing.com/indexnow": {
+        "status": "success",
+        "code": 202,
+        "urls_count": 1
+      }
+    },
+    "aggregators": {
+      "pingomatic": {
+        "status": "success",
+        "code": 200
+      }
+    }
   }
 }
